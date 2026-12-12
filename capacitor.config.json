@@ -1,0 +1,8 @@
+{
+  "appId": "com.wingettech.expenses",
+  "appName": "Winget Expenses",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

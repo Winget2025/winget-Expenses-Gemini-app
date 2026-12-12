@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Winget Expenses v19</title>
+  <title>Winget Expenses v22</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
@@ -205,13 +205,13 @@
     .slicer-pill { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .slicer-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 12px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 5500; padding: 12px; }
     .modal-bg.open { display: flex; }
     .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; max-width: 760px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 15px; }
-    .loader-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.38); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 3000; }
+    .loader-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.38); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 6500; }
     .loader-overlay.show { display: flex; }
     .loader-card { background: var(--surface); padding: 14px 22px; border-radius: 10px; font-weight: 800; box-shadow: 0 8px 24px rgba(0,0,0,.25); display: flex; align-items: center; gap: 10px; }
-    .toast { position: fixed; bottom: 16px; left: 16px; background: #0f172a; color: #fff; padding: 9px 15px; border-radius: 8px; font-weight: 700; font-size: 12.5px; z-index: 4000; display: none; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+    .toast { position: fixed; bottom: 16px; left: 16px; background: #0f172a; color: #fff; padding: 9px 15px; border-radius: 8px; font-weight: 700; font-size: 12.5px; z-index: 7500; display: none; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
     html[dir="ltr"] .toast { left: auto; right: 16px; }
 
     .chat-box { height: 370px; overflow-y: auto; padding: 10px; background: var(--surface-2); border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; }
@@ -924,6 +924,181 @@
     .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
     .calc-grid button { padding: 11px; font-size: 15px; font-weight: 800; }
 
+  
+    /* ===== v21 SEPARATE FLOATING FAVORITES MENU (NOT INSIDE SIDEBAR!) ===== */
+    .fav-trigger-btn {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+      color: #b45309 !important;
+      border: 1.5px solid #f59e0b !important;
+      font-weight: 800 !important;
+      padding: 4px 10px !important;
+      gap: 6px !important;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .fav-trigger-btn, [data-theme="royal"] .fav-trigger-btn {
+      background: rgba(245, 158, 11, 0.18) !important;
+      color: #fde047 !important;
+      border-color: rgba(245, 158, 11, 0.55) !important;
+    }
+    .fav-trigger-btn:hover { filter: brightness(0.96); transform: translateY(-1px); }
+    .fav-cnt-pill {
+      background: #f59e0b; color: #fff; font-size: 10.5px; font-weight: 900;
+      padding: 1px 6px; border-radius: 999px; min-width: 18px; text-align: center;
+    }
+    .fav-pop {
+      position: fixed; top: 54px; right: 236px; z-index: 4800;
+      width: 280px; max-width: calc(100vw - 24px); max-height: 75vh;
+      background: var(--surface); border: 1.5px solid #f59e0b;
+      border-radius: 13px; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.28);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .fav-pop.open { display: flex; }
+    .sidebar.collapsed ~ .main-area ~ .fav-pop,
+    body.sb-is-collapsed .fav-pop { right: 72px; }
+    html[dir="ltr"] .fav-pop { right: auto; left: 236px; }
+    html[dir="ltr"] body.sb-is-collapsed .fav-pop { left: 72px; }
+    @media (max-width: 900px) {
+      .fav-pop { right: 12px !important; left: auto !important; width: 290px; }
+      html[dir="ltr"] .fav-pop { left: 12px !important; right: auto !important; }
+    }
+    .fav-pop-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; background: var(--warning-soft);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 13px; color: var(--warning);
+    }
+    .fav-pop-hint {
+      font-size: 10.5px; color: var(--muted); padding: 5px 12px;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+    }
+    .fav-pop-list {
+      padding: 7px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px;
+    }
+    .fav-pop-list .nav-btn { width: 100%; margin: 0; }
+
+  
+    /* ===== v22 DEDICATED FAVORITES SCREEN (GREEN ZONE STYLE) ===== */
+    .sb-top-tools { padding: 4px 2px 8px; border-bottom: 1px solid var(--border); margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .sb-search-inp {
+      width: 100%; padding: 6px 10px; border-radius: 8px; font-size: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    }
+    .fav-screen-nav-btn {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+      color: #ffffff !important; border: none !important;
+      font-weight: 800 !important; padding: 8px 10px !important;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+    }
+    .fav-screen-nav-btn:hover { filter: brightness(1.06); }
+    .fav-screen-nav-btn.active { box-shadow: 0 0 0 2px #fde047, 0 4px 14px rgba(16, 185, 129, 0.35); }
+    .fav-nav-badge {
+      margin-inline-start: auto; background: #f59e0b; color: #fff;
+      font-size: 11px; font-weight: 900; min-width: 22px; height: 22px;
+      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 6px; box-shadow: 0 1px 4px rgba(0,0,0,.22);
+    }
+    .sidebar.collapsed .sb-search-inp, .sidebar.collapsed .fav-nav-badge { display: none !important; }
+
+    .fav-hero-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      border: 1.5px solid #fde68a !important;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--warning-soft) 100%) !important;
+      padding: 14px 18px !important;
+    }
+    .fav-hero-right { display: flex; align-items: center; gap: 14px; }
+    .fav-hero-star {
+      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      background: #fef3c7; border: 1.5px solid #f59e0b;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .fav-hero-title { margin: 0 0 3px; font-size: 17px; font-weight: 900; color: var(--text); }
+    .fav-hero-sub { margin: 0; font-size: 12px; color: var(--muted); }
+    .fav-hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .fav-hero-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .fav-export-btn {
+      background: #f59e0b !important; color: #fff !important; border-color: #d97706 !important; font-weight: 800 !important;
+    }
+    .fav-cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px; margin-top: 12px;
+    }
+    .fav-tile {
+      position: relative; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 18px 16px 14px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
+    }
+    .fav-tile:hover {
+      transform: translateY(-3px); border-color: #10b981;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, .16);
+    }
+    .fav-tile.fav-dragging { opacity: 0.4; transform: scale(0.97); }
+    .fav-tile.fav-drag-over { outline: 2.5px dashed #f59e0b; background: var(--warning-soft); }
+    .fav-tile-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .fav-tile-ico { font-size: 32px; line-height: 1; }
+    .fav-tile-ctrl { display: flex; align-items: center; gap: 4px; }
+    .fav-tile-grip { color: var(--muted); font-size: 14px; cursor: grab; padding: 2px 4px; opacity: .65; }
+    .fav-tile-del {
+      width: 24px; height: 24px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .fav-tile-del:hover { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+    .fav-tile-name { font-size: 15px; font-weight: 900; color: var(--text); }
+    .fav-tile-grp { font-size: 11px; color: var(--muted); }
+    .fav-tile-open { font-size: 12px; font-weight: 800; color: #059669; margin-top: 4px; }
+    .fav-empty-card {
+      grid-column: 1 / -1; text-align: center; padding: 38px 20px;
+      background: var(--surface); border: 1.5px dashed var(--border); border-radius: 14px; color: var(--muted);
+    }
+
+    /* ===== v22 UNIVERSAL DRILL-DOWN INTERACTIVE CUES ===== */
+    .kpi-card, .exec-hero, .plan-side-row { cursor: pointer; position: relative; transition: transform .13s, box-shadow .13s, border-color .13s; }
+    .kpi-card:hover, .exec-hero:hover {
+      transform: translateY(-2px); box-shadow: 0 6px 16px rgba(29, 78, 216, .14);
+      border-color: var(--primary) !important;
+    }
+    tfoot tr { cursor: pointer; }
+    tfoot td.num:hover { background: var(--primary-soft) !important; text-decoration: underline dotted var(--primary); }
+    .drill-formula-bar {
+      background: var(--primary-soft); border: 1px solid rgba(29, 78, 216, .28);
+      border-radius: 9px; padding: 9px 12px; margin-bottom: 10px;
+      font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.55;
+    }
+
+    /* ===== v22 CUSTOM PER-ELEMENT ALIGNMENT POPOVER & PICK MODE ===== */
+    body.align-pick-mode th, body.align-pick-mode td, body.align-pick-mode .card-hdr h3, body.align-pick-mode .kpi-card {
+      cursor: crosshair !important;
+    }
+    body.align-pick-mode th:hover, body.align-pick-mode td:hover, body.align-pick-mode .card-hdr h3:hover {
+      outline: 2px dashed var(--primary) !important; outline-offset: -2px;
+      background: var(--primary-soft) !important;
+    }
+    .align-target-selected { outline: 2px solid #f59e0b !important; outline-offset: -2px; }
+    #alignPickModeBtn.pick-on {
+      background: #f59e0b !important; color: #fff !important;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    }
+    .align-pop {
+      position: fixed; z-index: 6200; width: 310px; max-width: calc(100vw - 20px);
+      background: var(--surface); border: 1.5px solid var(--primary);
+      border-radius: 12px; padding: 10px; box-shadow: 0 14px 36px rgba(15, 23, 42, .3);
+      display: none;
+    }
+    .align-pop.open { display: block; }
+    .align-pop-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 12px; color: var(--primary); gap: 6px; }
+    .align-scope-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .as-pill {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .as-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .align-act-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 5px; }
+
   </style>
 </head>
 <body>
@@ -932,7 +1107,7 @@
 <div class="lock-overlay show" id="lockOverlay">
   <div class="lock-card">
     <div class="lock-logo">W</div>
-    <h2 style="margin:0 0 4px;color:var(--primary)">Winget Expenses v19</h2>
+    <h2 style="margin:0 0 4px;color:var(--primary)">Winget Expenses v22</h2>
     <p style="margin:0 0 16px;font-size:12.5px;color:var(--muted)" data-i18n="lock_sub">أدخل كلمة المرور للدخول الآمن</p>
     <input type="password" id="loginPwInput" placeholder="••••" autofocus style="text-align:center;font-size:18px;letter-spacing:4px;margin-bottom:12px" onkeydown="if(event.key==='Enter')submitLogin()">
     <button class="btn btn-primary" style="width:100%;justify-content:center;padding:9px" onclick="submitLogin()">🔓 <span data-i18n="btn_unlock">دخول</span></button>
@@ -966,16 +1141,20 @@
       <div class="brand-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span data-i18n="brand_sub">الإصدار الاحترافي v19</span>
+        <span data-i18n="brand_sub">الإصدار الاحترافي v22</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
 
     <nav class="sidebar-nav">
-      <!-- GROUP 0: FAVORITES (TOP-RIGHT) -->
-      <div class="nav-grp nav-grp-fav" id="ng-fav">
-        <button class="nav-grp-hdr" onclick="toggleNavGroup('ng-fav')"><span data-i18n="grp_fav">⭐ المفضلة</span><span class="grp-chev">▾</span></button>
-        <div class="nav-grp-body" id="favNavBody"></div>
+      <!-- SIDEBAR SEARCH & DEDICATED FAVORITES SCREEN BUTTON (v22 — like Green Zone) -->
+      <div class="sb-top-tools no-print">
+        <input type="text" id="sbSearchInp" class="sb-search-inp" placeholder="🔍 ابحث عن أي شاشة..." oninput="filterSidebarNav(this.value)">
+        <button type="button" class="nav-btn fav-screen-nav-btn" data-tab="favorites" onclick="openTab('favorites')">
+          <span class="ico">⭐</span>
+          <span class="lbl" data-i18n="nav_favorites">المفضلة (شاشاتي السريعة)</span>
+          <span class="fav-nav-badge" id="favCntBadge">0</span>
+        </button>
       </div>
 
       <!-- GROUP 1: DAILY -->
@@ -1044,10 +1223,11 @@
         <span class="stat-pill" id="topStatPill">...</span>
         <button class="btn btn-sm" id="calcModeBtn" onclick="toggleCalcModeUI()" title="وضع الحساب: تلقائي أو يدوي مثل الإكسيل">⚡ Auto</button>
         <button class="btn btn-sm btn-warn" id="calcNowBtn" onclick="runCalculateNowUI()" title="إعادة حساب SummaryCache والبصمة والتقارير">🧮 <span data-i18n="btn_calc">احسب</span><span class="calc-badge" id="pendingCalcBadge" style="display:none">0</span></button>
-        <div class="align-btns no-print" title="محاذاة النصوص في الجداول">
-          <button id="alBtn-right" onclick="setTableAlign('right')" title="يمين">⇥</button>
-          <button id="alBtn-center" onclick="setTableAlign('center')" title="منتصف">↔</button>
-          <button id="alBtn-left" onclick="setTableAlign('left')" title="يسار">⇤</button>
+        <div class="align-btns no-print" title="محاذاة النصوص (أو اختر 🎯 لتخصيص محاذاة أي عنوان أو عمود أو خلية بعينها)">
+          <button id="alBtn-right" onclick="smartAlignAction('right')" title="محاذاة لليمين">⇥</button>
+          <button id="alBtn-center" onclick="smartAlignAction('center')" title="توسيط">↔</button>
+          <button id="alBtn-left" onclick="smartAlignAction('left')" title="محاذاة لليسار">⇤</button>
+          <button id="alignPickModeBtn" onclick="toggleAlignPickMode()" title="تخصيص محاذاة أي عنوان أو عمود أو خلية (أو اضغط كليك يمين على أي عنصر في أي وقت)">🎯</button>
         </div>
         <div class="align-btns no-print" title="موضع الجدول بالكامل عند تصغير عرضه (يمين / وسط / يسار)">
           <button id="dkBtn-right" onclick="setTableDock('right')" title="محاذاة الجدول يمين">◨</button>
@@ -1073,6 +1253,24 @@
     <main class="content-wrap">
 
       <!-- ==================== 1. DASHBOARD ==================== -->
+            <!-- ==================== 0. DEDICATED FAVORITES SCREEN (شاشاتي السريعة v22) ==================== -->
+      <section id="sec-favorites" class="tab-sec" style="display:none">
+        <div class="card fav-hero-banner">
+          <div class="fav-hero-right">
+            <div class="fav-hero-star">⭐</div>
+            <div>
+              <h2 class="fav-hero-title" data-i18n="fav_screen_title">مفضلتي الخاصة — الوصول السريع لشاشاتي</h2>
+              <p class="fav-hero-sub" data-i18n="fav_screen_sub">اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.</p>
+            </div>
+          </div>
+          <div class="fav-hero-actions no-print">
+            <span class="fav-hero-pill" id="favScreenCountPill">⭐ شاشاتي السريعة (0 شاشة)</span>
+            <button type="button" class="btn btn-sm fav-export-btn" onclick="exportFavoritesExcel()">📥 تصدير شاشاتي Excel</button>
+          </div>
+        </div>
+        <div class="fav-cards-grid" id="favCardsGrid"></div>
+      </section>
+
       <section id="sec-dash" class="tab-sec">
         <div class="card" id="card-dash-kpi">
           <div class="card-hdr">
@@ -1956,52 +2154,6 @@
         </div>
       </section>
 
-      
-        <div class="card" style="border:1.5px solid var(--primary);margin-top:10px">
-          <div class="card-hdr">
-            <h3>📱 تطبيق الموبايل الأوفلاين والمزامنة الذكية (Offline Mobile App & Sync)</h3>
-            <span class="badge badge-info" id="mobSyncStatusBdg">جاهز</span>
-          </div>
-          <p style="font-size:12px;color:var(--muted);margin:0 0 9px">يعمل تطبيق <code>Winget_Mobile_Offline.html</code> على الموبايل <strong>بدون إنترنت 100%</strong> بنفس كلمة المرور، ويزامن حركاتك المسجلة أوفلاين فور عودة الإنترنت تلقائياً (أو عبر ملف مزامنة فوري بضغطة واحدة بدون تغيير صلاحية النشر).</p>
-          <div class="grid-3" style="margin-bottom:8px;align-items:end">
-            <div class="field"><label>1️⃣ تصدير لقطة بيانات حديثة لتطبيق الموبايل الأوفلاين</label>
-              <button class="btn btn-primary btn-sm" onclick="downloadMobileSnapshotFile()">⬇️ تنزيل بيانات الموبايل (.json)</button>
-            </div>
-            <div class="field"><label>2️⃣ استيراد حركات مسجلة أوفلاين من الموبايل (.json)</label>
-              <div style="display:flex;gap:5px"><input type="file" id="mobQueueFileInp" accept=".json"><button class="btn btn-success btn-sm" onclick="importMobileQueueFileUI()">🔄 مزامنة</button></div>
-            </div>
-            <div class="field"><label>3️⃣ تفعيل المزامنة المباشرة التلقائية (Auto-Sync Key)</label>
-              <div class="btn-group">
-                <button class="btn btn-warn btn-sm" onclick="configureMobileSyncKeyUI(true)">🔑 تفعيل / توليد مفتاح</button>
-                <button class="btn btn-sm" onclick="configureMobileSyncKeyUI(false)">🔒 إيقاف</button>
-              </div>
-            </div>
-          </div>
-          <div id="mobSyncKeyBox" style="display:none;background:var(--surface-2);border:1px dashed var(--primary);border-radius:8px;padding:8px 10px;font-size:12px"></div>
-        </div>
-
-      
-        <div class="card" style="border:1.5px solid var(--danger);background:var(--danger-soft);margin-top:10px">
-          <div class="card-hdr">
-            <h3 style="color:var(--danger)">🚨 التصفير الشامل وإعادة الضبط الكامل (محمي بكلمة المرور + نسخة أمان تلقائية)</h3>
-          </div>
-          <p style="font-size:12px;color:var(--text);margin:0 0 10px">قبل تنفيذ أي عملية تصفير، يأخذ السيستم <strong>نسخة احتياطية كاملة تلقائياً على Google Drive</strong> ويطلب تأكيداً كتابياً + كلمة المرور الحالية لضمان عدم المسح بالخطأ أبداً.</p>
-          <div class="two-col">
-            <div class="card" style="margin:0;background:var(--surface)">
-              <h4 style="margin:0 0 6px;color:var(--warning)">🧹 1) تفريغ كل بيانات السيستم (إبقاء الشيتات فارغة)</h4>
-              <p style="font-size:11.5px;color:var(--muted);margin:0 0 8px">يمسح كل صفوف البيانات من قاعدة البيانات والبنوك والقروض والخطط والتذكيرات والسيارة والمرفقات والدفتر المساعد ويعيد الترقيم لـ 1 لتبدأ على نظافة.</p>
-              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:9px;cursor:pointer">
-                <input type="checkbox" id="wipeKeepCoaChk" checked style="width:15px;height:15px"> الاحتفاظ بشجرة الحسابات (COA) والفرعية والموازنة
-              </label>
-              <div><button class="btn btn-warn btn-sm" onclick="wipeAllSystemDataUI()">🧹 تفريغ كل بيانات السيستم الآن</button></div>
-            </div>
-            <div class="card" style="margin:0;background:var(--surface);border:1.5px solid var(--danger)">
-              <h4 style="margin:0 0 6px;color:var(--danger)">💣 2) مسح كل الشيتات والعودة لشيت واحد فارغ (Blank)</h4>
-              <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">يحذف <strong>جميع الشيتات بالكامل</strong> من ملف Google Sheets ويتركه <strong>شيت واحد فقط أبيض تماماً (Sheet1)</strong> كأنه ملف جديد لسه متكريت (بعد حفظ نسخة أمان كاملة على Drive).</p>
-              <div><button class="btn btn-danger btn-sm" onclick="factoryBlankResetUI()">💣 مسح كل الشيتات ← شيت واحد فارغ</button></div>
-            </div>
-          </div>
-        </div>
 
       <!-- ==================== 17. MAINTENANCE, DELETED LOG & FULL BACKUP/RESTORE (#10) ==================== -->
       <section id="sec-maint" class="tab-sec" style="display:none">
@@ -2351,17 +2503,62 @@
                 </div>
               </div>
               <p style="font-size:12px;color:var(--muted);margin:0 0 8px">أي شاشة إضافية أو تقرير تلغيه يختفي تماماً من السيستم ومن التحميل وكأنه لم يكن (والشاشات الأساسية المحمية: الرئيسية، القيود، قاعدة البيانات، الضبط لا تتأثر أبداً). كما يمكنك حذف الشيت التابع لأي شاشة إضافية نهائياً من Google Sheets (مع نسخة أمان تلقائية على Drive).</p>
-              <h4 style="margin:10px 0 4px;font-size:13px;color:var(--primary)">📂 الشاشات والشيتات الإضافية (19 شاشة)</h4>
+              <h4 style="margin:10px 0 4px;font-size:13px;color:var(--primary)">📂 الشاشات والشيتات الإضافية (20 شاشة)</h4>
               <div class="mod-grid" id="modTabsGrid"></div>
-              <h4 style="margin:14px 0 4px;font-size:13px;color:var(--primary)">📊 التقارير المالية والذكاء والمؤشرات (32 تقريراً)</h4>
+              <h4 style="margin:14px 0 4px;font-size:13px;color:var(--primary)">📊 التقارير المالية والذكاء والمؤشرات (37 تقريراً)</h4>
               <div class="mod-grid" id="modRepsGrid"></div>
             </div>
+            <div class="card card-collapsed" id="card-mobile-sync-settings" style="margin:14px 0 10px;border:1.5px solid var(--primary);background:var(--surface)">
+              <div class="card-hdr">
+                <h3>📱 تطبيق الموبايل الأوفلاين والمزامنة الذكية (Offline Mobile App & Sync)</h3>
+                <span class="badge badge-info" id="mobSyncStatusBdg">جاهز</span>
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin:0 0 9px">يعمل التطبيق المثبّت على موبايلك (PWA / APK) <strong>بدون إنترنت 100%</strong> بنفس كلمة المرور، ويزامن حركاتك المسجلة أوفلاين فور عودة الإنترنت تلقائياً باستخدام رابط السيرفر ومفتاح المزامنة السري.</p>
+              <div class="grid-3" style="margin-bottom:8px;align-items:end">
+                <div class="field"><label>1️⃣ تصدير لقطة بيانات حديثة للموبايل</label>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMobileSnapshotFile()">⬇️ تنزيل بيانات الموبايل (.json)</button>
+                </div>
+                <div class="field"><label>2️⃣ استيراد حركات مسجلة أوفلاين (.json)</label>
+                  <div style="display:flex;gap:5px"><input type="file" id="mobQueueFileInp" accept=".json"><button class="btn btn-success btn-sm" onclick="importMobileQueueFileUI()">🔄 مزامنة</button></div>
+                </div>
+                <div class="field"><label>3️⃣ تفعيل المزامنة المباشرة التلقائية (Auto-Sync Key)</label>
+                  <div class="btn-group">
+                    <button class="btn btn-warn btn-sm" onclick="configureMobileSyncKeyUI(true)">🔑 تفعيل / توليد مفتاح</button>
+                    <button class="btn btn-sm" onclick="configureMobileSyncKeyUI(false)">🔒 إيقاف</button>
+                  </div>
+                </div>
+              </div>
+              <div id="mobSyncKeyBox" style="display:none;background:var(--surface-2);border:1px dashed var(--primary);border-radius:8px;padding:8px 10px;font-size:12px"></div>
+            </div>
+
+            <div class="card card-collapsed" id="card-danger-wipe-settings" style="margin:10px 0 0;border:1.5px solid var(--danger);background:var(--danger-soft)">
+              <div class="card-hdr">
+                <h3 style="color:var(--danger)">🚨 التصفير الشامل وإعادة الضبط الكامل (مطوي للأمان — محمي بكلمة المرور + نسخة Drive)</h3>
+              </div>
+              <p style="font-size:12px;color:var(--text);margin:0 0 10px">قبل تنفيذ أي عملية تصفير، يأخذ السيستم <strong>نسخة احتياطية كاملة تلقائياً على Google Drive</strong> ويطلب تأكيداً كتابياً + كلمة المرور الحالية لضمان عدم المسح بالخطأ أبداً.</p>
+              <div class="two-col">
+                <div class="card" style="margin:0;background:var(--surface)">
+                  <h4 style="margin:0 0 6px;color:var(--warning)">🧹 1) تفريغ كل بيانات السيستم (إبقاء الشيتات فارغة)</h4>
+                  <p style="font-size:11.5px;color:var(--muted);margin:0 0 8px">يمسح كل صفوف البيانات من قاعدة البيانات والبنوك والقروض والخطط والتذكيرات والسيارة والمرفقات والدفتر المساعد ويعيد الترقيم لـ 1 لتبدأ على نظافة.</p>
+                  <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:9px;cursor:pointer">
+                    <input type="checkbox" id="wipeKeepCoaChk" checked style="width:15px;height:15px"> الاحتفاظ بشجرة الحسابات (COA) والفرعية والموازنة
+                  </label>
+                  <div><button class="btn btn-warn btn-sm" onclick="wipeAllSystemDataUI()">🧹 تفريغ كل بيانات السيستم الآن</button></div>
+                </div>
+                <div class="card" style="margin:0;background:var(--surface);border:1.5px solid var(--danger)">
+                  <h4 style="margin:0 0 6px;color:var(--danger)">💣 2) مسح كل الشيتات والعودة لشيت واحد فارغ (Blank)</h4>
+                  <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">يحذف <strong>جميع الشيتات بالكامل</strong> من ملف Google Sheets ويتركه <strong>شيت واحد فقط أبيض تماماً (Sheet1)</strong> كأنه ملف جديد لسه متكريت (بعد حفظ نسخة أمان كاملة على Drive).</p>
+                  <div><button class="btn btn-danger btn-sm" onclick="factoryBlankResetUI()">💣 مسح كل الشيتات ← شيت واحد فارغ</button></div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
     </main>
-    <footer class="app-footer">© جميع الحقوق محفوظة لـ <strong>Winget Tech</strong> — Winget Expenses v19</footer>
+    <footer class="app-footer">© جميع الحقوق محفوظة لـ <strong>Winget Tech</strong> — Winget Expenses v22</footer>
   </div>
 </div>
 
@@ -2403,6 +2600,24 @@
     <button class="btn btn-primary btn-sm" onclick="applyUniversalTableHighlight()">🎨 تطبيق التلوين</button>
     <button class="btn btn-danger btn-sm" onclick="clearUniversalTableHighlight()">🧹 حذف الألوان</button>
     <button class="btn btn-sm" onclick="clearPickedRows()">إلغاء تحديد الصفوف</button>
+  </div>
+</div>
+<div class="align-pop no-print" id="alignPop">
+  <div class="align-pop-hdr">
+    <strong id="alignPopTitle">🎯 تخصيص المحاذاة</strong>
+    <button type="button" class="btn btn-sm" style="padding:1px 6px" onclick="closeAlignPop()">✕</button>
+  </div>
+  <div class="align-scope-row" id="alignScopeRow">
+    <button type="button" class="as-pill active" data-sc="col" onclick="setAlignPopScope('col')">العمود كامل</button>
+    <button type="button" class="as-pill" data-sc="th" onclick="setAlignPopScope('th')">العنوان فقط</button>
+    <button type="button" class="as-pill" data-sc="cell" onclick="setAlignPopScope('cell')">الخلية فقط</button>
+    <button type="button" class="as-pill" data-sc="table" onclick="setAlignPopScope('table')">الجدول كله</button>
+  </div>
+  <div class="align-act-row">
+    <button type="button" class="btn btn-sm" onclick="applyCustomAlignChoice('right')">⇥ يمين</button>
+    <button type="button" class="btn btn-sm" onclick="applyCustomAlignChoice('center')">↔ وسط</button>
+    <button type="button" class="btn btn-sm" onclick="applyCustomAlignChoice('left')">⇤ يسار</button>
+    <button type="button" class="btn btn-sm btn-danger" onclick="applyCustomAlignChoice('reset')" title="إعادة للمحاذاة الافتراضية">↺</button>
   </div>
 </div>
 <div class="dialog-bg" id="dialogBg"><div class="dialog-box" id="dialogBox"></div></div>
@@ -2449,6 +2664,7 @@ async function triggerPwaInstall() {
   const PW_HASH_KEY = 'winget_pwa_pwhash_v19';
   const IDB_NAME = 'WingetOfflineVault_v19';
   const IDB_STORE = 'kv';
+  let _MEM_PW = ''; // RAM-only inside closure for seamless Offline -> Online token upgrade; wiped on lock!
 
   function getConn() {
     try { return JSON.parse(localStorage.getItem(CFG_KEY) || '{"url":"","key":""}'); } catch (e) { return { url:'', key:'' }; }
@@ -2550,13 +2766,14 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '19', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '22', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         if (navigator.onLine && getConn().url && getConn().key) {
           try {
             const res = await remotePost({ action: 'auth', password: pw });
             if (res && res.ok) {
+              _MEM_PW = String(pw || '');
               localStorage.setItem(PW_HASH_KEY, await shaLocal(pw));
             }
             return doneOk(res);
@@ -2572,11 +2789,13 @@ async function triggerPwaInstall() {
         }
         const curH = await shaLocal(pw);
         if (curH === savedH) {
+          _MEM_PW = String(pw || '');
           return doneOk({ ok: true, token: 'OFFLINE_LOCAL_SESSION', offline: true });
         }
         doneOk({ ok: false });
       },
       logoutSession: async tok => {
+        _MEM_PW = '';
         if (navigator.onLine && tok && tok !== 'OFFLINE_LOCAL_SESSION') {
           try { await remotePost({ action: 'logout', token: tok }); } catch (e) {}
         }
@@ -2586,9 +2805,21 @@ async function triggerPwaInstall() {
         const cachePrefix = CACHEABLE_READS[fnName];
         const cacheKey = cachePrefix ? (cachePrefix + (args && args[0] && typeof args[0] === 'string' ? '_' + args[0] : '')) : null;
 
-        if (navigator.onLine && token !== 'OFFLINE_LOCAL_SESSION' && getConn().url && getConn().key) {
+        // Auto-upgrade OFFLINE_LOCAL_SESSION to real HMAC-SHA256 token the instant internet returns!
+        let activeTok = token;
+        if (navigator.onLine && activeTok === 'OFFLINE_LOCAL_SESSION' && _MEM_PW && getConn().url && getConn().key) {
           try {
-            const res = await remotePost({ action: 'invoke', token, fnName, args: args || [] });
+            const upg = await remotePost({ action: 'auth', password: _MEM_PW });
+            if (upg && upg.ok && upg.token) {
+              activeTok = upg.token;
+              if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(activeTok);
+            }
+          } catch (e) {}
+        }
+
+        if (navigator.onLine && activeTok && activeTok !== 'OFFLINE_LOCAL_SESSION' && getConn().url && getConn().key) {
+          try {
+            const res = await remotePost({ action: 'invoke', token: activeTok, fnName, args: args || [] });
             if (cacheKey) idbSet(cacheKey, res);
             return doneOk(res);
           } catch (e) {
@@ -2626,9 +2857,9 @@ async function triggerPwaInstall() {
 // ============================================================================
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v19', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v22', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
-    grp_fav: '⭐ المفضلة', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
+    grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة (شاشاتي السريعة)', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
     nav_banks: 'البنوك والكروت', nav_loans: 'القروض والأقساط', nav_plan: 'خطة المرتب', nav_reminders: 'التذكيرات',
     nav_car: 'صيانة السيارة', nav_assets: 'الأصول التقنية', nav_execdash: 'الداشبورد الاحترافي', nav_reports: 'التقارير المالية (19)', nav_slicers: 'Slicers',
@@ -2683,9 +2914,9 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (18)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v19', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v22', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
-    grp_fav: '⭐ Favorites', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
+    grp_fav: '⭐ Favorites', nav_favorites: 'Favorites (Quick Access)', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', title_subledger: 'Side Subledger (Independent)',
     nav_banks: 'Banks & Cards', nav_loans: 'Loans & Installments', nav_plan: 'Salary Plan', nav_reminders: 'Reminders',
     nav_car: 'Car Maintenance', nav_assets: 'Tech Assets', nav_execdash: 'Executive Dashboard', nav_reports: 'Financial Reports (19)', nav_slicers: 'Slicers',
@@ -2924,8 +3155,8 @@ function lockAppNow() {
 function resetIdleTimer() {
   if (!STATE.lockEnabled || !STATE.unlocked) return;
   clearTimeout(STATE.idleTimer);
-  const mins = Number((STATE.meta && STATE.meta.settings && STATE.meta.settings.AutoLockMinutes) || 30);
-  if (mins > 0) STATE.idleTimer = setTimeout(lockAppNow, mins * 60000);
+  const rawMins = Number((STATE.meta && STATE.meta.settings && STATE.meta.settings.AutoLockMinutes) ?? 30);
+  if (rawMins > 0) STATE.idleTimer = setTimeout(lockAppNow, Math.max(10, rawMins) * 60000);
 }
 ['click','keydown','mousemove'].forEach(ev => document.addEventListener(ev, resetIdleTimer, { passive: true }));
 
@@ -3008,15 +3239,20 @@ function applyLanguage(reRender) {
 
 function runGAS(fn, args, onOk, loaderMode) {
   if (loaderMode === false) setSyncing(true); else showLoader(loaderMode || t('syncing'));
+  const sentToken = _AUTH_VAULT.get();
   const runner = google.script.run.withSuccessHandler(res => {
     if (loaderMode === false) setSyncing(false); else hideLoader();
     if (onOk) onOk(res);
   }).withFailureHandler(err => {
     if (loaderMode === false) setSyncing(false); else hideLoader();
+    if (typeof PROG !== 'undefined' && PROG.finishBlocking) PROG.finishBlocking();
     const msg = String((err && err.message) || err || 'Error');
     if (msg.indexOf('401 Unauthorized') > -1) {
-      lockAppNow();
-      toast('🔒 انتهت الجلسة — يرجى تسجيل الدخول مرة أخرى', true);
+      // Only lock if we are currently unlocked AND this 401 belongs to the CURRENT active token (never stale!)
+      if (STATE.unlocked && (!sentToken || sentToken === _AUTH_VAULT.get())) {
+        lockAppNow();
+        toast('🔒 انتهت الجلسة — يرجى تسجيل الدخول مرة أخرى', true);
+      }
       return;
     }
     toast('❌ ' + msg, true);
@@ -3024,7 +3260,7 @@ function runGAS(fn, args, onOk, loaderMode) {
   if (fn === 'getAuthStatus' || fn === 'verifyPassword' || fn === 'logoutSession') {
     runner[fn].apply(runner, args || []);
   } else {
-    runner.secureInvoke(_AUTH_VAULT.get(), fn, args || []);
+    runner.secureInvoke(sentToken, fn, args || []);
   }
 }
 
@@ -3990,7 +4226,7 @@ function exportTableStyled(tableId, filename) {
   clone.querySelectorAll('input').forEach(i => { const sp = document.createElement('span'); sp.textContent = i.type==='checkbox'?(i.checked?'✓':'—'):i.value; i.replaceWith(sp); });
   clone.querySelectorAll('select').forEach(s => { const sp = document.createElement('span'); sp.textContent = s.options[s.selectedIndex]?s.options[s.selectedIndex].text:s.value; s.replaceWith(sp); });
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"#,##0.00";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses v19 — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}<div id="jvPrintSheet"></div>
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"#,##0.00";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses v22 — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}<div id="jvPrintSheet"></div>
 </body></html>`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' })); a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`; a.click(); toast('📥 Excel');
 }
@@ -6307,7 +6543,8 @@ function attachCardFoldButtons() {
     btn.type = 'button';
     btn.className = 'card-fold-btn no-print';
     btn.title = STATE.lang === 'en' ? 'Collapse / Expand' : 'طي / فرد';
-    btn.textContent = '▾';
+    const initCard = hdr.closest('.card');
+    btn.textContent = (initCard && initCard.classList.contains('card-collapsed')) ? '▸' : '▾';
     btn.onclick = e => {
       e.stopPropagation();
       const card = hdr.closest('.card');
@@ -10553,7 +10790,7 @@ exportTableStyled = function(tableId, filename) {
   clone.querySelectorAll('select').forEach(s => { const sp = document.createElement('span'); sp.textContent = s.options[s.selectedIndex]?s.options[s.selectedIndex].text:s.value; s.replaceWith(sp); });
 
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
-  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses v19 — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}</body></html>`;
+  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses v22 — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}</body></html>`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
   a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`;
@@ -11876,7 +12113,7 @@ function printJournalVoucher() {
       <div><div class="jv-sign-line">المراجعة (Reviewed By)</div></div>
       <div><div class="jv-sign-line">الاعتماد (Approved By)</div></div>
     </div>
-    <div style="text-align:center;margin-top:18px;font-size:10.5px;color:#64748b">© جميع الحقوق محفوظة لـ Winget Tech — Winget Expenses v19</div>
+    <div style="text-align:center;margin-top:18px;font-size:10.5px;color:#64748b">© جميع الحقوق محفوظة لـ Winget Tech — Winget Expenses v22</div>
   `;
 
   document.body.classList.add('printing-jv', 'print-colors');
@@ -12353,8 +12590,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 window.addEventListener('DOMContentLoaded', () => {
   if (window.__WINGET_STANDALONE__) {
-    const cfgBtn = document.getElementById('pwaConfigBtn');
-    if (cfgBtn) cfgBtn.style.display = 'inline-flex';
+    syncPwaLockButtonLabel();
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -12379,6 +12615,20 @@ window.addEventListener('DOMContentLoaded', () => {
   unifiedObs.observe(document.body, { childList: true, subtree: true });
 });
 
+function syncPwaLockButtonLabel() {
+  const cfgBtn = document.getElementById('pwaConfigBtn');
+  if (!cfgBtn || !window.__WINGET_STANDALONE__) return;
+  cfgBtn.style.display = 'inline-flex';
+  const conn = (window.__WG_GET_CONN__ && window.__WG_GET_CONN__()) || { url:'', key:'' };
+  if (conn.url && conn.key) {
+    cfgBtn.textContent = '✅ مربوط بـ Google Sheets (تعديل الرابط/المفتاح)';
+    cfgBtn.className = 'btn btn-sm';
+  } else {
+    cfgBtn.textContent = '🔗 إعداد ربط Google Sheets (مرة واحدة)';
+    cfgBtn.className = 'btn btn-warn btn-sm';
+  }
+}
+
 function openPwaConnectionSetup() {
   const conn = (window.__WG_GET_CONN__ && window.__WG_GET_CONN__()) || { url:'', key:'' };
   openModal(`
@@ -12386,23 +12636,58 @@ function openPwaConnectionSetup() {
       <h3>🔗 ربط التطبيق بحسابك في Google Sheets (مرة واحدة فقط)</h3>
       <button class="btn btn-sm" onclick="closeModal()">✕</button>
     </div>
-    <p style="font-size:12px;color:var(--muted);margin:0 0 10px">من شاشة <strong>النسخ والمزامنة</strong> في Winget Expenses، فعّل <strong>مفتاح المزامنة</strong> وانسخ الرابط والمفتاح هنا مرة واحدة فقط. بعدها يعمل التطبيق <strong>100% أوفلاين</strong> ويزامن تلقائياً!</p>
-    <div class="field" style="margin-bottom:8px"><label>رابط Web App (Google Apps Script URL)</label><input type="url" id="pwaUrlInp" value="${esc(conn.url)}" placeholder="https://script.google.com/macros/s/.../exec"></div>
-    <div class="field" style="margin-bottom:12px"><label>مفتاح المزامنة السري (Sync Key)</label><input type="password" id="pwaKeyInp" value="${esc(conn.key)}" placeholder="WG_..."></div>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 10px">من شاشة <strong>الضبط ← إدارة الشاشات ← تطبيق الموبايل الأوفلاين</strong>، فعّل <strong>مفتاح المزامنة</strong> وانسخ الرابط والمفتاح هنا مرة واحدة فقط. بعدها يعمل التطبيق <strong>100% أوفلاين</strong> ويزامن تلقائياً!</p>
+    <div class="field" style="margin-bottom:8px"><label>رابط السيرفر (Google Apps Script Web App URL)</label><input type="url" id="pwaUrlInp" dir="ltr" value="${esc(conn.url)}" placeholder="https://script.google.com/macros/s/.../exec"></div>
+    <div class="field" style="margin-bottom:10px"><label>مفتاح المزامنة السري (Sync Key)</label><input type="text" id="pwaKeyInp" dir="ltr" value="${esc(conn.key)}" placeholder="WG_..."></div>
+    <div id="pwaTestResult" style="font-size:12px;font-weight:700;margin-bottom:10px"></div>
     <div class="btn-group">
       <button class="btn btn-primary" onclick="savePwaConnectionSetup()">💾 حفظ الربط</button>
+      <button class="btn btn-success" onclick="testPwaConnectionSetup()">🧪 اختبار الاتصال الآن</button>
       <button class="btn" onclick="closeModal()">إغلاق</button>
     </div>
   `);
 }
+
 function savePwaConnectionSetup() {
   const u = (document.getElementById('pwaUrlInp')?.value || '').trim();
   const k = (document.getElementById('pwaKeyInp')?.value || '').trim();
   if (!/^https:\/\/script\.google\.com\//i.test(u)) return toast('⚠️ يجب أن يبدأ الرابط بـ https://script.google.com/', true);
-  if (k.length < 12) return toast('⚠️ أدخل مفتاح المزامنة السري الصحيح', true);
+  if (k.length < 12) return toast('⚠️ أدخل مفتاح المزامنة السري الصحيح (يبدأ بـ WG_)', true);
   if (window.__WG_SAVE_CONN__) window.__WG_SAVE_CONN__(u, k);
+  syncPwaLockButtonLabel();
   closeModal();
   toast('✅ تم حفظ الربط بنجاح — اكتب كلمة المرور الآن لفتح التطبيق ومزامنة بياناتك!');
+}
+
+async function testPwaConnectionSetup() {
+  const u = (document.getElementById('pwaUrlInp')?.value || '').trim();
+  const k = (document.getElementById('pwaKeyInp')?.value || '').trim();
+  const out = document.getElementById('pwaTestResult');
+  if (!/^https:\/\/script\.google\.com\//i.test(u) || k.length < 12) {
+    if (out) { out.style.color = 'var(--danger)'; out.textContent = '⚠️ تأكد من لصق الرابط والمفتاح السري بشكل كامل أولاً.'; }
+    return;
+  }
+  if (out) { out.style.color = 'var(--primary)'; out.textContent = '⏳ جاري اختبار الاتصال بـ Google Sheets...'; }
+  try {
+    const resp = await fetch(u, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'ping', syncKey: k })
+    });
+    const txt = await resp.text();
+    let data = null;
+    try { data = JSON.parse(txt); } catch (e) {}
+    if (data && data.ok) {
+      if (window.__WG_SAVE_CONN__) window.__WG_SAVE_CONN__(u, k);
+      syncPwaLockButtonLabel();
+      if (out) { out.style.color = 'var(--success)'; out.textContent = '✅ الاتصال ناجح 100% وتم حفظ الربط! أغلق هذه النافذة واكتب كلمة مرورك.'; }
+    } else {
+      const errMsg = (data && data.error) || 'السيرفر لم يُرجع استجابة JSON (تأكد أن النشر مضبوط على Who has access: Anyone وأن Code.gs محدّث لـ v19.2).';
+      if (out) { out.style.color = 'var(--danger)'; out.textContent = '❌ ' + errMsg; }
+    }
+  } catch (e) {
+    if (out) { out.style.color = 'var(--danger)'; out.textContent = '❌ تعذر الاتصال: تأكد من الإنترنت وأن النشر في Apps Script مضبوط على Anyone.'; }
+  }
 }
 
 // --- SIDE SUBLEDGER MODULE (الدفتر المساعد — مثل Green Zone ERP #1) ---
@@ -12823,6 +13108,1038 @@ applyBootPayload = function(res) {
   _v18ApplyBoot(res);
   renderQuickTemplatesBar();
 };
+
+
+// ============================================================================
+// WINGET EXPENSES v21 — SEPARATE FLOATING FAVORITES MENU (NOT IN SIDEBAR!)
+// ============================================================================
+
+function toggleFavMenuPop(e) {
+  if (e) e.stopPropagation();
+  const pop = document.getElementById('favMenuPop');
+  if (!pop) return;
+  const opening = !pop.classList.contains('open');
+  if (opening) {
+    renderSidebarFavorites();
+    // Dynamically align right edge directly under the trigger button!
+    const btn = document.getElementById('favMenuTriggerBtn');
+    if (btn) {
+      const rect = btn.getBoundingClientRect();
+      pop.style.top = Math.round(rect.bottom + 6) + 'px';
+      if (document.documentElement.dir === 'ltr') {
+        pop.style.left = Math.max(10, Math.round(rect.left)) + 'px';
+        pop.style.right = 'auto';
+      } else {
+        const rightDist = Math.max(10, Math.round(window.innerWidth - rect.right));
+        pop.style.right = rightDist + 'px';
+        pop.style.left = 'auto';
+      }
+    }
+  }
+  pop.classList.toggle('open', opening);
+}
+
+function closeFavMenuPop() {
+  const pop = document.getElementById('favMenuPop');
+  if (pop) pop.classList.remove('open');
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('#favMenuPop') && !e.target.closest('#favMenuTriggerBtn')) {
+    closeFavMenuPop();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeFavMenuPop();
+});
+
+// Override renderSidebarFavorites so it populates ONLY the separate floating menu (#favMenuPop)
+// and updates the gold stars in the sidebar + top-right count badge!
+renderSidebarFavorites = function() {
+  attachSidebarStars();
+  const favSet = new Set(STATE.favorites || []);
+
+  // 1. Light up / turn off every star in the sidebar
+  document.querySelectorAll('.sidebar-nav .nav-btn[data-tab] .nav-star').forEach(st => {
+    const isLit = favSet.has(st.dataset.favTab);
+    st.classList.toggle('lit', isLit);
+    st.textContent = isLit ? '★' : '☆';
+    st.title = isLit
+      ? (STATE.lang === 'en' ? 'Remove from Favorites' : 'إزالة من المفضلة')
+      : (STATE.lang === 'en' ? 'Add to Favorites' : 'إضافة إلى المفضلة');
+  });
+
+  // 2. Populate the SEPARATE floating Favorites Menu (#favNavBody inside #favMenuPop)
+  const body = document.getElementById('favNavBody');
+  const visibleFavs = (STATE.favorites || []).map(getSidebarNavMeta).filter(m => m && !m.hidden);
+
+  const cntEl = document.getElementById('favCntBadge');
+  if (cntEl) cntEl.textContent = String(visibleFavs.length);
+  const popCntEl = document.getElementById('favPopCnt');
+  if (popCntEl) popCntEl.textContent = String(visibleFavs.length);
+  const hintEl = document.getElementById('favPopHint');
+  if (hintEl) {
+    hintEl.textContent = STATE.lang === 'en'
+      ? 'Drag ⋮⋮ to reorder • Click ★ to remove • Star any screen in the sidebar'
+      : 'اسحب ⋮⋮ للترتيب • اضغط ★ للإزالة • أضف من النجوم بجانب الشاشات';
+  }
+
+  if (!body) return;
+  if (!visibleFavs.length) {
+    body.innerHTML = `<div class="fav-empty-hint">${STATE.lang === 'en' ? 'No favorites yet — click ☆ next to any screen in the sidebar to add it here' : 'لا توجد عناصر في المفضلة بعد — اضغط ☆ بجانب أي شاشة في القائمة الجانبية لإضافتها هنا'}</div>`;
+    return;
+  }
+
+  body.innerHTML = '';
+  visibleFavs.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-btn fav-item' + (STATE.currentTab === item.tab ? ' active' : '');
+    btn.dataset.tab = item.tab;
+    btn.setAttribute('draggable', 'true');
+    btn.title = STATE.lang === 'en' ? 'Click to open • Drag to reorder' : 'اضغط للفتح • اسحب لتغيير الترتيب';
+    btn.innerHTML = `<span class="fav-drag-grip">⋮⋮</span><span class="ico">${esc(item.ico)}</span><span class="lbl">${esc(item.lbl)}</span><span class="nav-star lit" title="${STATE.lang==='en'?'Remove from Favorites':'إزالة من المفضلة'}">★</span>`;
+
+    btn.addEventListener('click', () => {
+      closeFavMenuPop();
+      openTab(item.tab);
+    });
+    btn.querySelector('.nav-star').addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFavoriteTab(item.tab);
+    });
+
+    btn.addEventListener('dragstart', e => {
+      _favDragTab = item.tab;
+      btn.classList.add('fav-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', item.tab); } catch (er) {}
+    });
+    btn.addEventListener('dragend', () => {
+      _favDragTab = null;
+      body.querySelectorAll('.fav-item').forEach(el => el.classList.remove('fav-dragging', 'fav-drag-over'));
+    });
+    btn.addEventListener('dragover', e => {
+      if (!_favDragTab || _favDragTab === item.tab) return;
+      e.preventDefault();
+      body.querySelectorAll('.fav-item').forEach(el => el.classList.remove('fav-drag-over'));
+      btn.classList.add('fav-drag-over');
+    });
+    btn.addEventListener('dragleave', () => {
+      btn.classList.remove('fav-drag-over');
+    });
+    btn.addEventListener('drop', e => {
+      e.preventDefault();
+      btn.classList.remove('fav-drag-over');
+      if (!_favDragTab || _favDragTab === item.tab) return;
+      const fromIdx = STATE.favorites.indexOf(_favDragTab);
+      const toIdx = STATE.favorites.indexOf(item.tab);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = STATE.favorites.splice(fromIdx, 1);
+      STATE.favorites.splice(toIdx, 0, moved);
+      persistFavorites();
+      renderSidebarFavorites();
+      toast(STATE.lang === 'en' ? '⭐ Favorites order saved' : '⭐ تم حفظ ترتيب المفضلة');
+    });
+
+    body.appendChild(btn);
+  });
+};
+
+// Also ensure getSidebarNavMeta reads cleanly from the main sidebar
+getSidebarNavMeta = function(tabKey) {
+  const orig = document.querySelector(`.sidebar-nav .nav-btn[data-tab="${tabKey}"]`);
+  if (!orig) return null;
+  const ico = orig.querySelector('.ico')?.textContent || '⭐';
+  const lbl = orig.querySelector('.lbl')?.textContent || tabKey;
+  const hidden = orig.style.display === 'none';
+  return { tab: tabKey, ico, lbl, hidden };
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebarFavorites();
+});
+
+
+// ============================================================================
+// WINGET EXPENSES v22 — DEDICATED FULL-PAGE FAVORITES SCREEN,
+// UNIVERSAL CLICK-TO-EXPLAIN DRILL-DOWN ON EVERY TOTAL & KPI CARD,
+// AND GRANULAR PER-HEADER / PER-COLUMN / PER-CELL ALIGNMENT ENGINE
+// ============================================================================
+
+// --- 1. SIDEBAR QUICK SEARCH + DEDICATED FULL-PAGE FAVORITES SCREEN (#1) ---
+function filterSidebarNav(q) {
+  const norm = SCB_NORM(q || '');
+  const disTabs = new Set(getDisabledFeaturesClient().tabs);
+  document.querySelectorAll('.sidebar-nav .nav-grp').forEach(grp => {
+    let anyVis = false;
+    grp.querySelectorAll('.nav-btn[data-tab]').forEach(btn => {
+      const tab = btn.dataset.tab;
+      if (disTabs.has(tab)) { btn.style.display = 'none'; return; }
+      const txt = SCB_NORM((btn.querySelector('.lbl')?.textContent || '') + ' ' + tab);
+      const show = !norm || txt.includes(norm);
+      btn.style.display = show ? 'flex' : 'none';
+      if (show) anyVis = true;
+    });
+    grp.style.display = anyVis ? 'block' : 'none';
+    if (norm && anyVis) grp.classList.remove('closed');
+  });
+}
+
+// Keep sidebar stars ONLY on actual screen buttons (not on the Favorites button itself)
+attachSidebarStars = function() {
+  document.querySelectorAll('.sidebar-nav .nav-grp .nav-btn[data-tab]').forEach(btn => {
+    if (btn.querySelector('.nav-star')) return;
+    const tabKey = btn.dataset.tab;
+    if (tabKey === 'favorites') return;
+    const star = document.createElement('span');
+    star.className = 'nav-star';
+    star.dataset.favTab = tabKey;
+    star.textContent = '☆';
+    star.title = STATE.lang === 'en' ? 'Add / Remove from Favorites' : 'إضافة / إزالة من المفضلة';
+    star.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFavoriteTab(tabKey);
+    });
+    btn.appendChild(star);
+  });
+};
+
+getSidebarNavMeta = function(tabKey) {
+  const orig = document.querySelector(`.sidebar-nav .nav-grp .nav-btn[data-tab="${tabKey}"]`);
+  if (!orig) return null;
+  const ico = orig.querySelector('.ico')?.textContent || '⭐';
+  const lbl = orig.querySelector('.lbl')?.textContent || tabKey;
+  const grpLbl = orig.closest('.nav-grp')?.querySelector('.nav-grp-hdr span')?.textContent || '';
+  const hidden = orig.style.display === 'none' && !(document.getElementById('sbSearchInp')?.value || '').trim();
+  return { tab: tabKey, ico, lbl, grpLbl, hidden };
+};
+
+renderSidebarFavorites = function() {
+  attachSidebarStars();
+  const favSet = new Set(STATE.favorites || []);
+
+  // 1. Update every star in the sidebar
+  document.querySelectorAll('.sidebar-nav .nav-grp .nav-star').forEach(st => {
+    const isLit = favSet.has(st.dataset.favTab);
+    st.classList.toggle('lit', isLit);
+    st.textContent = isLit ? '★' : '☆';
+    st.title = isLit
+      ? (STATE.lang === 'en' ? 'Remove from Favorites' : 'إزالة من المفضلة')
+      : (STATE.lang === 'en' ? 'Add to Favorites' : 'إضافة إلى المفضلة');
+  });
+
+  const visibleFavs = (STATE.favorites || []).map(getSidebarNavMeta).filter(m => m && !m.hidden);
+  const cntEl = document.getElementById('favCntBadge');
+  if (cntEl) cntEl.textContent = String(visibleFavs.length);
+  const pillEl = document.getElementById('favScreenCountPill');
+  if (pillEl) {
+    pillEl.textContent = STATE.lang === 'en'
+      ? `⭐ Pinned Screens (${visibleFavs.length})`
+      : `⭐ شاشاتي السريعة (${visibleFavs.length} شاشة)`;
+  }
+
+  // 2. Render full draggable tile grid inside dedicated Favorites Screen (#favCardsGrid)
+  const grid = document.getElementById('favCardsGrid');
+  if (!grid) return;
+  if (!visibleFavs.length) {
+    grid.innerHTML = `<div class="fav-empty-card">
+      <div style="font-size:38px;margin-bottom:8px">⭐</div>
+      <div style="font-size:15px;font-weight:800;color:var(--text);margin-bottom:5px">${STATE.lang==='en'?'No favorite screens pinned yet':'لم تقم بإضافة أي شاشات للمفضلة بعد'}</div>
+      <div style="font-size:12.5px">${STATE.lang==='en'?'Click the star (☆) next to any screen in the sidebar to pin it here as a quick-access card.':'اضغط على علامة النجمة (☆) بجانب أي شاشة في القائمة الجانبية لتظهر هنا كمربع وصول سريع قابل للترتيب بالسحب والإفلات.'}</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = '';
+  visibleFavs.forEach(item => {
+    const tile = document.createElement('div');
+    tile.className = 'fav-tile';
+    tile.dataset.tab = item.tab;
+    tile.setAttribute('draggable', 'true');
+    tile.innerHTML = `
+      <div class="fav-tile-top">
+        <span class="fav-tile-ico">${esc(item.ico)}</span>
+        <div class="fav-tile-ctrl">
+          <span class="fav-tile-grip" title="${STATE.lang==='en'?'Drag to reorder':'اسحب لتغيير الترتيب'}">⋮⋮</span>
+          <button type="button" class="fav-tile-del" title="${STATE.lang==='en'?'Remove from Favorites':'إزالة من المفضلة'}">✕</button>
+        </div>
+      </div>
+      <div class="fav-tile-name">${esc(item.lbl)}</div>
+      <div class="fav-tile-grp">${esc(item.grpLbl)}</div>
+      <div class="fav-tile-open">${STATE.lang==='en'?'Open Screen →':'← فتح الشاشة'}</div>
+    `;
+    tile.addEventListener('click', () => openTab(item.tab));
+    tile.querySelector('.fav-tile-del').addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      toggleFavoriteTab(item.tab);
+    });
+
+    tile.addEventListener('dragstart', e => {
+      _favDragTab = item.tab;
+      tile.classList.add('fav-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', item.tab); } catch (er) {}
+    });
+    tile.addEventListener('dragend', () => {
+      _favDragTab = null;
+      grid.querySelectorAll('.fav-tile').forEach(el => el.classList.remove('fav-dragging', 'fav-drag-over'));
+    });
+    tile.addEventListener('dragover', e => {
+      if (!_favDragTab || _favDragTab === item.tab) return;
+      e.preventDefault();
+      grid.querySelectorAll('.fav-tile').forEach(el => el.classList.remove('fav-drag-over'));
+      tile.classList.add('fav-drag-over');
+    });
+    tile.addEventListener('dragleave', () => tile.classList.remove('fav-drag-over'));
+    tile.addEventListener('drop', e => {
+      e.preventDefault();
+      tile.classList.remove('fav-drag-over');
+      if (!_favDragTab || _favDragTab === item.tab) return;
+      const fromIdx = STATE.favorites.indexOf(_favDragTab);
+      const toIdx = STATE.favorites.indexOf(item.tab);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = STATE.favorites.splice(fromIdx, 1);
+      STATE.favorites.splice(toIdx, 0, moved);
+      persistFavorites();
+      renderSidebarFavorites();
+      toast(STATE.lang === 'en' ? '⭐ Favorites order saved' : '⭐ تم حفظ ترتيب شاشات المفضلة');
+    });
+
+    grid.appendChild(tile);
+  });
+};
+
+function exportFavoritesExcel() {
+  const visibleFavs = (STATE.favorites || []).map(getSidebarNavMeta).filter(m => m && !m.hidden);
+  if (!visibleFavs.length) return toast('لا توجد شاشات في المفضلة لتصديرها', true);
+  let rowsHtml = `<thead><tr><th>#</th><th>اسم الشاشة</th><th>القسم</th><th>المعرّف</th></tr></thead><tbody>`;
+  visibleFavs.forEach((f, i) => {
+    rowsHtml += `<tr><td>${i + 1}</td><td><strong>${esc(f.ico)} ${esc(f.lbl)}</strong></td><td>${esc(f.grpLbl)}</td><td>${esc(f.tab)}</td></tr>`;
+  });
+  rowsHtml += `</tbody>`;
+  exportTempHtmlTable(rowsHtml, 'My_Favorite_Screens');
+}
+
+// Hook openTab to support dedicated 'favorites' screen cleanly!
+const _v21OpenTab = openTab;
+openTab = function(tab) {
+  if (tab === 'favorites') {
+    STATE.currentTab = 'favorites';
+    toggleMobileSidebar(false);
+    document.querySelectorAll('.tab-sec').forEach(s => s.style.display = 'none');
+    document.getElementById('sec-favorites').style.display = 'block';
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'favorites'));
+    document.getElementById('pageTitle').textContent = t('title_favorites');
+    renderSidebarFavorites();
+    return;
+  }
+  _v21OpenTab(tab);
+};
+
+// --- 2. UNIVERSAL CLICK-TO-EXPLAIN DRILL-DOWN ON EVERY TOTAL & KPI CARD (#2) ---
+function showDrilldownModal(title, formulaHtml, headers, rows, footerRow, extraActionHtml) {
+  const thead = `<tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr>`;
+  const tbody = rows.length
+    ? rows.map(r => `<tr>${r.map(cell => cell).join('')}</tr>`).join('')
+    : `<tr><td colspan="${headers.length}" style="text-align:center;color:var(--muted)">لا توجد بنود تفصيلية (0.00)</td></tr>`;
+  const tfoot = footerRow ? `<tr>${footerRow.map(c => c).join('')}</tr>` : '';
+
+  openModal(`
+    <div class="card-hdr">
+      <h3>🔎 ${esc(title)}</h3>
+      <div class="btn-group">
+        <button type="button" class="btn btn-success btn-sm" onclick="exportTableStyled('drillDownTbl','Drilldown_Breakdown')">📥 Excel</button>
+        ${extraActionHtml || ''}
+        <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <div class="drill-formula-bar">${formulaHtml}</div>
+    <div class="table-wrap" style="max-height:58vh">
+      <table id="drillDownTbl">
+        <thead>${thead}</thead>
+        <tbody>${tbody}</tbody>
+        <tfoot>${tfoot}</tfoot>
+      </table>
+    </div>
+  `);
+  applySmartCellStyling();
+}
+
+function getAllTimeAccountBalances() {
+  if (STATE.boot && STATE.boot._partial && !STATE.fullHistoryLoaded && STATE.boot.allTimeAccBal) {
+    return Object.assign({}, STATE.boot.allTimeAccBal);
+  }
+  const accBal = {};
+  (STATE.summary || []).forEach(r => { accBal[r[3]] = (accBal[r[3]] || 0) + (Number(r[8]) || 0); });
+  return accBal;
+}
+
+function drillDashboardCard(cardIdx) {
+  const activeM = STATE.activeMonth || '';
+  const accBal = getAllTimeAccountBalances();
+  const wallets = ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','B.S Menthum','Uber Cash','Hasala','Pocket Money'];
+
+  // 0: Actual Cash & Book Cash
+  if (cardIdx === 0) {
+    const actC = Number(STATE.boot?.actualCash || 0);
+    const expC = Number(STATE.boot?.expectedCash || 0);
+    const diff = Math.round((actC - expC) * 100) / 100;
+    const rows = [
+      ['<td><strong>💵 رصيد الكاش الفعلي (من جرد الخزنة CashCount)</strong></td>', `<td class="num">${fmt(actC)}</td>`, '<td>مجموع الفئات النقدية المعدودة</td>'],
+      ['<td><strong>📘 الرصيد الدفتري للخزنة (Book Cash)</strong></td>', `<td class="num">${fmt(expC)}</td>`, `<td>عكس صافي قاعدة البيانات (−1 × ${fmt(STATE.boot?.totalDBSum || 0)})</td>`],
+      ['<td><strong>⚖️ الفرق (الفعلي − الدفتري)</strong></td>', `<td class="num">${fmt(diff)}</td>`, `<td>${Math.abs(diff) < 0.05 ? '✅ مطابق تماماً' : (diff > 0 ? 'زيادة بالخزنة' : 'عجز بالخزنة')}</td>`]
+    ];
+    if (STATE.cashData && Array.isArray(STATE.cashData.denominations)) {
+      rows.push([`<td colspan="3" style="background:var(--surface-2);font-weight:800;text-align:center">تفصيل فئات جرد الخزنة (CashCount)</td>`]);
+      STATE.cashData.denominations.filter(d => d.count > 0).forEach(d => {
+        rows.push([`<td>فئة ${d.denom} جنيه × ${d.count} ورقة</td>`, `<td class="num">${fmt(d.denom * d.count)}</td>`, '<td>جرد فعلي</td>']);
+      });
+    }
+    return showDrilldownModal(
+      'مصدر رصيد الكاش (الفعلي والدفتر)',
+      `📌 الرصيد الفعلي = <strong>${fmt(actC)}</strong> (من شيت CashCount) • الرصيد الدفتري = <strong>${fmt(expC)}</strong> (من إجمالي قاعدة البيانات <code>Database</code>) • الفرق = <strong>${fmt(diff)}</strong>`,
+      ['البند', 'المبلغ', 'المصدر / الملاحظة'],
+      rows,
+      ['<td>الإجمالي الفعلي بالخزنة</td>', `<td class="num">${fmt(actC)}</td>`, '<td></td>'],
+      `<button type="button" class="btn btn-primary btn-sm" onclick="closeModal();openTab('cash')">💵 فتح جرد الكاش</button>`
+    );
+  }
+
+  // 1: Banks & Wallets
+  if (cardIdx === 1) {
+    let tot = 0;
+    const items = wallets.map(w => ({ name: w, bal: Math.round((accBal[w] || 0) * 100) / 100 })).filter(x => Math.abs(x.bal) >= 0.005 || x.name.includes('Saving') || x.name === 'Menthum').sort((a,b) => b.bal - a.bal);
+    items.forEach(x => { tot += x.bal; });
+    return showDrilldownModal(
+      'مصدر رصيد البنوك والمحافظ (تراكمي)',
+      `📌 مجموع الأرصدة التراكمية لـ <strong>${items.length}</strong> حساب بنكي ومحفظة إلكترونية = <strong>${fmt(tot)}</strong>`,
+      ['البنك / المحفظة', 'الرصيد التراكمي', 'النوع'],
+      items.map(x => [`<td><strong>${esc(x.name)}</strong></td>`, `<td class="num">${fmt(x.bal)}</td>`, `<td>${x.bal >= 0 ? 'رصيد متاح' : 'سحب/التزام'}</td>`]),
+      ['<td>إجمالي البنوك والمحافظ</td>', `<td class="num">${fmt(tot)}</td>`, '<td>100%</td>']
+    );
+  }
+
+  // 2: Monthly Income
+  if (cardIdx === 2) {
+    const map = {};
+    let tot = 0;
+    (STATE.summary || []).forEach(r => {
+      if (r[0] === activeM && r[1] === 'Income') {
+        const k = r[3] + (r[4] && r[4] !== r[3] ? ' — ' + r[4] : '');
+        const v = Math.abs(Number(r[8]) || 0);
+        map[k] = (map[k] || 0) + v; tot += v;
+      }
+    });
+    const list = Object.keys(map).sort((a,b) => map[b] - map[a]);
+    return showDrilldownModal(
+      `مصدر إجمالي الدخل — ${fmtPeriodUI(activeM)}`,
+      `📌 مجموع جميع حركات الإيرادات (<code>Type = Income</code>) في شهر <strong>${fmtPeriodUI(activeM)}</strong> = <strong>${fmt(tot)}</strong>`,
+      ['مصدر الدخل (الحساب / الفرعي)', 'المبلغ', '% من الدخل'],
+      list.map(k => [`<td><strong>${esc(k)}</strong></td>`, `<td class="num">${fmt(map[k])}</td>`, `<td>${tot ? Math.round(map[k]/tot*1000)/10 + '%' : '-'}</td>`]),
+      [`<td>إجمالي الدخل (${list.length} بند)</td>`, `<td class="num">${fmt(tot)}</td>`, '<td>100%</td>']
+    );
+  }
+
+  // 3: Monthly Expenses
+  if (cardIdx === 3) {
+    const map = {};
+    let tot = 0, totB = 0;
+    (STATE.summary || []).forEach(r => {
+      if (r[0] === activeM && r[1] === 'Expenses') {
+        const v = Number(r[8]) || 0;
+        map[r[3]] = (map[r[3]] || 0) + v; tot += v;
+      }
+    });
+    const list = Object.keys(map).sort((a,b) => map[b] - map[a]);
+    return showDrilldownModal(
+      `مصدر إجمالي المصروفات — ${fmtPeriodUI(activeM)}`,
+      `📌 مجموع جميع حركات المصروفات (<code>Type = Expenses</code>) في شهر <strong>${fmtPeriodUI(activeM)}</strong> = <strong>${fmt(tot)}</strong>`,
+      ['حساب المصروف', 'الفعلي', 'الموازنة', '% من المصروف'],
+      list.map(k => {
+        const b = getBudgetForMonth(k, activeM); totB += b;
+        return [`<td><strong>${esc(k)}</strong></td>`, `<td class="num">${fmt(map[k])}</td>`, `<td class="num">${fmt(b)}</td>`, `<td>${tot ? Math.round(map[k]/tot*1000)/10 + '%' : '-'}</td>`];
+      }),
+      [`<td>إجمالي المصروفات (${list.length} حساب)</td>`, `<td class="num">${fmt(tot)}</td>`, `<td class="num">${fmt(totB)}</td>`, '<td>100%</td>']
+    );
+  }
+
+  // 4: Top Expense Breakdown
+  if (cardIdx === 4) {
+    const catMap = {};
+    (STATE.summary || []).forEach(r => { if (r[0] === activeM && r[1] === 'Expenses') catMap[r[3]] = (catMap[r[3]] || 0) + (Number(r[8]) || 0); });
+    const topCat = Object.keys(catMap).sort((a,b) => catMap[b] - catMap[a])[0] || '';
+    const subMap = {}; let tot = 0;
+    (STATE.summary || []).forEach(r => {
+      if (r[0] === activeM && r[1] === 'Expenses' && r[3] === topCat) {
+        const s = r[4] || '(عام / بدون فرعي)';
+        subMap[s] = (subMap[s] || 0) + (Number(r[8]) || 0); tot += (Number(r[8]) || 0);
+      }
+    });
+    const subs = Object.keys(subMap).sort((a,b) => subMap[b] - subMap[a]);
+    return showDrilldownModal(
+      `تفصيل أعلى مصروف: ${topCat} (${fmtPeriodUI(activeM)})`,
+      `📌 حساب <strong>${esc(topCat)}</strong> هو الأعلى صرفاً في شهر <strong>${fmtPeriodUI(activeM)}</strong> بإجمالي <strong>${fmt(tot)}</strong> موزّع على الحسابات الفرعية التالية:`,
+      ['الحساب الفرعي', 'المبلغ', '%'],
+      subs.map(s => [`<td><strong>${esc(s)}</strong></td>`, `<td class="num">${fmt(subMap[s])}</td>`, `<td>${tot ? Math.round(subMap[s]/tot*1000)/10 + '%' : '-'}</td>`]),
+      [`<td>إجمالي ${esc(topCat)}</td>`, `<td class="num">${fmt(tot)}</td>`, '<td>100%</td>']
+    );
+  }
+
+  // 5: Net Worth (Assets - Liabilities)
+  if (cardIdx === 5) {
+    const assetsList = [], liabList = [];
+    let totA = 0, totL = 0;
+    (STATE.meta?.coa || []).forEach(c => {
+      if (c.type === 'Affliates' || c.type === 'Affiliates') {
+        const b = Math.round((accBal[c.name] || 0) * 100) / 100;
+        if (Math.abs(b) < 0.005) return;
+        if (b > 0) { assetsList.push({ name: c.name, val: b }); totA += b; }
+        else { liabList.push({ name: c.name, val: Math.abs(b) }); totL += Math.abs(b); }
+      }
+    });
+    assetsList.sort((a,b) => b.val - a.val);
+    liabList.sort((a,b) => b.val - a.val);
+    const rows = [
+      [`<td colspan="3" style="background:var(--success-soft);color:var(--success);font-weight:900;text-align:center">📈 الأصول والأرصدة المدينة (+ ${fmt(totA)})</td>`],
+      ...assetsList.map(x => [`<td><strong>${esc(x.name)}</strong></td>`, `<td class="num">${fmt(x.val)}</td>`, `<td>أصل / لنا (${totA?Math.round(x.val/totA*1000)/10:0}%)</td>`]),
+      [`<td colspan="3" style="background:var(--danger-soft);color:var(--danger);font-weight:900;text-align:center">📉 الالتزامات والديون (− ${fmt(totL)})</td>`],
+      ...liabList.map(x => [`<td><strong>${esc(x.name)}</strong></td>`, `<td class="num">${fmt(-x.val)}</td>`, `<td>التزام / علينا (${totL?Math.round(x.val/totL*1000)/10:0}%)</td>`])
+    ];
+    return showDrilldownModal(
+      'مصدر صافي الثروة (Net Worth = الأصول − الالتزامات)',
+      `📌 إجمالي الأصول = <strong>${fmt(totA)}</strong> − إجمالي الالتزامات = <strong>${fmt(totL)}</strong> ⟹ صافي الثروة = <strong>${fmt(totA - totL)}</strong>`,
+      ['الحساب (شجرة الميزانية)', 'الرصيد التراكمي', 'التصنيف والنسبة'],
+      rows,
+      ['<td>صافي الثروة (Net Worth)</td>', `<td class="num">${fmt(totA - totL)}</td>`, '<td></td>']
+    );
+  }
+
+  // 6: Needs / Wants / Debt
+  if (cardIdx === 6) {
+    const bkMap = {}; (STATE.meta?.coa || []).forEach(c => { bkMap[c.name] = c.bucket || 'Wants'; });
+    const rows = []; let sN = 0, sW = 0, sD = 0;
+    const catMap = {};
+    (STATE.summary || []).forEach(r => { if (r[0] === activeM && r[1] === 'Expenses') catMap[r[3]] = (catMap[r[3]] || 0) + (Number(r[8]) || 0); });
+    Object.keys(catMap).sort((a,b) => catMap[b] - catMap[a]).forEach(cat => {
+      const b = bkMap[cat] || 'Wants', v = catMap[cat];
+      if (b === 'Needs') sN += v; else if (b === 'Debt') sD += v; else sW += v;
+      rows.push([`<td><strong>${esc(cat)}</strong></td>`, `<td><span class="badge ${b==='Debt'?'badge-err':(b==='Needs'?'badge-info':'badge-warn')}">${b}</span></td>`, `<td class="num">${fmt(v)}</td>`]);
+    });
+    return showDrilldownModal(
+      `تفصيل Needs / Wants / Debt — ${fmtPeriodUI(activeM)}`,
+      `📌 أساسيات (Needs) = <strong>${fmt(sN)}</strong> • متغيرات (Wants) = <strong>${fmt(sW)}</strong> • ديون ورسوم (Debt) = <strong>${fmt(sD)}</strong> • الإجمالي = <strong>${fmt(sN+sW+sD)}</strong>`,
+      ['الحساب', 'التصنيف', 'المبلغ'],
+      rows,
+      ['<td colspan="2">الإجمالي الكلي</td>', `<td class="num">${fmt(sN + sW + sD)}</td>`]
+    );
+  }
+}
+
+function drillExecHeroCard(cardIdx) {
+  const s = STATE._execSnap;
+  if (!s) return;
+  if (cardIdx === 0 || cardIdx === 5) return drillDashboardCard(5);
+  if (cardIdx === 1) {
+    const accBal = getAllTimeAccountBalances();
+    const wallets = ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','Pocket Money'];
+    const rows = [['<td><strong>💵 كاش الجرد الفعلي (CashCount)</strong></td>', `<td class="num">${fmt(STATE.boot?.actualCash || 0)}</td>`, '<td>نقدي فوري</td>']];
+    let tot = Number(STATE.boot?.actualCash || 0);
+    wallets.forEach(w => {
+      const b = Math.round((accBal[w] || 0) * 100) / 100;
+      if (b > 0) { tot += b; rows.push([`<td><strong>${esc(w)}</strong></td>`, `<td class="num">${fmt(b)}</td>`, '<td>بنك / محفظة متاحة</td>']); }
+    });
+    return showDrilldownModal(
+      'مصدر السيولة الفورية المتاحة',
+      `📌 كاش الجرد + أرصدة البنوك والمحافظ الموجبة = <strong>${fmt(tot)}</strong>`,
+      ['الحساب / القناة', 'الرصيد المتاح', 'النوع'],
+      rows,
+      ['<td>إجمالي السيولة الفورية</td>', `<td class="num">${fmt(tot)}</td>`, '<td>100%</td>']
+    );
+  }
+  if (cardIdx === 2) {
+    const rows = [];
+    for (let i = 0; i < 12; i++) {
+      if (s.mInc[i] > 0) rows.push([`<td>${s.yr}-${String(i+1).padStart(2,'0')}</td>`, `<td class="num">${fmt(s.mInc[i])}</td>`, `<td>${s.yInc?Math.round(s.mInc[i]/s.yInc*1000)/10+'%':'-'}</td>`]);
+    }
+    return showDrilldownModal(
+      `تفصيل إجمالي دخل سنة ${s.yr}`,
+      `📌 مجموع الدخل الشهري خلال <strong>${s.yr}</strong> = <strong>${fmt(s.yInc)}</strong> • متوسط شهري (÷ 12) = <strong>${fmt(s.yInc/12)}</strong>`,
+      ['الشهر', 'الدخل', '% من السنة'],
+      rows,
+      [`<td>إجمالي دخل ${s.yr}</td>`, `<td class="num">${fmt(s.yInc)}</td>`, '<td>100%</td>']
+    );
+  }
+  if (cardIdx === 3) {
+    const cats = Object.keys(s.catYrExp).sort((a,b) => s.catYrExp[b] - s.catYrExp[a]);
+    return showDrilldownModal(
+      `تفصيل إجمالي مصروفات سنة ${s.yr}`,
+      `📌 مجموع كل بنود المصروفات خلال <strong>${s.yr}</strong> = <strong>${fmt(s.yExp)}</strong> • متوسط شهري = <strong>${fmt(s.yExp/12)}</strong>`,
+      ['البند', 'مصروف السنة', '% من المصروف'],
+      cats.map(c => [`<td><strong>${esc(c)}</strong></td>`, `<td class="num">${fmt(s.catYrExp[c])}</td>`, `<td>${s.yExp?Math.round(s.catYrExp[c]/s.yExp*1000)/10+'%':'-'}</td>`]),
+      [`<td>إجمالي مصروفات ${s.yr}</td>`, `<td class="num">${fmt(s.yExp)}</td>`, '<td>100%</td>']
+    );
+  }
+  if (cardIdx === 4) {
+    const rows = [];
+    for (let i = 0; i < 12; i++) {
+      const net = s.mInc[i] - s.mExp[i];
+      rows.push([`<td>${s.yr}-${String(i+1).padStart(2,'0')}</td>`, `<td class="num">${fmt(s.mInc[i])}</td>`, `<td class="num">${fmt(s.mExp[i])}</td>`, `<td class="num">${fmt(net)}</td>`]);
+    }
+    return showDrilldownModal(
+      `تفصيل فائض ومعدل ادخار سنة ${s.yr}`,
+      `📌 فائض السنة = الدخل (${fmt(s.yInc)}) − المصروفات (${fmt(s.yExp)}) = <strong>${fmt(s.ySurplus)}</strong> (${s.savRate}%)`,
+      ['الشهر', 'الدخل', 'المصروف', 'الفائض / العجز'],
+      rows,
+      [`<td>إجمالي ${s.yr}</td>`, `<td class="num">${fmt(s.yInc)}</td>`, `<td class="num">${fmt(s.yExp)}</td>`, `<td class="num">${fmt(s.ySurplus)}</td>`]
+    );
+  }
+}
+
+function drillPlanCard(cardIdx) {
+  const m = document.getElementById('planMonthSel')?.value || '';
+  const raw = (STATE.planData && STATE.planData.rows || []).filter(r => r.month === m && !isLegacyPlanSubtotalRow(r.item));
+  let title = '', list = [];
+  if (cardIdx === 0) { title = `بنود الإيرادات في (${m})`; list = raw.filter(r => r.section === 'Income' || r.amount > 0); }
+  else if (cardIdx === 1) { title = `بنود المصروفات في (${m})`; list = raw.filter(r => !(r.section === 'Income' || r.amount > 0)); }
+  else if (cardIdx === 2) { title = `المطلوب سحبه كاش في (${m})`; list = raw.filter(r => !(r.section === 'Income' || r.amount > 0) && r.payMethod === 'كاش'); }
+  else if (cardIdx === 3) { title = `المطلوب للتحويل/إنستاباي في (${m})`; list = raw.filter(r => !(r.section === 'Income' || r.amount > 0) && r.payMethod !== 'كاش'); }
+  else { title = `البنود المنفّذة (✓) في (${m})`; list = raw.filter(r => !(r.section === 'Income' || r.amount > 0) && r.paid); }
+
+  const tot = list.reduce((s, r) => s + Math.abs(Number(r.amount) || 0), 0);
+  showDrilldownModal(
+    title,
+    `📌 عدد البنود المجمّعة: <strong>${list.length}</strong> بند • الإجمالي = <strong>${fmt(tot)}</strong>`,
+    ['البند', 'طريقة الدفع', 'تم؟', 'المبلغ'],
+    list.map(r => [`<td><strong>${esc(r.item)}</strong></td>`, `<td>${esc(r.payMethod || 'تحويل')}</td>`, `<td>${r.paid ? '✅' : '⏳'}</td>`, `<td class="num">${fmt(Math.abs(r.amount))}</td>`]),
+    [`<td colspan="3">الإجمالي (${list.length} بند)</td>`, `<td class="num">${fmt(tot)}</td>`]
+  );
+}
+
+function drillTableFooterCell(tbl, colIdx) {
+  const ths = Array.from(tbl.querySelectorAll('thead th'));
+  const colName = (ths[colIdx] ? ths[colIdx].textContent : 'العمود').replace(/[⇅▲▼]/g, '').trim() || `العمود #${colIdx + 1}`;
+  // Choose best label column (first non-numeric, non-checkbox, non-index column)
+  let lblIdx = 0;
+  for (let i = 0; i < ths.length; i++) {
+    const t = ths[i].textContent.trim();
+    if (i !== colIdx && t !== '#' && !ths[i].querySelector('input[type="checkbox"]')) { lblIdx = i; break; }
+  }
+
+  const items = [];
+  let sum = 0;
+  tbl.querySelectorAll('tbody tr').forEach(tr => {
+    if (tr.classList.contains('plan-divider') || tr.classList.contains('plan-subtot-inc') || tr.classList.contains('plan-subtot-exp')) return;
+    if (tr.style.display === 'none' && !tr.classList.contains('pg-hidden')) return;
+    if (tr.children.length <= colIdx) return;
+    const td = tr.children[colIdx];
+    const clean = (td.dataset.v !== undefined ? String(td.dataset.v) : (td.textContent || '')).replace(/[,%#]/g, '').replace(/\s*(KM|كم|EGP|جنيه|KB)$/i, '').trim();
+    if (!/^[+-]?\d+(?:\.\d+)?$/.test(clean)) return;
+    const v = Number(clean);
+    if (Math.abs(v) < 0.0005) return;
+    const lbl = (tr.children[lblIdx]?.textContent || '').trim() || `سطر`;
+    items.push({ lbl, v });
+    sum += v;
+  });
+
+  items.sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+  const absSum = items.reduce((s, x) => s + Math.abs(x.v), 0);
+  showDrilldownModal(
+    `مصدر إجمالي عمود: ${colName}`,
+    `📌 تم تجميع <strong>${items.length}</strong> صف غير صفري من عمود <strong>«${esc(colName)}»</strong> ⟹ المجموع = <strong>${fmt(sum)}</strong>`,
+    ['البند / السطر', colName, '% من الإجمالي'],
+    items.slice(0, 250).map(x => [`<td><strong>${esc(x.lbl)}</strong></td>`, `<td class="num">${fmt(x.v)}</td>`, `<td>${absSum ? Math.round(Math.abs(x.v)/absSum*1000)/10 + '%' : '-'}</td>`]),
+    [`<td>الإجمالي (${items.length} بند)</td>`, `<td class="num">${fmt(sum)}</td>`, '<td>100%</td>']
+  );
+}
+
+function drillGenericKpiCard(card) {
+  const lbl = (card.querySelector('.kpi-lbl')?.textContent || 'الإجمالي').trim();
+  const val = (card.querySelector('.kpi-val')?.textContent || '').trim();
+  const sub = (card.querySelector('.kpi-sub')?.textContent || '').trim();
+  const sec = card.closest('.tab-sec');
+  const tbl = sec && Array.from(sec.querySelectorAll('table')).find(t => t.offsetParent !== null && t.querySelector('tbody tr'));
+
+  // Special case: Entry form totals bar
+  if (card.closest('.entry-totals-bar')) {
+    const rows = []; let sDr = 0, sCr = 0;
+    document.querySelectorAll('#entryLinesBody tr').forEach((tr, i) => {
+      const cat = tr.querySelector('.e-cat')?.value || '';
+      const amt = Number(tr.querySelector('.e-amt')?.value) || 0;
+      if (!cat && amt === 0) return;
+      if (amt > 0) sDr += amt; else sCr += Math.abs(amt);
+      rows.push([`<td>${i+1}</td>`, `<td><strong>${esc(cat)}</strong></td>`, `<td>${esc(tr.querySelector('.e-desc')?.value || '-')}</td>`, `<td class="num">${fmt(amt)}</td>`]);
+    });
+    return showDrilldownModal(
+      `تفصيل: ${lbl}`,
+      `📌 المدين (+) = <strong>${fmt(sDr)}</strong> • الدائن (−) = <strong>${fmt(sCr)}</strong> • الصافي = <strong>${fmt(sDr - sCr)}</strong>`,
+      ['#', 'الحساب', 'البيان', 'المبلغ'],
+      rows,
+      ['<td colspan="3">صافي القيد</td>', `<td class="num">${fmt(sDr - sCr)}</td>`]
+    );
+  }
+
+  // Special case: Subledger KPIs
+  if (card.closest('#subledgerKpis')) {
+    const active = (STATE.subledgerData?.ledgers || []).find(l => l.id === STATE.activeSubledgerId);
+    if (active) {
+      const idx = Array.from(card.parentElement.children).indexOf(card);
+      let lines = (STATE.subledgerData.lines || []).filter(r => r.ledgerId === active.id);
+      if (idx === 0) lines = lines.filter(r => r.amount >= 0);
+      else if (idx === 1) lines = lines.filter(r => r.amount < 0);
+      const tot = lines.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      return showDrilldownModal(
+        `${lbl} — ${active.name}`,
+        `📌 عدد الحركات: <strong>${lines.length}</strong> حركة • الإجمالي = <strong>${fmt(tot)}</strong>`,
+        ['التاريخ', 'البيان', 'المبلغ'],
+        lines.map(r => [`<td>${fmtDateUI(r.date)}</td>`, `<td><strong>${esc(r.description)}</strong></td>`, `<td class="num">${fmt(r.amount)}</td>`]),
+        [`<td colspan="2">الإجمالي (${lines.length} حركة)</td>`, `<td class="num">${fmt(tot)}</td>`]
+      );
+    }
+  }
+
+  // Generic: extract the first numeric column from the screen's table!
+  if (tbl) {
+    const ths = Array.from(tbl.querySelectorAll('thead th'));
+    const numCols = [];
+    const firstRow = tbl.querySelector('tbody tr:not(.plan-divider)');
+    if (firstRow) {
+      Array.from(firstRow.children).forEach((td, i) => { if (td.classList.contains('num')) numCols.push(i); });
+    }
+    if (numCols.length) return drillTableFooterCell(tbl, numCols[0]);
+  }
+  showDrilldownModal(lbl, `📌 القيمة الحالية: <strong>${esc(val)}</strong> ${sub ? '• ' + esc(sub) : ''}`, ['البيان', 'القيمة'], [[`<td>${esc(lbl)}</td>`, `<td class="num">${esc(val)}</td>`]], null);
+}
+
+// Single delegated click listener for ALL KPI Cards, Hero Cards & Table Footers!
+document.addEventListener('click', e => {
+  if (window._alignPickMode) return; // Align pick mode has priority when ON
+  if (e.target.closest('button, a, input, select, .modal-box, .align-pop')) return;
+
+  // A) Dashboard KPI cards
+  const dashCard = e.target.closest('#dashKpiGrid .kpi-card');
+  if (dashCard) {
+    const idx = Array.from(dashCard.parentElement.children).indexOf(dashCard);
+    if (idx > -1) return drillDashboardCard(idx);
+  }
+  // B) Executive Dashboard Hero cards
+  const execCard = e.target.closest('#execHeroGrid .exec-hero');
+  if (execCard) {
+    const idx = Array.from(execCard.parentElement.children).indexOf(execCard);
+    if (idx > -1) return drillExecHeroCard(idx);
+  }
+  // C) Salary Plan KPIs & Side Box
+  const planCard = e.target.closest('#planKpis .kpi-card');
+  if (planCard) {
+    const idx = Array.from(planCard.parentElement.children).indexOf(planCard);
+    if (idx > -1) return drillPlanCard(idx);
+  }
+  const planSide = e.target.closest('#planCashTransferBox .plan-side-row');
+  if (planSide) {
+    const txt = planSide.textContent || '';
+    if (txt.includes('كاش')) return drillPlanCard(2);
+    if (txt.includes('تحويلات')) return drillPlanCard(3);
+    return drillPlanCard(1);
+  }
+  // D) Any other KPI card in the entire system
+  const anyKpi = e.target.closest('.kpi-card');
+  if (anyKpi) return drillGenericKpiCard(anyKpi);
+
+  // E) Any <tfoot> Total cell in ANY table across the entire system!
+  const footTd = e.target.closest('tfoot td');
+  if (footTd) {
+    const tbl = footTd.closest('table');
+    if (!tbl || tbl.id === 'drillDownTbl' || tbl.id === 'entryLinesTable' || tbl.id === 'mxTable') return;
+    // Calculate real column index accounting for colspan!
+    let colIdx = 0;
+    for (let sib = footTd.previousElementSibling; sib; sib = sib.previousElementSibling) {
+      colIdx += Number(sib.getAttribute('colspan') || 1);
+    }
+    if (footTd.classList.contains('num') || Number(footTd.getAttribute('colspan') || 1) === 1) {
+      drillTableFooterCell(tbl, colIdx);
+    } else {
+      // Clicked the "الإجمالي" label colspan -> drill the first numeric column!
+      const firstNum = tbl.querySelector('tfoot td.num');
+      if (firstNum) {
+        let ni = 0;
+        for (let sib = firstNum.previousElementSibling; sib; sib = sib.previousElementSibling) ni += Number(sib.getAttribute('colspan') || 1);
+        drillTableFooterCell(tbl, ni);
+      }
+    }
+  }
+});
+
+// --- 3. GRANULAR USER-CONTROLLED ALIGNMENT FOR ANY HEADER / COLUMN / CELL / TITLE (#3) ---
+const CUSTOM_ALIGN_LS_KEY = 'winget_custom_align_v22';
+window._alignPickMode = false;
+window._alignCtx = null; // { el, tbl, tKey, colKey, colIdx, rowIdx, isHeader, isTitle, titleKey, scope }
+
+function loadCustomAlignMap() {
+  try {
+    const s = STATE.meta?.settings?.CustomAlignJSON;
+    if (s && s !== '{}') {
+      const p = JSON.parse(s);
+      if (p && typeof p === 'object') return p;
+    }
+    const ls = JSON.parse(localStorage.getItem(CUSTOM_ALIGN_LS_KEY) || '{}');
+    return (ls && typeof ls === 'object') ? ls : {};
+  } catch (e) { return {}; }
+}
+STATE.customAlignMap = loadCustomAlignMap();
+
+function persistCustomAlignMap() {
+  const json = JSON.stringify(STATE.customAlignMap || {});
+  try { localStorage.setItem(CUSTOM_ALIGN_LS_KEY, json); } catch (e) {}
+  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.CustomAlignJSON = json;
+  if (STATE.unlocked && _AUTH_VAULT.get()) {
+    runGAS('saveGeneralSettings', [{ CustomAlignJSON: json }], () => {}, false);
+  }
+}
+
+function toggleAlignPickMode() {
+  window._alignPickMode = !window._alignPickMode;
+  document.body.classList.toggle('align-pick-mode', window._alignPickMode);
+  const btn = document.getElementById('alignPickModeBtn');
+  if (btn) btn.classList.toggle('pick-on', window._alignPickMode);
+  if (window._alignPickMode) {
+    toast('🎯 وضع تخصيص المحاذاة مفعّل — اضغط على أي عنوان عمود أو خلية أو عنوان بطاقة لتغيير محاذاته (أو كليك يمين في أي وقت)');
+  } else {
+    closeAlignPop();
+    clearSelectedAlignOutline();
+    toast('تم إيقاف وضع اختيار المحاذاة');
+  }
+}
+
+function clearSelectedAlignOutline() {
+  document.querySelectorAll('.align-target-selected').forEach(el => el.classList.remove('align-target-selected'));
+}
+
+function closeAlignPop() {
+  const pop = document.getElementById('alignPop');
+  if (pop) pop.classList.remove('open');
+}
+
+function setAlignPopScope(sc) {
+  if (!window._alignCtx) return;
+  window._alignCtx.scope = sc;
+  document.querySelectorAll('#alignScopeRow .as-pill').forEach(b => b.classList.toggle('active', b.dataset.sc === sc));
+}
+
+function openAlignPopForElement(el, clientX, clientY) {
+  const tbl = el.closest('table');
+  const h3 = el.closest('.card-hdr h3, .card-hdr h4');
+  if (!tbl && !h3) return;
+
+  clearSelectedAlignOutline();
+  el.classList.add('align-target-selected');
+
+  const scopeRow = document.getElementById('alignScopeRow');
+  const titleEl = document.getElementById('alignPopTitle');
+
+  if (h3 && !tbl) {
+    const sec = h3.closest('.tab-sec');
+    const secId = sec ? sec.id : 'global';
+    const allH = Array.from((sec || document).querySelectorAll('.card-hdr h3, .card-hdr h4'));
+    const hIdx = allH.indexOf(h3);
+    window._alignCtx = { el: h3, isTitle: true, titleKey: `title:${secId}:${hIdx}`, scope: 'title' };
+    if (titleEl) titleEl.textContent = '🎯 محاذاة العنوان: ' + (h3.textContent || '').trim().slice(0, 26);
+    if (scopeRow) scopeRow.style.display = 'none';
+  } else {
+    const cell = el.closest('th, td');
+    const isTh = cell.tagName === 'TH';
+    const tr = cell.parentElement;
+    const colIdx = Array.from(tr.children).indexOf(cell);
+    const ths = Array.from(tbl.querySelectorAll('thead th'));
+    const refTh = isTh ? cell : ths[colIdx];
+    const colKey = (refTh && (refTh.dataset.colkey || refTh.dataset.ucol)) || String(colIdx);
+    const colLabel = (refTh ? refTh.textContent : 'العمود').replace(/[⇅▲▼]/g, '').trim().slice(0, 22);
+    const tKey = getTableOrderKey(tbl) || tbl.id || 'tbl';
+    const tbody = cell.closest('tbody');
+    const rowIdx = tbody ? Array.from(tbody.children).indexOf(tr) : -1;
+    const defScope = isTh ? 'col' : 'cell';
+
+    window._alignCtx = { el: cell, tbl, tKey, colKey, colIdx, rowIdx, isHeader: isTh, isTitle: false, scope: defScope };
+    if (titleEl) titleEl.textContent = `🎯 محاذاة: ${colLabel}`;
+    if (scopeRow) {
+      scopeRow.style.display = 'flex';
+      scopeRow.querySelector('[data-sc="cell"]').style.display = isTh ? 'none' : 'inline-block';
+      setAlignPopScope(defScope);
+    }
+  }
+
+  const pop = document.getElementById('alignPop');
+  if (pop) {
+    pop.classList.add('open');
+    const popW = 315, popH = 125;
+    const left = Math.max(10, Math.min(window.innerWidth - popW - 10, clientX - popW / 2));
+    const top = Math.max(10, Math.min(window.innerHeight - popH - 10, clientY + 12));
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+  }
+}
+
+function smartAlignAction(al) {
+  // If user has an active element picked (in pick mode or popup open), apply directly to it!
+  if (window._alignCtx && (window._alignPickMode || document.getElementById('alignPop')?.classList.contains('open'))) {
+    applyCustomAlignChoice(al);
+    return;
+  }
+  setTableAlign(al);
+}
+
+function applyCustomAlignChoice(al) {
+  const ctx = window._alignCtx;
+  if (!ctx) return;
+  const map = STATE.customAlignMap || (STATE.customAlignMap = {});
+
+  if (ctx.isTitle) {
+    if (al === 'reset') { delete map[ctx.titleKey]; ctx.el.style.removeProperty('text-align'); ctx.el.style.removeProperty('flex'); }
+    else { map[ctx.titleKey] = al; }
+  } else if (ctx.scope === 'table') {
+    const k = `tbl:${ctx.tKey}`;
+    if (al === 'reset') delete map[k]; else map[k] = al;
+  } else if (ctx.scope === 'col') {
+    const k = `col:${ctx.tKey}:${ctx.colKey}`;
+    if (al === 'reset') { delete map[k]; delete map[`th:${ctx.tKey}:${ctx.colKey}`]; }
+    else map[k] = al;
+  } else if (ctx.scope === 'th') {
+    const k = `th:${ctx.tKey}:${ctx.colKey}`;
+    if (al === 'reset') delete map[k]; else map[k] = al;
+  } else if (ctx.scope === 'cell' && ctx.rowIdx >= 0) {
+    const k = `cell:${ctx.tKey}:${ctx.colKey}:${ctx.rowIdx}`;
+    if (al === 'reset') delete map[k]; else map[k] = al;
+  }
+
+  persistCustomAlignMap();
+  applyAllCustomAlignments();
+  closeAlignPop();
+  const alAr = al === 'right' ? 'يمين' : (al === 'center' ? 'وسط' : (al === 'left' ? 'يسار' : 'افتراضي'));
+  toast(`✅ تم ضبط المحاذاة (${alAr}) وحفظها تلقائياً`);
+}
+
+function applyAllCustomAlignments() {
+  const map = STATE.customAlignMap || {};
+  const keys = Object.keys(map);
+  if (!keys.length) return;
+
+  // 1. Apply custom alignments on tables
+  document.querySelectorAll('table').forEach(tbl => {
+    const tKey = getTableOrderKey(tbl) || tbl.id || 'tbl';
+    const tblAl = map[`tbl:${tKey}`];
+    const ths = Array.from(tbl.querySelectorAll('thead th'));
+
+    ths.forEach((th, idx) => {
+      const ck = th.dataset.colkey || th.dataset.ucol || String(idx);
+      const thAl = map[`th:${tKey}:${ck}`] || map[`col:${tKey}:${ck}`] || tblAl;
+      if (thAl) th.style.setProperty('text-align', thAl, 'important');
+      else if (th.dataset.calApplied) { th.style.removeProperty('text-align'); delete th.dataset.calApplied; }
+      if (thAl) th.dataset.calApplied = '1';
+    });
+
+    const tbody = tbl.querySelector('tbody');
+    if (tbody) {
+      Array.from(tbody.children).forEach((tr, rIdx) => {
+        if (tr.children.length !== ths.length) return;
+        Array.from(tr.children).forEach((td, cIdx) => {
+          const ck = (ths[cIdx] && (ths[cIdx].dataset.colkey || ths[cIdx].dataset.ucol)) || String(cIdx);
+          const cellAl = map[`cell:${tKey}:${ck}:${rIdx}`] || map[`col:${tKey}:${ck}`] || tblAl;
+          if (cellAl) { td.style.setProperty('text-align', cellAl, 'important'); td.dataset.calApplied = '1'; }
+          else if (td.dataset.calApplied) { td.style.removeProperty('text-align'); delete td.dataset.calApplied; }
+        });
+      });
+    }
+    const tfoot = tbl.querySelector('tfoot');
+    if (tfoot) {
+      Array.from(tfoot.children).forEach(tr => {
+        if (tr.children.length !== ths.length) return;
+        Array.from(tr.children).forEach((td, cIdx) => {
+          const ck = (ths[cIdx] && (ths[cIdx].dataset.colkey || ths[cIdx].dataset.ucol)) || String(cIdx);
+          const al = map[`col:${tKey}:${ck}`] || tblAl;
+          if (al) { td.style.setProperty('text-align', al, 'important'); td.dataset.calApplied = '1'; }
+          else if (td.dataset.calApplied) { td.style.removeProperty('text-align'); delete td.dataset.calApplied; }
+        });
+      });
+    }
+  });
+
+  // 2. Apply custom alignments on card titles
+  document.querySelectorAll('.tab-sec').forEach(sec => {
+    const allH = Array.from(sec.querySelectorAll('.card-hdr h3, .card-hdr h4'));
+    allH.forEach((h3, i) => {
+      const al = map[`title:${sec.id}:${i}`];
+      if (al) {
+        h3.style.setProperty('text-align', al, 'important');
+        h3.style.setProperty('flex', '1', 'important');
+        h3.style.setProperty('justify-content', al === 'center' ? 'center' : (al === 'left' ? 'flex-end' : 'flex-start'), 'important');
+      }
+    });
+  });
+}
+
+// Capture-phase click handler when 🎯 Pick Mode is ON (blocks sort & drilldown cleanly!)
+document.addEventListener('click', e => {
+  if (!window._alignPickMode) return;
+  if (e.target.closest('#alignPop, .topbar, .sidebar, .modal-box')) return;
+  const target = e.target.closest('th, td, .card-hdr h3, .card-hdr h4');
+  if (target) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openAlignPopForElement(target, e.clientX, e.clientY);
+  }
+}, true);
+
+// Instant Right-Click anywhere on any table header / cell / card title (works ALWAYS!)
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest('input, textarea, select')) return; // keep browser copy/paste menu inside inputs!
+  const target = e.target.closest('table th, table td, .card-hdr h3, .card-hdr h4');
+  if (!target) return;
+  e.preventDefault();
+  openAlignPopForElement(target, e.clientX, e.clientY);
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('#alignPop') && !e.target.closest('#alignPickModeBtn') && !window._alignPickMode) {
+    closeAlignPop();
+    clearSelectedAlignOutline();
+  }
+});
+
+// Hook applySmartCellStyling, applyBootPayload & resetCurrentTabTablesLayout so custom alignments persist & reset cleanly!
+const _v21SmartStyle = applySmartCellStyling;
+applySmartCellStyling = function() {
+  _v21SmartStyle();
+  applyAllCustomAlignments();
+};
+
+const _v21ApplyBoot = applyBootPayload;
+applyBootPayload = function(res) {
+  _v21ApplyBoot(res);
+  STATE.customAlignMap = loadCustomAlignMap();
+  applyAllCustomAlignments();
+};
+
+const _v21ResetLayout = resetCurrentTabTablesLayout;
+resetCurrentTabTablesLayout = async function() {
+  const sec = document.getElementById('sec-' + (STATE.currentTab === 'insights' ? 'reports' : STATE.currentTab));
+  if (sec) {
+    const map = STATE.customAlignMap || {};
+    sec.querySelectorAll('table[id]').forEach(tbl => {
+      const tKey = getTableOrderKey(tbl) || tbl.id;
+      Object.keys(map).forEach(k => { if (k.includes(':' + tKey)) delete map[k]; });
+      tbl.querySelectorAll('[data-cal-applied], th, td').forEach(el => { el.style.removeProperty('text-align'); delete el.dataset.calApplied; });
+    });
+    Object.keys(map).forEach(k => { if (k.startsWith(`title:${sec.id}:`)) delete map[k]; });
+    persistCustomAlignMap();
+  }
+  await _v21ResetLayout();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebarFavorites();
+  applyAllCustomAlignments();
+});
 
 </script>
 </body>

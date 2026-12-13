@@ -1281,6 +1281,30 @@
       background: var(--primary-soft); color: var(--primary); vertical-align: middle;
     }
 
+  
+    /* ===== v25 NUMBER-COLOR-SAFE HIGHLIGHT SHAPES & STANDARDIZED HEADER SLOTS ===== */
+    .hl-pill-badge, .hl-ring-badge, .hl-dot-wrap {
+      color: inherit !important;
+      font-weight: 800;
+    }
+    .hl-pill-badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; line-height: 1.35;
+    }
+    .hl-ring-badge {
+      display: inline-block; padding: 1px 9px; border-radius: 999px; background: transparent !important; line-height: 1.35;
+    }
+    .hl-dot-wrap { display: inline-flex; align-items: center; gap: 5px; }
+    .hl-dot-circle { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* Standardized Card Header Action Bar: consistent order & clean gap */
+    .tab-sec .card > .card-hdr { gap: 8px; flex-wrap: wrap; }
+    .tab-sec .card > .card-hdr > .btn-group {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px;
+    }
+    .tbl-exec-hl-btn.hl-is-on {
+      background: var(--primary) !important; color: #ffffff !important; border-color: var(--primary) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1323,7 +1347,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v24</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v25</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -1406,7 +1430,7 @@
         <button class="btn btn-sm" id="calcModeBtn" onclick="toggleCalcModeUI()" title="وضع الحساب: تلقائي أو يدوي مثل الإكسيل">⚡ Auto</button>
         <button class="btn btn-sm btn-warn" id="calcNowBtn" onclick="runCalculateNowUI()" title="إعادة حساب SummaryCache والبصمة والتقارير">🧮 <span data-i18n="btn_calc">احسب</span><span class="calc-badge" id="pendingCalcBadge" style="display:none">0</span></button>
         <button class="btn btn-sm no-print" id="tblToolsBtn" onclick="toggleTblToolsPop(event)" title="تنسيق الجداول، المحاذاة، وضع التصميم الحر (نقل الجداول وإخفاء الأزرار)">📐 تنسيق ▾</button>
-        <button class="btn btn-sm no-print" id="uniHlBtn" onclick="toggleUniHlPop(event)" title="تلوين المصروفات أو الإيرادات بأشكال وألوان مخصصة">🖍️ تلوين</button>
+        <button class="btn btn-sm no-print" id="uniHlBtn" onclick="toggleUniHlPop(event)" title="ضبط قواعد وشكل وألوان التلوين العامة لكل السيستم (ثم نفّذها بضغطة واحدة من زر 🎨 تلوين في أي جدول)">🖍️ ضبط التلوين</button>
         <button class="btn btn-sm no-print" id="offlineQueuePill" style="display:none;background:var(--warning);color:#fff;border-color:var(--warning)" onclick="syncOfflineQueueNow()" title="قيود مسجلة أوفلاين في انتظار المزامنة">📴 أوفلاين (0)</button>
         <button class="btn btn-success btn-sm no-print" id="pwaInstallTopBtn" style="display:none" onclick="triggerPwaInstall()" title="تثبيت التطبيق على الجهاز">📲 تثبيت</button>
         <button class="btn btn-sm no-print" onclick="openQuickJumpModal()" title="تنقل سريع لأي شاشة أو تقرير (Ctrl+K)">🔍</button>
@@ -1608,7 +1632,6 @@
           <div class="card-hdr">
             <h3>📋 <span data-i18n="db_hdr">قاعدة البيانات اليومية</span></h3>
             <div class="btn-group no-print">
-              <button class="btn btn-sm" id="dbHlToggleBtn" onclick="toggleDbHighlightUI()">🎨 تلوين الأعلى: OFF</button>
               <button type="button" class="card-fold-btn no-print" onclick="toggleFilterBox('dbFilterBox',this)" title="طي / إظهار الفلاتر">▾</button>
               <button class="btn btn-warn btn-sm" onclick="mergeSelectedDbRows()">🔗 <span data-i18n="btn_merge_sel">دمج المحدد في قيد</span></button>
               <button class="btn btn-success btn-sm" onclick="exportTableStyled('dbTable','Database_Export')">📥 Excel</button>
@@ -2551,7 +2574,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v24)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v25)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -2805,7 +2828,7 @@
 <button type="button" id="f3FloatBtn" class="f3-float-btn no-print" onmousedown="event.preventDefault()" onclick="openF3QuickPicker()" title="إدراج آخر 7 مدخلات لهذا الحقل (بديل F3 للموبايل)">🕒 آخر 7 (F3)</button>
 <div class="uni-hl-pop no-print" id="uniHlPop">
   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px">
-    <strong style="font-size:13px;color:var(--primary)">🖍️ تلوين Excel المرن (قواعد عامة لكل السيستم + تحديد حر)</strong>
+    <strong style="font-size:13px;color:var(--primary)">🖍️ ضبط التلوين العام للسيستم (يلوّن الخلفية/الدائرة فقط — يحافظ على لون الرقم)</strong>
     <button class="btn btn-sm" onclick="document.getElementById('uniHlPop').classList.remove('open')">✕</button>
   </div>
   <div id="uniHlSelInfo" class="badge badge-info" style="margin-bottom:7px;width:100%;text-align:center;padding:4px">Ctrl+Click لتحديد خلايا بعينها • أو اضغط على الصفوف</div>
@@ -2845,11 +2868,11 @@
         <input type="number" id="uniHlBot" value="0" min="0" max="100" title="أقل عدد">
       </div>
     </div>
-    <div class="field"><label>🎨 لون المصروف / التحديد</label><input type="color" id="uniHlExpCol" value="#dc2626" style="height:32px;padding:2px"></div>
-    <div class="field"><label>🎨 لون الإيراد / الأقل</label><input type="color" id="uniHlIncCol" value="#16a34a" style="height:32px;padding:2px"></div>
+    <div class="field"><label>🎨 لون دائرة/خلفية المصروف</label><input type="color" id="uniHlExpCol" value="#dc2626" style="height:32px;padding:2px"></div>
+    <div class="field"><label>🎨 لون دائرة/خلفية الإيراد</label><input type="color" id="uniHlIncCol" value="#16a34a" style="height:32px;padding:2px"></div>
   </div>
   <div class="btn-group" style="justify-content:space-between">
-    <button class="btn btn-primary btn-sm" onclick="applyUniversalTableHighlight()">🎨 تطبيق وحفظ كقاعدة عامة</button>
+    <button class="btn btn-primary btn-sm" onclick="applyUniversalTableHighlight()">💾 حفظ الضبط وتطبيقه الآن</button>
     <button class="btn btn-danger btn-sm" onclick="clearUniversalTableHighlight()">🧹 حذف الألوان</button>
   </div>
 </div>
@@ -3091,7 +3114,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '24', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '25', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const aesPromise = deriveAesKey(pw);
@@ -3183,7 +3206,7 @@ async function triggerPwaInstall() {
 // ============================================================================
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v24', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v25', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -3240,7 +3263,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (18)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v24', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v25', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', title_subledger: 'Side Subledger (Independent)',
@@ -14478,7 +14501,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v24') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v25') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -16626,6 +16649,317 @@ applySmartCellStyling = function() {
 window.addEventListener('DOMContentLoaded', () => {
   applyAllCustomCardNamesAndStyles();
   attachPerTableHighlightButtons();
+});
+
+
+// ============================================================================
+// WINGET EXPENSES v25 — NUMBER-COLOR-SAFE HIGHLIGHTING, 2-TIER GLOBAL SETTINGS
+// VS 1-CLICK PER-TABLE EXECUTE, AND SPATIAL MUSCLE-MEMORY HEADER STANDARDIZATION
+// ============================================================================
+
+// --- 1. STRICT NUMBER-COLOR-SAFE HIGHLIGHTING (NEVER CHANGES TEXT COLOR OF NUMBERS!) ---
+// Positive numbers ALWAYS stay Black (or theme text color), Negative ALWAYS Red, Zero ALWAYS '-'!
+styleCellWithShapeV23 = function(td, colorHex, shape) {
+  if (!td) return;
+  if (td.dataset.hlOrigHtml === undefined) td.dataset.hlOrigHtml = td.innerHTML;
+  const txt = (td.textContent || '').trim();
+  td.dataset.hlApplied = '1';
+
+  // Preserve the exact semantic number color (do NOT overwrite td.style.color!)
+  td.style.removeProperty('color');
+
+  if (shape === 'pill') {
+    td.style.backgroundColor = '';
+    td.style.outline = '';
+    td.innerHTML = `<span class="hl-pill-badge" style="background:${hexToSoftRgba(colorHex, 0.22)};border:1.5px solid ${colorHex};color:inherit">${esc(txt)}</span>`;
+  } else if (shape === 'ring') {
+    td.style.backgroundColor = '';
+    td.style.outline = '';
+    td.innerHTML = `<span class="hl-ring-badge" style="border:2px solid ${colorHex};background:transparent;color:inherit">${esc(txt)}</span>`;
+  } else if (shape === 'dot') {
+    td.style.backgroundColor = '';
+    td.style.outline = '';
+    td.innerHTML = `<span class="hl-dot-wrap" style="color:inherit"><span class="hl-dot-circle" style="background:${colorHex}"></span><span>${esc(txt)}</span></span>`;
+  } else if (shape === 'soft') {
+    td.style.backgroundColor = hexToSoftRgba(colorHex, 0.16);
+    td.style.outline = '';
+  } else {
+    // 'fill': soft background + crisp colored outline, preserving number color!
+    td.style.backgroundColor = hexToSoftRgba(colorHex, 0.20);
+    td.style.outline = `1.5px solid ${colorHex}`;
+  }
+};
+
+clearCellHighlightV23 = function(td) {
+  if (!td) return;
+  if (td.dataset.hlOrigHtml !== undefined) {
+    td.innerHTML = td.dataset.hlOrigHtml;
+    delete td.dataset.hlOrigHtml;
+  }
+  td.style.backgroundColor = '';
+  td.style.outline = '';
+  delete td.dataset.hlApplied;
+  // Re-enforce global Positive=Black / Negative=Red / Zero='-' rule!
+  if (td.classList.contains('num-neg')) td.style.color = '';
+};
+
+// --- 2. TWO-TIER HIGHLIGHT EXECUTION: 1-CLICK PER-TABLE TOGGLE (`🎨 تلوين: OFF/ON`) ---
+// Uses the global rule, shape, count & colors saved via Topbar `🖍️ ضبط التلوين` — ZERO popup!
+function syncTableHlButtonVisual(btn, isOn) {
+  if (!btn) return;
+  btn.classList.toggle('hl-is-on', !!isOn);
+  btn.classList.toggle('btn-primary', !!isOn);
+  btn.textContent = isOn
+    ? (STATE.lang === 'en' ? '🎨 Highlight: ON' : '🎨 تلوين: ON')
+    : (STATE.lang === 'en' ? '🎨 Highlight: OFF' : '🎨 تلوين: OFF');
+}
+
+function executeInstantTableHighlightToggle(tbl, btn) {
+  if (!tbl) return toast('لا يوجد جدول ظاهر في هذه الشاشة', true);
+  const currentlyOn = tbl.dataset.hlActive === '1';
+
+  if (currentlyOn) {
+    tbl.dataset.hlActive = '0';
+    tbl.querySelectorAll('tbody tr').forEach(tr => { if (!tr.dataset.rowSty) { tr.style.background = ''; tr.style.backgroundColor = ''; } });
+    tbl.querySelectorAll('tbody td').forEach(clearCellHighlightV23);
+    syncTableHlButtonVisual(btn, false);
+    if (tbl.id === 'dashBudTable') STATE.dashBudColor = false;
+    toast('🧹 تم إيقاف التلوين عن هذا الجدول');
+    return;
+  }
+
+  // Execute immediately using the saved GLOBAL settings from Topbar `🖍️ ضبط التلوين`!
+  const cfg = loadHighlightPrefsV23();
+  tbl.dataset.hlActive = '1';
+  syncTableHlButtonVisual(btn, true);
+  if (tbl.id === 'dashBudTable') STATE.dashBudColor = true;
+
+  // Priority 1: Individual Excel-selected cells (Ctrl+Click / Touch Select)
+  const pickedCells = Array.from(tbl.querySelectorAll('td.xl-cell-picked'));
+  if (pickedCells.length > 0) {
+    pickedCells.forEach(td => styleCellWithShapeV23(td, cfg.expCol, cfg.shape));
+    toast(`🎨 تم تلوين ${pickedCells.length} خلية محددة (بنفس إعداد التلوين العام)`);
+    return;
+  }
+
+  // Priority 2: Manual row highlighting mode
+  if (cfg.kind === 'manual') {
+    const selRows = getSelectedRowsForTable(tbl);
+    if (!selRows.length) {
+      tbl.dataset.hlActive = '0';
+      syncTableHlButtonVisual(btn, false);
+      return toast('حدّد صفوفاً أو خلايا (Ctrl+Click) أولاً — أو غيّر الشرط من «🖍️ ضبط التلوين» بالأعلى', true);
+    }
+    selRows.forEach(tr => Array.from(tr.children).forEach(td => styleCellWithShapeV23(td, cfg.expCol, cfg.shape)));
+    toast(`🎨 تم تلوين ${selRows.length} صف محدد`);
+    return;
+  }
+
+  // Priority 3: Apply the global conditional rule (Expenses/Income/Both/All + Top/Bot N + Shape + Colors)
+  const runScope = (cfg.scope === 'sel' || !cfg.scope) ? 'all' : cfg.scope;
+  runHighlightOnTable(tbl, cfg.topN || 3, cfg.botN || 0, runScope, cfg.kind || 'exp', true, cfg.shape, cfg.expCol, cfg.incCol);
+}
+
+// Unify Dashboard `#dashBudColorBtn` to use the exact same 1-click toggle engine!
+toggleDashBudColor = function() {
+  const tbl = document.getElementById('dashBudTable');
+  const btn = document.getElementById('dashBudColorBtn');
+  executeInstantTableHighlightToggle(tbl, btn);
+};
+
+// Re-apply active highlight automatically when user updates Global Settings in Topbar `🖍️ ضبط التلوين`!
+const _v24ApplyUniHl = applyUniversalTableHighlight;
+applyUniversalTableHighlight = function() {
+  const tbl = getActiveVisibleTable();
+  const cfg = {
+    kind: document.getElementById('uniHlKind')?.value || 'exp',
+    scope: document.getElementById('uniHlScope')?.value || 'sel',
+    shape: document.getElementById('uniHlShape')?.value || 'ring',
+    topN: Math.max(0, Number(document.getElementById('uniHlTop')?.value) || 0),
+    botN: Math.max(0, Number(document.getElementById('uniHlBot')?.value) || 0),
+    expCol: document.getElementById('uniHlExpCol')?.value || '#dc2626',
+    incCol: document.getElementById('uniHlIncCol')?.value || '#16a34a'
+  };
+  try { localStorage.setItem('winget_hl_prefs_v23', JSON.stringify(cfg)); } catch (e) {}
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ HighlightPrefsJSON: JSON.stringify(cfg) }], () => {}, false);
+
+  // Immediately re-execute on the current visible table with the newly saved global settings!
+  if (tbl) {
+    tbl.dataset.hlActive = '0';
+    const card = tbl.closest('.card');
+    const btn = card ? (card.querySelector('.tbl-exec-hl-btn') || card.querySelector('#dashBudColorBtn')) : null;
+    executeInstantTableHighlightToggle(tbl, btn);
+  } else {
+    toast('💾 تم حفظ ضبط التلوين العام لكل السيستم — اضغط «🎨 تلوين» في أي جدول للتنفيذ الفوري');
+  }
+  document.getElementById('uniHlPop').classList.remove('open');
+};
+
+clearUniversalTableHighlight = function() {
+  const tbl = getActiveVisibleTable();
+  if (tbl) {
+    tbl.dataset.hlActive = '0';
+    tbl.querySelectorAll('tbody tr').forEach(tr => { if (!tr.dataset.rowSty) { tr.style.background = ''; tr.style.backgroundColor = ''; } });
+    tbl.querySelectorAll('tbody td').forEach(clearCellHighlightV23);
+    const card = tbl.closest('.card');
+    const btn = card ? (card.querySelector('.tbl-exec-hl-btn') || card.querySelector('#dashBudColorBtn')) : null;
+    syncTableHlButtonVisual(btn, false);
+  }
+  toast('🧹 تم حذف الألوان من هذا الجدول');
+};
+
+// Replace v24 `attachPerTableHighlightButtons` so EVERY table gets ONE single 1-click `🎨 تلوين: OFF/ON` execute button (never duplicated!)
+attachPerTableHighlightButtons = function() {
+  document.querySelectorAll('.tab-sec .card').forEach(card => {
+    const tbl = card.querySelector('table:not(#entryLinesTable):not(#mxTable)');
+    const hdr = card.querySelector(':scope > .card-hdr');
+    if (!tbl || !hdr) return;
+
+    // Normalize existing #dashBudColorBtn into the exact same standard class!
+    const existingDashBtn = hdr.querySelector('#dashBudColorBtn');
+    if (existingDashBtn) {
+      existingDashBtn.classList.add('tbl-exec-hl-btn');
+      existingDashBtn.dataset.stdSlot = 'hl';
+      return;
+    }
+    if (hdr.querySelector('.tbl-exec-hl-btn')) return;
+
+    let grp = hdr.querySelector(':scope > .btn-group');
+    if (!grp) { grp = document.createElement('div'); grp.className = 'btn-group no-print'; hdr.appendChild(grp); }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-sm tbl-exec-hl-btn no-print';
+    btn.dataset.stdSlot = 'hl';
+    btn.title = 'تنفيذ / إيقاف التلوين على هذا الجدول فوراً حسب إعدادات «🖍️ ضبط التلوين» بالأعلى';
+    syncTableHlButtonVisual(btn, tbl.dataset.hlActive === '1');
+    btn.onclick = e => {
+      e.stopPropagation();
+      executeInstantTableHighlightToggle(tbl, btn);
+    };
+    grp.appendChild(btn);
+  });
+};
+
+// --- 3. SPATIAL MUSCLE-MEMORY HEADER STANDARDIZATION ENGINE (FIXED BUTTON POSITIONS EVERYWHERE!) ---
+// Guarantees the EXACT SAME order from RIGHT to LEFT in EVERY `.card-hdr` across the ENTIRE system:
+//   [Screen Controls / Selects / Add / Actions] -> [Filter Fold] -> [🗑️ إلغاء الشاشة/التقرير] -> [🔄 تحديث] -> [🎨 تلوين: OFF/ON] -> [🖨️ A4] -> [📥 Excel (ALWAYS FAR-LEFT EDGE!)]
+function classifyHeaderBtnPriority(el) {
+  if (!el || el.nodeType !== 1) return 10;
+  // Non-button controls (selects, search inputs, spans, badges, switches) stay on the inner right side
+  if (el.tagName !== 'BUTTON' && el.tagName !== 'A') return 5;
+
+  const txt = (el.textContent || '').trim();
+  const oc = (el.getAttribute('onclick') || '');
+  const id = el.id || '';
+
+  // Priority 99 (Modals only): Close button ✕ always outermost corner!
+  if (oc.includes('closeModal') || txt === '✕' || txt === '✕ إغلاق') return 99;
+
+  // Priority 90 (UNIVERSAL FAR-LEFT EDGE IN EVERY SCREEN/TABLE/REPORT/CARD!): 📥 Excel!
+  if (/excel/i.test(txt) || /export.*excel|exportTableStyled|exportCardToExcel|exportFullWorkbook|exportExecDashboard|exportCoa|exportModules|exportFavorites|exportCurrentReport|exportBank|exportSlicer|exportBuilder|exportChart|exportMiniExcel|exportAllSettings/i.test(oc)) {
+    return 90;
+  }
+
+  // Priority 80 (ALWAYS 2nd from far-left, right beside Excel): 🖨️ A4 / Print!
+  if (/A4|طباعة/i.test(txt) || /smartPrint|printJournal|printReport|printMiniExcel|window\.print/i.test(oc)) {
+    return 80;
+  }
+
+  // Priority 70 (ALWAYS 3rd from far-left): 🎨 تلوين: OFF/ON!
+  if (el.classList.contains('tbl-exec-hl-btn') || id === 'dashBudColorBtn' || el.dataset.stdSlot === 'hl') {
+    return 70;
+  }
+
+  // Priority 60 (ALWAYS 4th from far-left): 🔄 Refresh!
+  if (txt === '🔄' || /refresh|renderExecDashboard|loadBackupHubData|loadPlanData|loadReminders/i.test(oc)) {
+    return 60;
+  }
+
+  // Priority 50 (ALWAYS 5th from far-left, away from accidental clicks): 🗑️ إلغاء الشاشة / إلغاء هذا التقرير!
+  if (el.classList.contains('mod-root-del-btn') || el.classList.contains('btn-root-del') || /إلغاء الشاشة|إلغاء هذا التقرير/.test(txt) || /removeCurrentReportFromRoots|openRemoveModuleModal/.test(oc)) {
+    return 50;
+  }
+
+  // Priority 35: Filter-box fold toggle button (`toggleFilterBox`) — label it cleanly & place consistently!
+  if (/toggleFilterBox/.test(oc)) {
+    if (txt === '▾' || txt === '▸') {
+      el.title = 'إظهار / إخفاء شريط الفلاتر';
+    }
+    return 35;
+  }
+
+  // Priority 20: Secondary utility buttons (JSON, PNG, Chart Numbers)
+  if (/أرقام:|PNG|JSON|إظهار التشارت|إخفاء/.test(txt)) return 25;
+
+  // Priority 10: Primary screen-specific actions (➕ Add, 🔍 Recall, 💾 Save, 🧹 Clear, etc.)
+  return 10;
+}
+
+function standardizeHeaderElement(hdr) {
+  if (!hdr) return;
+  const grp = hdr.querySelector(':scope > .btn-group');
+  if (!grp) return;
+  const kids = Array.from(grp.children);
+  if (kids.length <= 1) return;
+
+  // Stable sort by spatial muscle-memory priority (preserves relative order within same priority)
+  const indexed = kids.map((el, idx) => ({ el, prio: classifyHeaderBtnPriority(el), idx }));
+  const sorted = indexed.slice().sort((a, b) => (a.prio - b.prio) || (a.idx - b.idx));
+
+  let changed = false;
+  for (let i = 0; i < sorted.length; i++) {
+    if (sorted[i].el !== kids[i]) { changed = true; break; }
+  }
+  if (changed) {
+    sorted.forEach(item => grp.appendChild(item.el));
+  }
+}
+
+function standardizeAllCardHeaders() {
+  document.querySelectorAll('.tab-sec .card > .card-hdr, #modalBox .card-hdr').forEach(standardizeHeaderElement);
+}
+
+// Wrap openModal so every modal header ALSO follows exact fixed order ([actions] -> [📥 Excel] -> [✕])!
+const _v24OpenModal = openModal;
+openModal = function(htmlStr) {
+  _v24OpenModal(htmlStr);
+  const mb = document.getElementById('modalBox');
+  if (!mb) return;
+  const hdr = mb.querySelector('.card-hdr');
+  if (hdr) {
+    // Ensure buttons sit inside a single .btn-group so ordering is always uniform
+    let grp = hdr.querySelector(':scope > .btn-group');
+    const looseBtns = Array.from(hdr.children).filter(c => c.tagName === 'BUTTON' || c.tagName === 'A');
+    if (looseBtns.length && !grp) {
+      grp = document.createElement('div');
+      grp.className = 'btn-group no-print';
+      hdr.appendChild(grp);
+    }
+    if (grp && looseBtns.length) {
+      looseBtns.forEach(b => grp.appendChild(b));
+    }
+    standardizeHeaderElement(hdr);
+  }
+};
+
+// Re-apply standardization on boot, style passes, and tab switches
+const _v24ApplyBoot = applyBootPayload;
+applyBootPayload = function(res) {
+  _v24ApplyBoot(res);
+  attachPerTableHighlightButtons();
+  standardizeAllCardHeaders();
+};
+
+const _v24SmartStyle = applySmartCellStyling;
+applySmartCellStyling = function() {
+  _v24SmartStyle();
+  attachPerTableHighlightButtons();
+  standardizeAllCardHeaders();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  attachPerTableHighlightButtons();
+  standardizeAllCardHeaders();
 });
 
 </script>

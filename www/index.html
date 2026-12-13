@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <meta name="theme-color" content="#1d4ed8">
+  <meta name="theme-color" content="#1e3a8a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Winget Expenses">
@@ -1101,9 +1101,6 @@
 
   
     /* ===== v23 VISUAL POLISH, SVG LOGO, COMPACT FAVORITES, TOPBAR HARMONY & FREE LAYOUT ===== */
-    .wg-svg-logo { background: transparent !important; padding: 0 !important; box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35); overflow: hidden; }
-    .lock-logo.wg-svg-logo { width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 12px; }
-    .brand-logo.wg-svg-logo { width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0; }
 
     /* Zero-Overflow Harmonious Topbar (#7) */
     .topbar { gap: 8px; padding: 6px 14px; }
@@ -1233,6 +1230,57 @@
     .preview-stage { position: relative; overflow: auto; }
     .preview-stage img { transition: transform .15s ease; transform-origin: center center; max-width: 100%; max-height: 70vh; border-radius: 8px; }
 
+  
+    /* ===== v24 CLASSIC SERIF 'W' LOGO, JV RETURN BAR, EXCEL CELL SELECTION & PERIOD BADGES ===== */
+    .wg-serif-logo {
+      background: linear-gradient(145deg, #1e3a8a 0%, #0b1437 100%) !important;
+      color: #ffffff !important;
+      font-family: 'Times New Roman', Georgia, 'Palatino Linotype', serif !important;
+      font-weight: 900 !important;
+      display: flex !important; align-items: center !important; justify-content: center !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
+      box-shadow: 0 5px 16px rgba(15, 23, 42, 0.38) !important;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+      user-select: none; line-height: 1 !important;
+    }
+    .lock-logo.wg-serif-logo { width: 62px; height: 62px; border-radius: 16px; font-size: 36px !important; margin: 0 auto 12px; }
+    .brand-logo.wg-serif-logo { width: 36px; height: 36px; border-radius: 10px; font-size: 22px !important; flex-shrink: 0; }
+
+    .jv-return-bar {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-bottom: 1.5px solid #f59e0b; padding: 7px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12.5px; font-weight: 800; color: #78350f;
+    }
+    .jv-jump-link {
+      color: var(--primary); font-weight: 800; text-decoration: underline;
+      cursor: pointer; padding: 1px 4px; border-radius: 4px; display: inline-block;
+    }
+    .jv-jump-link:hover { background: var(--primary-soft); }
+
+    .al-color-lbl {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 12px;
+      padding: 2px 5px; border: 1px solid var(--border); border-radius: 6px;
+      background: var(--surface-2); cursor: pointer;
+    }
+    .al-color-lbl input[type="color"] { width: 20px; height: 20px; border: none; padding: 0; background: none; cursor: pointer; }
+
+    /* Excel-style Selected Cells Highlight */
+    td.xl-cell-picked {
+      outline: 2px solid #2563eb !important;
+      outline-offset: -2px;
+      box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+    body.xl-cell-select-mode table tbody td { cursor: cell !important; user-select: none; }
+    .card-hl-quick-btn {
+      padding: 3px 8px !important; font-size: 11px !important;
+    }
+    .kpi-period-tag {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 1px 6px; border-radius: 999px; margin-inline-start: 5px;
+      background: var(--primary-soft); color: var(--primary); vertical-align: middle;
+    }
+
   </style>
 </head>
 <body>
@@ -1240,7 +1288,7 @@
 <!-- LOCK / LOGIN SCREEN -->
 <div class="lock-overlay show" id="lockOverlay">
   <div class="lock-card">
-    <div class="lock-logo wg-svg-logo"><svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Winget Expenses"><defs><linearGradient id="wgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#wgGrad)"/><rect x="4.5" y="4.5" width="55" height="55" rx="11.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><path d="M13.5 18 L22.5 47 L32 32 L41.5 47 L50.5 18" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="14" r="4.3" fill="#10b981"/></svg></div>
+    <div class="lock-logo wg-serif-logo">W</div>
     <h2 style="margin:0 0 4px;color:var(--primary)">Winget Expenses</h2>
     <p style="margin:0 0 16px;font-size:12.5px;color:var(--muted)" data-i18n="lock_sub">أدخل كلمة المرور للدخول الآمن</p>
     <input type="password" id="loginPwInput" placeholder="••••" autofocus style="text-align:center;font-size:18px;letter-spacing:4px;margin-bottom:12px" onkeydown="if(event.key==='Enter')submitLogin()">
@@ -1272,10 +1320,10 @@
   <!-- ===== 4-GROUP COLLAPSIBLE SIDEBAR ===== -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-      <div class="brand-logo wg-svg-logo"><svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Winget Expenses"><defs><linearGradient id="wgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#wgGrad)"/><rect x="4.5" y="4.5" width="55" height="55" rx="11.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><path d="M13.5 18 L22.5 47 L32 32 L41.5 47 L50.5 18" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="14" r="4.3" fill="#10b981"/></svg></div>
+      <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v23</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v24</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -1371,6 +1419,10 @@
         <button class="btn btn-sm btn-danger" id="topLockBtn" onclick="lockAppNow()">🔒 <span data-i18n="btn_lock">قفل</span></button>
       </div>
     </header>
+    <div id="jvReturnBar" class="jv-return-bar no-print" style="display:none">
+      <span id="jvReturnLabel">📌 أنت تستعرض قيداً من شاشة أخرى</span>
+      <button type="button" class="btn btn-primary btn-sm" onclick="returnFromJvJump()">↩️ العودة إلى الشاشة السابقة</button>
+    </div>
 
     <main class="content-wrap">
 
@@ -1902,9 +1954,11 @@
         <div class="card">
           <div class="card-hdr">
             <h3>🏛️ <span data-i18n="title_execdash">الداشبورد التنفيذي الاحترافي (منفصل عن التقارير)</span></h3>
-            <div class="btn-group no-print">
-              <select id="edYearSel" style="width:95px" onchange="renderExecDashboard()"></select>
-              <select id="edMonthSel" style="width:120px" onchange="renderExecDashboard()"></select>
+            <div class="btn-group no-print" style="align-items:center">
+              <span style="font-size:11.5px;font-weight:800;color:var(--muted)">📅 السنة:</span>
+              <select id="edYearSel" style="width:92px" onchange="onExecYearChanged()"></select>
+              <span style="font-size:11.5px;font-weight:800;color:var(--muted)">🗓️ شهر الموازنة:</span>
+              <select id="edMonthSel" style="width:128px" onchange="renderExecDashboard()"></select>
               <button class="btn btn-success btn-sm" onclick="exportExecDashboardExcel()">📥 Excel</button>
               <button class="btn btn-sm" onclick="smartPrintA4()">🖨️ A4</button>
               <button class="btn btn-sm chart-lbl-btn" onclick="toggleChartDataLabels()">🔢 أرقام: ON</button>
@@ -1914,24 +1968,24 @@
           <div class="exec-hero-grid" id="execHeroGrid" data-fold-box="ملخص المؤشرات التنفيذية"></div>
           <div class="exec-charts-grid">
             <div class="exec-chart-card">
-              <h4>📈 الأداء الشهري: الدخل مقابل المصروف والادخار (12 شهر)</h4>
+              <h4 id="edCh1Title">📈 الأداء الشهري: الدخل مقابل المصروف والادخار (12 شهر)</h4>
               <div style="height:240px;position:relative"><canvas id="edChart1"></canvas></div>
             </div>
             <div class="exec-chart-card">
-              <h4>🍩 توزيع المصروفات: الأساسيات / المتغيرات / الديون</h4>
+              <h4 id="edCh2Title">🍩 توزيع المصروفات: الأساسيات / المتغيرات / الديون</h4>
               <div style="height:240px;position:relative"><canvas id="edChart2"></canvas></div>
             </div>
             <div class="exec-chart-card">
-              <h4>🔥 أعلى 8 بنود صرف خلال السنة</h4>
+              <h4 id="edCh3Title">🔥 أعلى 8 بنود صرف خلال السنة</h4>
               <div style="height:240px;position:relative"><canvas id="edChart3"></canvas></div>
             </div>
             <div class="exec-chart-card">
-              <h4>💎 هيكل الأصول مقابل الالتزامات وصافي الثروة</h4>
+              <h4 id="edCh4Title">💎 هيكل الأصول مقابل الالتزامات وصافي الثروة (تراكمي)</h4>
               <div style="height:240px;position:relative"><canvas id="edChart4"></canvas></div>
             </div>
           </div>
           <div class="card" style="margin:0;background:var(--surface-2)">
-            <h4 style="margin:0 0 9px;font-size:13px">🎯 تنفيذ موازنة الشهر المختار (أعلى 6 بنود)</h4>
+            <h4 id="edBudBarTitle" style="margin:0 0 9px;font-size:13px">🎯 تنفيذ موازنة الشهر المختار (أعلى 6 بنود)</h4>
             <div id="execBudgetBars" class="grid-2"></div>
           </div>
         </div>
@@ -1941,7 +1995,7 @@
       <section id="sec-reports" class="tab-sec" style="display:none">
         <div class="card">
           <div class="card-hdr">
-            <h3>📑 <span data-i18n="reports_hdr">مركز التقارير الاحترافي (37 تقريراً فورياً 0ms)</span></h3>
+            <h3>📑 <span data-i18n="reports_hdr">مركز التقارير الاحترافي (37 تقريراً فورياً 0ms)</span> <span id="repHeaderPeriodBadge" class="badge badge-info" style="font-size:11.5px;margin-inline-start:6px"></span></h3>
             <div class="btn-group no-print">
               <select id="repMonthSel" style="width:112px" onchange="renderActiveReport()" title="الشهر"></select>
               <select id="repYearFrom" style="width:82px" onchange="renderActiveReport()" title="من سنة"></select>
@@ -2497,7 +2551,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v23)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v24)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -2751,30 +2805,35 @@
 <button type="button" id="f3FloatBtn" class="f3-float-btn no-print" onmousedown="event.preventDefault()" onclick="openF3QuickPicker()" title="إدراج آخر 7 مدخلات لهذا الحقل (بديل F3 للموبايل)">🕒 آخر 7 (F3)</button>
 <div class="uni-hl-pop no-print" id="uniHlPop">
   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px">
-    <strong style="font-size:13px;color:var(--primary)">🖍️ التلوين المرن (المصروفات / الإيرادات / الأشكال)</strong>
+    <strong style="font-size:13px;color:var(--primary)">🖍️ تلوين Excel المرن (قواعد عامة لكل السيستم + تحديد حر)</strong>
     <button class="btn btn-sm" onclick="document.getElementById('uniHlPop').classList.remove('open')">✕</button>
   </div>
-  <div id="uniHlSelInfo" class="badge badge-info" style="margin-bottom:8px;width:100%;text-align:center;padding:4px">اضغط على صفوف لتحديدها — أو يُطبق على كل الجدول</div>
+  <div id="uniHlSelInfo" class="badge badge-info" style="margin-bottom:7px;width:100%;text-align:center;padding:4px">Ctrl+Click لتحديد خلايا بعينها • أو اضغط على الصفوف</div>
+  <div style="display:flex;gap:5px;margin-bottom:8px">
+    <button type="button" class="btn btn-sm" id="cellPickModeBtn" style="flex:1;justify-content:center" onclick="toggleExcelCellSelectMode()">☑️ تحديد خلايا باللمس: OFF</button>
+    <button type="button" class="btn btn-sm" onclick="clearExcelSelection()">مسح التحديد</button>
+  </div>
   <div class="grid-2" style="margin-bottom:7px;gap:6px">
-    <div class="field"><label>🎯 ما الذي تريد تلوينه؟</label>
+    <div class="field"><label>🎯 شرط التلوين (يُعمّم على السيستم)</label>
       <select id="uniHlKind" data-no-search="1">
         <option value="exp">المصروفات فقط</option>
         <option value="inc">الإيرادات فقط</option>
         <option value="both">مصروفات + إيرادات</option>
         <option value="all">كل الأرقام (الأعلى/الأقل)</option>
+        <option value="manual">🎨 تلوين المحدد يدوياً فقط (مثل Excel)</option>
       </select>
     </div>
-    <div class="field"><label>📐 نطاق الحساب</label>
+    <div class="field"><label>📐 نطاق التطبيق</label>
       <select id="uniHlScope" data-no-search="1">
-        <option value="sel">على الصفوف المحددة / الجدول</option>
+        <option value="sel">المحدد (خلايا/صفوف) أو الجدول كله</option>
         <option value="col">لكل عمود (شهر/سنة)</option>
         <option value="row">لكل صف (بند)</option>
       </select>
     </div>
-    <div class="field"><label>✨ شكل التلوين</label>
+    <div class="field"><label>✨ شكل التلوين (ثابت بكل السيستم)</label>
       <select id="uniHlShape" data-no-search="1">
-        <option value="fill">🎨 خلفية ملونة + إطار</option>
         <option value="pill">🔴 دائرة / كبسولة ملونة</option>
+        <option value="fill">🎨 خلفية ملونة + إطار</option>
         <option value="ring">⭕ إطار دائري مفرّغ</option>
         <option value="dot">● نقطة ملونة + نص عريض</option>
         <option value="soft">🖍️ تظليل خفيف ناعم</option>
@@ -2786,23 +2845,23 @@
         <input type="number" id="uniHlBot" value="0" min="0" max="100" title="أقل عدد">
       </div>
     </div>
-    <div class="field"><label>🎨 لون المصروف / الأعلى</label><input type="color" id="uniHlExpCol" value="#dc2626" style="height:32px;padding:2px"></div>
+    <div class="field"><label>🎨 لون المصروف / التحديد</label><input type="color" id="uniHlExpCol" value="#dc2626" style="height:32px;padding:2px"></div>
     <div class="field"><label>🎨 لون الإيراد / الأقل</label><input type="color" id="uniHlIncCol" value="#16a34a" style="height:32px;padding:2px"></div>
   </div>
   <div class="btn-group" style="justify-content:space-between">
-    <button class="btn btn-primary btn-sm" onclick="applyUniversalTableHighlight()">🎨 تطبيق التلوين</button>
+    <button class="btn btn-primary btn-sm" onclick="applyUniversalTableHighlight()">🎨 تطبيق وحفظ كقاعدة عامة</button>
     <button class="btn btn-danger btn-sm" onclick="clearUniversalTableHighlight()">🧹 حذف الألوان</button>
-    <button class="btn btn-sm" onclick="clearPickedRows()">إلغاء التحديد</button>
   </div>
 </div>
 <div class="align-pop no-print" id="alignPop">
   <div class="align-pop-hdr">
-    <strong id="alignPopTitle">🎯 تنسيق ومحاذاة العنصر</strong>
+    <strong id="alignPopTitle">🎯 تنسيق وتعديل العنصر</strong>
     <button type="button" class="btn btn-sm" style="padding:1px 6px" onclick="closeAlignPop()">✕</button>
   </div>
   <div class="align-scope-row" id="alignScopeRow">
     <button type="button" class="as-pill active" data-sc="col" onclick="setAlignPopScope('col')">العمود كامل</button>
     <button type="button" class="as-pill" data-sc="row" onclick="setAlignPopScope('row')">الصف كامل</button>
+    <button type="button" class="as-pill" data-sc="selcells" onclick="setAlignPopScope('selcells')" style="display:none">الخلايا المحددة</button>
     <button type="button" class="as-pill" data-sc="th" onclick="setAlignPopScope('th')">العنوان فقط</button>
     <button type="button" class="as-pill" data-sc="cell" onclick="setAlignPopScope('cell')">الخلية فقط</button>
     <button type="button" class="as-pill" data-sc="table" onclick="setAlignPopScope('table')">الجدول كله</button>
@@ -2811,21 +2870,30 @@
     <button type="button" class="btn btn-sm" onclick="applyCustomAlignChoice('right')">⇥ يمين</button>
     <button type="button" class="btn btn-sm" onclick="applyCustomAlignChoice('center')">↔ وسط</button>
     <button type="button" class="btn btn-sm" onclick="applyCustomAlignChoice('left')">⇤ يسار</button>
-    <button type="button" class="btn btn-sm btn-danger" onclick="applyCustomAlignChoice('reset')" title="إعادة للمحاذاة والتنسيق الافتراضي">↺</button>
+    <button type="button" class="btn btn-sm btn-danger" onclick="applyCustomAlignChoice('reset')" title="إعادة التنسيق للافتراضي">↺</button>
   </div>
   <div class="align-style-row" id="alignStyleRow">
-    <button type="button" class="btn btn-sm" id="alBoldBtn" onclick="applyCustomStyleExtra('bold')" title="تبديل خط عريض (Bold)"><strong>B</strong> عريض</button>
-    <div class="al-swatches" title="لون خلفية ناعم للصف أو الخلية أو العمود">
+    <button type="button" class="btn btn-sm" id="alBoldBtn" onclick="applyCustomStyleExtra('bold')" title="خط عريض"><strong>B</strong></button>
+    <button type="button" class="btn btn-sm" onclick="applyCustomStyleExtra('size','sm')" title="خط صغير">A-</button>
+    <button type="button" class="btn btn-sm" onclick="applyCustomStyleExtra('size','md')" title="خط عادي">A</button>
+    <button type="button" class="btn btn-sm" onclick="applyCustomStyleExtra('size','lg')" title="خط كبير">A+</button>
+    <label class="al-color-lbl" title="لون النص">🖋️<input type="color" id="alTxtColorInp" value="#0f172a" onchange="applyCustomStyleExtra('color', this.value)"></label>
+    <label class="al-color-lbl" title="لون خلفية حر">🎨<input type="color" id="alBgColorInp" value="#fef3c7" onchange="applyCustomStyleExtra('bg', this.value)"></label>
+  </div>
+  <div class="align-style-row" id="alignSwatchesRow" style="margin-top:5px;padding-top:5px">
+    <span style="font-size:11px;color:var(--muted);font-weight:700">خلفيات سريعة:</span>
+    <div class="al-swatches">
       <button type="button" class="al-sw" style="background:transparent" onclick="applyCustomStyleExtra('bg','')" title="بدون لون">∅</button>
-      <button type="button" class="al-sw" style="background:#fef3c7" onclick="applyCustomStyleExtra('bg','#fef3c7')" title="أصفر ناعم"></button>
-      <button type="button" class="al-sw" style="background:#dbeafe" onclick="applyCustomStyleExtra('bg','#dbeafe')" title="أزرق ناعم"></button>
-      <button type="button" class="al-sw" style="background:#dcfce7" onclick="applyCustomStyleExtra('bg','#dcfce7')" title="أخضر ناعم"></button>
-      <button type="button" class="al-sw" style="background:#fee2e2" onclick="applyCustomStyleExtra('bg','#fee2e2')" title="أحمر ناعم"></button>
-      <button type="button" class="al-sw" style="background:#e2e8f0" onclick="applyCustomStyleExtra('bg','#e2e8f0')" title="رمادي ناعم"></button>
+      <button type="button" class="al-sw" style="background:#fef3c7" onclick="applyCustomStyleExtra('bg','#fef3c7')"></button>
+      <button type="button" class="al-sw" style="background:#dbeafe" onclick="applyCustomStyleExtra('bg','#dbeafe')"></button>
+      <button type="button" class="al-sw" style="background:#dcfce7" onclick="applyCustomStyleExtra('bg','#dcfce7')"></button>
+      <button type="button" class="al-sw" style="background:#fee2e2" onclick="applyCustomStyleExtra('bg','#fee2e2')"></button>
+      <button type="button" class="al-sw" style="background:#f3e8ff" onclick="applyCustomStyleExtra('bg','#f3e8ff')"></button>
+      <button type="button" class="al-sw" style="background:#e2e8f0" onclick="applyCustomStyleExtra('bg','#e2e8f0')"></button>
     </div>
   </div>
   <div id="alignRenameRow" style="display:none;margin-top:7px;padding-top:7px;border-top:1px dashed var(--border)">
-    <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" onclick="renameCurrentHeaderFromPop()">✏️ إعادة تسمية عنوان هذا العمود</button>
+    <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" id="alignRenameBtn" onclick="renameCurrentElementFromPop()">✏️ إعادة تسمية النص / العنوان</button>
   </div>
 </div>
 <div class="dialog-bg" id="dialogBg"><div class="dialog-box" id="dialogBox"></div></div>
@@ -2849,20 +2917,33 @@ window.addEventListener('beforeinstallprompt', e => {
 });
 
 async function triggerPwaInstall() {
-  if (!window.__PWA_DEFERRED_PROMPT__) {
-    if (typeof toast === 'function') toast('📲 من قائمة المتصفح (⋮) اختر «تثبيت التطبيق / Add to Home Screen»');
-    return;
+  if (window.__PWA_DEFERRED_PROMPT__) {
+    try {
+      window.__PWA_DEFERRED_PROMPT__.prompt();
+      const choice = await window.__PWA_DEFERRED_PROMPT__.userChoice;
+      window.__PWA_DEFERRED_PROMPT__ = null;
+      if (choice && choice.outcome === 'accepted') {
+        ['pwaInstallLockBtn', 'pwaInstallTopBtn'].forEach(id => { const b = document.getElementById(id); if (b) b.style.display = 'none'; });
+        if (typeof toast === 'function') toast('✅ تم تثبيت Winget Expenses كتطبيق على جهازك بنجاح!');
+        return;
+      }
+    } catch (e) {}
   }
-  window.__PWA_DEFERRED_PROMPT__.prompt();
-  const choice = await window.__PWA_DEFERRED_PROMPT__.userChoice;
-  window.__PWA_DEFERRED_PROMPT__ = null;
-  ['pwaInstallLockBtn', 'pwaInstallTopBtn'].forEach(id => {
-    const b = document.getElementById(id);
-    if (b) b.style.display = 'none';
-  });
-  if (choice && choice.outcome === 'accepted' && typeof toast === 'function') {
-    toast('✅ تم تثبيت Winget Expenses كتطبيق على جهازك بنجاح!');
-  }
+  // Friendly step-by-step fallback modal for mobile Chrome / Samsung / iOS when browser hides auto-prompt
+  const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '');
+  openModal(`
+    <div class="card-hdr">
+      <h3>📲 تثبيت تطبيق Winget Expenses على الموبايل</h3>
+      <button class="btn btn-sm" onclick="closeModal()">✕</button>
+    </div>
+    <p style="font-size:13px;line-height:1.7;margin:0 0 10px">متصفح موبايلك يحتاج تأكيد التثبيت يدوياً من القائمة (خطوتان في 3 ثوانٍ فقط):</p>
+    <div class="card" style="background:var(--surface-2);margin:0 0 10px;padding:10px 12px;font-size:12.5px;line-height:1.8">
+      ${isIOS
+        ? '1️⃣ اضغط زر المشاركة <strong>(⬆️ Share)</strong> أسفل Safari.<br>2️⃣ اختر <strong>«إضافة إلى الشاشة الرئيسية / Add to Home Screen»</strong> ثم <strong>إضافة</strong>.'
+        : '1️⃣ اضغط النقاط الثلاث <strong>(⋮)</strong> أعلى متصفح Chrome.<br>2️⃣ اختر <strong>«تثبيت التطبيق / Install app»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية / Add to Home screen»</strong> ثم اضغط <strong>تثبيت</strong>.'}
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin:0">💡 أو يمكنك تثبيت ملف <strong>Android APK</strong> المستقل من تبويب <code>Actions</code> في GitHub في أي وقت.</p>
+  `);
 }
 
 (function installStandaloneOfflineBridge() {
@@ -2899,7 +2980,7 @@ async function triggerPwaInstall() {
       const enc = new TextEncoder();
       const baseKey = await crypto.subtle.importKey('raw', enc.encode(String(pw)), 'PBKDF2', false, ['deriveKey']);
       return await crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt: enc.encode('WINGET_AES256_SALT_V23'), iterations: 80000, hash: 'SHA-256' },
+        { name: 'PBKDF2', salt: enc.encode('WINGET_AES256_SALT_V23'), iterations: 25000, hash: 'SHA-256' },
         baseKey,
         { name: 'AES-GCM', length: 256 },
         false,
@@ -3010,15 +3091,16 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '23', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '24', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
+        const aesPromise = deriveAesKey(pw);
         if (navigator.onLine && getConn().url && getConn().key) {
           try {
             const res = await remotePost({ action: 'auth', password: pw });
             if (res && res.ok) {
               window.__WG_MEM_PW__ = String(pw || '');
-              _AES_KEY = await deriveAesKey(pw);
+              _AES_KEY = await aesPromise;
               localStorage.setItem(PW_HASH_KEY, await shaLocal(pw));
             }
             return doneOk(res);
@@ -3035,7 +3117,7 @@ async function triggerPwaInstall() {
         const curH = await shaLocal(pw);
         if (curH === savedH) {
           window.__WG_MEM_PW__ = String(pw || '');
-          _AES_KEY = await deriveAesKey(pw);
+          _AES_KEY = await aesPromise;
           return doneOk({ ok: true, token: 'OFFLINE_LOCAL_SESSION', offline: true });
         }
         doneOk({ ok: false });
@@ -3101,7 +3183,7 @@ async function triggerPwaInstall() {
 // ============================================================================
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v23', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v24', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -3158,7 +3240,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (18)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v23', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v24', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', title_subledger: 'Side Subledger (Independent)',
@@ -14396,7 +14478,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v23') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v24') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -15768,6 +15850,782 @@ window.addEventListener('DOMContentLoaded', () => {
   applySavedCardAndKpiOrder();
   attachUniversalCardDimControls();
   attachUniversalExcelButtons();
+});
+
+
+// ============================================================================
+// WINGET EXPENSES v24 — ZERO-LEAK ALERTS, PASSWORD-PROTECTED UI REMOVAL,
+// UNIFIED RIGHT-CLICK EVERYTHING (CARDS + TABLES + COLORS + FONT SIZE + RENAME),
+// MODAL EXCEL EXPORTS + CLICKABLE JV JUMP WITH RETURN BAR,
+// EXCEL-GRADE CELL/ROW/COL SELECTION + SYSTEM-WIDE CONSISTENT HIGHLIGHTING,
+// AND CRYSTAL-CLEAR PERIOD BADGES ON EVERY REPORT & EXEC DASHBOARD
+// ============================================================================
+
+// --- 1. POINT #2: HARD LOCK GUARD ON REMINDERS & CLEAN MODAL WIPE ON LOCK ---
+const _v23ShowStartupRem = showStartupRemindersModal;
+showStartupRemindersModal = function(manualPreview) {
+  if (!STATE.unlocked || document.getElementById('lockOverlay')?.classList.contains('show')) return;
+  _v23ShowStartupRem(manualPreview);
+};
+
+const _v23LockAppNow = lockAppNow;
+lockAppNow = function() {
+  _v18StartupRemShown = false;
+  try { closeModal(); } catch (e) {}
+  try {
+    ['dialogBg', 'alignPop', 'uniHlPop', 'tblToolsPop'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
+  } catch (e) {}
+  _v23LockAppNow();
+};
+
+// Always show the PWA install button on standalone mode (mobile & desktop) so user can trigger or see 1-tap steps!
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.__WINGET_STANDALONE__) {
+    const isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (!isInstalled) {
+      ['pwaInstallLockBtn', 'pwaInstallTopBtn'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.style.display = 'inline-flex';
+      });
+    }
+  }
+});
+
+// --- 2. POINT #6: CLICKABLE JV INSPECTOR WITH RETURN BAR + AUTO-EXCEL ON EVERY MODAL! ---
+STATE._jvReturnCtx = null;
+
+function jumpToJvWithReturn(jvNum, sourceLabel) {
+  const num = Number(jvNum);
+  if (!num) return;
+  const modalOpen = document.getElementById('modalBg')?.classList.contains('open');
+  const modalSnap = modalOpen ? (document.getElementById('modalBox')?.innerHTML || '') : '';
+  STATE._jvReturnCtx = {
+    tab: STATE.currentTab || 'dash',
+    label: sourceLabel || (document.getElementById('pageTitle')?.textContent || 'الشاشة السابقة'),
+    modalHtml: modalSnap
+  };
+  if (modalOpen) closeModal();
+
+  const bar = document.getElementById('jvReturnBar');
+  const lbl = document.getElementById('jvReturnLabel');
+  if (lbl) lbl.textContent = `🔎 تستعرض القيد #${num} (جئت من: ${STATE._jvReturnCtx.label})`;
+  if (bar) bar.style.display = 'flex';
+
+  openTab('entry');
+  const inp = document.getElementById('recallJvInput');
+  if (inp) inp.value = String(num);
+  if (typeof recallJvForEdit === 'function') recallJvForEdit(num);
+  else if (typeof recallJvUI === 'function') recallJvUI();
+}
+
+function returnFromJvJump() {
+  const ctx = STATE._jvReturnCtx;
+  STATE._jvReturnCtx = null;
+  const bar = document.getElementById('jvReturnBar');
+  if (bar) bar.style.display = 'none';
+  if (!ctx) return;
+  if (typeof cancelEditMode === 'function' && STATE.editingJV) cancelEditMode();
+  openTab(ctx.tab);
+  if (ctx.modalHtml) {
+    setTimeout(() => {
+      openModal(ctx.modalHtml);
+      attachUniversalExcelButtons();
+    }, 120);
+  }
+}
+
+// Upgrade runAutoJvGroupUI so its preview modal has BOTH 📥 Excel AND Clickable #JV links with return!
+runAutoJvGroupUI = async function(apply, yrOverride) {
+  const yr = yrOverride || (await uiPrompt('اختر السنة المراد فحصها لتجميع القيود المتوازنة حسب قواعدك:', '2026', '🔗 تجميع القيود التاريخية'));
+  if (!yr) return;
+  if (apply && !(await uiConfirm(`سيتم توحيد رقم JV للقيود المتوازنة المكتشفة في سنة ${yr}. متابعة؟`, '⚡ تطبيق التجميع'))) return;
+  runGAS('autoGroupHistoricalJVs', [yr, apply], res => {
+    if (!apply) {
+      const lbl = `معاينة تجميع القيود لسنة ${yr}`;
+      openModal(`
+        <div class="card-hdr">
+          <h3>🔗 ${esc(lbl)} (${res.groupsFound} قيد مزدوج)</h3>
+          <div class="btn-group">
+            <button type="button" class="btn btn-success btn-sm" onclick="exportTableStyled('autoJvPreviewTbl','Auto_JV_Group_${jsEsc(yr)}')">📥 Excel</button>
+            <button class="btn btn-sm" onclick="closeModal()">✕</button>
+          </div>
+        </div>
+        <p style="font-size:12px">تم رصد <strong>${res.groupsFound}</strong> زوج حركات متوازنة بأرقام JV منفصلة — 💡 <strong>اضغط على أي رقم قيد (#JV) لمعاينته والعودة هنا فوراً:</strong></p>
+        <div class="table-wrap" style="max-height:56vh">
+          <table id="autoJvPreviewTbl">
+            <thead><tr><th>التاريخ</th><th>الطرف الأول</th><th>الطرف الثاني</th><th>المبلغ</th><th>JV قبل الدمج</th></tr></thead>
+            <tbody>${(res.samples||[]).map(p=>`<tr>
+              <td>${fmtDateUI(p.date)}</td>
+              <td>${esc(p.cat1)}</td>
+              <td>${esc(p.cat2)}</td>
+              <td class="num">${fmt(Math.abs(p.amt1))}</td>
+              <td><a class="jv-jump-link" onclick="jumpToJvWithReturn(${Number(p.oldJv1)},'${jsEsc(lbl)}')">#${p.oldJv1}</a> + <a class="jv-jump-link" onclick="jumpToJvWithReturn(${Number(p.oldJv2)},'${jsEsc(lbl)}')">#${p.oldJv2}</a></td>
+            </tr>`).join('') || '<tr><td colspan="5" style="text-align:center">لا توجد قيود منفصلة تحتاج تجميع في هذه السنة ✅</td></tr>'}</tbody>
+          </table>
+        </div>
+        ${res.groupsFound > 0 ? `<div class="btn-group" style="margin-top:10px;justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="closeModal();runAutoJvGroupUI(true,'${jsEsc(yr)}')">⚡ تنفيذ التجميع الآن (${res.groupsFound})</button></div>` : ''}
+      `);
+    } else {
+      toast(`✅ تم توحيد ${res.groupsApplied || res.groupsFound || 0} قيد مزدوج بنجاح!`);
+      runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+    }
+  }, apply ? '⚡ جاري تجميع القيود...' : '🔍 جاري فحص القيود...');
+};
+
+// Also ensure EVERY modal with a <table> automatically gets an 📥 Excel button!
+const _v23OpenModal = openModal;
+openModal = function(htmlStr) {
+  _v23OpenModal(htmlStr);
+  const mb = document.getElementById('modalBox');
+  if (!mb) return;
+  const tbl = mb.querySelector('table');
+  const hdr = mb.querySelector('.card-hdr');
+  if (tbl && hdr) {
+    const hasExcel = Array.from(hdr.querySelectorAll('button')).some(b => /excel/i.test(b.textContent || '') || /export/i.test(b.getAttribute('onclick') || ''));
+    if (!hasExcel) {
+      if (!tbl.id) tbl.id = 'wg_modal_tbl_' + Date.now();
+      const title = (hdr.querySelector('h3, h4')?.textContent || 'Winget_Modal').replace(/[▾▸]/g, '').trim();
+      let grp = hdr.querySelector('.btn-group');
+      const exBtn = document.createElement('button');
+      exBtn.type = 'button';
+      exBtn.className = 'btn btn-success btn-sm no-print';
+      exBtn.textContent = '📥 Excel';
+      exBtn.onclick = () => exportTableStyled(tbl.id, title);
+      if (grp) grp.prepend(exBtn);
+      else hdr.insertBefore(exBtn, hdr.lastElementChild);
+    }
+  }
+};
+
+// --- 3. POINT #7: PASSWORD PROTECTION ON ALL SCREEN/REPORT REMOVAL & UI HIDING! ---
+async function promptVerifiedPasswordIfLocked(reasonTitle) {
+  if (!STATE.lockEnabled) return '';
+  const pw = await uiPrompt('🔐 أدخل كلمة المرور الحالية لتأكيد هذه العملية الحساسة:', '', reasonTitle || '🔐 تأكيد الهوية', true);
+  if (pw === null) return null;
+  if (!pw.trim()) { toast('⚠️ كلمة المرور مطلوبة', true); return null; }
+  return pw;
+}
+
+executeModuleRootRemove = async function(moduleKey, deleteSheetsAlso) {
+  const mod = OPTIONAL_MODULES_META.find(m => m.key === moduleKey);
+  if (!mod) return;
+  closeModal();
+
+  if (deleteSheetsAlso) {
+    if (!(await uiConfirm(`⚠️ تأكيد أول (1/2): سيتم حذف شيت (${mod.sheets.join(', ')}) نهائياً من Google Sheets وإلغاء (${mod.name}) من جذوره!`, '💣 حذف شيت نهائي', 'نعم، متابعة'))) return;
+    if ((await uiPrompt('اكتب كلمة DELETE للتأكيد النهائي (2/2):', '', '🚨 تأكيد الحذف من الجذور')) !== 'DELETE') return toast('تم إلغاء العملية', true);
+  } else {
+    if (!(await uiConfirm(`هل تريد إلغاء (${mod.name}) من السيستم وإخفائها كأنها لم تكن؟`, '🙈 إلغاء شاشة من السيستم', 'نعم، متابعة'))) return;
+  }
+
+  const pw = await promptVerifiedPasswordIfLocked(deleteSheetsAlso ? '🔐 كلمة المرور لحذف الشيت نهائياً' : '🔐 كلمة المرور لإلغاء الشاشة');
+  if (pw === null) return;
+
+  runGAS('removeModuleFromRoots', [moduleKey, !!deleteSheetsAlso, pw], res => {
+    if (STATE.meta) STATE.meta.disabledFeatures = res.disabledFeatures;
+    applyDisabledFeaturesUI();
+    renderModulesManager();
+    if (STATE.currentTab === moduleKey) openTab('dash');
+    toast(deleteSheetsAlso
+      ? `💣 تم حذف شيتات (${mod.name}) نهائياً بعد حفظ نسخة أمان: ${res.safetyBackupName}`
+      : `🙈 تم إلغاء (${mod.name}) من السيستم بنجاح`);
+  }, deleteSheetsAlso ? '💣 جاري أخذ نسخة أمان وحذف الشيت...' : '🙈 جاري إلغاء الشاشة...');
+};
+
+removeCurrentReportFromRoots = async function() {
+  const rk = STATE.activeReport;
+  if (!rk) return;
+  const cat = getAllReportsCatalog().find(x => x.key === rk);
+  const title = cat ? cat.label : rk;
+  if (!(await uiConfirm(`هل تريد إلغاء التقرير (${title}) من جذوره من السيستم؟`, '🗑️ إلغاء التقرير', 'نعم، متابعة'))) return;
+  const pw = await promptVerifiedPasswordIfLocked('🔐 كلمة المرور لإلغاء التقرير');
+  if (pw === null) return;
+
+  runGAS('toggleSingleReportDisabled', [rk, true, pw], res => {
+    if (STATE.meta) STATE.meta.disabledFeatures = res.disabledFeatures;
+    applyDisabledFeaturesUI();
+    renderModulesManager();
+    toast(`🗑️ تم إلغاء التقرير (${title}) من السيستم`);
+    const nextBtn = Array.from(document.querySelectorAll('#repSubtabsBar .subtab-btn')).find(b => b.dataset.rgrp === STATE.repGroupMode && b.dataset.disabledRep !== '1');
+    if (nextBtn) nextBtn.click();
+    else openTab('dash');
+  }, '🗑️ جاري إلغاء التقرير...');
+};
+
+toggleModuleInSettingsUI = async function(moduleKey, disableFlag) {
+  let pw = '';
+  if (disableFlag) {
+    pw = await promptVerifiedPasswordIfLocked('🔐 كلمة المرور لإلغاء الشاشة من السيستم');
+    if (pw === null) { renderModulesManager(); return; }
+  }
+  const df = getDisabledFeaturesClient();
+  const nextTabs = disableFlag
+    ? Array.from(new Set(df.tabs.concat([moduleKey])))
+    : df.tabs.filter(t => t !== moduleKey);
+  runGAS('saveDisabledFeatures', [{ tabs: nextTabs, reports: df.reports }, pw], res => {
+    if (STATE.meta) STATE.meta.disabledFeatures = res.disabledFeatures;
+    applyDisabledFeaturesUI();
+    renderModulesManager();
+    toast(disableFlag ? '🙈 تم إلغاء الشاشة من السيستم' : '✅ تمت إعادة تفعيل الشاشة');
+  }, false);
+};
+
+toggleReportInSettingsUI = async function(reportKey, disableFlag) {
+  let pw = '';
+  if (disableFlag) {
+    pw = await promptVerifiedPasswordIfLocked('🔐 كلمة المرور لإلغاء التقرير من السيستم');
+    if (pw === null) { renderModulesManager(); return; }
+  }
+  runGAS('toggleSingleReportDisabled', [reportKey, disableFlag, pw], res => {
+    if (STATE.meta) STATE.meta.disabledFeatures = res.disabledFeatures;
+    applyDisabledFeaturesUI();
+    renderModulesManager();
+    toast(disableFlag ? '🗑️ تم إلغاء التقرير' : '✅ تمت إعادة تفعيل التقرير');
+  }, false);
+};
+
+// Require password before hiding any button in Free Layout Mode!
+const _v23ToggleFreeLayout = toggleFreeLayoutMode;
+toggleFreeLayoutMode = async function(forceVal) {
+  const turningOn = (typeof forceVal === 'boolean') ? forceVal : !window._freeLayoutMode;
+  if (turningOn && STATE.lockEnabled && !STATE._flPwChecked) {
+    const pw = await promptVerifiedPasswordIfLocked('🔐 كلمة المرور لتفعيل وضع التصميم الحر وإخفاء الأزرار');
+    if (pw === null) return;
+    runGAS('verifyCurrentPasswordOnly', [pw], res => {
+      if (!res || !res.ok) return toast('❌ كلمة المرور غير صحيحة', true);
+      STATE._flPwChecked = true;
+      _v23ToggleFreeLayout(true);
+    }, false);
+    return;
+  }
+  if (!turningOn) STATE._flPwChecked = false;
+  _v23ToggleFreeLayout(forceVal);
+};
+
+// --- 4. POINT #5: UNIFIED RIGHT-CLICK EVERYTHING (KPI CARDS + TITLES + HEADERS + ROWS + CELLS + FONT SIZE + TEXT COLOR + RENAME!) ---
+const CARD_NAMES_LS_KEY = 'winget_card_names_v24';
+function loadCustomCardNames() {
+  try {
+    const s = STATE.meta?.settings?.CustomCardNamesJSON;
+    if (s && s !== '{}') { const p = JSON.parse(s); if (p && typeof p === 'object') return p; }
+    const ls = JSON.parse(localStorage.getItem(CARD_NAMES_LS_KEY) || '{}');
+    return (ls && typeof ls === 'object') ? ls : {};
+  } catch (e) { return {}; }
+}
+STATE.customCardNames = loadCustomCardNames();
+
+function persistCustomCardNames() {
+  const json = JSON.stringify(STATE.customCardNames || {});
+  try { localStorage.setItem(CARD_NAMES_LS_KEY, json); } catch (e) {}
+  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.CustomCardNamesJSON = json;
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ CustomCardNamesJSON: json }], () => {}, false);
+}
+
+function getKpiStableKey(card) {
+  const grid = card.closest('.kpi-grid, .exec-hero-grid');
+  const sec = card.closest('.tab-sec')?.id || 'global';
+  const gId = (grid && grid.id) || sec;
+  const idx = grid ? Array.from(grid.children).indexOf(card) : 0;
+  return `kpi:${gId}:${idx}`;
+}
+
+function applyAllCustomCardNamesAndStyles() {
+  const nameMap = STATE.customCardNames || {};
+  const styleMap = STATE.customAlignMap || {};
+
+  // 1. Apply custom names & styles on EVERY KPI card & Exec Hero card!
+  document.querySelectorAll('.kpi-card, .exec-hero').forEach(card => {
+    const k = getKpiStableKey(card);
+    const lblEl = card.querySelector('.kpi-lbl, .eh-lbl');
+    if (lblEl && nameMap[k]) {
+      const pTag = lblEl.querySelector('.kpi-period-tag');
+      lblEl.textContent = nameMap[k];
+      if (pTag) lblEl.appendChild(pTag);
+    }
+    const al = styleMap[k];
+    if (al) card.style.setProperty('text-align', al, 'important');
+    const st = styleMap['sty:' + k];
+    if (st && typeof st === 'object') {
+      if (st.bg) card.style.setProperty('background', st.bg, 'important');
+      if (st.color) card.style.setProperty('color', st.color, 'important');
+      if (st.bold) card.style.setProperty('font-weight', '900', 'important');
+      if (st.size) card.style.fontSize = st.size === 'lg' ? '115%' : (st.size === 'sm' ? '88%' : '');
+    }
+  });
+
+  // 2. Apply custom names & styles on Card Titles (h3 / h4)
+  document.querySelectorAll('.tab-sec').forEach(sec => {
+    Array.from(sec.querySelectorAll('.card-hdr h3, .card-hdr h4')).forEach((h3, i) => {
+      const k = `title:${sec.id}:${i}`;
+      if (nameMap[k]) {
+        const span = h3.querySelector('span[data-i18n], #repCardTitle');
+        if (span) span.textContent = nameMap[k];
+        else {
+          const textNode = Array.from(h3.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
+          if (textNode) textNode.textContent = ' ' + nameMap[k] + ' ';
+        }
+      }
+      const st = styleMap['sty:' + k];
+      if (st && typeof st === 'object') {
+        if (st.color) h3.style.setProperty('color', st.color, 'important');
+        if (st.bg) h3.style.setProperty('background', st.bg, 'important');
+        if (st.size) h3.style.fontSize = st.size === 'lg' ? '17px' : (st.size === 'sm' ? '12px' : '');
+      }
+    });
+  });
+
+  // 3. Apply extended font-size & text-color styles on Table Rows & Cells!
+  document.querySelectorAll('table').forEach(tbl => {
+    const tKey = getTableOrderKey(tbl) || tbl.id || 'tbl';
+    const ths = Array.from(tbl.querySelectorAll('thead th'));
+    const tbody = tbl.querySelector('tbody');
+    if (!tbody) return;
+    Array.from(tbody.children).forEach((tr, rIdx) => {
+      const rSty = styleMap[`sty:row:${tKey}:${rIdx}`];
+      if (rSty && typeof rSty === 'object') {
+        if (rSty.color) tr.style.setProperty('color', rSty.color, 'important');
+        if (rSty.size) tr.style.fontSize = rSty.size === 'lg' ? '14px' : (rSty.size === 'sm' ? '11px' : '');
+      }
+      Array.from(tr.children).forEach((td, cIdx) => {
+        const ck = (ths[cIdx] && (ths[cIdx].dataset.colkey || ths[cIdx].dataset.ucol)) || String(cIdx);
+        const cSty = styleMap[`sty:cell:${tKey}:${ck}:${rIdx}`] || styleMap[`sty:col:${tKey}:${ck}`] || styleMap[`sty:tbl:${tKey}`];
+        if (cSty && typeof cSty === 'object') {
+          if (cSty.color) td.style.setProperty('color', cSty.color, 'important');
+          if (cSty.size) td.style.fontSize = cSty.size === 'lg' ? '14px' : (cSty.size === 'sm' ? '11px' : '');
+        }
+      });
+    });
+  });
+}
+
+// Upgrade openAlignPopForElement to support KPI cards + Card Titles + Selected Cells!
+const _v23OpenAlignPop = openAlignPopForElement;
+openAlignPopForElement = function(el, clientX, clientY) {
+  const kpi = el.closest('.kpi-card, .exec-hero');
+  if (kpi && !el.closest('table')) {
+    clearSelectedAlignOutline();
+    kpi.classList.add('align-target-selected');
+    const k = getKpiStableKey(kpi);
+    const lblTxt = (kpi.querySelector('.kpi-lbl, .eh-lbl')?.textContent || 'كارت').trim();
+    window._alignCtx = { el: kpi, isKpi: true, isTitle: false, kpiKey: k, scope: 'kpi' };
+    const titleEl = document.getElementById('alignPopTitle');
+    if (titleEl) titleEl.textContent = '🎯 تعديل الكارت: ' + lblTxt.slice(0, 24);
+    const scopeRow = document.getElementById('alignScopeRow');
+    if (scopeRow) scopeRow.style.display = 'none';
+    const styleRow = document.getElementById('alignStyleRow');
+    if (styleRow) styleRow.style.display = 'flex';
+    const renRow = document.getElementById('alignRenameRow');
+    if (renRow) renRow.style.display = 'block';
+    const renBtn = document.getElementById('alignRenameBtn');
+    if (renBtn) renBtn.textContent = '✏️ إعادة تسمية عنوان هذا الكارت';
+    const pop = document.getElementById('alignPop');
+    if (pop) {
+      pop.classList.add('open');
+      const popW = 325, popH = 190;
+      pop.style.left = Math.round(Math.max(10, Math.min(window.innerWidth - popW - 10, clientX - popW / 2))) + 'px';
+      pop.style.top = Math.round(Math.max(10, Math.min(window.innerHeight - popH - 10, clientY + 12))) + 'px';
+    }
+    return;
+  }
+
+  _v23OpenAlignPop(el, clientX, clientY);
+  const ctx = window._alignCtx;
+  if (!ctx) return;
+  const renRow = document.getElementById('alignRenameRow');
+  const renBtn = document.getElementById('alignRenameBtn');
+  const styleRow = document.getElementById('alignStyleRow');
+  const scopeRow = document.getElementById('alignScopeRow');
+  if (styleRow) styleRow.style.display = 'flex';
+  if (renRow) renRow.style.display = (ctx.isHeader || ctx.isTitle) ? 'block' : 'none';
+  if (renBtn) renBtn.textContent = ctx.isTitle ? '✏️ إعادة تسمية عنوان البطاقة' : '✏️ إعادة تسمية عنوان هذا العمود';
+  if (scopeRow && !ctx.isTitle) {
+    const selCellsPill = scopeRow.querySelector('[data-sc="selcells"]');
+    const pickedCnt = document.querySelectorAll('td.xl-cell-picked').length;
+    if (selCellsPill) {
+      selCellsPill.style.display = pickedCnt > 0 ? 'inline-block' : 'none';
+      selCellsPill.textContent = `الخلايا المحددة (${pickedCnt})`;
+    }
+  }
+};
+
+// Right-click listener extended to KPI cards & Exec Hero cards too!
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest('input, textarea, select')) return;
+  const kpi = e.target.closest('.kpi-card, .exec-hero');
+  if (kpi && !e.target.closest('table')) {
+    e.preventDefault();
+    openAlignPopForElement(kpi, e.clientX, e.clientY);
+  }
+});
+
+// Unified key helper supporting KPI cards
+const _v23GetAlignKey = getAlignStyleKeyV23;
+getAlignStyleKeyV23 = function(ctx) {
+  if (ctx && ctx.isKpi) return ctx.kpiKey;
+  return _v23GetAlignKey(ctx);
+};
+
+// Upgrade applyCustomStyleExtra to handle color, size, bold, bg AND Selected Cells batch!
+applyCustomStyleExtra = function(prop, val) {
+  const ctx = window._alignCtx;
+  if (!ctx) return;
+  const map = STATE.customAlignMap || (STATE.customAlignMap = {});
+
+  // Batch apply to all Excel-selected cells!
+  if (ctx.scope === 'selcells') {
+    const cells = Array.from(document.querySelectorAll('td.xl-cell-picked'));
+    cells.forEach(td => {
+      const tbl = td.closest('table');
+      if (!tbl) return;
+      const tKey = getTableOrderKey(tbl) || tbl.id || 'tbl';
+      const tr = td.parentElement;
+      const cIdx = Array.from(tr.children).indexOf(td);
+      const ths = Array.from(tbl.querySelectorAll('thead th'));
+      const ck = (ths[cIdx] && (ths[cIdx].dataset.colkey || ths[cIdx].dataset.ucol)) || String(cIdx);
+      const rIdx = Array.from(td.closest('tbody').children).indexOf(tr);
+      const k = `sty:cell:${tKey}:${ck}:${rIdx}`;
+      const cur = (map[k] && typeof map[k] === 'object') ? Object.assign({}, map[k]) : {};
+      if (prop === 'bold') cur.bold = !cur.bold;
+      if (prop === 'bg') cur.bg = val || '';
+      if (prop === 'color') cur.color = val || '';
+      if (prop === 'size') cur.size = val === 'md' ? '' : val;
+      map[k] = cur;
+    });
+    persistCustomAlignMap();
+    applyAllCustomAlignments();
+    applyAllCustomCardNamesAndStyles();
+    toast(`✅ تم تطبيق التنسيق على ${cells.length} خلية محددة`);
+    return;
+  }
+
+  const baseK = getAlignStyleKeyV23(ctx);
+  if (!baseK) return;
+  const k = 'sty:' + baseK;
+  const cur = (map[k] && typeof map[k] === 'object') ? Object.assign({}, map[k]) : {};
+  if (prop === 'bold') cur.bold = !cur.bold;
+  if (prop === 'bg') cur.bg = val || '';
+  if (prop === 'color') cur.color = val || '';
+  if (prop === 'size') cur.size = val === 'md' ? '' : val;
+  if (!cur.bold && !cur.bg && !cur.color && !cur.size) delete map[k];
+  else map[k] = cur;
+  persistCustomAlignMap();
+  applyAllCustomAlignments();
+  applyAllCustomCardNamesAndStyles();
+  toast('✅ تم تطبيق التنسيق وحفظه تلقائياً');
+};
+
+// Upgrade applyCustomAlignChoice for reset on KPI cards & selcells!
+const _v23ApplyCustomAl = applyCustomAlignChoice;
+applyCustomAlignChoice = function(al) {
+  const ctx = window._alignCtx;
+  if (ctx && ctx.isKpi && al === 'reset') {
+    const map = STATE.customAlignMap || {};
+    delete map[ctx.kpiKey];
+    delete map['sty:' + ctx.kpiKey];
+    ['text-align', 'background', 'color', 'font-weight', 'font-size'].forEach(p => ctx.el.style.removeProperty(p));
+    persistCustomAlignMap();
+    closeAlignPop();
+    toast('↺ تمت استعادة تنسيق الكارت الافتراضي');
+    return;
+  }
+  _v23ApplyCustomAl(al);
+  applyAllCustomCardNamesAndStyles();
+};
+
+async function renameCurrentElementFromPop() {
+  const ctx = window._alignCtx;
+  if (!ctx) return;
+  if (ctx.isKpi) {
+    closeAlignPop();
+    const curName = (STATE.customCardNames && STATE.customCardNames[ctx.kpiKey]) || (ctx.el.querySelector('.kpi-lbl, .eh-lbl')?.textContent || '').trim();
+    const newName = await uiPrompt('اكتب الاسم الجديد لهذا الكارت (اتركه فارغاً لاستعادة الاسم الأصلي):', curName, '✏️ إعادة تسمية الكارت');
+    if (newName === null) return;
+    if (!newName.trim()) delete STATE.customCardNames[ctx.kpiKey];
+    else STATE.customCardNames[ctx.kpiKey] = newName.trim();
+    persistCustomCardNames();
+    applyAllCustomCardNamesAndStyles();
+    toast(newName.trim() ? `✏️ تم تغيير اسم الكارت إلى (${newName.trim()})` : '↺ تمت استعادة اسم الكارت');
+    return;
+  }
+  if (ctx.isTitle) {
+    closeAlignPop();
+    const curName = (STATE.customCardNames && STATE.customCardNames[ctx.titleKey]) || (ctx.el.textContent || '').replace(/[▾▸⤢⤡↕]/g, '').trim();
+    const newName = await uiPrompt('اكتب العنوان الجديد لهذه البطاقة (اتركه فارغاً لاستعادة الأصل):', curName, '✏️ إعادة تسمية عنوان البطاقة');
+    if (newName === null) return;
+    if (!newName.trim()) delete STATE.customCardNames[ctx.titleKey];
+    else STATE.customCardNames[ctx.titleKey] = newName.trim();
+    persistCustomCardNames();
+    applyAllCustomCardNamesAndStyles();
+    toast(newName.trim() ? `✏️ تم تغيير العنوان إلى (${newName.trim()})` : '↺ تمت استعادة العنوان الأصلي');
+    return;
+  }
+  await renameCurrentHeaderFromPop();
+}
+
+// --- 5. POINT #8: EXCEL-GRADE MULTI-CELL SELECTION + QUICK `🎨` BUTTON IN EVERY TABLE HEADER + UNIFIED GLOBAL HIGHLIGHTING! ---
+window._xlCellSelectMode = false;
+window._activeHlTableRef = null;
+
+function toggleExcelCellSelectMode() {
+  window._xlCellSelectMode = !window._xlCellSelectMode;
+  document.body.classList.toggle('xl-cell-select-mode', window._xlCellSelectMode);
+  const btn = document.getElementById('cellPickModeBtn');
+  if (btn) {
+    btn.textContent = window._xlCellSelectMode ? '☑️ تحديد خلايا باللمس: ON' : '☑️ تحديد خلايا باللمس: OFF';
+    btn.className = 'btn btn-sm ' + (window._xlCellSelectMode ? 'btn-primary' : '');
+  }
+  if (window._xlCellSelectMode) toast('☑️ اضغط على أي خلايا في الجدول لتحديدها (أو Ctrl+Click في أي وقت)');
+}
+
+function clearExcelSelection() {
+  document.querySelectorAll('td.xl-cell-picked').forEach(td => td.classList.remove('xl-cell-picked'));
+  if (typeof clearPickedRows === 'function') clearPickedRows();
+  updateExcelSelInfoBadge();
+}
+
+function updateExcelSelInfoBadge() {
+  const el = document.getElementById('uniHlSelInfo');
+  if (!el) return;
+  const cCnt = document.querySelectorAll('td.xl-cell-picked').length;
+  const rCnt = document.querySelectorAll('tr.row-picked').length;
+  if (cCnt > 0) el.textContent = `☑️ محدد حالياً: ${cCnt} خلية بعينها — سيُطبّق التلوين عليها فقط`;
+  else if (rCnt > 0) el.textContent = `☑️ محدد حالياً: ${rCnt} صف — سيُطبّق التلوين عليها فقط`;
+  else el.textContent = 'Ctrl+Click لتحديد خلايا بعينها • أو اضغط صفوف • أو يطبق على كل الجدول';
+}
+
+document.addEventListener('click', e => {
+  const td = e.target.closest('table:not(#entryLinesTable):not(#mxTable) tbody td');
+  if (!td) return;
+  if (e.ctrlKey || e.metaKey || window._xlCellSelectMode) {
+    if (e.target.closest('button, a, input, select')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    td.classList.toggle('xl-cell-picked');
+    updateExcelSelInfoBadge();
+  }
+}, true);
+
+// Inject compact `🎨` button into EVERY card header that contains a table!
+function attachPerTableHighlightButtons() {
+  document.querySelectorAll('.tab-sec .card').forEach(card => {
+    const tbl = card.querySelector('table:not(#entryLinesTable):not(#mxTable)');
+    const hdr = card.querySelector(':scope > .card-hdr');
+    if (!tbl || !hdr || hdr.dataset.tblHlBtnDone) return;
+    hdr.dataset.tblHlBtnDone = '1';
+    // Skip if header already has #dashBudColorBtn
+    if (hdr.querySelector('#dashBudColorBtn')) return;
+    let grp = hdr.querySelector('.btn-group');
+    if (!grp) { grp = document.createElement('div'); grp.className = 'btn-group no-print'; hdr.appendChild(grp); }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-sm card-hl-quick-btn no-print';
+    btn.title = 'تلوين هذا الجدول بنفس قواعد وشكل التلوين الموحّد (أو تعديل التلوين)';
+    btn.textContent = '🎨 تلوين';
+    btn.onclick = e => {
+      e.stopPropagation();
+      window._activeHlTableRef = tbl;
+      toggleUniHlPop(e);
+      updateExcelSelInfoBadge();
+    };
+    grp.prepend(btn);
+  });
+}
+
+// Unify Dashboard `تلوين: OFF / ON` button to use the EXACT SAME global highlight shape & colors!
+const _v23ToggleDashColor = toggleDashBudColor;
+toggleDashBudColor = function() {
+  STATE.dashBudColor = !STATE.dashBudColor;
+  const btn = document.getElementById('dashBudColorBtn');
+  if (btn) {
+    btn.innerHTML = `🎨 <span>${STATE.dashBudColor ? t('btn_color_on') : t('btn_color_off')}</span>`;
+    btn.className = 'btn btn-sm ' + (STATE.dashBudColor ? 'btn-primary' : '');
+  }
+  const tbl = document.getElementById('dashBudTable');
+  if (!tbl) return;
+  if (STATE.dashBudColor) {
+    const prefs = loadHighlightPrefsV23();
+    runHighlightOnTable(tbl, prefs.topN || 3, prefs.botN || 0, 'all', prefs.kind === 'manual' ? 'exp' : prefs.kind, true, prefs.shape, prefs.expCol, prefs.incCol);
+  } else {
+    tbl.querySelectorAll('tbody td').forEach(clearCellHighlightV23);
+    toast('🧹 تم إيقاف التلوين على جدول المصروفات');
+  }
+};
+
+// Upgrade applyUniversalTableHighlight to support Manual Selected Cells + Global System-Wide Rule!
+const _v23ApplyUniHl = applyUniversalTableHighlight;
+applyUniversalTableHighlight = function() {
+  const tbl = (window._activeHlTableRef && window._activeHlTableRef.offsetParent !== null) ? window._activeHlTableRef : getActiveVisibleTable();
+  const cfg = {
+    kind: document.getElementById('uniHlKind')?.value || 'exp',
+    scope: document.getElementById('uniHlScope')?.value || 'sel',
+    shape: document.getElementById('uniHlShape')?.value || 'pill',
+    topN: Math.max(0, Number(document.getElementById('uniHlTop')?.value) || 0),
+    botN: Math.max(0, Number(document.getElementById('uniHlBot')?.value) || 0),
+    expCol: document.getElementById('uniHlExpCol')?.value || '#dc2626',
+    incCol: document.getElementById('uniHlIncCol')?.value || '#16a34a'
+  };
+  try { localStorage.setItem('winget_hl_prefs_v23', JSON.stringify(cfg)); } catch (e) {}
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ HighlightPrefsJSON: JSON.stringify(cfg) }], () => {}, false);
+
+  // If user selected individual cells (xl-cell-picked) -> apply directly to those exact cells like Excel!
+  const pickedCells = tbl ? Array.from(tbl.querySelectorAll('td.xl-cell-picked')) : [];
+  if (pickedCells.length > 0) {
+    pickedCells.forEach(td => styleCellWithShapeV23(td, cfg.expCol, cfg.shape));
+    toast(`🎨 تم تلوين ${pickedCells.length} خلية محددة وحفظ الشكل كقاعدة عامة لكل السيستم`);
+    document.getElementById('uniHlPop').classList.remove('open');
+    return;
+  }
+  // If user chose 'manual' on selected rows -> color all cells in selected rows!
+  if (cfg.kind === 'manual' && tbl) {
+    const selRows = getSelectedRowsForTable(tbl);
+    if (!selRows.length) return toast('حدد صفوفاً أو خلايا أولاً (Ctrl+Click) للتلوين اليدوي', true);
+    selRows.forEach(tr => Array.from(tr.children).forEach(td => styleCellWithShapeV23(td, cfg.expCol, cfg.shape)));
+    toast(`🎨 تم تلوين ${selRows.length} صف محدد يدوياً`);
+    document.getElementById('uniHlPop').classList.remove('open');
+    return;
+  }
+
+  const runScope = cfg.scope === 'sel' ? 'all' : cfg.scope;
+  runHighlightOnTable(tbl, cfg.topN, cfg.botN, runScope, cfg.kind, true, cfg.shape, cfg.expCol, cfg.incCol);
+  document.getElementById('uniHlPop').classList.remove('open');
+};
+
+// Also unify Reports' built-in `🎨 تطبيق التلوين` button to use the EXACT SAME global shape & colors!
+const _v23ApplyRepHl = typeof applyReportHighlights === 'function' ? applyReportHighlights : null;
+if (_v23ApplyRepHl) {
+  applyReportHighlights = function() {
+    const prefs = loadHighlightPrefsV23();
+    const topN = Math.max(0, Number(document.getElementById('repTopN')?.value) || prefs.topN || 3);
+    const botN = Math.max(0, Number(document.getElementById('repBotN')?.value) || prefs.botN || 0);
+    const sc = document.getElementById('repHlScope')?.value || 'col';
+    STATE.repHlActive = true;
+    runHighlightOnTable(document.getElementById('repMainTable'), topN, botN, sc, prefs.kind === 'manual' ? 'exp' : prefs.kind, true, prefs.shape, prefs.expCol, prefs.incCol);
+  };
+}
+
+// --- 6. POINT #9: CRYSTAL-CLEAR PERIOD LABELS IN EXEC DASHBOARD, REPORTS HEADER & KPI CARDS! ---
+function onExecYearChanged() {
+  const ySel = document.getElementById('edYearSel');
+  const mSel = document.getElementById('edMonthSel');
+  const yr = ySel ? ySel.value : '';
+  if (yr && mSel) {
+    const matchOpt = Array.from(mSel.options).find(o => o.value.startsWith(yr + '-'));
+    if (matchOpt) {
+      mSel.value = matchOpt.value;
+      if (mSel._scbSync) mSel._scbSync();
+    }
+  }
+  renderExecDashboard();
+}
+
+const _v23RenderExec = renderExecDashboard;
+renderExecDashboard = function() {
+  // Auto-align initial month dropdown to the selected year so it never shows mismatched 2022-08 next to 2026!
+  const ySel = document.getElementById('edYearSel');
+  const mSel = document.getElementById('edMonthSel');
+  if (ySel && mSel && !mSel.dataset.v24Inited && STATE.summary && STATE.summary.length) {
+    mSel.dataset.v24Inited = '1';
+    const yrs = Array.from(new Set(STATE.summary.map(r => r[0].slice(0,4)).filter(Boolean))).sort().reverse();
+    const mos = Array.from(new Set(STATE.summary.map(r => r[0]).filter(Boolean))).sort().reverse();
+    ySel.innerHTML = yrs.map(y => `<option value="${y}">${y}</option>`).join('');
+    mSel.innerHTML = mos.map(m => `<option value="${m}">${fmtPeriodUI(m)}</option>`).join('');
+    const bestYr = yrs[0] || '2026';
+    ySel.value = bestYr;
+    const bestMo = mos.find(m => m.startsWith(bestYr + '-')) || mos[0] || STATE.activeMonth;
+    if (bestMo) mSel.value = bestMo;
+    if (ySel._scbSync) ySel._scbSync();
+    if (mSel._scbSync) mSel._scbSync();
+  }
+
+  _v23RenderExec();
+
+  const yr = ySel ? ySel.value : '';
+  const mo = mSel ? mSel.value : '';
+  const moNice = mo ? fmtPeriodUI(mo) : '';
+
+  // Stamp exact period on EVERY Exec Dashboard chart title & hero card!
+  const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  if (yr) {
+    setT('edCh1Title', `📈 الأداء الشهري: الدخل مقابل المصروف والادخار — سنة ${yr} (12 شهر)`);
+    setT('edCh2Title', `🍩 توزيع المصروفات (أساسيات / متغيرات / ديون) — سنة ${yr}`);
+    setT('edCh3Title', `🔥 أعلى 8 بنود صرف — خلال سنة ${yr}`);
+    setT('edCh4Title', `💎 هيكل الأصول مقابل الالتزامات وصافي الثروة — رصيد تراكمي حتى اليوم`);
+    setT('edBudBarTitle', `🎯 تنفيذ موازنة شهر ${moNice || mo} (أعلى 6 بنود)`);
+  }
+  // Stamp clear period pills on Exec Hero cards
+  const heroes = document.querySelectorAll('#execHeroGrid .exec-hero .eh-lbl');
+  const heroTags = ['تراكمي حتى اليوم', 'حتى اليوم', `سنة ${yr}`, `سنة ${yr}`, `سنة ${yr}`, 'تراكمي'];
+  heroes.forEach((lbl, i) => {
+    if (!lbl.querySelector('.kpi-period-tag') && heroTags[i]) {
+      lbl.insertAdjacentHTML('beforeend', ` <span class="kpi-period-tag">${esc(heroTags[i])}</span>`);
+    }
+  });
+  applyAllCustomCardNamesAndStyles();
+};
+
+// Stamp crystal-clear Period Badge in Main Reports Card Header AND inside every Smart Insight card!
+const _v23RenderRep = renderActiveReport;
+renderActiveReport = function() {
+  _v23RenderRep();
+  const bannerTxt = (document.getElementById('repPeriodBanner')?.textContent || '').trim();
+  const badgeEl = document.getElementById('repHeaderPeriodBadge');
+  const yr = document.getElementById('repYearSel')?.value || '';
+  const mo = document.getElementById('repMonthSel')?.value || STATE.activeMonth || '';
+  const shortPeriod = bannerTxt
+    ? bannerTxt.replace(/^📌\s*/, '').slice(0, 72)
+    : `سنة ${yr} • شهر ${fmtPeriodUI(mo)}`;
+  if (badgeEl) badgeEl.textContent = `📅 ${shortPeriod}`;
+
+  // Stamp period pill inside every rich panel KPI card (e.g. Health Score cards in image_093c11!)
+  const richPanel = document.getElementById('repRichPanel');
+  if (richPanel) {
+    const tagTxt = bannerTxt.includes('تراكمي') ? 'تراكمي' : (yr ? `فترة: ${yr}` : fmtPeriodUI(mo));
+    richPanel.querySelectorAll('.ratio-card strong, .kpi-card .kpi-lbl').forEach(el => {
+      if (!el.querySelector('.kpi-period-tag')) {
+        el.insertAdjacentHTML('beforeend', ` <span class="kpi-period-tag">${esc(tagTxt)}</span>`);
+      }
+    });
+  }
+  applyAllCustomCardNamesAndStyles();
+};
+
+// Stamp clear period pills on Dashboard 7 KPI cards too!
+const _v23RenderDash = renderDashboardMonth;
+renderDashboardMonth = function(monthStr) {
+  _v23RenderDash(monthStr);
+  const moNice = fmtPeriodUI(STATE.activeMonth || '');
+  const dCards = document.querySelectorAll('#dashKpiGrid .kpi-card .kpi-lbl');
+  const dTags = ['جرد اليوم', 'تراكمي', moNice, moNice, moNice, 'تراكمي حتى اليوم', moNice];
+  dCards.forEach((lbl, i) => {
+    if (!lbl.querySelector('.kpi-period-tag') && dTags[i]) {
+      lbl.insertAdjacentHTML('beforeend', ` <span class="kpi-period-tag">${esc(dTags[i])}</span>`);
+    }
+  });
+  applyAllCustomCardNamesAndStyles();
+};
+
+// Hook boot & DOM passes for v24
+const _v23ApplyBoot = applyBootPayload;
+applyBootPayload = function(res) {
+  _v23ApplyBoot(res);
+  STATE.customCardNames = loadCustomCardNames();
+  applyAllCustomCardNamesAndStyles();
+  attachPerTableHighlightButtons();
+};
+
+const _v23SmartStyle = applySmartCellStyling;
+applySmartCellStyling = function() {
+  _v23SmartStyle();
+  applyAllCustomCardNamesAndStyles();
+  attachPerTableHighlightButtons();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  applyAllCustomCardNamesAndStyles();
+  attachPerTableHighlightButtons();
 });
 
 </script>

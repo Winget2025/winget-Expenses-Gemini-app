@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Winget Expenses v22</title>
+  <title>Winget Expenses</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
@@ -1099,6 +1099,140 @@
     .as-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .align-act-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 5px; }
 
+  
+    /* ===== v23 VISUAL POLISH, SVG LOGO, COMPACT FAVORITES, TOPBAR HARMONY & FREE LAYOUT ===== */
+    .wg-svg-logo { background: transparent !important; padding: 0 !important; box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35); overflow: hidden; }
+    .lock-logo.wg-svg-logo { width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 12px; }
+    .brand-logo.wg-svg-logo { width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0; }
+
+    /* Zero-Overflow Harmonious Topbar (#7) */
+    .topbar { gap: 8px; padding: 6px 14px; }
+    .topbar-left { min-width: 0; gap: 8px; }
+    .topbar-right { gap: 5px; flex-wrap: nowrap; align-items: center; }
+    .page-title { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tbl-tools-pop {
+      position: fixed; top: 52px; left: 16px; z-index: 6400; width: 320px; max-width: calc(100vw - 24px);
+      background: var(--surface); border: 1.5px solid var(--primary); border-radius: 12px;
+      padding: 11px; box-shadow: 0 14px 36px rgba(15, 23, 42, .28); display: none;
+    }
+    html[dir="ltr"] .tbl-tools-pop { left: auto; right: 16px; }
+    .tbl-tools-pop.open { display: block; }
+    .tt-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; font-size: 12px; font-weight: 700; color: var(--text); }
+
+    /* Compact Favorites Banner & Tiles (#4) */
+    .fav-hero-banner { padding: 8px 14px !important; gap: 8px !important; border-radius: 11px !important; }
+    .fav-hero-star { width: 34px !important; height: 34px !important; border-radius: 9px !important; font-size: 18px !important; }
+    .fav-hero-title { font-size: 14px !important; margin: 0 0 1px !important; }
+    .fav-hero-sub { font-size: 11px !important; }
+    .fav-hero-pill { padding: 3px 9px !important; font-size: 11px !important; }
+    .fav-cards-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)) !important; gap: 9px !important; margin-top: 9px !important; }
+    .fav-tile { padding: 10px 11px 9px !important; border-radius: 11px !important; gap: 4px !important; }
+    .fav-tile-ico { font-size: 21px !important; }
+    .fav-tile-name { font-size: 12.5px !important; }
+    .fav-tile-grp { font-size: 10px !important; }
+    .fav-tile-open { font-size: 10.5px !important; margin-top: 2px !important; }
+
+    /* UNIVERSAL WIDTH & HEIGHT RESIZE IN EVERY SINGLE CARD, TABLE & CHART ("كل فسفوسة" #13) */
+    .tab-sec .card { resize: both; overflow: auto; max-width: 100%; min-width: 240px; min-height: 54px; }
+    .tab-sec .card.card-collapsed { resize: none !important; overflow: hidden !important; min-height: 0 !important; height: auto !important; }
+    .chart-wrap { resize: both !important; overflow: auto !important; max-width: 100%; min-height: 220px; }
+    .card.card-expanded-full { grid-column: 1 / -1 !important; width: 100% !important; max-width: 100% !important; }
+    .card.card-tall-mode .table-wrap { max-height: none !important; height: auto !important; }
+    .card-dim-btn {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      margin-inline-start: 3px; transition: .15s; flex-shrink: 0;
+    }
+    .card-dim-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .card-dim-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* FREE WORKSPACE DESIGN MODE ("صفحة بيضاء مفتوحة" — DRAG ANY CARD/KPI & HIDE ANY BUTTON!) */
+    .layout-edit-banner {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 6800;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%); color: #fff;
+      padding: 8px 16px; display: none; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; font-size: 12.5px; box-shadow: 0 4px 18px rgba(0,0,0,.35);
+    }
+    body.free-layout-mode .layout-edit-banner { display: flex; }
+    body.free-layout-mode { padding-top: 46px; }
+    body.free-layout-mode .tab-sec .card {
+      outline: 2px dashed rgba(37, 99, 235, 0.55); outline-offset: 2px;
+    }
+    body.free-layout-mode .tab-sec .card > .card-hdr { cursor: grab; background: rgba(37, 99, 235, 0.06); border-radius: 8px; padding: 4px 6px; }
+    body.free-layout-mode .kpi-card, body.free-layout-mode .exec-hero {
+      cursor: grab !important; outline: 2px dashed #f59e0b;
+    }
+    .fl-dragging { opacity: 0.42 !important; transform: scale(0.98); }
+    .fl-drag-over { outline: 3px solid #10b981 !important; background: rgba(16, 185, 129, 0.08) !important; }
+    .fl-btn-del-badge {
+      position: absolute; top: -7px; left: -7px; width: 18px; height: 18px;
+      border-radius: 50%; background: #dc2626; color: #fff; font-size: 10px; font-weight: 900;
+      display: none; align-items: center; justify-content: center; cursor: pointer;
+      border: 1.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); z-index: 15; line-height: 1;
+    }
+    body.free-layout-mode .fl-hideable-btn { position: relative !important; overflow: visible !important; }
+    body.free-layout-mode .fl-hideable-btn > .fl-btn-del-badge { display: inline-flex; }
+    .fl-user-hidden { display: none !important; }
+
+    /* Visible Column Resize Grip Indicator (#14 — controlled by Settings!) */
+    body[data-resize-grip="yes"] th .col-resizer {
+      width: 13px !important;
+      border-inline-end: 2px solid rgba(59, 130, 246, 0.45) !important;
+    }
+    body[data-resize-grip="yes"] th .col-resizer::after {
+      content: '⋮'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-size: 12px; font-weight: 900; color: var(--primary); opacity: 0.65; pointer-events: none;
+    }
+    body[data-resize-grip="yes"] th .col-resizer:hover::after,
+    body[data-resize-grip="yes"] th .col-resizer.resizing::after { opacity: 1; content: '⇔'; font-size: 11px; }
+    body[data-resize-grip="no"] th .col-resizer { border-inline-end-color: transparent !important; }
+    body[data-resize-grip="no"] th .col-resizer::after { content: '' !important; }
+
+    /* Row Formatting & Style Swatches inside #alignPop (#8) */
+    .align-style-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--border); }
+    .al-swatches { display: flex; align-items: center; gap: 4px; }
+    .al-sw {
+      width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border);
+      cursor: pointer; font-size: 11px; font-weight: 900; color: var(--muted);
+      display: inline-flex; align-items: center; justify-content: center; padding: 0;
+    }
+    .al-sw:hover { transform: scale(1.14); border-color: var(--primary); }
+
+    /* Flexible Highlight Shapes (#11) */
+    .hl-pill-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 800; line-height: 1.3; }
+    .hl-ring-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-weight: 800; background: transparent !important; }
+    .hl-dot-wrap { display: inline-flex; align-items: center; gap: 5px; font-weight: 900; }
+    .hl-dot-circle { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* Smart Accounting Hints Box (#6) */
+    .entry-smart-hints {
+      margin: 0 0 9px; padding: 8px 11px; border-radius: 9px;
+      background: var(--warning-soft); border: 1.5px solid #f59e0b;
+      font-size: 12px; color: var(--text); display: flex; flex-direction: column; gap: 5px;
+    }
+    .esh-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    /* Mobile Floating F3 Quick-History Button (#5) */
+    .f3-float-btn {
+      position: fixed; bottom: 16px; right: 16px; z-index: 6100;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff;
+      border: none; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 800;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.4); cursor: pointer; display: none;
+    }
+    .f3-float-btn.show { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* Reminder Row Jump Highlight (#3) */
+    @keyframes remPulse {
+      0%, 100% { background-color: rgba(245, 158, 11, 0.35); }
+      50% { background-color: rgba(245, 158, 11, 0.12); }
+    }
+    tr.rem-jump-hl { animation: remPulse 0.9s ease 3; outline: 2px solid #f59e0b; }
+
+    /* Native Image Preview Zoom Stage (#12) */
+    .preview-stage { position: relative; overflow: auto; }
+    .preview-stage img { transition: transform .15s ease; transform-origin: center center; max-width: 100%; max-height: 70vh; border-radius: 8px; }
+
   </style>
 </head>
 <body>
@@ -1106,8 +1240,8 @@
 <!-- LOCK / LOGIN SCREEN -->
 <div class="lock-overlay show" id="lockOverlay">
   <div class="lock-card">
-    <div class="lock-logo">W</div>
-    <h2 style="margin:0 0 4px;color:var(--primary)">Winget Expenses v22</h2>
+    <div class="lock-logo wg-svg-logo"><svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Winget Expenses"><defs><linearGradient id="wgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#wgGrad)"/><rect x="4.5" y="4.5" width="55" height="55" rx="11.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><path d="M13.5 18 L22.5 47 L32 32 L41.5 47 L50.5 18" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="14" r="4.3" fill="#10b981"/></svg></div>
+    <h2 style="margin:0 0 4px;color:var(--primary)">Winget Expenses</h2>
     <p style="margin:0 0 16px;font-size:12.5px;color:var(--muted)" data-i18n="lock_sub">أدخل كلمة المرور للدخول الآمن</p>
     <input type="password" id="loginPwInput" placeholder="••••" autofocus style="text-align:center;font-size:18px;letter-spacing:4px;margin-bottom:12px" onkeydown="if(event.key==='Enter')submitLogin()">
     <button class="btn btn-primary" style="width:100%;justify-content:center;padding:9px" onclick="submitLogin()">🔓 <span data-i18n="btn_unlock">دخول</span></button>
@@ -1138,10 +1272,10 @@
   <!-- ===== 4-GROUP COLLAPSIBLE SIDEBAR ===== -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-      <div class="brand-logo">W</div>
+      <div class="brand-logo wg-svg-logo"><svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Winget Expenses"><defs><linearGradient id="wgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#wgGrad)"/><rect x="4.5" y="4.5" width="55" height="55" rx="11.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/><path d="M13.5 18 L22.5 47 L32 32 L41.5 47 L50.5 18" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="14" r="4.3" fill="#10b981"/></svg></div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span data-i18n="brand_sub">الإصدار الاحترافي v22</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v23</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -1152,7 +1286,7 @@
         <input type="text" id="sbSearchInp" class="sb-search-inp" placeholder="🔍 ابحث عن أي شاشة..." oninput="filterSidebarNav(this.value)">
         <button type="button" class="nav-btn fav-screen-nav-btn" data-tab="favorites" onclick="openTab('favorites')">
           <span class="ico">⭐</span>
-          <span class="lbl" data-i18n="nav_favorites">المفضلة (شاشاتي السريعة)</span>
+          <span class="lbl" data-i18n="nav_favorites">المفضلة</span>
           <span class="fav-nav-badge" id="favCntBadge">0</span>
         </button>
       </div>
@@ -1223,24 +1357,12 @@
         <span class="stat-pill" id="topStatPill">...</span>
         <button class="btn btn-sm" id="calcModeBtn" onclick="toggleCalcModeUI()" title="وضع الحساب: تلقائي أو يدوي مثل الإكسيل">⚡ Auto</button>
         <button class="btn btn-sm btn-warn" id="calcNowBtn" onclick="runCalculateNowUI()" title="إعادة حساب SummaryCache والبصمة والتقارير">🧮 <span data-i18n="btn_calc">احسب</span><span class="calc-badge" id="pendingCalcBadge" style="display:none">0</span></button>
-        <div class="align-btns no-print" title="محاذاة النصوص (أو اختر 🎯 لتخصيص محاذاة أي عنوان أو عمود أو خلية بعينها)">
-          <button id="alBtn-right" onclick="smartAlignAction('right')" title="محاذاة لليمين">⇥</button>
-          <button id="alBtn-center" onclick="smartAlignAction('center')" title="توسيط">↔</button>
-          <button id="alBtn-left" onclick="smartAlignAction('left')" title="محاذاة لليسار">⇤</button>
-          <button id="alignPickModeBtn" onclick="toggleAlignPickMode()" title="تخصيص محاذاة أي عنوان أو عمود أو خلية (أو اضغط كليك يمين على أي عنصر في أي وقت)">🎯</button>
-        </div>
-        <div class="align-btns no-print" title="موضع الجدول بالكامل عند تصغير عرضه (يمين / وسط / يسار)">
-          <button id="dkBtn-right" onclick="setTableDock('right')" title="محاذاة الجدول يمين">◨</button>
-          <button id="dkBtn-center" onclick="setTableDock('center')" title="الجدول في المنتصف">◫</button>
-          <button id="dkBtn-left" onclick="setTableDock('left')" title="محاذاة الجدول يسار">◧</button>
-        </div>
-        <button class="btn btn-sm no-print" id="uniHlBtn" onclick="toggleUniHlPop(event)" title="تلوين أعلى/أقل مصروف أو إيراد على الصفوف المحددة أو الجدول">🖍️ تلوين</button>
+        <button class="btn btn-sm no-print" id="tblToolsBtn" onclick="toggleTblToolsPop(event)" title="تنسيق الجداول، المحاذاة، وضع التصميم الحر (نقل الجداول وإخفاء الأزرار)">📐 تنسيق ▾</button>
+        <button class="btn btn-sm no-print" id="uniHlBtn" onclick="toggleUniHlPop(event)" title="تلوين المصروفات أو الإيرادات بأشكال وألوان مخصصة">🖍️ تلوين</button>
         <button class="btn btn-sm no-print" id="offlineQueuePill" style="display:none;background:var(--warning);color:#fff;border-color:var(--warning)" onclick="syncOfflineQueueNow()" title="قيود مسجلة أوفلاين في انتظار المزامنة">📴 أوفلاين (0)</button>
         <button class="btn btn-success btn-sm no-print" id="pwaInstallTopBtn" style="display:none" onclick="triggerPwaInstall()" title="تثبيت التطبيق على الجهاز">📲 تثبيت</button>
-        <button class="btn btn-sm no-print" onclick="openQuickJumpModal()" title="تنقل سريع لأي شاشة أو تقرير (Ctrl+K)">🔍 تنقل</button>
+        <button class="btn btn-sm no-print" onclick="openQuickJumpModal()" title="تنقل سريع لأي شاشة أو تقرير (Ctrl+K)">🔍</button>
         <button class="btn btn-sm no-print" onclick="openMiniCalcModal()" title="آلة حاسبة سريعة">🧮</button>
-        <button class="btn btn-sm no-print" id="wrapToggleBtn" onclick="toggleWrapTextUI()" title="تفعيل/إيقاف التفاف النص عند تضييق الأعمدة (Wrap Text)">↩️ التفاف: ON</button>
-        <button class="btn btn-sm no-print" onclick="resetCurrentTabTablesLayout()" title="استعادة الترتيب والمقاسات الافتراضية للأعمدة والجداول">↺ أعمدة</button>
         <button class="btn btn-sm" id="quickDarkBtn" onclick="toggleDarkLightQuick()" data-i18n-title="toggle_theme" title="تبديل سريع بين الوضع الليلي والنهاري">🌓</button>
         <button class="btn btn-sm" id="themePickerBtn" onclick="toggleThemePop(event)" title="اختيار ثيم ولون إضافي">🎨</button>
         <button class="btn btn-sm" onclick="toggleLang()" id="langToggleBtn">EN</button>
@@ -1372,17 +1494,18 @@
             <table id="entryLinesTable">
               <thead>
                 <tr id="entryHeadRow">
-                  <th style="width:32px" data-colkey="idx" data-nosort="1">#</th>
-                  <th style="min-width:112px" data-colkey="period" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_period">الفترة</th>
-                  <th style="min-width:122px" data-colkey="date" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_date">التاريخ</th>
-                  <th style="min-width:165px" data-colkey="cat" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_main_acc">الحساب الرئيسي</th>
-                  <th style="min-width:140px" data-colkey="sub" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_sub_acc">الحساب الفرعي</th>
-                  <th style="min-width:180px" data-colkey="desc" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_desc">البيان</th>
-                  <th style="min-width:112px" data-colkey="amt" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_amt_dr_cr">المبلغ (+ / -)</th>
-                  <th style="min-width:85px" data-colkey="cash" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_cash">نقدي</th>
-                  <th style="min-width:120px" data-colkey="analysis" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_analysis">التحليل</th>
-                  <th style="min-width:95px" data-colkey="tag" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_tag">الوسم (Tag)</th>
-                  <th style="width:40px" data-colkey="del" data-nosort="1" data-i18n="col_del">حذف</th>
+                  <th style="width:28px" data-colkey="idx" data-nosort="1">#</th>
+                  <th style="min-width:104px" data-colkey="period" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_period">الفترة</th>
+                  <th style="min-width:112px" data-colkey="date" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_date">التاريخ</th>
+                  <th style="min-width:150px" data-colkey="cat" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_main_acc">الحساب الرئيسي</th>
+                  <th style="min-width:120px" data-colkey="sub" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_sub_acc">الحساب الفرعي</th>
+                  <th style="min-width:155px" data-colkey="desc" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_desc">البيان</th>
+                  <th style="min-width:98px" data-colkey="amt" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_amt_dr_cr">المبلغ (+ / -)</th>
+                  <th style="min-width:74px" data-colkey="cash" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_cash">نقدي</th>
+                  <th style="min-width:112px" data-colkey="marker" data-nosort="1" class="col-draggable" draggable="true">الحالة</th>
+                  <th style="min-width:105px" data-colkey="analysis" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_analysis">التحليل</th>
+                  <th style="min-width:85px" data-colkey="tag" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_tag">الوسم</th>
+                  <th style="width:36px" data-colkey="del" data-nosort="1" data-i18n="col_del">حذف</th>
                 </tr>
               </thead>
               <tbody id="entryLinesBody"></tbody>
@@ -1391,7 +1514,7 @@
               <div class="btn-group">
                 <button class="btn btn-primary btn-sm" onclick="addEntryRow()">➕ <span data-i18n="btn_add_row">سطر جديد</span></button>
                 <button class="btn btn-sm" onclick="resetEntryForm()">🧹 <span data-i18n="btn_clear_form">تفريغ</span></button>
-                <span class="stat-pill" data-i18n="entry_f3_hint">💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي</span>
+                <button type="button" class="btn btn-sm" onmousedown="event.preventDefault()" onclick="openF3QuickPicker()" title="اختر من آخر 7 مدخلات للحقل الحالي (يعمل على الموبايل والكمبيوتر)">🕒 آخر 7 (F3)</button>
                 <button class="btn btn-sm" onclick="resetEntryColOrder()" title="إعادة الترتيب الافتراضي للأعمدة">↺ <span data-i18n="btn_reset_cols">ترتيب الأعمدة</span></button>
               </div>
               <div class="btn-group">
@@ -1421,7 +1544,8 @@
           <div class="btn-group no-print" style="margin-top:10px;justify-content:flex-end">
             <button class="btn" id="entryCancelBtn" style="display:none" onclick="cancelEditJV()">↩️ <span data-i18n="btn_cancel_edit">إلغاء التعديل</span></button>
             <button class="btn btn-danger" id="entryDelBtn" style="display:none" onclick="deleteEditingJVUI()">🗑️ <span data-i18n="btn_del_jv_perm">حذف القيد نهائياً</span></button>
-            <button class="btn btn-primary" id="entrySaveBtn" onclick="submitJournalEntry()">💾 <span data-i18n="btn_save_jv">حفظ وترحيل القيد</span></button>
+            <div id="entrySmartHints" class="entry-smart-hints no-print" style="display:none"></div>
+          <button class="btn btn-primary" id="entrySaveBtn" onclick="submitJournalEntry()">💾 <span data-i18n="btn_save_jv">حفظ وترحيل القيد</span></button>
           </div>
         </div>
       </section>
@@ -2372,8 +2496,23 @@
                 <div class="field"><label>لون الأرقام السالبة</label><input type="color" id="csNegCol" value="#dc2626" style="height:34px"></div>
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
+                <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v23)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
+            </div>
+            <div class="card" style="margin-top:10px;background:var(--surface-2)">
+              <div class="card-hdr">
+                <h4 style="margin:0">✏️ عناوين الأعمدة المخصصة وإدارة التصميم الحر (الأزرار المخفية والترتيب)</h4>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="toggleFreeLayoutMode(true)">🧩 فتح وضع التصميم الحر</button>
+                  <button type="button" class="btn btn-warn btn-sm" onclick="restoreAllCustomLayoutUI()">♻️ استعادة كل الأزرار والأماكن</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="resetAllCustomColNamesUI()">↺ استعادة أسماء الأعمدة</button>
+                </div>
+              </div>
+              <p style="font-size:11.5px;color:var(--muted);margin:0 0 8px">لإعادة تسمية أي عنوان عمود في أي شاشة أو تقرير: اضغط <strong>كليك يمين</strong> على عنوان العمود ← <strong>✏️ إعادة تسمية عنوان هذا العمود</strong>. ولتغيير مكان أي جدول/بطاقة أو إخفاء أي زر استخدم <strong>🧩 وضع التصميم الحر</strong>.</p>
+              <div id="customColNamesList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px"></div>
+              <div id="hiddenButtonsList" style="display:flex;flex-wrap:wrap;gap:6px"></div>
             </div>
           </div>
 
@@ -2558,7 +2697,7 @@
       </section>
 
     </main>
-    <footer class="app-footer">© جميع الحقوق محفوظة لـ <strong>Winget Tech</strong> — Winget Expenses v22</footer>
+    <footer class="app-footer">© جميع الحقوق محفوظة لـ <strong>Winget Tech</strong> — Winget Expenses</footer>
   </div>
 </div>
 
@@ -2572,43 +2711,98 @@
   <button class="theme-opt" data-th="burgundy" onclick="setAppTheme('burgundy')"><span class="theme-dot" style="background:#9f1239"></span>🍷 عنابي تنفيذي</button>
   <button class="theme-opt" data-th="ocean" onclick="setAppTheme('ocean')"><span class="theme-dot" style="background:#0e7490"></span>🌊 أزرق محيطي (Ocean)</button>
 </div>
+<div class="layout-edit-banner no-print" id="layoutEditBanner">
+  <span>🧩 <strong>وضع التصميم الحر مفعّل:</strong> اسحب أي بطاقة/جدول أو كارت لتغيير مكانه، أو اسحب الزاوية لتكبير/تصغير الطول والعرض، أو اضغط (✕) على أي زر لإخفائه!</span>
+  <div class="btn-group">
+    <button type="button" class="btn btn-sm" onclick="restoreAllCustomLayoutUI()">♻️ استعادة الكل (الأزرار والأماكن والمقاسات)</button>
+    <button type="button" class="btn btn-success btn-sm" onclick="toggleFreeLayoutMode(false)">✅ إنهاء وحفظ</button>
+  </div>
+</div>
+<div class="tbl-tools-pop no-print" id="tblToolsPop">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px">
+    <strong style="font-size:12.5px;color:var(--primary)">📐 أدوات التنسيق والتصميم الحر</strong>
+    <button type="button" class="btn btn-sm" style="padding:1px 6px" onclick="document.getElementById('tblToolsPop').classList.remove('open')">✕</button>
+  </div>
+  <div class="tt-row">
+    <span class="tt-lbl">محاذاة النصوص</span>
+    <div class="align-btns">
+      <button id="alBtn-right" onclick="smartAlignAction('right')" title="يمين">⇥</button>
+      <button id="alBtn-center" onclick="smartAlignAction('center')" title="وسط">↔</button>
+      <button id="alBtn-left" onclick="smartAlignAction('left')" title="يسار">⇤</button>
+    </div>
+  </div>
+  <div class="tt-row">
+    <span class="tt-lbl">موضع الجدول</span>
+    <div class="align-btns">
+      <button id="dkBtn-right" onclick="setTableDock('right')" title="يمين">◨</button>
+      <button id="dkBtn-center" onclick="setTableDock('center')" title="منتصف">◫</button>
+      <button id="dkBtn-left" onclick="setTableDock('left')" title="يسار">◧</button>
+    </div>
+  </div>
+  <button type="button" class="btn btn-primary btn-sm" id="freeLayoutBtn" style="width:100%;justify-content:center;margin:6px 0" onclick="toggleFreeLayoutMode();document.getElementById('tblToolsPop').classList.remove('open')">🧩 وضع التصميم الحر (سحب الجداول وحذف الأزرار)</button>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px">
+    <button type="button" class="btn btn-sm" id="alignPickModeBtn" onclick="toggleAlignPickMode();document.getElementById('tblToolsPop').classList.remove('open')">🎯 تنسيق صف/عمود</button>
+    <button type="button" class="btn btn-sm" id="wrapToggleBtn" onclick="toggleWrapTextUI()">↩️ التفاف: ON</button>
+    <button type="button" class="btn btn-sm" id="resizeGripQuickBtn" onclick="toggleColResizeGripUI()">⇔ علامة الأعمدة</button>
+    <button type="button" class="btn btn-sm btn-warn" onclick="resetCurrentTabTablesLayout();document.getElementById('tblToolsPop').classList.remove('open')">↺ استعادة الأعمدة</button>
+  </div>
+  <div style="font-size:10.5px;color:var(--muted);margin-top:7px;text-align:center">💡 كليك يمين على أي عنوان أو صف لتنسيقه أو إعادة تسميته فوراً</div>
+</div>
+<button type="button" id="f3FloatBtn" class="f3-float-btn no-print" onmousedown="event.preventDefault()" onclick="openF3QuickPicker()" title="إدراج آخر 7 مدخلات لهذا الحقل (بديل F3 للموبايل)">🕒 آخر 7 (F3)</button>
 <div class="uni-hl-pop no-print" id="uniHlPop">
   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px">
-    <strong style="font-size:13px;color:var(--primary)">🖍️ التلوين الذكي لأي جدول</strong>
+    <strong style="font-size:13px;color:var(--primary)">🖍️ التلوين المرن (المصروفات / الإيرادات / الأشكال)</strong>
     <button class="btn btn-sm" onclick="document.getElementById('uniHlPop').classList.remove('open')">✕</button>
   </div>
-  <div id="uniHlSelInfo" class="badge badge-info" style="margin-bottom:8px;width:100%;text-align:center;padding:4px">اضغط على أي صفوف لتحديدها (أو يُطبق على كل الجدول)</div>
-  <div class="grid-2" style="margin-bottom:8px">
-    <div class="field"><label>تطبيق على نوع</label>
+  <div id="uniHlSelInfo" class="badge badge-info" style="margin-bottom:8px;width:100%;text-align:center;padding:4px">اضغط على صفوف لتحديدها — أو يُطبق على كل الجدول</div>
+  <div class="grid-2" style="margin-bottom:7px;gap:6px">
+    <div class="field"><label>🎯 ما الذي تريد تلوينه؟</label>
       <select id="uniHlKind" data-no-search="1">
-        <option value="exp">المصروفات فقط (+)</option>
-        <option value="inc">الإيرادات فقط (-)</option>
-        <option value="all">كل الأرقام</option>
+        <option value="exp">المصروفات فقط</option>
+        <option value="inc">الإيرادات فقط</option>
+        <option value="both">مصروفات + إيرادات</option>
+        <option value="all">كل الأرقام (الأعلى/الأقل)</option>
       </select>
     </div>
-    <div class="field"><label>النطاق</label>
+    <div class="field"><label>📐 نطاق الحساب</label>
       <select id="uniHlScope" data-no-search="1">
-        <option value="sel">الصفوف المحددة (أو الكل)</option>
-        <option value="col">لكل عمود</option>
-        <option value="row">لكل صف</option>
+        <option value="sel">على الصفوف المحددة / الجدول</option>
+        <option value="col">لكل عمود (شهر/سنة)</option>
+        <option value="row">لكل صف (بند)</option>
       </select>
     </div>
-    <div class="field"><label>🔴 أعلى عدد (أحمر)</label><input type="number" id="uniHlTop" value="3" min="0" max="100"></div>
-    <div class="field"><label>🟢 أقل عدد (أخضر)</label><input type="number" id="uniHlBot" value="0" min="0" max="100"></div>
+    <div class="field"><label>✨ شكل التلوين</label>
+      <select id="uniHlShape" data-no-search="1">
+        <option value="fill">🎨 خلفية ملونة + إطار</option>
+        <option value="pill">🔴 دائرة / كبسولة ملونة</option>
+        <option value="ring">⭕ إطار دائري مفرّغ</option>
+        <option value="dot">● نقطة ملونة + نص عريض</option>
+        <option value="soft">🖍️ تظليل خفيف ناعم</option>
+      </select>
+    </div>
+    <div class="field"><label>🔢 عدد الأعلى / الأقل</label>
+      <div style="display:flex;gap:4px">
+        <input type="number" id="uniHlTop" value="3" min="0" max="100" title="أعلى عدد">
+        <input type="number" id="uniHlBot" value="0" min="0" max="100" title="أقل عدد">
+      </div>
+    </div>
+    <div class="field"><label>🎨 لون المصروف / الأعلى</label><input type="color" id="uniHlExpCol" value="#dc2626" style="height:32px;padding:2px"></div>
+    <div class="field"><label>🎨 لون الإيراد / الأقل</label><input type="color" id="uniHlIncCol" value="#16a34a" style="height:32px;padding:2px"></div>
   </div>
   <div class="btn-group" style="justify-content:space-between">
     <button class="btn btn-primary btn-sm" onclick="applyUniversalTableHighlight()">🎨 تطبيق التلوين</button>
     <button class="btn btn-danger btn-sm" onclick="clearUniversalTableHighlight()">🧹 حذف الألوان</button>
-    <button class="btn btn-sm" onclick="clearPickedRows()">إلغاء تحديد الصفوف</button>
+    <button class="btn btn-sm" onclick="clearPickedRows()">إلغاء التحديد</button>
   </div>
 </div>
 <div class="align-pop no-print" id="alignPop">
   <div class="align-pop-hdr">
-    <strong id="alignPopTitle">🎯 تخصيص المحاذاة</strong>
+    <strong id="alignPopTitle">🎯 تنسيق ومحاذاة العنصر</strong>
     <button type="button" class="btn btn-sm" style="padding:1px 6px" onclick="closeAlignPop()">✕</button>
   </div>
   <div class="align-scope-row" id="alignScopeRow">
     <button type="button" class="as-pill active" data-sc="col" onclick="setAlignPopScope('col')">العمود كامل</button>
+    <button type="button" class="as-pill" data-sc="row" onclick="setAlignPopScope('row')">الصف كامل</button>
     <button type="button" class="as-pill" data-sc="th" onclick="setAlignPopScope('th')">العنوان فقط</button>
     <button type="button" class="as-pill" data-sc="cell" onclick="setAlignPopScope('cell')">الخلية فقط</button>
     <button type="button" class="as-pill" data-sc="table" onclick="setAlignPopScope('table')">الجدول كله</button>
@@ -2617,7 +2811,21 @@
     <button type="button" class="btn btn-sm" onclick="applyCustomAlignChoice('right')">⇥ يمين</button>
     <button type="button" class="btn btn-sm" onclick="applyCustomAlignChoice('center')">↔ وسط</button>
     <button type="button" class="btn btn-sm" onclick="applyCustomAlignChoice('left')">⇤ يسار</button>
-    <button type="button" class="btn btn-sm btn-danger" onclick="applyCustomAlignChoice('reset')" title="إعادة للمحاذاة الافتراضية">↺</button>
+    <button type="button" class="btn btn-sm btn-danger" onclick="applyCustomAlignChoice('reset')" title="إعادة للمحاذاة والتنسيق الافتراضي">↺</button>
+  </div>
+  <div class="align-style-row" id="alignStyleRow">
+    <button type="button" class="btn btn-sm" id="alBoldBtn" onclick="applyCustomStyleExtra('bold')" title="تبديل خط عريض (Bold)"><strong>B</strong> عريض</button>
+    <div class="al-swatches" title="لون خلفية ناعم للصف أو الخلية أو العمود">
+      <button type="button" class="al-sw" style="background:transparent" onclick="applyCustomStyleExtra('bg','')" title="بدون لون">∅</button>
+      <button type="button" class="al-sw" style="background:#fef3c7" onclick="applyCustomStyleExtra('bg','#fef3c7')" title="أصفر ناعم"></button>
+      <button type="button" class="al-sw" style="background:#dbeafe" onclick="applyCustomStyleExtra('bg','#dbeafe')" title="أزرق ناعم"></button>
+      <button type="button" class="al-sw" style="background:#dcfce7" onclick="applyCustomStyleExtra('bg','#dcfce7')" title="أخضر ناعم"></button>
+      <button type="button" class="al-sw" style="background:#fee2e2" onclick="applyCustomStyleExtra('bg','#fee2e2')" title="أحمر ناعم"></button>
+      <button type="button" class="al-sw" style="background:#e2e8f0" onclick="applyCustomStyleExtra('bg','#e2e8f0')" title="رمادي ناعم"></button>
+    </div>
+  </div>
+  <div id="alignRenameRow" style="display:none;margin-top:7px;padding-top:7px;border-top:1px dashed var(--border)">
+    <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" onclick="renameCurrentHeaderFromPop()">✏️ إعادة تسمية عنوان هذا العمود</button>
   </div>
 </div>
 <div class="dialog-bg" id="dialogBg"><div class="dialog-box" id="dialogBox"></div></div>
@@ -2664,7 +2872,6 @@ async function triggerPwaInstall() {
   const PW_HASH_KEY = 'winget_pwa_pwhash_v19';
   const IDB_NAME = 'WingetOfflineVault_v19';
   const IDB_STORE = 'kv';
-  let _MEM_PW = ''; // RAM-only inside closure for seamless Offline -> Online token upgrade; wiped on lock!
 
   function getConn() {
     try { return JSON.parse(localStorage.getItem(CFG_KEY) || '{"url":"","key":""}'); } catch (e) { return { url:'', key:'' }; }
@@ -2685,7 +2892,22 @@ async function triggerPwaInstall() {
       req.onerror = () => reject(req.error);
     });
   }
-  async function idbGet(k) {
+  let _AES_KEY = null;
+  async function deriveAesKey(pw) {
+    if (!pw || !window.crypto || !crypto.subtle) return null;
+    try {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey('raw', enc.encode(String(pw)), 'PBKDF2', false, ['deriveKey']);
+      return await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: enc.encode('WINGET_AES256_SALT_V23'), iterations: 80000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    } catch (e) { return null; }
+  }
+  async function idbRawGet(k) {
     try {
       const db = await idbOpen();
       return await new Promise((res, rej) => {
@@ -2696,7 +2918,7 @@ async function triggerPwaInstall() {
       });
     } catch (e) { return null; }
   }
-  async function idbSet(k, v) {
+  async function idbRawSet(k, v) {
     try {
       const db = await idbOpen();
       await new Promise((res, rej) => {
@@ -2706,6 +2928,28 @@ async function triggerPwaInstall() {
         tx.onerror = () => rej(tx.error);
       });
     } catch (e) {}
+  }
+  async function idbGet(k) {
+    const raw = await idbRawGet(k);
+    if (!raw) return null;
+    if (raw && raw.__aes === 1 && raw.iv && raw.ct) {
+      if (!_AES_KEY) return null;
+      try {
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(raw.iv) }, _AES_KEY, new Uint8Array(raw.ct));
+        return JSON.parse(new TextDecoder().decode(pt));
+      } catch (e) { return null; }
+    }
+    return raw;
+  }
+  async function idbSet(k, v) {
+    if (_AES_KEY && k !== 'auth_status' && window.crypto && crypto.subtle) {
+      try {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, _AES_KEY, new TextEncoder().encode(JSON.stringify(v)));
+        return await idbRawSet(k, { __aes: 1, iv: Array.from(iv), ct: Array.from(new Uint8Array(ct)) });
+      } catch (e) {}
+    }
+    return await idbRawSet(k, v);
   }
   async function shaLocal(pw) {
     const txt = 'WG_OFFLINE_V19_' + String(pw || '');
@@ -2766,14 +3010,15 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '22', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '23', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         if (navigator.onLine && getConn().url && getConn().key) {
           try {
             const res = await remotePost({ action: 'auth', password: pw });
             if (res && res.ok) {
-              _MEM_PW = String(pw || '');
+              window.__WG_MEM_PW__ = String(pw || '');
+              _AES_KEY = await deriveAesKey(pw);
               localStorage.setItem(PW_HASH_KEY, await shaLocal(pw));
             }
             return doneOk(res);
@@ -2789,13 +3034,15 @@ async function triggerPwaInstall() {
         }
         const curH = await shaLocal(pw);
         if (curH === savedH) {
-          _MEM_PW = String(pw || '');
+          window.__WG_MEM_PW__ = String(pw || '');
+          _AES_KEY = await deriveAesKey(pw);
           return doneOk({ ok: true, token: 'OFFLINE_LOCAL_SESSION', offline: true });
         }
         doneOk({ ok: false });
       },
       logoutSession: async tok => {
-        _MEM_PW = '';
+        window.__WG_MEM_PW__ = '';
+        _AES_KEY = null;
         if (navigator.onLine && tok && tok !== 'OFFLINE_LOCAL_SESSION') {
           try { await remotePost({ action: 'logout', token: tok }); } catch (e) {}
         }
@@ -2804,19 +3051,16 @@ async function triggerPwaInstall() {
       secureInvoke: async (token, fnName, args) => {
         const cachePrefix = CACHEABLE_READS[fnName];
         const cacheKey = cachePrefix ? (cachePrefix + (args && args[0] && typeof args[0] === 'string' ? '_' + args[0] : '')) : null;
-
-        // Auto-upgrade OFFLINE_LOCAL_SESSION to real HMAC-SHA256 token the instant internet returns!
         let activeTok = token;
-        if (navigator.onLine && activeTok === 'OFFLINE_LOCAL_SESSION' && _MEM_PW && getConn().url && getConn().key) {
+        if (navigator.onLine && activeTok === 'OFFLINE_LOCAL_SESSION' && window.__WG_MEM_PW__ && getConn().url && getConn().key) {
           try {
-            const upg = await remotePost({ action: 'auth', password: _MEM_PW });
+            const upg = await remotePost({ action: 'auth', password: window.__WG_MEM_PW__ });
             if (upg && upg.ok && upg.token) {
               activeTok = upg.token;
               if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(activeTok);
             }
           } catch (e) {}
         }
-
         if (navigator.onLine && activeTok && activeTok !== 'OFFLINE_LOCAL_SESSION' && getConn().url && getConn().key) {
           try {
             const res = await remotePost({ action: 'invoke', token: activeTok, fnName, args: args || [] });
@@ -2857,9 +3101,9 @@ async function triggerPwaInstall() {
 // ============================================================================
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v22', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v23', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
-    grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة (شاشاتي السريعة)', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
+    grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
     nav_banks: 'البنوك والكروت', nav_loans: 'القروض والأقساط', nav_plan: 'خطة المرتب', nav_reminders: 'التذكيرات',
     nav_car: 'صيانة السيارة', nav_assets: 'الأصول التقنية', nav_execdash: 'الداشبورد الاحترافي', nav_reports: 'التقارير المالية (19)', nav_slicers: 'Slicers',
@@ -2914,9 +3158,9 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (18)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v22', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v23', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
-    grp_fav: '⭐ Favorites', nav_favorites: 'Favorites (Quick Access)', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
+    grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', title_subledger: 'Side Subledger (Independent)',
     nav_banks: 'Banks & Cards', nav_loans: 'Loans & Installments', nav_plan: 'Salary Plan', nav_reminders: 'Reminders',
     nav_car: 'Car Maintenance', nav_assets: 'Tech Assets', nav_execdash: 'Executive Dashboard', nav_reports: 'Financial Reports (19)', nav_slicers: 'Slicers',
@@ -3391,7 +3635,7 @@ function renderDashboardMonth(monthStr) {
   const topE = allExpRows.find(r => r.act > 0) || { cat: '-', act: 0 };
   const savRate = mInc > 0 ? Math.round(((mInc - mExp) / mInc) * 1000) / 10 : 0;
 
-  document.getElementById('topStatPill').textContent = `v${STATE.meta.version} • ${STATE.boot.dbRowCount.toLocaleString()} • Net: ${fmt(STATE.boot.totalDBSum)} • ⚡${STATE.boot._ms}ms`;
+  document.getElementById('topStatPill').textContent = `${STATE.boot.dbRowCount.toLocaleString()} • Net: ${fmt(STATE.boot.totalDBSum)} • ⚡${STATE.boot._ms}ms`;
   document.getElementById('dashKpiGrid').innerHTML = `
     <div class="kpi-card"><div class="kpi-lbl">💵 ${STATE.lang==='en'?'Actual Cash':'رصيد الكاش'}</div><div class="kpi-val">${fmt(STATE.boot.actualCash)}</div><div class="kpi-sub">Book: ${fmt(STATE.boot.expectedCash)}</div></div>
     <div class="kpi-card"><div class="kpi-lbl">🏦 ${STATE.lang==='en'?'Banks & Wallets':'البنوك والمحافظ'}</div><div class="kpi-val" style="color:var(--success)">${fmt(banksTot)}</div><div class="kpi-sub">NBE / CIB / QNB / Menthum</div></div>
@@ -4226,7 +4470,7 @@ function exportTableStyled(tableId, filename) {
   clone.querySelectorAll('input').forEach(i => { const sp = document.createElement('span'); sp.textContent = i.type==='checkbox'?(i.checked?'✓':'—'):i.value; i.replaceWith(sp); });
   clone.querySelectorAll('select').forEach(s => { const sp = document.createElement('span'); sp.textContent = s.options[s.selectedIndex]?s.options[s.selectedIndex].text:s.value; s.replaceWith(sp); });
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"#,##0.00";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses v22 — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}<div id="jvPrintSheet"></div>
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"#,##0.00";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}<div id="jvPrintSheet"></div>
 </body></html>`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' })); a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`; a.click(); toast('📥 Excel');
 }
@@ -10790,7 +11034,7 @@ exportTableStyled = function(tableId, filename) {
   clone.querySelectorAll('select').forEach(s => { const sp = document.createElement('span'); sp.textContent = s.options[s.selectedIndex]?s.options[s.selectedIndex].text:s.value; s.replaceWith(sp); });
 
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
-  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses v22 — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}</body></html>`;
+  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}</body></html>`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
   a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`;
@@ -12113,7 +12357,7 @@ function printJournalVoucher() {
       <div><div class="jv-sign-line">المراجعة (Reviewed By)</div></div>
       <div><div class="jv-sign-line">الاعتماد (Approved By)</div></div>
     </div>
-    <div style="text-align:center;margin-top:18px;font-size:10.5px;color:#64748b">© جميع الحقوق محفوظة لـ Winget Tech — Winget Expenses v22</div>
+    <div style="text-align:center;margin-top:18px;font-size:10.5px;color:#64748b">© جميع الحقوق محفوظة لـ Winget Tech — Winget Expenses</div>
   `;
 
   document.body.classList.add('printing-jv', 'print-colors');
@@ -14139,6 +14383,1391 @@ resetCurrentTabTablesLayout = async function() {
 window.addEventListener('DOMContentLoaded', () => {
   renderSidebarFavorites();
   applyAllCustomAlignments();
+});
+
+
+// ============================================================================
+// WINGET EXPENSES v23 — UNIFIED PRO OVERHAUL
+// ============================================================================
+
+// --- 1. SIDEBAR VERSION VISIBILITY TOGGLE (#1) ---
+STATE.showVersionBadge = localStorage.getItem('winget_show_ver_v23') !== 'No';
+function applyVersionBadgeVisibility() {
+  const el = document.getElementById('brandVersionSub');
+  if (el) {
+    const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v23') : baseTxt;
+  }
+  const sel = document.getElementById('csShowVer');
+  if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
+}
+
+// --- 2. TOPBAR TABLE TOOLS POPOVER (#7) ---
+function toggleTblToolsPop(e) {
+  if (e) e.stopPropagation();
+  const pop = document.getElementById('tblToolsPop');
+  if (!pop) return;
+  const opening = !pop.classList.contains('open');
+  if (opening) {
+    const btn = document.getElementById('tblToolsBtn');
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      pop.style.top = Math.round(r.bottom + 6) + 'px';
+      const leftPos = Math.max(10, Math.min(window.innerWidth - 330, r.left));
+      pop.style.left = Math.round(leftPos) + 'px';
+      pop.style.right = 'auto';
+    }
+  }
+  pop.classList.toggle('open', opening);
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#tblToolsPop') && !e.target.closest('#tblToolsBtn')) {
+    const p = document.getElementById('tblToolsPop');
+    if (p) p.classList.remove('open');
+  }
+});
+
+// --- 3. ACTIONABLE STARTUP REMINDERS WITH ✕ IGNORE + CLICK-TO-JUMP (#3) ---
+function jumpToReminderRow(due, title) {
+  closeModal();
+  openTab('reminders');
+  const tryHighlight = (triesLeft) => {
+    const rows = Array.from(document.querySelectorAll('#remBody tr'));
+    const match = rows.find(tr => {
+      const txt = tr.textContent || '';
+      return txt.includes(title) && (!due || txt.includes(fmtDateUI(due)) || txt.includes(due));
+    }) || rows.find(tr => (tr.textContent || '').includes(title));
+    if (match) {
+      match.classList.remove('rem-jump-hl');
+      void match.offsetWidth;
+      match.classList.add('rem-jump-hl');
+      match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (triesLeft > 0) {
+      setTimeout(() => tryHighlight(triesLeft - 1), 250);
+    }
+  };
+  setTimeout(() => tryHighlight(12), 180);
+}
+
+function ignoreStartupRemUI(id, title, btnEl) {
+  const row = btnEl && btnEl.closest('.alert-item');
+  if (row) row.remove();
+  ignoreAlertUI(id, title);
+  toast(`🙈 تم تجاهل التنبيه (${title}) — يمكنك استعادته من رادار الرئيسية`);
+}
+
+showStartupRemindersModal = function(manualPreview) {
+  const cfg = getReminderPrefsV18();
+  if (!manualPreview && cfg.mode === 'off') return;
+  const todayKey = new Date().toISOString().slice(0, 10);
+  if (!manualPreview && localStorage.getItem('winget_rem_dismissed_day') === todayKey) return;
+  let ignored = []; try { ignored = JSON.parse(STATE.meta?.settings?.IgnoredAlertsJSON || '[]'); } catch (e) {}
+  const ignIds = new Set(ignored.map(x => x.id));
+  const dueList = getDueRemindersMatchingPrefs().filter(r => !ignIds.has('REM_' + r.due + '_' + r.idx));
+  if (!dueList.length) {
+    if (manualPreview) toast('✅ لا توجد تذكيرات مستحقة حسب إعدادات التنبيه الحالية');
+    return;
+  }
+  const modeLbl = cfg.mode === 'same_month' ? 'تذكيرات هذا الشهر' : (cfg.mode === 'same_day' ? 'تذكيرات اليوم فقط' : `خلال ${cfg.days} يوم`);
+  openModal(`
+    <div class="card-hdr">
+      <h3>🔔 تذكيراتك المستحقة الآن (${dueList.length}) — ${modeLbl}</h3>
+      <button class="btn btn-sm" onclick="closeModal()">✕</button>
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin:0 0 8px">💡 اضغط على أي تذكير للانتقال إليه مباشرةً، أو اضغط <strong>✕</strong> بجانبه لتجاهله.</p>
+    <div style="max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:7px">
+      ${dueList.map(r => {
+        const badgeCls = r.diff < 0 ? 'badge-err' : (r.diff === 0 ? 'badge-warn' : 'badge-info');
+        const statusTxt = r.diff < 0 ? `متأخر ${Math.abs(r.diff)} يوم` : (r.diff === 0 ? 'اليوم!' : `بعد ${r.diff} يوم`);
+        const remId = 'REM_' + r.due + '_' + r.idx;
+        return `<div class="alert-item ${r.diff<0?'alert-danger':'alert-info'}" style="cursor:pointer" onclick="jumpToReminderRow('${jsEsc(r.due)}','${jsEsc(r.title)}')">
+          <div style="flex:1">
+            <strong style="font-size:13px">${esc(r.title)}</strong>
+            <div class="kpi-sub">📅 ${fmtDateUI(r.due)} ${r.amount ? '• 💰 ' + fmt(r.amount) : ''} • <span style="color:var(--primary)">اضغط للانتقال ←</span></div>
+          </div>
+          <div class="btn-group">
+            <span class="badge ${badgeCls}">${statusTxt}</span>
+            <button type="button" class="btn btn-sm" title="تجاهل هذا التذكير" onclick="event.stopPropagation();ignoreStartupRemUI('${jsEsc(remId)}','${jsEsc(r.title)}',this)">✕</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="btn-group" style="margin-top:12px;justify-content:space-between">
+      <button class="btn btn-primary btn-sm" onclick="closeModal();openTab('reminders')">📋 فتح كل التذكيرات</button>
+      <div class="btn-group">
+        <button class="btn btn-sm" onclick="localStorage.setItem('winget_rem_dismissed_day','${todayKey}');closeModal()">🙈 عدم الإظهار باقي اليوم</button>
+        <button class="btn btn-sm" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  `);
+};
+
+// --- 4. MOBILE-FRIENDLY F3 QUICK PICKER + SMART PRE-SEEDING (#5) ---
+window._lastF3Target = null;
+document.addEventListener('focusin', e => {
+  const el = e.target;
+  if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return;
+  if (el.type === 'password' || el.type === 'checkbox' || el.type === 'file' || el.type === 'color' || el.type === 'date' || el.type === 'month') return;
+  window._lastF3Target = el;
+  const fb = document.getElementById('f3FloatBtn');
+  if (fb && STATE.unlocked && (window.innerWidth <= 900 || el.dataset.f3 || el.classList.contains('e-desc') || el.classList.contains('e-analysis'))) {
+    fb.classList.add('show');
+  }
+});
+document.addEventListener('focusout', () => {
+  setTimeout(() => {
+    const ae = document.activeElement;
+    if (!ae || (ae.tagName !== 'INPUT' && ae.tagName !== 'TEXTAREA')) {
+      const fb = document.getElementById('f3FloatBtn');
+      if (fb) fb.classList.remove('show');
+    }
+  }, 260);
+});
+
+function getF3ListForElement(el) {
+  if (!el) return [];
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem('winget_f3_ring_v4') || '{}'); } catch (e) {}
+  const k = el.dataset.f3 || el.id || (el.className ? el.className.split(' ')[0] : 'global');
+  let arr = Array.isArray(store[k]) ? store[k].slice() : [];
+  if (!arr.length && (k === 'entry_analysis' || el.classList.contains('e-analysis')) && STATE.meta?.analysisList?.length) {
+    arr = STATE.meta.analysisList.slice(0, 7);
+  } else if (!arr.length && el.classList.contains('scb-input')) {
+    const sel = el.closest('.scb-wrap')?.querySelector('select');
+    if (sel) arr = Array.from(sel.options).map(o => o.text).filter(t => t && t !== '—').slice(0, 7);
+  }
+  return arr.slice(0, 7);
+}
+
+function openF3QuickPicker() {
+  const el = window._lastF3Target;
+  if (!el) return toast('اضغط أولاً داخل أي خانة (بيان، تحليل، مبلغ...) ثم اضغط آخر 7 (F3)');
+  const arr = getF3ListForElement(el);
+  if (!arr.length) return toast('🕒 لا توجد مدخلات سابقة لهذا الحقل بعد — أي نص تدخله سيُحفظ تلقائياً هنا');
+  openModal(`
+    <div class="card-hdr"><h3>🕒 آخر 7 مدخلات لهذا الحقل (بديل F3 للموبايل)</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      ${arr.map((val, i) => `<button type="button" class="btn" style="justify-content:space-between;width:100%" onclick="applyF3PickedValue(${i})"><span>${esc(val)}</span><span class="badge badge-info">#${i+1}</span></button>`).join('')}
+    </div>
+  `);
+  STATE._f3PickerVals = arr;
+}
+function applyF3PickedValue(idx) {
+  const el = window._lastF3Target;
+  const val = STATE._f3PickerVals && STATE._f3PickerVals[idx];
+  closeModal();
+  if (!el || val === undefined) return;
+  if (el.classList.contains('scb-input')) {
+    const sel = el.closest('.scb-wrap')?.querySelector('select');
+    if (sel) {
+      const opt = Array.from(sel.options).find(o => o.text === val || o.value === val);
+      if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event('change', { bubbles: true })); if (sel._scbSync) sel._scbSync(); }
+    }
+  } else {
+    el.value = val;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  el.focus();
+}
+
+// --- 5. DYNAMIC CUSTOM MARKERS (PENDING) & EXTRA ANALYSIS COLS (ANALYSIS 2) IN JOURNAL ENTRY (#10) ---
+function getActiveEntryColKeys() {
+  const extra = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
+  const base = ['idx', 'period', 'date', 'cat', 'sub', 'desc', 'amt', 'cash', 'marker', 'analysis'];
+  extra.forEach((_, i) => base.push('extra_' + i));
+  base.push('tag', 'del');
+  return base;
+}
+
+function syncEntryExtraHeaders() {
+  const hr = document.getElementById('entryHeadRow');
+  if (!hr) return;
+  const extra = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
+  hr.querySelectorAll('th[data-extra-idx]').forEach(th => th.remove());
+  const tagTh = hr.querySelector('th[data-colkey="tag"]');
+  extra.forEach((colName, i) => {
+    const th = document.createElement('th');
+    th.style.minWidth = '105px';
+    th.dataset.colkey = 'extra_' + i;
+    th.dataset.extraIdx = String(i);
+    th.dataset.nosort = '1';
+    th.className = 'col-draggable';
+    th.setAttribute('draggable', 'true');
+    th.textContent = colName;
+    if (tagTh) hr.insertBefore(th, tagTh);
+    else hr.appendChild(th);
+  });
+}
+
+getSavedEntryColOrder = function() {
+  const active = getActiveEntryColKeys();
+  try {
+    const saved = JSON.parse(localStorage.getItem('winget_entry_col_order_v23') || 'null');
+    if (Array.isArray(saved) && saved.length === active.length && active.every(k => saved.includes(k))) {
+      return saved;
+    }
+  } catch (e) {}
+  return active;
+};
+
+applyEntryHeaderOrder = function() {
+  syncEntryExtraHeaders();
+  const hr = document.getElementById('entryHeadRow');
+  if (!hr) return;
+  const order = getSavedEntryColOrder();
+  const map = {};
+  Array.from(hr.children).forEach(th => { map[th.dataset.colkey] = th; });
+  order.forEach(k => { if (map[k]) hr.appendChild(map[k]); });
+};
+
+resetEntryColOrder = function() {
+  localStorage.removeItem('winget_entry_col_order_v23');
+  localStorage.removeItem('winget_entry_col_order_v72');
+  applyEntryHeaderOrder();
+  const def = getActiveEntryColKeys();
+  document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
+    const map = {};
+    Array.from(tr.children).forEach(td => { map[td.dataset.colkey] = td; });
+    def.forEach(k => { if (map[k]) tr.appendChild(map[k]); });
+  });
+  toast('↺ ' + (STATE.lang === 'en' ? 'Default column order restored' : 'تمت استعادة الترتيب الافتراضي للأعمدة'));
+};
+
+addEntryRow = function(prefill) {
+  applyEntryHeaderOrder();
+  const tbody = document.getElementById('entryLinesBody');
+  const idx = tbody.children.length + 1;
+  let defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  let defP = defD.slice(0, 7);
+  if (!prefill && tbody.lastElementChild) {
+    defD = tbody.lastElementChild.querySelector('.e-date')?.value || defD;
+    defP = tbody.lastElementChild.querySelector('.e-period')?.value || defP;
+  }
+  const rD = (prefill && prefill.date) ? prefill.date : defD;
+  const rP = (prefill && prefill.period) ? prefill.period : rD.slice(0, 7);
+  const coa = (STATE.meta && STATE.meta.coa) || [];
+  const catOpts = '<option value="">—</option>' + coa.map(c => `<option value="${esc(c.name)}" ${prefill && prefill.category===c.name?'selected':''}>${c.code} - ${esc(c.name)}</option>`).join('');
+  const markers = (STATE.meta && STATE.meta.customMarkers) || ['Not Allocated', 'Allocated'];
+  const curMrk = (prefill && prefill.marker) || 'Not Allocated';
+  const mrkOpts = markers.map(m => `<option value="${esc(m)}" ${curMrk===m?'selected':''}>${esc(m)}</option>`).join('');
+  const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
+
+  const cellHtml = {
+    idx: `<td class="row-idx" data-colkey="idx">${idx}</td>`,
+    period: `<td data-colkey="period"><input type="month" class="e-period" value="${esc(rP)}"></td>`,
+    date: `<td data-colkey="date"><input type="date" class="e-date" value="${esc(rD)}" onchange="onRowDateChange(this)"></td>`,
+    cat: `<td data-colkey="cat"><select class="e-cat" onchange="onEntryCatChange(this);checkEntryAccountingHints()">${catOpts}</select></td>`,
+    sub: `<td data-colkey="sub"><select class="e-sub" onchange="checkEntryAccountingHints()"><option value="">—</option></select></td>`,
+    desc: `<td data-colkey="desc"><input type="text" class="e-desc" data-f3="entry_desc" value="${esc(prefill?prefill.description:'')}" oninput="checkEntryAccountingHints()" placeholder="..."></td>`,
+    amt: `<td data-colkey="amt"><input type="number" step="0.01" class="e-amt num" data-f3="entry_amt" value="${prefill?prefill.amount:''}" oninput="updateEntryBalanceUI();checkEntryAccountingHints()" placeholder="0.00"></td>`,
+    cash: `<td data-colkey="cash"><select class="e-cash" onchange="checkEntryAccountingHints()"><option value="Yes" ${(!prefill||prefill.cash==='Yes')?'selected':''}>Yes</option><option value="No" ${prefill&&prefill.cash==='No'?'selected':''}>No</option></select></td>`,
+    marker: `<td data-colkey="marker"><select class="e-marker">${mrkOpts}</select></td>`,
+    analysis: `<td data-colkey="analysis"><input type="text" class="e-analysis" data-f3="entry_analysis" list="analysisDatalist" value="${esc(prefill?prefill.analysis:'')}" placeholder="..."></td>`,
+    tag: `<td data-colkey="tag"><input type="text" class="e-tag" data-f3="entry_tag" value="${esc(prefill?prefill.tag:'')}"></td>`,
+    del: `<td data-colkey="del"><button class="btn btn-sm btn-danger" tabindex="-1" onclick="removeEntryRow(this);checkEntryAccountingHints()">✕</button></td>`
+  };
+  extraCols.forEach((colName, ei) => {
+    const val = (prefill && Array.isArray(prefill.extraAnalysis) && prefill.extraAnalysis[ei]) || '';
+    cellHtml['extra_' + ei] = `<td data-colkey="extra_${ei}"><input type="text" class="e-extra-an" data-eidx="${ei}" data-f3="entry_extra_${ei}" value="${esc(val)}" placeholder="${esc(colName)}..."></td>`;
+  });
+
+  const order = getSavedEntryColOrder();
+  const tr = document.createElement('tr');
+  tr.innerHTML = order.map(k => cellHtml[k] || '').join('');
+  tbody.appendChild(tr);
+
+  if (prefill && prefill.category) onEntryCatChange(tr.querySelector('.e-cat'), prefill.subCategory);
+  tr.querySelectorAll('select').forEach(enhanceSelectToSearchable);
+
+  const inputs = Array.from(tr.querySelectorAll('input:not([type="hidden"])'));
+  const lastInp = inputs[inputs.length - 1];
+  if (lastInp) {
+    lastInp.addEventListener('keydown', e => {
+      if (e.key === 'Tab' && !e.shiftKey && tr === tbody.lastElementChild) {
+        e.preventDefault();
+        addEntryRow();
+        const firstNext = tbody.lastElementChild.querySelector('input');
+        if (firstNext) firstNext.focus();
+      }
+    });
+  }
+  updateEntryBalanceUI();
+  checkEntryAccountingHints();
+};
+
+submitJournalEntry = function() {
+  const isBal = document.getElementById('balancedSwitch').checked;
+  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
+  const lines = [];
+  document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
+    const cat = tr.querySelector('.e-cat')?.value, amt = Number(tr.querySelector('.e-amt')?.value) || 0;
+    const rD = tr.querySelector('.e-date')?.value || defD;
+    if (cat && amt !== 0) {
+      const extraVals = extraCols.map((_, ei) => (tr.querySelector(`.e-extra-an[data-eidx="${ei}"]`)?.value || '').trim());
+      lines.push({
+        date: rD, period: tr.querySelector('.e-period')?.value || rD.slice(0, 7),
+        category: cat, subCategory: tr.querySelector('.e-sub')?.value || '',
+        description: tr.querySelector('.e-desc')?.value || '', analysis: tr.querySelector('.e-analysis')?.value || '',
+        amount: amt, cash: tr.querySelector('.e-cash')?.value || 'Yes',
+        marker: tr.querySelector('.e-marker')?.value || 'Not Allocated',
+        tag: tr.querySelector('.e-tag')?.value || '',
+        extraAnalysis: extraVals
+      });
+    }
+  });
+  if (!lines.length) return toast('❌ أدخل سطراً واحداً على الأقل بحساب ومبلغ', true);
+
+  if (!navigator.onLine && !STATE.editingJV) {
+    queueEntryOffline({ balanced: isBal, date: defD, lines: lines });
+    return;
+  }
+
+  const hasAtt = !!(document.getElementById('eAttFile')?.files?.[0] || (document.getElementById('eAttUrl')?.value || '').trim());
+  const firstDesc = lines[0].description || lines[0].category;
+  const isMan = STATE.calcMode === 'Manual';
+  const fn = STATE.editingJV ? 'updateJV' : 'saveJournalEntry';
+  const payload = STATE.editingJV
+    ? { jv: STATE.editingJV, balanced: isBal, date: defD, lines: lines, manualMode: isMan }
+    : { balanced: isBal, date: defD, lines: lines, manualMode: isMan };
+
+  runGAS(fn, [payload], async res => {
+    const savedJV = res.jv;
+    if (!STATE.editingJV && STATE.meta && STATE.meta.settings) STATE.meta.settings.NextJV = String(savedJV + 1);
+    if (hasAtt) {
+      try {
+        const attPayload = await buildEntryAttachmentPayload(savedJV, defD, firstDesc);
+        if (attPayload) {
+          runGAS('uploadAttachment', [attPayload], () => toast(`✅ تم ترحيل القيد #${savedJV} + ربط المرفق بنجاح!`), '📎 جاري ضغط ورفع المرفق...');
+        }
+      } catch (e) { toast(`✅ تم حفظ القيد #${savedJV} لكن تعذر رفع المرفق: ` + e.message, true); }
+    } else {
+      toast(res.deferredCalc
+        ? `✅ تم ترحيل القيد #${savedJV} (${res.insertedCount} سطر) — وضع يدوي (اضغط 🧮 احسب عند الانتهاء)`
+        : `✅ تم ترحيل القيد #${savedJV} (${res.insertedCount} سطر)`);
+    }
+    resetEntryForm();
+    clearEntryAttachmentInputs();
+    STATE.loadedTabs.db = false;
+    if (res.deferredCalc) {
+      STATE.pendingCalcs++; updateCalcModeUI();
+    } else {
+      runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+    }
+  }, '💾 جاري حفظ القيد...');
+};
+
+addCustomMarkerUI = function() {
+  const v = (document.getElementById('newMarkerInp').value || '').trim(); if (!v) return;
+  const list = ((STATE.meta && STATE.meta.customMarkers) || []).concat([v]);
+  runGAS('saveCustomMarkers', [list], res => {
+    STATE.meta = res.meta; document.getElementById('newMarkerInp').value = '';
+    renderCustomSettings(); resetEntryForm();
+    toast('✅ تمت إضافة الحالة الجديدة وظهرت في شاشة القيود فوراً');
+  }, t('syncing'));
+};
+addExtraAnalysisColUI = function() {
+  const v = (document.getElementById('newAnalysisColInp').value || '').trim(); if (!v) return;
+  const list = ((STATE.meta && STATE.meta.extraAnalysisCols) || []).concat([v]);
+  runGAS('saveExtraAnalysisCols', [list], res => {
+    STATE.meta = res.meta; document.getElementById('newAnalysisColInp').value = '';
+    renderCustomSettings(); applyEntryHeaderOrder(); resetEntryForm();
+    toast(`✅ تم إضافة عمود (${v}) إلى Database وشاشة القيود فوراً`);
+  }, t('syncing'));
+};
+removeExtraAnalysisColUI = function(col) {
+  const list = ((STATE.meta && STATE.meta.extraAnalysisCols) || []).filter(x => x !== col);
+  runGAS('saveExtraAnalysisCols', [list], res => {
+    STATE.meta = res.meta; renderCustomSettings(); applyEntryHeaderOrder(); resetEntryForm();
+    toast('🗑️ تم حذف عمود التحليل الإضافي');
+  }, t('syncing'));
+};
+
+// --- 6. REAL-TIME SMART ACCOUNTING STYLE VALIDATOR & HINTS (#6) ---
+function buildAccountHabitsMap() {
+  if (STATE._accHabits && STATE._accHabitsLen === (STATE.summary || []).length) return STATE._accHabits;
+  const map = {};
+  (STATE.summary || []).forEach(r => {
+    const cat = r[3], tp = r[1], cash = r[5], amt = Number(r[8]) || 0;
+    if (!cat) return;
+    if (!map[cat]) map[cat] = { type: tp, yesC: 0, noC: 0, posC: 0, negC: 0, sumAbs: 0, cnt: 0 };
+    if (cash === 'Yes') map[cat].yesC++; else if (cash === 'No') map[cat].noC++;
+    if (amt > 0) map[cat].posC++; else if (amt < 0) map[cat].negC++;
+    map[cat].sumAbs += Math.abs(amt);
+    map[cat].cnt++;
+  });
+  STATE._accHabits = map;
+  STATE._accHabitsLen = (STATE.summary || []).length;
+  return map;
+}
+
+function flipEntryLineSign(rowIdx) {
+  const tr = document.querySelectorAll('#entryLinesBody tr')[rowIdx];
+  if (!tr) return;
+  const inp = tr.querySelector('.e-amt');
+  if (inp && Number(inp.value)) {
+    inp.value = String(Math.round((-Number(inp.value)) * 100) / 100);
+    updateEntryBalanceUI();
+    checkEntryAccountingHints();
+    toast('🔄 تم عكس إشارة المبلغ');
+  }
+}
+
+function checkEntryAccountingHints() {
+  const box = document.getElementById('entrySmartHints');
+  if (!box) return;
+  const coaMap = {}; (STATE.meta?.coa || []).forEach(c => { coaMap[c.name] = c; });
+  const habits = buildAccountHabitsMap();
+  const hints = [];
+  const seenKeys = {};
+
+  document.querySelectorAll('#entryLinesBody tr').forEach((tr, rIdx) => {
+    const cat = tr.querySelector('.e-cat')?.value || '';
+    const sub = tr.querySelector('.e-sub')?.value || '';
+    const desc = (tr.querySelector('.e-desc')?.value || '').trim();
+    const amt = Number(tr.querySelector('.e-amt')?.value) || 0;
+    const cash = tr.querySelector('.e-cash')?.value || 'Yes';
+    if (!cat || amt === 0) return;
+
+    const acc = coaMap[cat];
+    const hb = habits[cat];
+    const lineNo = rIdx + 1;
+
+    if (acc && acc.type === 'Expenses' && amt < 0) {
+      hints.push({ txt: `⚠️ سطر #${lineNo} (${cat}): المصروفات في نظامك تُسجّل عادةً بالموجب (+) — هل تقصد استرداداً/تسوية؟`, fixIdx: rIdx });
+    }
+    if (acc && acc.type === 'Income' && amt > 0) {
+      hints.push({ txt: `⚠️ سطر #${lineNo} (${cat}): الإيرادات في نظامك تُسجّل عادةً بالسالب (−) — راجع الإشارة.`, fixIdx: rIdx });
+    }
+    if (hb && (hb.yesC + hb.noC) >= 5) {
+      const noRatio = hb.noC / (hb.yesC + hb.noC);
+      if (cash === 'Yes' && noRatio >= 0.9) {
+        hints.push({ txt: `💡 سطر #${lineNo} (${cat}): هذا الحساب تسجّله عادةً (نقدي = No / بنكي) بنسبة ${Math.round(noRatio*100)}% — راجع خانة نقدي.` });
+      }
+    }
+    if (hb && hb.cnt >= 5 && acc && acc.type === 'Expenses') {
+      const avg = hb.sumAbs / hb.cnt;
+      if (Math.abs(amt) > Math.max(1500, avg * 5)) {
+        hints.push({ txt: `🔍 سطر #${lineNo} (${cat}): المبلغ (${fmt(Math.abs(amt))}) أكبر بكثير من متوسطك المعتاد (${fmt(avg)}) — تأكد من عدم وجود صفر زائد.` });
+      }
+    }
+    const subs = (STATE.meta?.subMap && STATE.meta.subMap[cat]) || [];
+    if (subs.length > 0 && !sub) {
+      hints.push({ txt: `📂 سطر #${lineNo} (${cat}): هذا الحساب له حسابات فرعية (${subs.length}) ولم تختر فرعياً.` });
+    }
+    const dupKey = `${cat}|${amt}|${desc.toLowerCase()}`;
+    if (seenKeys[dupKey]) {
+      hints.push({ txt: `🔁 سطر #${lineNo}: متطابق مع سطر #${seenKeys[dupKey]} (نفس الحساب والمبلغ والبيان) — تأكد من عدم التكرار.` });
+    } else {
+      seenKeys[dupKey] = lineNo;
+    }
+  });
+
+  if (!hints.length) {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+  box.style.display = 'flex';
+  box.innerHTML = `<strong style="color:var(--warning);font-size:12px">🧠 تلميحات المراجعة المحاسبية الذكية (لا تمنع الحفظ):</strong>` +
+    hints.map(h => `<div class="esh-item"><span>${esc(h.txt)}</span>${h.fixIdx !== undefined ? `<button type="button" class="btn btn-sm" onclick="flipEntryLineSign(${h.fixIdx})">🔄 عكس الإشارة</button>` : ''}</div>`).join('');
+}
+
+// --- 7. FLEXIBLE MULTI-SHAPE & MULTI-COLOR VISUAL HIGHLIGHTER EVERYWHERE (#11) ---
+function loadHighlightPrefsV23() {
+  let def = { kind: 'exp', scope: 'sel', shape: 'fill', topN: 3, botN: 0, expCol: '#dc2626', incCol: '#16a34a' };
+  try {
+    const ls = JSON.parse(localStorage.getItem('winget_hl_prefs_v23') || 'null');
+    if (ls) def = Object.assign(def, ls);
+    else if (STATE.meta?.settings?.HighlightPrefsJSON) def = Object.assign(def, JSON.parse(STATE.meta.settings.HighlightPrefsJSON));
+  } catch (e) {}
+  return def;
+}
+function hexToSoftRgba(hex, alpha) {
+  const m = String(hex || '#dc2626').replace('#', '');
+  if (m.length !== 6) return `rgba(220,38,38,${alpha})`;
+  const r = parseInt(m.slice(0,2), 16), g = parseInt(m.slice(2,4), 16), b = parseInt(m.slice(4,6), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+function clearCellHighlightV23(td) {
+  if (!td) return;
+  if (td.dataset.hlOrigHtml !== undefined) {
+    td.innerHTML = td.dataset.hlOrigHtml;
+    delete td.dataset.hlOrigHtml;
+  }
+  td.style.backgroundColor = ''; td.style.color = ''; td.style.outline = '';
+  delete td.dataset.hlApplied;
+}
+function styleCellWithShapeV23(td, colorHex, shape) {
+  if (td.dataset.hlOrigHtml === undefined) td.dataset.hlOrigHtml = td.innerHTML;
+  const txt = (td.textContent || '').trim();
+  td.dataset.hlApplied = '1';
+  if (shape === 'pill') {
+    td.style.backgroundColor = ''; td.style.outline = '';
+    td.innerHTML = `<span class="hl-pill-badge" style="background:${colorHex};color:#ffffff">${esc(txt)}</span>`;
+  } else if (shape === 'ring') {
+    td.style.backgroundColor = ''; td.style.outline = '';
+    td.innerHTML = `<span class="hl-ring-badge" style="border:2px solid ${colorHex};color:${colorHex}">${esc(txt)}</span>`;
+  } else if (shape === 'dot') {
+    td.style.backgroundColor = ''; td.style.outline = '';
+    td.innerHTML = `<span class="hl-dot-wrap" style="color:${colorHex}"><span class="hl-dot-circle" style="background:${colorHex}"></span><span>${esc(txt)}</span></span>`;
+  } else if (shape === 'soft') {
+    td.style.backgroundColor = hexToSoftRgba(colorHex, 0.16);
+    td.style.color = colorHex;
+    td.style.outline = '';
+  } else {
+    td.style.backgroundColor = hexToSoftRgba(colorHex, 0.22);
+    td.style.color = colorHex;
+    td.style.outline = `1.5px solid ${colorHex}`;
+  }
+}
+
+runHighlightOnTable = function(tbl, topN, botN, scope, kind, showToast, shapeOpt, expColOpt, incColOpt) {
+  if (!tbl) return toast('لا يوجد جدول ظاهر في هذه الشاشة', true);
+  const prefs = loadHighlightPrefsV23();
+  const shape = shapeOpt || prefs.shape || 'fill';
+  const expCol = expColOpt || prefs.expCol || '#dc2626';
+  const incCol = incColOpt || prefs.incCol || '#16a34a';
+
+  tbl.querySelectorAll('tbody tr').forEach(tr => { if (!tr.dataset.rowSty) { tr.style.background = ''; tr.style.backgroundColor = ''; } });
+  tbl.querySelectorAll('tbody td').forEach(clearCellHighlightV23);
+
+  const selRows = getSelectedRowsForTable(tbl);
+  const targetRows = selRows.length ? selRows : Array.from(tbl.querySelectorAll('tbody tr')).filter(tr => tr.style.display !== 'none' && !tr.classList.contains('plan-divider'));
+  const expGroups = {}, incGroups = {};
+
+  targetRows.forEach((tr, rIdx) => {
+    const rowTxt = tr.textContent || '';
+    const isIncRow = /\bIncome\b|إيراد|Salary|Other Income/i.test(rowTxt);
+    const isExpRow = /\bExpenses\b|مصروف/i.test(rowTxt);
+
+    Array.from(tr.children).forEach((td, cIdx) => {
+      if (!td.classList.contains('num') && !td.classList.contains('rep-val')) return;
+      const rawV = td.dataset.v !== undefined ? Number(td.dataset.v) : Number((td.textContent || '').replace(/[,%#]/g, '').replace(/\s*(KM|كم|EGP|جنيه|KB)$/i, '').trim());
+      if (isNaN(rawV) || Math.abs(rawV) < 0.005) return;
+
+      const gKey = scope === 'col' ? ('C_' + (td.dataset.col !== undefined ? td.dataset.col : cIdx)) : (scope === 'row' ? ('R_' + rIdx) : 'ALL');
+      const isExpenseVal = isExpRow || (!isIncRow && rawV > 0);
+      const isIncomeVal = isIncRow || (!isExpRow && rawV < 0);
+
+      if (kind === 'exp' && isExpenseVal) { (expGroups[gKey] || (expGroups[gKey] = [])).push({ td, v: Math.abs(rawV) }); }
+      else if (kind === 'inc' && isIncomeVal) { (incGroups[gKey] || (incGroups[gKey] = [])).push({ td, v: Math.abs(rawV) }); }
+      else if (kind === 'both') {
+        if (isExpenseVal) (expGroups[gKey] || (expGroups[gKey] = [])).push({ td, v: Math.abs(rawV) });
+        if (isIncomeVal) (incGroups[gKey] || (incGroups[gKey] = [])).push({ td, v: Math.abs(rawV) });
+      } else if (kind === 'all') {
+        (expGroups[gKey] || (expGroups[gKey] = [])).push({ td, v: Math.abs(rawV) });
+      }
+    });
+  });
+
+  let coloredCnt = 0;
+  Object.keys(expGroups).forEach(k => {
+    const arr = expGroups[k];
+    if (topN > 0) arr.slice().sort((a, b) => b.v - a.v).slice(0, topN).forEach(x => { styleCellWithShapeV23(x.td, expCol, shape); coloredCnt++; });
+    if (botN > 0) arr.slice().sort((a, b) => a.v - b.v).slice(0, botN).forEach(x => { if (!x.td.dataset.hlApplied) { styleCellWithShapeV23(x.td, incCol, shape); coloredCnt++; } });
+  });
+  Object.keys(incGroups).forEach(k => {
+    const arr = incGroups[k];
+    const cnt = topN > 0 ? topN : (botN > 0 ? botN : 3);
+    arr.slice().sort((a, b) => b.v - a.v).slice(0, cnt).forEach(x => { if (!x.td.dataset.hlApplied) { styleCellWithShapeV23(x.td, incCol, shape); coloredCnt++; } });
+  });
+
+  if (showToast) {
+    const scopeNote = selRows.length ? `على الـ ${selRows.length} صفوف المحددة فقط` : 'على الجدول بالكامل';
+    toast(`🎨 تم تلوين ${coloredCnt} خلية ${scopeNote}`);
+  }
+};
+
+applyUniversalTableHighlight = function() {
+  const tbl = getActiveVisibleTable();
+  const cfg = {
+    kind: document.getElementById('uniHlKind')?.value || 'exp',
+    scope: document.getElementById('uniHlScope')?.value || 'sel',
+    shape: document.getElementById('uniHlShape')?.value || 'fill',
+    topN: Math.max(0, Number(document.getElementById('uniHlTop')?.value) || 0),
+    botN: Math.max(0, Number(document.getElementById('uniHlBot')?.value) || 0),
+    expCol: document.getElementById('uniHlExpCol')?.value || '#dc2626',
+    incCol: document.getElementById('uniHlIncCol')?.value || '#16a34a'
+  };
+  try { localStorage.setItem('winget_hl_prefs_v23', JSON.stringify(cfg)); } catch (e) {}
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ HighlightPrefsJSON: JSON.stringify(cfg) }], () => {}, false);
+  const runScope = cfg.scope === 'sel' ? 'all' : cfg.scope;
+  runHighlightOnTable(tbl, cfg.topN, cfg.botN, runScope, cfg.kind, true, cfg.shape, cfg.expCol, cfg.incCol);
+  document.getElementById('uniHlPop').classList.remove('open');
+};
+
+clearUniversalTableHighlight = function() {
+  const tbl = getActiveVisibleTable();
+  if (tbl) {
+    tbl.querySelectorAll('tbody tr').forEach(tr => { if (!tr.dataset.rowSty) { tr.style.background = ''; tr.style.backgroundColor = ''; } });
+    tbl.querySelectorAll('tbody td').forEach(clearCellHighlightV23);
+  }
+  toast('🧹 تم حذف جميع الألوان');
+};
+clearReportHighlights = function() {
+  STATE.repHlActive = false;
+  document.querySelectorAll('#repMainTable tbody td').forEach(clearCellHighlightV23);
+  toast('🧹 تم حذف الألوان من التقرير');
+};
+
+// --- 8. IN-APP SECURE ATTACHMENT PREVIEW (BYPASSES GOOGLE LOGIN IFRAME BLOCK! #12) ---
+window._attZoom = 1;
+function zoomPreviewImg(delta) {
+  window._attZoom = delta === 0 ? 1 : Math.max(0.4, Math.min(3.5, Math.round((window._attZoom + delta) * 10) / 10));
+  const img = document.getElementById('attPrevImg');
+  if (img) img.style.transform = `scale(${window._attZoom})`;
+}
+
+previewAttachmentModal = function(url, fileName, mode, fileId) {
+  const safeUrl = String(url || '').trim();
+  if (!/^https?:\/\/[^\s]+$/i.test(safeUrl)) return toast('⚠️ الرابط غير صالح للمعاينة', true);
+  const driveId = extractDriveFileId(safeUrl, fileId);
+  const lowName = (String(fileName || '') + ' ' + safeUrl).toLowerCase();
+  window._attZoom = 1;
+
+  openModal(`
+    <div class="card-hdr">
+      <h3>👁️ معاينة المرفق: ${esc(fileName || 'مستند')}</h3>
+      <div class="btn-group">
+        <button type="button" class="btn btn-sm" id="attZoomOut" style="display:none" onclick="zoomPreviewImg(-0.25)">➖</button>
+        <button type="button" class="btn btn-sm" id="attZoomRst" style="display:none" onclick="zoomPreviewImg(0)">100%</button>
+        <button type="button" class="btn btn-sm" id="attZoomIn" style="display:none" onclick="zoomPreviewImg(0.25)">➕</button>
+        <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">🔗 فتح في تبويب جديد</a>
+        <button class="btn btn-sm" onclick="closeModal()">✕ إغلاق</button>
+      </div>
+    </div>
+    <div class="preview-stage" id="attPreviewStage" style="min-height:320px;display:flex;align-items:center;justify-content:center;background:#0f172a;border-radius:10px;padding:12px">
+      <div style="color:#fff;font-weight:700">⏳ جاري تحميل المعاينة الآمنة من Google Drive...</div>
+    </div>
+  `);
+  const mb = document.getElementById('modalBox');
+  if (mb) mb.classList.add('preview-box');
+
+  const stage = document.getElementById('attPreviewStage');
+  if (driveId) {
+    runGAS('getAttachmentPreviewData', [driveId], res => {
+      if (!stage) return;
+      if (!res || !res.ok || !res.dataUri) {
+        stage.innerHTML = `<div style="color:#fff;text-align:center;padding:24px"><div style="margin-bottom:10px">⚠️ ${esc((res && res.error) || 'تعذر المعاينة المباشرة')}</div><a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🔗 فتح الملف في تبويب جديد</a></div>`;
+        return;
+      }
+      const mime = String(res.mimeType || '').toLowerCase();
+      if (mime.startsWith('image/')) {
+        stage.innerHTML = `<img id="attPrevImg" src="${res.dataUri}" alt="${esc(res.fileName)}">`;
+        ['attZoomOut', 'attZoomRst', 'attZoomIn'].forEach(id => { const b = document.getElementById(id); if (b) b.style.display = 'inline-flex'; });
+      } else if (mime.includes('pdf')) {
+        stage.innerHTML = `<embed src="${res.dataUri}" type="application/pdf" style="width:100%;height:70vh;border-radius:8px">`;
+      } else if (mime.startsWith('audio/')) {
+        stage.innerHTML = `<div style="text-align:center;color:#fff;padding:20px"><div style="font-size:40px;margin-bottom:10px">🎧</div><div style="margin-bottom:10px">${esc(res.fileName)}</div><audio controls autoplay src="${res.dataUri}"></audio></div>`;
+      } else {
+        stage.innerHTML = `<div style="color:#fff;text-align:center;padding:24px"><div style="font-size:38px;margin-bottom:10px">📄</div><div style="margin-bottom:10px">${esc(res.fileName)} (${res.sizeKB} KB)</div><a href="${res.dataUri}" download="${esc(res.fileName)}" class="btn btn-success">⬇️ تنزيل الملف</a></div>`;
+      }
+    }, false);
+  } else if (/\.(jpg|jpeg|png|gif|webp|bmp|svg)(\?|$)/i.test(lowName)) {
+    stage.innerHTML = `<img id="attPrevImg" src="${esc(safeUrl)}" alt="${esc(fileName)}">`;
+    ['attZoomOut', 'attZoomRst', 'attZoomIn'].forEach(id => { const b = document.getElementById(id); if (b) b.style.display = 'inline-flex'; });
+  } else {
+    stage.innerHTML = `<iframe src="${esc(safeUrl)}" style="width:100%;height:70vh;border:none;border-radius:8px" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>`;
+  }
+};
+
+// --- 9. UNIVERSAL WIDTH & HEIGHT RESIZE CONTROLS ON EVERY SINGLE CARD ("كل فسفوسة" #13) ---
+function attachUniversalCardDimControls() {
+  document.querySelectorAll('.tab-sec .card > .card-hdr').forEach(hdr => {
+    const card = hdr.closest('.card');
+    if (!card || card.closest('.modal-box') || card.closest('.dialog-box')) return;
+    const h3 = hdr.querySelector('h3, h4');
+    if (!h3) return;
+
+    if (card.closest('.two-col') && !hdr.querySelector('.card-w-btn')) {
+      const wBtn = document.createElement('button');
+      wBtn.type = 'button';
+      wBtn.className = 'card-dim-btn card-w-btn no-print';
+      wBtn.title = STATE.lang === 'en' ? 'Expand / Shrink Width' : 'تكبير / تصغير العرض';
+      wBtn.textContent = '⤢';
+      wBtn.onclick = e => {
+        e.stopPropagation();
+        const full = card.classList.toggle('card-expanded-full');
+        if (!full) { card.style.width = ''; }
+        wBtn.textContent = full ? '⤡' : '⤢';
+        wBtn.classList.toggle('active', full);
+      };
+      h3.appendChild(wBtn);
+    }
+
+    if ((card.querySelector('.table-wrap') || card.querySelector('.chart-wrap')) && !hdr.querySelector('.card-h-btn')) {
+      const hBtn = document.createElement('button');
+      hBtn.type = 'button';
+      hBtn.className = 'card-dim-btn card-h-btn no-print';
+      hBtn.title = STATE.lang === 'en' ? 'Expand / Shrink Height' : 'تكبير / تصغير الطول';
+      hBtn.textContent = '↕';
+      hBtn.onclick = e => {
+        e.stopPropagation();
+        const tall = card.classList.toggle('card-tall-mode');
+        if (!tall) {
+          card.style.height = '';
+          card.querySelectorAll('.table-wrap, .chart-wrap').forEach(w => { w.style.height = ''; });
+        }
+        hBtn.classList.toggle('active', tall);
+      };
+      h3.appendChild(hBtn);
+    }
+  });
+}
+
+// --- 10. UNIVERSAL STYLED EXCEL EXPORT IN EVERY SINGLE "فسفوسة" + CLEAN SEARCHABLE-SELECT EXPORT! ---
+exportTableStyled = function(tableId, filename) {
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return toast('لا يوجد جدول للتصدير', true);
+  const hidden = Array.from(tbl.querySelectorAll('tbody tr.pg-hidden'));
+  hidden.forEach(r => { r.style.display = ''; });
+
+  const clone = tbl.cloneNode(true);
+  const origRows = tbl.querySelectorAll('tr');
+  const cloneRows = clone.querySelectorAll('tr');
+  for (let i = 0; i < origRows.length && i < cloneRows.length; i++) {
+    if (origRows[i].style.backgroundColor) cloneRows[i].style.backgroundColor = origRows[i].style.backgroundColor;
+    if (origRows[i].style.fontWeight) cloneRows[i].style.fontWeight = origRows[i].style.fontWeight;
+  }
+  const origCells = tbl.querySelectorAll('th, td');
+  const cloneCells = clone.querySelectorAll('th, td');
+  for (let i = 0; i < origCells.length && i < cloneCells.length; i++) {
+    const oc = origCells[i], cc = cloneCells[i];
+    const cs = getComputedStyle(oc);
+    if (oc.style.backgroundColor) cc.style.backgroundColor = oc.style.backgroundColor;
+    else if (oc.classList.contains('xl-bud')) cc.style.backgroundColor = '#00b0f0';
+    else if (oc.classList.contains('xl-avg')) cc.style.backgroundColor = '#92d050';
+    else if (oc.classList.contains('xl-max')) cc.style.backgroundColor = '#ffff00';
+    else if (oc.classList.contains('xl-min')) { cc.style.backgroundColor = '#ff0000'; cc.style.color = '#ffffff'; }
+    if (oc.style.color) cc.style.color = oc.style.color;
+    else if (oc.classList.contains('num-neg')) cc.style.color = '#dc2626';
+    if (oc.style.outline) cc.style.border = oc.style.outline;
+    if (oc.style.textAlign) cc.style.textAlign = oc.style.textAlign;
+    if (Number(cs.fontWeight) >= 700 || cs.fontWeight === 'bold') cc.style.fontWeight = 'bold';
+  }
+  hidden.forEach(r => { r.style.display = 'none'; });
+
+  clone.querySelectorAll('.scb-menu, .scb-arrow, .scb-input, button, .col-resizer, .sort-ico, .fl-btn-del-badge').forEach(el => el.remove());
+  clone.querySelectorAll('select').forEach(s => {
+    const sp = document.createElement('span');
+    sp.textContent = (s.options && s.options[s.selectedIndex]) ? s.options[s.selectedIndex].text : (s.value || '');
+    const wrap = s.closest('.scb-wrap');
+    if (wrap) wrap.replaceWith(sp); else s.replaceWith(sp);
+  });
+  clone.querySelectorAll('input, textarea').forEach(i => {
+    const sp = document.createElement('span');
+    sp.textContent = i.type === 'checkbox' ? (i.checked ? '✓' : '—') : (i.value || '');
+    i.replaceWith(sp);
+  });
+  clone.querySelectorAll('th.no-print, td.no-print').forEach(el => el.remove());
+
+  const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
+  const safeName = String(filename || 'Winget_Export').replace(/[^\w\u0600-\u06FF-]+/g, '_');
+  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
+  a.download = `${safeName}_${new Date().toISOString().slice(0,10)}.xls`;
+  a.click();
+  toast('📥 تم التصدير إلى Excel بنجاح');
+};
+
+function exportCardToExcel(card) {
+  if (!card) return;
+  const title = (card.querySelector('.card-hdr h3, .card-hdr h4')?.textContent || 'Winget_Section').replace(/[▾▸⤢⤡↕]/g, '').trim();
+  const tbl = card.querySelector('table');
+  if (tbl) {
+    if (!tbl.id) tbl.id = 'wg_auto_tbl_' + Date.now();
+    return exportTableStyled(tbl.id, title);
+  }
+  const kpis = Array.from(card.querySelectorAll('.kpi-card, .exec-hero, .alert-item, .ratio-card'));
+  if (kpis.length) {
+    let rowsHtml = `<thead><tr><th>#</th><th>البند / المؤشر</th><th>القيمة</th><th>التفاصيل</th></tr></thead><tbody>`;
+    kpis.forEach((k, i) => {
+      const lbl = (k.querySelector('.kpi-lbl, .eh-lbl, strong')?.textContent || '').trim();
+      const val = (k.querySelector('.kpi-val, .eh-val')?.textContent || '').trim();
+      const sub = (k.querySelector('.kpi-sub, .eh-sub')?.textContent || '').trim();
+      rowsHtml += `<tr><td>${i + 1}</td><td><strong>${esc(lbl)}</strong></td><td class="num">${esc(val)}</td><td>${esc(sub)}</td></tr>`;
+    });
+    rowsHtml += `</tbody>`;
+    return exportTempHtmlTable(rowsHtml, title);
+  }
+  toast('لا توجد بيانات جدولية أو مؤشرات داخل هذه البطاقة للتصدير', true);
+}
+
+function attachUniversalExcelButtons() {
+  document.querySelectorAll('.tab-sec .card').forEach(card => {
+    const hdr = card.querySelector(':scope > .card-hdr');
+    if (!hdr || hdr.dataset.uniExcelDone) return;
+    const hasExportable = !!(card.querySelector('table') || card.querySelector('.kpi-card, .exec-hero, .alert-item'));
+    if (!hasExportable) return;
+    const existing = Array.from(hdr.querySelectorAll('button')).some(b => /excel/i.test(b.textContent || '') || /export/i.test(b.getAttribute('onclick') || ''));
+    hdr.dataset.uniExcelDone = '1';
+    if (existing) return;
+
+    let grp = hdr.querySelector('.btn-group');
+    if (!grp) {
+      grp = document.createElement('div');
+      grp.className = 'btn-group no-print';
+      hdr.appendChild(grp);
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-success btn-sm no-print';
+    btn.title = 'تصدير محتوى هذه البطاقة إلى Excel بالألوان والتنسيق';
+    btn.textContent = '📥 Excel';
+    btn.onclick = e => { e.stopPropagation(); exportCardToExcel(card); };
+    grp.appendChild(btn);
+  });
+}
+
+// --- 11. FREE WORKSPACE DESIGN MODE ("صفحة بيضاء مفتوحة": DRAG ANY CARD/KPI + HIDE ANY BUTTON!) ---
+const LAYOUT_LS_KEY = 'winget_custom_layout_v23';
+window._freeLayoutMode = false;
+
+function loadCustomLayoutCfg() {
+  let def = { hiddenBtns: [], cardOrder: {}, kpiOrder: {} };
+  try {
+    const s = STATE.meta?.settings?.CustomLayoutJSON;
+    if (s && s !== '{}') { const p = JSON.parse(s); if (p && typeof p === 'object') return Object.assign(def, p); }
+    const ls = JSON.parse(localStorage.getItem(LAYOUT_LS_KEY) || '{}');
+    if (ls && typeof ls === 'object') return Object.assign(def, ls);
+  } catch (e) {}
+  return def;
+}
+STATE.customLayout = loadCustomLayoutCfg();
+
+function persistCustomLayoutCfg() {
+  const json = JSON.stringify(STATE.customLayout || { hiddenBtns: [], cardOrder: {}, kpiOrder: {} });
+  try { localStorage.setItem(LAYOUT_LS_KEY, json); } catch (e) {}
+  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.CustomLayoutJSON = json;
+  renderHiddenButtonsSettingsUI();
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ CustomLayoutJSON: json }], () => {}, false);
+}
+
+function getStableButtonKey(btn) {
+  if (btn.dataset.flKey) return btn.dataset.flKey;
+  if (btn.id) { btn.dataset.flKey = 'id:' + btn.id; return btn.dataset.flKey; }
+  const sec = btn.closest('.tab-sec')?.id || (btn.closest('.topbar') ? 'topbar' : 'global');
+  const oc = (btn.getAttribute('onclick') || '').slice(0, 42);
+  const lbl = (btn.textContent || '').replace(/✕/g, '').trim().slice(0, 24);
+  btn.dataset.flKey = `${sec}|${lbl}|${oc}`;
+  return btn.dataset.flKey;
+}
+
+function isProtectedEssentialBtn(btn) {
+  const protIds = new Set(['topLockBtn', 'tblToolsBtn', 'freeLayoutBtn', 'entrySaveBtn', 'sidebarArrowBtn', 'pwaConfigBtn', 'pwaInstallLockBtn']);
+  if (protIds.has(btn.id)) return true;
+  if (btn.closest('.modal-box, .dialog-box, .lock-card, .layout-edit-banner, .tbl-tools-pop, .align-pop, .uni-hl-pop, .theme-pop, .sidebar-nav')) return true;
+  if (btn.classList.contains('card-fold-btn') || btn.classList.contains('card-dim-btn') || btn.classList.contains('mobile-menu-btn')) return true;
+  return false;
+}
+
+function decorateHideableButtons() {
+  const hiddenSet = new Set((STATE.customLayout && STATE.customLayout.hiddenBtns) || []);
+  document.querySelectorAll('header.topbar button.btn, .tab-sec .card-hdr button.btn').forEach(btn => {
+    if (isProtectedEssentialBtn(btn)) return;
+    const key = getStableButtonKey(btn);
+    btn.classList.add('fl-hideable-btn');
+    btn.classList.toggle('fl-user-hidden', hiddenSet.has(key));
+    if (!btn.querySelector('.fl-btn-del-badge')) {
+      const del = document.createElement('span');
+      del.className = 'fl-btn-del-badge';
+      del.textContent = '✕';
+      del.title = 'إخفاء / حذف هذا الزر من الواجهة (يمكن استعادته من الضبط)';
+      del.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!STATE.customLayout.hiddenBtns.includes(key)) STATE.customLayout.hiddenBtns.push(key);
+        btn.classList.add('fl-user-hidden');
+        persistCustomLayoutCfg();
+        toast('🗑️ تم إخفاء الزر — يمكنك استعادته في أي وقت من (♻️ استعادة الكل)');
+      });
+      btn.appendChild(del);
+    }
+  });
+}
+
+function renderHiddenButtonsSettingsUI() {
+  const box = document.getElementById('hiddenButtonsList');
+  if (!box) return;
+  const list = (STATE.customLayout && STATE.customLayout.hiddenBtns) || [];
+  if (!list.length) {
+    box.innerHTML = '';
+    return;
+  }
+  box.innerHTML = `<span style="font-size:11.5px;font-weight:800;color:var(--warning);width:100%">🙈 الأزرار المخفية (${list.length}):</span>` +
+    list.map((k, i) => `
+      <span class="badge badge-warn" style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px">
+        <span>${esc(k.split('|')[1] || k)}</span>
+        <button type="button" style="border:none;background:none;color:var(--primary);font-weight:900;cursor:pointer;padding:0" onclick="restoreSingleHiddenBtn(${i})" title="إظهار الزر">♻️</button>
+      </span>`).join('');
+}
+
+function restoreSingleHiddenBtn(idx) {
+  STATE.customLayout.hiddenBtns.splice(idx, 1);
+  persistCustomLayoutCfg();
+  decorateHideableButtons();
+  toast('♻️ تمت استعادة الزر');
+}
+
+function assignStableCardKeys() {
+  document.querySelectorAll('.tab-sec').forEach(sec => {
+    const containers = [sec].concat(Array.from(sec.querySelectorAll('.two-col')));
+    containers.forEach((cont, ci) => {
+      const cId = `${sec.id}_c${ci}`;
+      cont.dataset.flContId = cId;
+      Array.from(cont.children).forEach((el, idx) => {
+        if (!el.classList.contains('card') && !el.classList.contains('two-col')) return;
+        if (!el.dataset.flItemKey) el.dataset.flItemKey = el.id || `${cId}_item${idx}`;
+      });
+    });
+  });
+  document.querySelectorAll('.kpi-grid, .exec-hero-grid').forEach((grid, gi) => {
+    const gId = grid.id || ('kpigrid_' + gi);
+    grid.dataset.flKpiGrid = gId;
+    Array.from(grid.children).forEach((el, idx) => {
+      if (!el.dataset.flKpiKey) el.dataset.flKpiKey = `${gId}_k${idx}`;
+    });
+  });
+}
+
+function applySavedCardAndKpiOrder() {
+  assignStableCardKeys();
+  const cOrders = (STATE.customLayout && STATE.customLayout.cardOrder) || {};
+  Object.keys(cOrders).forEach(cId => {
+    const cont = document.querySelector(`[data-fl-cont-id="${cId}"]`);
+    if (!cont) return;
+    const map = {};
+    Array.from(cont.children).forEach(el => { if (el.dataset.flItemKey) map[el.dataset.flItemKey] = el; });
+    (cOrders[cId] || []).forEach(k => { if (map[k]) cont.appendChild(map[k]); });
+  });
+  const kOrders = (STATE.customLayout && STATE.customLayout.kpiOrder) || {};
+  Object.keys(kOrders).forEach(gId => {
+    const grid = document.querySelector(`[data-fl-kpi-grid="${gId}"]`);
+    if (!grid) return;
+    const map = {};
+    Array.from(grid.children).forEach(el => { if (el.dataset.flKpiKey) map[el.dataset.flKpiKey] = el; });
+    (kOrders[gId] || []).forEach(k => { if (map[k]) grid.appendChild(map[k]); });
+  });
+}
+
+let _flDragEl = null;
+function bindFreeLayoutDragHandlers() {
+  assignStableCardKeys();
+  const isOn = !!window._freeLayoutMode;
+  document.querySelectorAll('.tab-sec .card, .kpi-grid > .kpi-card, .exec-hero-grid > .exec-hero').forEach(el => {
+    el.setAttribute('draggable', isOn ? 'true' : 'false');
+    if (el._flBound) return;
+    el._flBound = true;
+
+    el.addEventListener('dragstart', e => {
+      if (!window._freeLayoutMode) { e.preventDefault(); return; }
+      if (e.target.closest('input, select, textarea, th')) return;
+      e.stopPropagation();
+      _flDragEl = el;
+      el.classList.add('fl-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', el.dataset.flItemKey || el.dataset.flKpiKey || 'drag'); } catch (er) {}
+    });
+    el.addEventListener('dragend', () => {
+      _flDragEl = null;
+      document.querySelectorAll('.fl-dragging, .fl-drag-over').forEach(x => x.classList.remove('fl-dragging', 'fl-drag-over'));
+    });
+    el.addEventListener('dragover', e => {
+      if (!window._freeLayoutMode || !_flDragEl || _flDragEl === el) return;
+      if (_flDragEl.parentElement !== el.parentElement) return;
+      e.preventDefault();
+      e.stopPropagation();
+      el.classList.add('fl-drag-over');
+    });
+    el.addEventListener('dragleave', () => el.classList.remove('fl-drag-over'));
+    el.addEventListener('drop', e => {
+      if (!window._freeLayoutMode || !_flDragEl || _flDragEl === el) return;
+      if (_flDragEl.parentElement !== el.parentElement) return;
+      e.preventDefault();
+      e.stopPropagation();
+      el.classList.remove('fl-drag-over');
+      const parent = el.parentElement;
+      const kids = Array.from(parent.children);
+      if (kids.indexOf(_flDragEl) < kids.indexOf(el)) parent.insertBefore(_flDragEl, el.nextSibling);
+      else parent.insertBefore(_flDragEl, el);
+
+      if (parent.dataset.flContId) {
+        STATE.customLayout.cardOrder[parent.dataset.flContId] = Array.from(parent.children).map(x => x.dataset.flItemKey).filter(Boolean);
+      } else if (parent.dataset.flKpiGrid) {
+        STATE.customLayout.kpiOrder[parent.dataset.flKpiGrid] = Array.from(parent.children).map(x => x.dataset.flKpiKey).filter(Boolean);
+      }
+      persistCustomLayoutCfg();
+      toast('🧩 تم حفظ الترتيب الجديد بنجاح');
+    });
+  });
+}
+
+function toggleFreeLayoutMode(forceVal) {
+  window._freeLayoutMode = (typeof forceVal === 'boolean') ? forceVal : !window._freeLayoutMode;
+  document.body.classList.toggle('free-layout-mode', window._freeLayoutMode);
+  const btn = document.getElementById('freeLayoutBtn');
+  if (btn) btn.textContent = window._freeLayoutMode ? '✅ إنهاء وضع التصميم الحر' : '🧩 وضع التصميم الحر (سحب الجداول وحذف الأزرار)';
+  decorateHideableButtons();
+  bindFreeLayoutDragHandlers();
+  if (window._freeLayoutMode) {
+    toast('🧩 وضع التصميم الحر مفعّل — اسحب أي بطاقة أو كارت، أو اضغط ✕ على أي زر لإخفائه');
+  } else {
+    toast('✅ تم حفظ تخطيط الواجهة بنجاح');
+  }
+}
+
+async function restoreAllCustomLayoutUI() {
+  if (!(await uiConfirm('استعادة كل الأزرار المخفية وترتيب البطاقات والكروت ومقاسات الطول والعرض للافتراضي؟', '♻️ استعادة التخطيط الافتراضي'))) return;
+  STATE.customLayout = { hiddenBtns: [], cardOrder: {}, kpiOrder: {} };
+  persistCustomLayoutCfg();
+  document.querySelectorAll('.fl-user-hidden').forEach(b => b.classList.remove('fl-user-hidden'));
+  document.querySelectorAll('.tab-sec .card, .table-wrap, .chart-wrap').forEach(el => {
+    el.style.width = ''; el.style.height = '';
+    el.classList.remove('card-expanded-full', 'card-tall-mode');
+  });
+  try { localStorage.removeItem('winget_tbl_dims_v6'); } catch (e) {}
+  toast('♻️ تمت استعادة كل الأزرار والمقاسات — أعد تحديث الصفحة (F5) لاستعادة الترتيب الأصلي للبطاقات');
+}
+
+// --- 12. VISIBLE COLUMN RESIZE GRIP SETTING + CUSTOM COLUMN HEADER RENAMING + ENTIRE ROW FORMATTING (#8, #14) ---
+STATE.showColResizeGrip = localStorage.getItem('winget_resize_grip_v23') !== 'No';
+function applyColResizeGripUI() {
+  document.body.setAttribute('data-resize-grip', STATE.showColResizeGrip ? 'yes' : 'no');
+  const sel = document.getElementById('csResizeGrip');
+  if (sel) sel.value = STATE.showColResizeGrip ? 'Yes' : 'No';
+  const qBtn = document.getElementById('resizeGripQuickBtn');
+  if (qBtn) {
+    qBtn.textContent = STATE.showColResizeGrip ? '⇔ علامة الأعمدة: ON' : '⇔ علامة الأعمدة: OFF';
+    qBtn.className = 'btn btn-sm ' + (STATE.showColResizeGrip ? 'btn-primary' : '');
+  }
+}
+function toggleColResizeGripUI() {
+  STATE.showColResizeGrip = !STATE.showColResizeGrip;
+  localStorage.setItem('winget_resize_grip_v23', STATE.showColResizeGrip ? 'Yes' : 'No');
+  applyColResizeGripUI();
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ ShowColResizeGrip: STATE.showColResizeGrip ? 'Yes' : 'No' }], () => {}, false);
+  toast(STATE.showColResizeGrip ? '⇔ تم إظهار علامة تكبير وتصغير الأعمدة' : 'تم إخفاء علامة الأعمدة (السحب لا يزال يعمل)');
+}
+
+const _v22SaveColStyle = saveColStylePrefsUI;
+saveColStylePrefsUI = function() {
+  const updates = {};
+  const gSel = document.getElementById('csResizeGrip');
+  if (gSel) {
+    STATE.showColResizeGrip = gSel.value !== 'No';
+    localStorage.setItem('winget_resize_grip_v23', STATE.showColResizeGrip ? 'Yes' : 'No');
+    applyColResizeGripUI();
+    updates.ShowColResizeGrip = STATE.showColResizeGrip ? 'Yes' : 'No';
+  }
+  const vSel = document.getElementById('csShowVer');
+  if (vSel) {
+    STATE.showVersionBadge = vSel.value !== 'No';
+    localStorage.setItem('winget_show_ver_v23', STATE.showVersionBadge ? 'Yes' : 'No');
+    applyVersionBadgeVisibility();
+    updates.ShowVersionBadge = STATE.showVersionBadge ? 'Yes' : 'No';
+  }
+  if (Object.keys(updates).length && STATE.unlocked) {
+    runGAS('saveGeneralSettings', [updates], () => {}, false);
+  }
+  _v22SaveColStyle();
+};
+
+const COL_NAMES_LS_KEY = 'winget_col_names_v23';
+function loadCustomColNames() {
+  try {
+    const s = STATE.meta?.settings?.CustomColNamesJSON;
+    if (s && s !== '{}') { const p = JSON.parse(s); if (p && typeof p === 'object') return p; }
+    const ls = JSON.parse(localStorage.getItem(COL_NAMES_LS_KEY) || '{}');
+    return (ls && typeof ls === 'object') ? ls : {};
+  } catch (e) { return {}; }
+}
+STATE.customColNames = loadCustomColNames();
+
+function persistCustomColNames() {
+  const json = JSON.stringify(STATE.customColNames || {});
+  try { localStorage.setItem(COL_NAMES_LS_KEY, json); } catch (e) {}
+  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.CustomColNamesJSON = json;
+  renderCustomColNamesSettingsUI();
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ CustomColNamesJSON: json }], () => {}, false);
+}
+
+function applyAllCustomColNames() {
+  const map = STATE.customColNames || {};
+  document.querySelectorAll('table thead th').forEach((th, idx) => {
+    const tbl = th.closest('table');
+    if (!tbl) return;
+    const tKey = getTableOrderKey(tbl) || tbl.id || 'tbl';
+    const ck = th.dataset.colkey || th.dataset.ucol || String(idx);
+    const fullKey = `${tKey}::${ck}`;
+    if (map[fullKey]) {
+      if (!th.dataset.origLabel) {
+        th.dataset.origLabel = Array.from(th.childNodes).filter(n => n.nodeType === 3 || (n.nodeType === 1 && !n.classList.contains('col-resizer') && !n.classList.contains('sort-ico'))).map(n => n.textContent).join('').trim();
+      }
+      let lblSpan = th.querySelector('.th-custom-lbl');
+      if (!lblSpan) {
+        Array.from(th.childNodes).forEach(n => {
+          if (n.nodeType === 3) n.remove();
+          else if (n.nodeType === 1 && !n.classList.contains('col-resizer') && !n.classList.contains('sort-ico')) n.remove();
+        });
+        lblSpan = document.createElement('span');
+        lblSpan.className = 'th-custom-lbl';
+        th.prepend(lblSpan);
+      }
+      lblSpan.textContent = map[fullKey];
+    } else if (th.dataset.origLabel) {
+      const lblSpan = th.querySelector('.th-custom-lbl');
+      if (lblSpan) lblSpan.textContent = th.dataset.origLabel;
+    }
+  });
+}
+
+function renderCustomColNamesSettingsUI() {
+  const box = document.getElementById('customColNamesList');
+  if (!box) return;
+  const map = STATE.customColNames || {};
+  const keys = Object.keys(map);
+  if (!keys.length) {
+    box.innerHTML = '<span style="font-size:11.5px;color:var(--muted)">لم تقم بإعادة تسمية أي عمود بعد — اضغط كليك يمين على أي عنوان عمود في أي جدول لتسميته.</span>';
+    return;
+  }
+  box.innerHTML = keys.map(k => `
+    <span class="badge badge-info" style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px">
+      <span><strong>${esc(map[k])}</strong> <small style="opacity:.7">(${esc(k)})</small></span>
+      <button type="button" style="border:none;background:none;color:var(--danger);font-weight:900;cursor:pointer;padding:0" onclick="deleteCustomColNameUI('${jsEsc(k)}')" title="استعادة الاسم الأصلي">✕</button>
+    </span>`).join('');
+}
+function deleteCustomColNameUI(k) {
+  delete STATE.customColNames[k];
+  persistCustomColNames();
+  applyAllCustomColNames();
+  toast('↺ تمت استعادة الاسم الافتراضي للعمود');
+}
+async function resetAllCustomColNamesUI() {
+  if (!(await uiConfirm('استعادة جميع عناوين الأعمدة المخصصة إلى أسمائها الافتراضية؟', '↺ استعادة الأسماء الافتراضية'))) return;
+  STATE.customColNames = {};
+  persistCustomColNames();
+  applyAllCustomColNames();
+  toast('↺ تمت استعادة جميع عناوين الأعمدة');
+}
+async function renameCurrentHeaderFromPop() {
+  const ctx = window._alignCtx;
+  if (!ctx || !ctx.tbl) return;
+  closeAlignPop();
+  const fullKey = `${ctx.tKey}::${ctx.colKey}`;
+  const curName = (STATE.customColNames && STATE.customColNames[fullKey]) || (ctx.el.textContent || '').replace(/[⇅▲▼⋮⇔]/g, '').trim();
+  const newName = await uiPrompt('اكتب الاسم الجديد لعنوان هذا العمود (اتركه فارغاً لاستعادة الاسم الأصلي):', curName, '✏️ إعادة تسمية عنوان العمود');
+  if (newName === null) return;
+  if (!newName.trim()) delete STATE.customColNames[fullKey];
+  else STATE.customColNames[fullKey] = newName.trim();
+  persistCustomColNames();
+  applyAllCustomColNames();
+  toast(newName.trim() ? `✏️ تم تغيير اسم العمود إلى (${newName.trim()})` : '↺ تمت استعادة الاسم الأصلي للعمود');
+}
+
+const _v22OpenAlignPop = openAlignPopForElement;
+openAlignPopForElement = function(el, clientX, clientY) {
+  _v22OpenAlignPop(el, clientX, clientY);
+  const ctx = window._alignCtx;
+  const renRow = document.getElementById('alignRenameRow');
+  const styleRow = document.getElementById('alignStyleRow');
+  const scopeRow = document.getElementById('alignScopeRow');
+  if (renRow) renRow.style.display = (ctx && ctx.isHeader && !ctx.isTitle) ? 'block' : 'none';
+  if (styleRow) styleRow.style.display = (ctx && !ctx.isTitle) ? 'flex' : 'none';
+  if (scopeRow && ctx && !ctx.isTitle) {
+    const rowPill = scopeRow.querySelector('[data-sc="row"]');
+    if (rowPill) rowPill.style.display = (ctx.rowIdx >= 0) ? 'inline-block' : 'none';
+  }
+};
+
+function getAlignStyleKeyV23(ctx) {
+  if (!ctx) return '';
+  if (ctx.isTitle) return ctx.titleKey;
+  if (ctx.scope === 'table') return `tbl:${ctx.tKey}`;
+  if (ctx.scope === 'col') return `col:${ctx.tKey}:${ctx.colKey}`;
+  if (ctx.scope === 'th') return `th:${ctx.tKey}:${ctx.colKey}`;
+  if (ctx.scope === 'row' && ctx.rowIdx >= 0) return `row:${ctx.tKey}:${ctx.rowIdx}`;
+  if (ctx.scope === 'cell' && ctx.rowIdx >= 0) return `cell:${ctx.tKey}:${ctx.colKey}:${ctx.rowIdx}`;
+  return '';
+}
+
+applyCustomAlignChoice = function(al) {
+  const ctx = window._alignCtx;
+  if (!ctx) return;
+  const map = STATE.customAlignMap || (STATE.customAlignMap = {});
+  const k = getAlignStyleKeyV23(ctx);
+  if (!k) return;
+  if (al === 'reset') {
+    delete map[k];
+    delete map['sty:' + k];
+    if (ctx.scope === 'col') delete map[`th:${ctx.tKey}:${ctx.colKey}`];
+    if (ctx.isTitle) { ctx.el.style.removeProperty('text-align'); ctx.el.style.removeProperty('flex'); }
+  } else {
+    map[k] = al;
+  }
+  persistCustomAlignMap();
+  applyAllCustomAlignments();
+  closeAlignPop();
+  const alAr = al === 'right' ? 'يمين' : (al === 'center' ? 'وسط' : (al === 'left' ? 'يسار' : 'افتراضي'));
+  toast(`✅ تم تطبيق المحاذاة (${alAr}) وحفظها`);
+};
+
+function applyCustomStyleExtra(prop, val) {
+  const ctx = window._alignCtx;
+  if (!ctx || ctx.isTitle) return;
+  const k = 'sty:' + getAlignStyleKeyV23(ctx);
+  if (!k || k === 'sty:') return;
+  const map = STATE.customAlignMap || (STATE.customAlignMap = {});
+  const cur = (map[k] && typeof map[k] === 'object') ? Object.assign({}, map[k]) : {};
+  if (prop === 'bold') cur.bold = !cur.bold;
+  if (prop === 'bg') cur.bg = val || '';
+  if (!cur.bold && !cur.bg) delete map[k];
+  else map[k] = cur;
+  persistCustomAlignMap();
+  applyAllCustomAlignments();
+  toast('✅ تم تطبيق تنسيق الصف/العنصر وحفظه');
+}
+
+const _v22ApplyAllAlign = applyAllCustomAlignments;
+applyAllCustomAlignments = function() {
+  _v22ApplyAllAlign();
+  const map = STATE.customAlignMap || {};
+  document.querySelectorAll('table').forEach(tbl => {
+    const tKey = getTableOrderKey(tbl) || tbl.id || 'tbl';
+    const ths = Array.from(tbl.querySelectorAll('thead th'));
+    const tbody = tbl.querySelector('tbody');
+    if (!tbody) return;
+    Array.from(tbody.children).forEach((tr, rIdx) => {
+      const rowAl = map[`row:${tKey}:${rIdx}`];
+      const rowSty = map[`sty:row:${tKey}:${rIdx}`];
+      if (rowSty && rowSty.bg) { tr.style.backgroundColor = rowSty.bg; tr.dataset.rowSty = '1'; }
+      else if (tr.dataset.rowSty) { tr.style.backgroundColor = ''; delete tr.dataset.rowSty; }
+      if (rowSty && rowSty.bold) { tr.style.fontWeight = '800'; tr.dataset.rowBold = '1'; }
+      else if (tr.dataset.rowBold) { tr.style.fontWeight = ''; delete tr.dataset.rowBold; }
+
+      Array.from(tr.children).forEach((td, cIdx) => {
+        const ck = (ths[cIdx] && (ths[cIdx].dataset.colkey || ths[cIdx].dataset.ucol)) || String(cIdx);
+        if (rowAl && !map[`cell:${tKey}:${ck}:${rIdx}`]) {
+          td.style.setProperty('text-align', rowAl, 'important');
+          td.dataset.calApplied = '1';
+        }
+        const cellSty = map[`sty:cell:${tKey}:${ck}:${rIdx}`] || map[`sty:col:${tKey}:${ck}`] || map[`sty:tbl:${tKey}`];
+        if (cellSty) {
+          if (cellSty.bg) { td.style.backgroundColor = cellSty.bg; td.dataset.cstBg = '1'; }
+          if (cellSty.bold) { td.style.fontWeight = '800'; td.dataset.cstBold = '1'; }
+        } else {
+          if (td.dataset.cstBg) { td.style.backgroundColor = ''; delete td.dataset.cstBg; }
+          if (td.dataset.cstBold) { td.style.fontWeight = ''; delete td.dataset.cstBold; }
+        }
+      });
+    });
+  });
+};
+
+// --- 13. CALC MODE SYNC ON BOOT + MANUAL -> AUTO AUTO-RECALC (#9, #16) ---
+toggleCalcModeUI = function() {
+  const prev = STATE.calcMode;
+  STATE.calcMode = STATE.calcMode === 'Manual' ? 'Auto' : 'Manual';
+  localStorage.setItem('winget_calc_mode', STATE.calcMode);
+  updateCalcModeUI();
+  runGAS('saveGeneralSettings', [{ CalcMode: STATE.calcMode }], () => {
+    if (STATE.meta && STATE.meta.settings) STATE.meta.settings.CalcMode = STATE.calcMode;
+  }, false);
+  if (prev === 'Manual' && STATE.calcMode === 'Auto' && STATE.pendingCalcs > 0) {
+    toast('⚡ تم تفعيل الوضع التلقائي — جاري احتساب القيود المعلقة تلقائياً...');
+    runCalculateNowUI();
+  } else {
+    toast(STATE.calcMode === 'Manual' ? '☕ وضع الحساب اليدوي مفعل — حفظ وتعديل وحذف القيود فوري بدون انتظار!' : '⚡ وضع الحساب التلقائي مفعل — كل حركة تُحدّث التقارير والداشبورد فوراً');
+  }
+};
+
+// --- 14. REAL-CLOCK AUTO-LOCK WATCHDOG FOR APPS SCRIPT + GITHUB + OFFLINE MOBILE (#15) ---
+function checkRealClockAutoLock() {
+  if (!STATE.unlocked || !STATE.lockEnabled) return;
+  const rawMins = Number((STATE.meta && STATE.meta.settings && STATE.meta.settings.AutoLockMinutes) ?? 30);
+  if (rawMins <= 0) return;
+  const limitMs = Math.max(10, rawMins) * 60000;
+  const idleMs = Date.now() - (STATE._lastActivityTs || Date.now());
+  if (idleMs >= limitMs) {
+    lockAppNow();
+    toast('🔒 تم القفل التلقائي لعدم النشاط لحماية بياناتك');
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) checkRealClockAutoLock();
+});
+setInterval(checkRealClockAutoLock, 25000);
+
+// --- 15. MASTER v23 BOOT & DOM HOOKS ---
+const _v22ApplyBoot = applyBootPayload;
+applyBootPayload = function(res) {
+  _v22ApplyBoot(res);
+  if (STATE.meta && STATE.meta.settings) {
+    if (STATE.meta.settings.CalcMode) {
+      STATE.calcMode = STATE.meta.settings.CalcMode === 'Manual' ? 'Manual' : 'Auto';
+      localStorage.setItem('winget_calc_mode', STATE.calcMode);
+      updateCalcModeUI();
+    }
+    if (STATE.meta.settings.ShowColResizeGrip) {
+      STATE.showColResizeGrip = STATE.meta.settings.ShowColResizeGrip !== 'No';
+      localStorage.setItem('winget_resize_grip_v23', STATE.showColResizeGrip ? 'Yes' : 'No');
+      applyColResizeGripUI();
+    }
+    if (STATE.meta.settings.ShowVersionBadge) {
+      STATE.showVersionBadge = STATE.meta.settings.ShowVersionBadge !== 'No';
+      localStorage.setItem('winget_show_ver_v23', STATE.showVersionBadge ? 'Yes' : 'No');
+      applyVersionBadgeVisibility();
+    }
+  }
+  STATE.customColNames = loadCustomColNames();
+  STATE.customLayout = loadCustomLayoutCfg();
+  applyAllCustomColNames();
+  renderCustomColNamesSettingsUI();
+  renderHiddenButtonsSettingsUI();
+  decorateHideableButtons();
+  applySavedCardAndKpiOrder();
+  attachUniversalCardDimControls();
+  attachUniversalExcelButtons();
+  syncEntryExtraHeaders();
+
+  const hlP = loadHighlightPrefsV23();
+  if (document.getElementById('uniHlKind')) document.getElementById('uniHlKind').value = hlP.kind;
+  if (document.getElementById('uniHlScope')) document.getElementById('uniHlScope').value = hlP.scope;
+  if (document.getElementById('uniHlShape')) document.getElementById('uniHlShape').value = hlP.shape;
+  if (document.getElementById('uniHlTop')) document.getElementById('uniHlTop').value = hlP.topN;
+  if (document.getElementById('uniHlBot')) document.getElementById('uniHlBot').value = hlP.botN;
+  if (document.getElementById('uniHlExpCol')) document.getElementById('uniHlExpCol').value = hlP.expCol;
+  if (document.getElementById('uniHlIncCol')) document.getElementById('uniHlIncCol').value = hlP.incCol;
+};
+
+const _v22ApplyLang = applyLanguage;
+applyLanguage = function(reRender) {
+  _v22ApplyLang(reRender);
+  applyVersionBadgeVisibility();
+};
+
+const _v22SmartStyle = applySmartCellStyling;
+applySmartCellStyling = function() {
+  _v22SmartStyle();
+  applyAllCustomColNames();
+  attachUniversalCardDimControls();
+  attachUniversalExcelButtons();
+  decorateHideableButtons();
+  if (window._freeLayoutMode) bindFreeLayoutDragHandlers();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  applyVersionBadgeVisibility();
+  applyColResizeGripUI();
+  applyAllCustomColNames();
+  renderCustomColNamesSettingsUI();
+  renderHiddenButtonsSettingsUI();
+  decorateHideableButtons();
+  applySavedCardAndKpiOrder();
+  attachUniversalCardDimControls();
+  attachUniversalExcelButtons();
 });
 
 </script>

@@ -32,8 +32,8 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload Winget_Expenses_v22.apk
+      - name: Upload Winget_Expenses_v19.apk
         uses: actions/upload-artifact@v4
         with:
-          name: Winget_Expenses_v22_APK
+          name: Winget_Expenses_v19_APK
           path: android/app/build/outputs/apk/debug/app-debug.apk

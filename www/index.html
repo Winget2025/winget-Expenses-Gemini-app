@@ -1427,6 +1427,112 @@
     table td.num.num-zero, table tfoot td.num.num-zero { color: var(--muted) !important; }
     .bk-indb-chk { width: 16px; height: 16px; cursor: pointer; accent-color: #16a34a; vertical-align: middle; }
 
+  
+    /* ===== v36 CLEAN TOPBAR + DOCKED DAILY SIDE PANEL + P/U + CC RECON ===== */
+    .tb-pill-grp { display: inline-flex; align-items: center; gap: 4px; }
+    .tb-drop-wrap { position: relative; display: inline-flex; }
+    .tb-drop-pop {
+      position: absolute; top: calc(100% + 6px); inset-inline-end: 0; min-width: 215px;
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 11px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, .22); padding: 6px; z-index: 2600;
+      display: none; flex-direction: column; gap: 4px;
+    }
+    .tb-drop-pop.open { display: flex; }
+    .tb-drop-pop .btn { width: 100%; justify-content: flex-start; text-align: start; font-weight: 700; }
+    .tb-drop-sep { height: 1px; background: var(--border); margin: 2px 0; }
+
+    /* Left-Edge Floating Pull-Tab for Daily Side Panel */
+    .daily-side-rail-btn {
+      position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 1200;
+      background: linear-gradient(180deg, #1e3a8a, #0b1437); color: #fff; border: 1.5px solid rgba(255,255,255,.25);
+      border-left: none; border-radius: 0 10px 10px 0; padding: 10px 6px; font-size: 11px; font-weight: 900;
+      line-height: 1.35; cursor: pointer; box-shadow: 3px 0 14px rgba(15, 23, 42, .28); transition: .18s;
+    }
+    .daily-side-rail-btn:hover { padding-left: 10px; background: linear-gradient(180deg, #2563eb, #1e3a8a); }
+    body.daily-panel-pinned .daily-side-rail-btn { display: none; }
+    body.daily-panel-pinned .daily-drawer-bg {
+      position: fixed; inset: 0 auto 0 0; width: 375px; background: transparent; pointer-events: none; z-index: 1100;
+    }
+    body.daily-panel-pinned .daily-drawer { pointer-events: auto; width: 375px; box-shadow: 4px 0 22px rgba(15, 23, 42, .16); }
+    @media (min-width: 1180px) {
+      body.daily-panel-pinned .main-area { margin-left: 375px; }
+    }
+
+    /* Clock + Mini Calendar + Controls inside Daily Panel */
+    .dc-clock-wrap { display: flex; align-items: center; gap: 10px; padding: 2px 0; }
+    .dc-digital-time {
+      font-size: 22px; font-weight: 900; letter-spacing: 1px; color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .dc-mini-btn { padding: 2px 6px !important; font-size: 11px !important; min-height: 24px; }
+    .dc-cal-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+    .dc-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+    .dc-cal-dow { font-size: 10px; font-weight: 800; color: var(--muted); padding: 2px 0; }
+    .dc-cal-day {
+      font-size: 11px; font-weight: 700; padding: 4px 2px; border-radius: 6px; cursor: pointer;
+      position: relative; border: 1px solid transparent; transition: .12s;
+    }
+    .dc-cal-day:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .dc-cal-day.is-today { border-color: var(--primary); color: var(--primary); font-weight: 900; }
+    .dc-cal-day.is-sel { background: var(--primary); color: #fff; font-weight: 900; }
+    .dc-cal-dot {
+      width: 5px; height: 5px; border-radius: 50%; background: #f59e0b;
+      position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%);
+    }
+    .dc-cal-day.is-sel .dc-cal-dot { background: #fde047; }
+    .daily-card.dragging { opacity: .45; border-style: dashed; }
+    .ag-time-pill {
+      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
+      background: var(--primary-soft); color: var(--primary); margin-inline-end: 4px;
+    }
+
+    /* Bank P / U Status Pill & Credit Card Reconciliation Grid */
+    .bk-pu-btn {
+      min-width: 28px; height: 24px; border-radius: 6px; border: 1.5px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-weight: 900; font-size: 11.5px;
+      cursor: pointer; transition: .14s; padding: 0 6px;
+    }
+    .bk-pu-btn.pu-u { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .bk-pu-btn.pu-p { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .cc-recon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .cc-recon-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .cc-recon-item label { font-size: 11px; font-weight: 800; color: var(--muted); }
+    .cc-recon-item .cc-val { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .cc-recon-item input { font-size: 13.5px; font-weight: 800; padding: 3px 6px; }
+
+  
+    /* ===== v37 REPORTS HUB CLASSIFICATION + IOU/LOAN + EXCEL FILTER MATRIX ===== */
+    .rep-cat-bar {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; padding: 6px 8px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+    }
+    .rep-cat-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; transition: .15s;
+    }
+    .rep-cat-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .rep-cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .iou-loan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .iou-loan-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .iou-loan-hdr {
+      background: linear-gradient(90deg, #1e3a8a, #0f1d4a); color: #fff;
+      padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 900; font-size: 14px;
+    }
+    .iou-active-cell { background: #dcfce7 !important; font-weight: 900; }
+    [data-theme="dark"] .iou-active-cell { background: rgba(22, 163, 74, .22) !important; }
+    .xl-flt-table { width: 100%; max-width: 720px; border-collapse: collapse; margin-bottom: 10px; }
+    .xl-flt-table th { background: #fef08a; color: #0f172a; font-weight: 900; border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; }
+    .xl-flt-table th:first-child { background: var(--surface-2); color: var(--text); width: 170px; }
+    .xl-flt-table td { border: 1px solid var(--border); padding: 4px 6px; background: var(--surface); }
+    .xl-flt-table td:first-child { font-weight: 800; text-align: center; background: var(--surface-2); font-size: 12px; }
+    .xl-flt-table input, .xl-flt-table select { width: 100%; padding: 4px 6px; font-size: 12px; }
+    .rep-grp-hdr-row td { background: var(--primary-soft) !important; color: var(--primary) !important; font-weight: 900 !important; font-size: 12.5px; }
+
   </style>
 </head>
 <body>
@@ -1469,7 +1575,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v35</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v37</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -1518,7 +1624,7 @@
         <button class="nav-grp-hdr" onclick="toggleNavGroup('ng-reports')"><span data-i18n="grp_analytics">التقارير والتحليلات</span><span class="grp-chev">▾</span></button>
         <div class="nav-grp-body">
           <button class="nav-btn" data-tab="execdash" onclick="openTab('execdash')"><span class="ico">🏛️</span><span class="lbl" data-i18n="nav_execdash">الداشبورد الاحترافي</span></button>
-          <button class="nav-btn" data-tab="reports" onclick="openTab('reports')"><span class="ico">📑</span><span class="lbl" data-i18n="nav_reports">التقارير المالية (22)</span></button>
+          <button class="nav-btn" data-tab="reports" onclick="openTab('reports')"><span class="ico">📑</span><span class="lbl" data-i18n="nav_reports">التقارير المالية (27)</span></button>
           <button class="nav-btn" data-tab="insights" onclick="openTab('insights')"><span class="ico">🧠</span><span class="lbl" data-i18n="nav_insights">الذكاء والمؤشرات (21)</span></button>
           <button class="nav-btn" data-tab="miniexcel" onclick="openTab('miniexcel')"><span class="ico">📐</span><span class="lbl" data-i18n="nav_miniexcel">مصمم Mini-Excel</span></button>
           <button class="nav-btn" data-tab="slicers" onclick="openTab('slicers')"><span class="ico">🎛️</span><span class="lbl" data-i18n="nav_slicers">Slicers</span></button>
@@ -1551,21 +1657,36 @@
       </div>
       <div class="topbar-right">
         <span class="stat-pill" id="topStatPill">...</span>
-        <button class="btn btn-sm" id="calcModeBtn" onclick="toggleCalcModeUI()" title="وضع الحساب: تلقائي أو يدوي مثل الإكسيل">⚡ Auto</button>
-        <button class="btn btn-sm btn-warn" id="calcNowBtn" onclick="runCalculateNowUI()" title="إعادة حساب SummaryCache والبصمة والتقارير">🧮 <span data-i18n="btn_calc">احسب</span><span class="calc-badge" id="pendingCalcBadge" style="display:none">0</span></button>
-        <button class="btn btn-sm no-print" id="tblToolsBtn" onclick="toggleTblToolsPop(event)" title="تنسيق الجداول، المحاذاة، وضع التصميم الحر (نقل الجداول وإخفاء الأزرار)">📐 تنسيق ▾</button>
-        <button class="btn btn-sm no-print" id="uniHlBtn" onclick="toggleUniHlPop(event)" title="ضبط قواعد وشكل وألوان التلوين العامة لكل السيستم (ثم نفّذها بضغطة واحدة من زر 🎨 تلوين في أي جدول)">🖍️ ضبط التلوين</button>
+        <div class="tb-pill-grp no-print">
+          <button class="btn btn-sm" id="calcModeBtn" onclick="toggleCalcModeUI()" title="وضع الحساب: تلقائي أو يدوي مثل الإكسيل">⚡ Auto</button>
+          <button class="btn btn-sm btn-warn" id="calcNowBtn" onclick="runCalculateNowUI()" title="إعادة حساب SummaryCache والبصمة والتقارير">🧮 <span data-i18n="btn_calc">احسب</span><span class="calc-badge" id="pendingCalcBadge" style="display:none">0</span></button>
+        </div>
         <button class="btn btn-sm no-print" id="offlineQueuePill" style="display:none;background:var(--warning);color:#fff;border-color:var(--warning)" onclick="syncOfflineQueueNow()" title="قيود مسجلة أوفلاين في انتظار المزامنة">📴 أوفلاين (0)</button>
         <button class="btn btn-sm no-print" id="offlineMediaPill" style="display:none" onclick="openOfflineMediaQueueModal()" title="تسجيلات صوتية وصور إيصالات محفوظة مشفّرة أوفلاين بانتظار التحليل">📥 وسائط (0)</button>
         <button class="btn btn-success btn-sm no-print" id="pwaInstallTopBtn" style="display:none" onclick="triggerPwaInstall()" title="تثبيت التطبيق على الجهاز">📲 تثبيت</button>
         <button class="btn btn-sm no-print" onclick="openQuickJumpModal()" title="تنقل سريع لأي شاشة أو تقرير (Ctrl+K)">🔍</button>
-        <button class="btn btn-sm no-print" id="dailyDrawerTopBtn" onclick="toggleDailyDrawer()" title="يومي: آية اليوم + حكمة وأقوال + أجندة صغننة">📅 يومي</button>
-        <button class="btn btn-sm no-print" onclick="openMiniCalcModal()" title="آلة حاسبة سريعة">🧮</button>
-        <button class="btn btn-sm" id="quickDarkBtn" onclick="toggleDarkLightQuick()" data-i18n-title="toggle_theme" title="تبديل سريع بين الوضع الليلي والنهاري">🌓</button>
-        <button class="btn btn-sm" id="themePickerBtn" onclick="toggleThemePop(event)" title="اختيار ثيم ولون إضافي">🎨</button>
-        <button class="btn btn-sm" onclick="toggleLang()" id="langToggleBtn">EN</button>
-        <button class="btn btn-sm" onclick="smartPrintA4()">🖨️ A4</button>
-        <button class="btn btn-sm btn-primary" onclick="refreshCurrentTab()">🔄</button>
+        <div class="tb-drop-wrap no-print">
+          <button class="btn btn-sm" id="topViewMenuBtn" onclick="toggleTopSubMenu('topViewMenuPop', event)" title="تنسيق الجداول، التلوين، الثيم، اللغة وتصحيح الكيبورد">🎨 العرض والتنسيق ▾</button>
+          <div class="tb-drop-pop" id="topViewMenuPop">
+            <button class="btn btn-sm" id="tblToolsBtn" onclick="closeTopSubMenus();toggleTblToolsPop(event)" title="تنسيق الجداول، المحاذاة، وضع التصميم الحر">📐 تنسيق الجداول والتصميم الحر</button>
+            <button class="btn btn-sm" id="uniHlBtn" onclick="closeTopSubMenus();toggleUniHlPop(event)" title="ضبط قواعد وألوان التلوين العامة لكل السيستم">🖍️ ضبط التلوين العام</button>
+            <div class="tb-drop-sep"></div>
+            <button class="btn btn-sm" id="quickDarkBtn" onclick="toggleDarkLightQuick()" data-i18n-title="toggle_theme" title="تبديل سريع بين الوضع الليلي والنهاري">🌓 ليلي / نهاري</button>
+            <button class="btn btn-sm" id="themePickerBtn" onclick="closeTopSubMenus();toggleThemePop(event)" title="اختيار ثيم ولون إضافي">🎨 ألوان الثيم</button>
+            <button class="btn btn-sm" onclick="toggleLang()" id="langToggleBtn">EN</button>
+            <div class="tb-drop-sep"></div>
+            <button class="btn btn-sm" id="kbdFixTopBtn" onclick="toggleKbdAutoFixUI()" title="تصحيح تلقائي عند نسيان لغة الكيبورد (اثممخ ⇄ Hello / jlhl ⇄ تمام)">⌨️ تصحيح اللغة: ON</button>
+          </div>
+        </div>
+        <div class="tb-drop-wrap no-print">
+          <button class="btn btn-sm" id="topToolsMenuBtn" onclick="toggleTopSubMenu('topToolsMenuPop', event)" title="أدوات سريعة: الآلة الحاسبة، طباعة A4، التحديث، القائمة الجانبية يومي">🧰 أدوات ▾</button>
+          <div class="tb-drop-pop" id="topToolsMenuPop">
+            <button class="btn btn-sm" id="dailyDrawerTopBtn" onclick="closeTopSubMenus();toggleDailyDrawer()" title="فتح / إخفاء القائمة الجانبية: الساعة + آية وحكمة + الأجندة">📅 القائمة الجانبية (يومي)</button>
+            <button class="btn btn-sm" onclick="closeTopSubMenus();openMiniCalcModal()" title="آلة حاسبة سريعة">🧮 آلة حاسبة سريعة</button>
+            <button class="btn btn-sm" onclick="closeTopSubMenus();smartPrintA4()" title="طباعة A4 احترافية">🖨️ طباعة A4</button>
+            <button class="btn btn-sm btn-primary" onclick="closeTopSubMenus();refreshCurrentTab()" title="تحديث بيانات الشاشة الحالية">🔄 تحديث الشاشة</button>
+          </div>
+        </div>
         <button class="btn btn-sm btn-danger" id="topLockBtn" onclick="lockAppNow()">🔒 <span data-i18n="btn_lock">قفل</span></button>
       </div>
     </header>
@@ -1836,7 +1957,7 @@
             <div class="field"><label data-i18n="f_amt">المبلغ (من / إلى)</label><div style="display:flex;gap:4px"><input type="number" step="0.01" id="allocAmtF" placeholder="من" onkeydown="if(event.key==='Enter')loadAllocRows()"><input type="number" step="0.01" id="allocAmtT" placeholder="إلى" onkeydown="if(event.key==='Enter')loadAllocRows()"></div></div>
             <div class="field"><label data-i18n="col_status">حالة المطابقة</label><select id="allocMarkerSel"><option value="Not Allocated">غير مطابق (معلق)</option><option value="Allocated">مطابق بالفعل</option><option value="ALL">الكل</option></select></div>
             <div class="btn-group">
-              <button class="btn btn-primary btn-sm" onclick="loadAllocRows()">🔍 <span data-i18n="btn_search">بحث سريع</span></button>
+              <button class="btn btn-primary btn-sm" onclick="STATE.allocPage=1;loadAllocRows()">🔍 <span data-i18n="btn_search">بحث سريع</span></button>
               <button class="btn btn-sm" onclick="clearAllocFilters()">🧹</button>
             </div>
           </div>
@@ -1987,8 +2108,9 @@
             </div>
           </div>
           <div class="kpi-grid" id="bankKpis"></div>
+          <div id="ccReconCard" class="card" style="display:none;background:var(--surface-2);border:1.5px solid var(--border);margin-bottom:10px;padding:10px 12px"></div>
           <div class="table-wrap">
-            <table id="bankTable"><thead><tr><th style="width:32px" data-nosort="1"><input type="checkbox" id="bkChkAll" onchange="document.querySelectorAll('.bk-row-chk').forEach(c=>c.checked=this.checked);updateBankSelCount()"></th><th>#</th><th data-i18n="col_date">التاريخ</th><th data-i18n="col_desc">البيان</th><th id="bkColDHdr"></th><th id="bkColEHdr"></th><th data-i18n="col_net">الصافي</th><th data-i18n="col_balance">الرصيد</th><th data-i18n="col_indb">بالقاعدة</th><th data-i18n="col_jv">رقم القيد</th><th data-nosort="1" data-i18n="col_actions">إجراءات</th></tr></thead><tbody id="bankBody"></tbody><tfoot id="bankFoot"></tfoot></table>
+            <table id="bankTable"><thead><tr><th style="width:32px" data-nosort="1"><input type="checkbox" id="bkChkAll" onchange="document.querySelectorAll('.bk-row-chk').forEach(c=>c.checked=this.checked);updateBankSelCount()"></th><th style="width:46px" title="حالة كشف البنك: P = Paid / U = Unsettled">P/U</th><th>#</th><th data-i18n="col_date">التاريخ</th><th data-i18n="col_desc">البيان</th><th id="bkColDHdr"></th><th id="bkColEHdr"></th><th data-i18n="col_net">الصافي</th><th data-i18n="col_balance">الرصيد</th><th data-i18n="col_indb">بالقاعدة</th><th data-i18n="col_jv">رقم القيد</th><th data-nosort="1" data-i18n="col_actions">إجراءات</th></tr></thead><tbody id="bankBody"></tbody><tfoot id="bankFoot"></tfoot></table>
           </div>
           <div class="card" style="background:var(--warning-soft);border-color:var(--warning);margin-top:12px;margin-bottom:0" id="bankDiffsCard">
             <div class="card-hdr" style="border-color:rgba(180,83,9,.25)">
@@ -2174,7 +2296,7 @@
       <section id="sec-reports" class="tab-sec" style="display:none">
         <div class="card">
           <div class="card-hdr">
-            <h3>📑 <span data-i18n="reports_hdr">مركز التقارير الاحترافي (43 تقريراً فورياً 0ms)</span> <span id="repHeaderPeriodBadge" class="badge badge-info" style="font-size:11.5px;margin-inline-start:6px"></span></h3>
+            <h3>📑 <span data-i18n="reports_hdr">مركز التقارير الاحترافي (48 تقريراً فورياً 0ms)</span> <span id="repHeaderPeriodBadge" class="badge badge-info" style="font-size:11.5px;margin-inline-start:6px"></span></h3>
             <div class="btn-group no-print">
               <select id="repMonthSel" style="width:112px" onchange="renderActiveReport()" title="الشهر"></select>
               <select id="repYearFrom" style="width:82px" onchange="renderActiveReport()" title="من سنة"></select>
@@ -2194,29 +2316,42 @@
               <button class="btn btn-sm btn-root-del" onclick="removeCurrentReportFromRoots()" title="إلغاء هذا التقرير نهائياً من السيستم وكأنه لم يكن">🗑️ إلغاء هذا التقرير</button>
             </div>
           </div>
+          <div class="rep-cat-bar no-print" id="repCatBar">
+            <button type="button" class="rep-cat-pill active" data-rcat="all" onclick="filterFinReportsCat('all',this)">📋 الكل (27)</button>
+            <button type="button" class="rep-cat-pill" data-rcat="xl" onclick="filterFinReportsCat('xl',this)">⭐ تحليل Excel والسنوات</button>
+            <button type="button" class="rep-cat-pill" data-rcat="coa" onclick="filterFinReportsCat('coa',this)">📊 الحسابات والفرعي</button>
+            <button type="button" class="rep-cat-pill" data-rcat="cmp" onclick="filterFinReportsCat('cmp',this)">⚖️ الموازنة والمقارنات</button>
+            <button type="button" class="rep-cat-pill" data-rcat="audit" onclick="filterFinReportsCat('audit',this)">💳 I.O.U والقروض والمراجع والفلاتر</button>
+            <button type="button" class="rep-cat-pill" data-rcat="stmt" onclick="filterFinReportsCat('stmt',this)">🏛️ القوائم المالية</button>
+          </div>
           <div class="subtabs no-print" id="repSubtabsBar">
-            <button class="subtab-btn active" data-rgrp="fin" onclick="selectReport('excel_analysis',this)">⭐ تحليل المصروفات (Excel Style)</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('setup_month',this)">1. Setup - Month</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('analysis_year',this)">2. Analysis - 12M</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('setup_dbase',this)">3. Multi-Year</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('trial_bal',this)">4. Trial Balance</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('net_worth',this)">5. Net Worth & Savings</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('needs_wants',this)">6. Needs / Wants / Debt</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('sub_breakdown',this)">7. SubCategories Drill</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('coa_summary',this)">8. إجمالي الشجرة + الفرعي</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('recurring_exp',this)">9. 🔁 المصاريف المتكررة</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('yoy_compare',this)">10. 📅 مقارنة سنتين YoY</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('income_sources',this)">11. 💎 مصادر الدخل</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('banks_wallets',this)">12. 🏦 البنوك والمحافظ</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('balance_sheet',this)">13. ⚖️ الميزانية العمومية</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('cash_flow_stmt',this)">14. 💵 التدفقات النقدية</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('quarterly_pl',this)">15. 📊 قائمة الدخل الربعية (Q1–Q4)</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('cal_view',this)">16. 📅 التقويم المالي الشهري</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('tags_analysis',this)">17. 🏷️ تحليل التحليل والوسوم</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('weekly_summary',this)">18. 🗓️ ملخص الأسابيع (W1–W5)</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('plan_vs_budget',this)">19. ⚖️ خطة المرتب مقابل الموازنة (Plan vs Budget)</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('cashflow_forecast',this)">20. 🔮 توقّع السيولة (6 شهور قادمة)</button>
-            <button class="subtab-btn" data-rgrp="fin" onclick="selectReport('yoy_growth',this)">21. 🏆 مقارنة السنوات (YoY Growth)</button>
+            <button class="subtab-btn active" data-rgrp="fin" data-rcat="xl" onclick="selectReport('excel_analysis',this)">⭐ تحليل المصروفات (Excel Style)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('excel_analysis_all',this)">⭐ تحليل كل الحسابات (Excel All)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" onclick="selectReport('iou_loan_split',this)">💳 تحليل I.O.U و Loan</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" onclick="selectReport('refs_audit',this)">🔎 مراجعة المراجع غير الصفرية (Ref &amp; Rest)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('two_month_bud_cmp',this)">⚖️ مقارنة شهرين: فعلي وموازنة</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" onclick="selectReport('adv_filter_report',this)">🎛️ استعلام الفلاتر (من — إلى)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('setup_month',this)">1. Setup - Month</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('analysis_year',this)">2. Analysis - 12M</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('setup_dbase',this)">3. Multi-Year (كل الحسابات)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('trial_bal',this)">4. Trial Balance</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('net_worth',this)">5. Net Worth &amp; Savings</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('needs_wants',this)">6. Needs / Wants / Debt</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('sub_breakdown',this)">7. إجمالي الحسابات الفرعية (شهر/سنة/من-إلى)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('coa_summary',this)">8. إجمالي الحسابات الرئيسية (شهر/سنة/من-إلى)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('recurring_exp',this)">9. 🔁 المصاريف المتكررة</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('yoy_compare',this)">10. 📅 مقارنة سنتين YoY</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('income_sources',this)">11. 💎 مصادر الدخل</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" onclick="selectReport('banks_wallets',this)">12. 🏦 البنوك والمحافظ</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('balance_sheet',this)">13. ⚖️ الميزانية العمومية</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('cash_flow_stmt',this)">14. 💵 التدفقات النقدية</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('quarterly_pl',this)">15. 📊 قائمة الدخل الربعية (Q1–Q4)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('cal_view',this)">16. 📅 التقويم المالي الشهري</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('tags_analysis',this)">17. 🏷️ تحليل التحليل والوسوم</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('weekly_summary',this)">18. 🗓️ ملخص الأسابيع (W1–W5)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('plan_vs_budget',this)">19. ⚖️ خطة المرتب مقابل الموازنة (Plan vs Budget)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('cashflow_forecast',this)">20. 🔮 توقّع السيولة (6 شهور قادمة)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('yoy_growth',this)">21. 🏆 مقارنة السنوات (YoY Growth)</button>
             <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('fin_ratios',this)">1. 📊 المؤشرات المالية الذكية</button>
             <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('savings_tips',this)">2. 💡 نصائح التوفير</button>
             <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('goal_planner',this)">3. 🎯 مخطط الأهداف</button>
@@ -2857,7 +2992,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v35)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v37)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -3217,52 +3352,107 @@
     <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" id="alignRenameBtn" onclick="renameCurrentElementFromPop()">✏️ إعادة تسمية النص / العنوان</button>
   </div>
 </div>
-<div class="daily-drawer-bg no-print" id="dailyDrawerBg" onclick="if(event.target===this)toggleDailyDrawer(false)">
+<button type="button" class="daily-side-rail-btn no-print" id="dailySideRailBtn" onclick="toggleDailyDrawer()" title="فتح القائمة الجانبية: الساعة + الآية والحكمة + الأجندة">📅<br>يومي</button>
+<div class="daily-drawer-bg no-print" id="dailyDrawerBg" onclick="if(event.target===this && !STATE.dailyPanelPinned)toggleDailyDrawer(false)">
   <aside class="daily-drawer" id="dailyDrawer">
     <div class="daily-drawer-hdr">
       <div>
-        <div style="font-size:15px;font-weight:900">📅 يومي — آية وحكمة وأجندة</div>
-        <div id="dailyTodayFullDate" style="font-size:12px;opacity:.88;margin-top:2px">...</div>
+        <div style="font-size:14.5px;font-weight:900">📅 يومي — الساعة والأجندة</div>
+        <div id="dailyTodayFullDate" style="font-size:11.5px;opacity:.88;margin-top:2px">...</div>
       </div>
       <div class="btn-group">
+        <button type="button" class="btn btn-sm" id="dailyPinBtn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)" onclick="toggleDailyPanelPin()" title="تثبيت القائمة جانبياً أثناء العمل على السيستم">📌</button>
         <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)" onclick="openAddWisdomModal()" title="إضافة آية أو حكمة جديدة للخزان">➕ للخزان</button>
-        <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)" onclick="toggleDailyDrawer(false)">✕</button>
+        <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)" onclick="toggleDailyDrawer(false)" title="إغلاق القائمة">✕</button>
       </div>
     </div>
-    <div class="daily-drawer-body">
-      <div class="daily-card daily-verse-card">
-        <div class="dc-top">
-          <strong>📖 آية اليوم</strong>
-          <button type="button" class="btn btn-sm" onclick="cycleDailyWisdom('Verse')">🔄 آية أخرى</button>
+    <div class="daily-drawer-body" id="dailyCardsContainer">
+      <!-- CARD 1: ANALOG + DIGITAL CLOCK -->
+      <div class="daily-card daily-clock-card" data-dcard="clock" draggable="true">
+        <div class="dc-top" style="margin-bottom:4px">
+          <strong style="cursor:grab" title="اسحب لترتيب البطاقات">⋮⋮ 🕰️ الساعة الآن</strong>
+          <span id="dailyClockPeriodLbl" style="font-size:11px;color:var(--muted);font-weight:700"></span>
         </div>
-        <div id="dailyVerseText" class="dc-quote">...</div>
-        <div id="dailyVerseRef" class="dc-ref">...</div>
-      </div>
-
-      <div class="daily-card daily-wisdom-card">
-        <div class="dc-top">
-          <strong>💡 حكمة وأقوال آباء وحكماء</strong>
-          <button type="button" class="btn btn-sm" onclick="cycleDailyWisdom('Wisdom')">🔄 حكمة أخرى</button>
-        </div>
-        <div id="dailyWisdomText" class="dc-quote">...</div>
-        <div id="dailyWisdomRef" class="dc-ref">...</div>
-      </div>
-
-      <div class="daily-card">
-        <div class="dc-top" style="margin-bottom:8px">
-          <strong>🗓️ الأجندة الصغننة</strong>
-          <input type="date" id="dailyAgendaDateInp" style="width:142px;padding:3px 6px;font-size:12px" onchange="renderDailyAgendaList()">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">
-          <input type="text" id="dailyAgTitleInp" placeholder="اكتب مهمة أو موعد لليوم..." onkeydown="if(event.key==='Enter')saveDailyAgendaUI()">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
-            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;cursor:pointer">
-              <input type="checkbox" id="dailyAgLinkRemChk" style="width:14px;height:14px"> 🔔 إضافتها للتذكيرات أيضاً (أو اتركها منفصلة)
-            </label>
-            <button type="button" class="btn btn-primary btn-sm" onclick="saveDailyAgendaUI()">➕ حفظ</button>
+        <div class="dc-clock-wrap">
+          <svg id="dailyAnalogSvg" viewBox="0 0 120 120" width="96" height="96" style="flex-shrink:0">
+            <circle cx="60" cy="60" r="56" fill="var(--surface)" stroke="var(--primary)" stroke-width="3.5"/>
+            <circle cx="60" cy="60" r="49" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 10.8"/>
+            <text x="60" y="21" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text)">12</text>
+            <text x="102" y="63" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text)">3</text>
+            <text x="60" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text)">6</text>
+            <text x="18" y="63" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text)">9</text>
+            <line id="clkHourHand" x1="60" y1="60" x2="60" y2="33" stroke="var(--text)" stroke-width="3.6" stroke-linecap="round"/>
+            <line id="clkMinHand" x1="60" y1="60" x2="60" y2="23" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+            <line id="clkSecHand" x1="60" y1="66" x2="60" y2="18" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="3.5" fill="var(--primary)"/>
+          </svg>
+          <div style="text-align:center;flex:1">
+            <div id="dailyDigitalTime" class="dc-digital-time" dir="ltr">00:00:00</div>
+            <div id="dailyDigitalDate" style="font-size:11.5px;color:var(--muted);margin-top:3px;font-weight:700"></div>
           </div>
         </div>
-        <div id="dailyAgendaList" style="display:flex;flex-direction:column;gap:5px;max-height:240px;overflow-y:auto"></div>
+      </div>
+
+      <!-- CARD 2: VERSE OF THE DAY -->
+      <div class="daily-card daily-verse-card" data-dcard="verse" draggable="true">
+        <div class="dc-top">
+          <strong style="cursor:grab" title="اسحب لترتيب البطاقات">⋮⋮ 📖 آية اليوم</strong>
+          <div class="btn-group" style="gap:3px">
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Verse',-1)" title="السابق">◀</button>
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Verse',0)" title="آية اليوم">اليوم</button>
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Verse',1)" title="التالي">▶</button>
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="openEditCurrentWisdomModal('Verse')" title="تعديل">✏️</button>
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="deleteCurrentWisdomUI('Verse')" title="حذف">🗑️</button>
+          </div>
+        </div>
+        <div id="dailyVerseText" class="dc-quote"></div>
+        <div id="dailyVerseRef" class="dc-ref"></div>
+      </div>
+
+      <!-- CARD 3: WISDOM & QUOTES -->
+      <div class="daily-card daily-wisdom-card" data-dcard="wisdom" draggable="true">
+        <div class="dc-top">
+          <strong style="cursor:grab" title="اسحب لترتيب البطاقات">⋮⋮ 💡 حكمة وأقوال</strong>
+          <div class="btn-group" style="gap:3px">
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Wisdom',-1)" title="السابق">◀</button>
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Wisdom',0)" title="حكمة اليوم">اليوم</button>
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Wisdom',1)" title="التالي">▶</button>
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="openEditCurrentWisdomModal('Wisdom')" title="تعديل">✏️</button>
+            <button type="button" class="btn btn-sm dc-mini-btn" onclick="deleteCurrentWisdomUI('Wisdom')" title="حذف">🗑️</button>
+          </div>
+        </div>
+        <div id="dailyWisdomText" class="dc-quote"></div>
+        <div id="dailyWisdomRef" class="dc-ref"></div>
+      </div>
+
+      <!-- CARD 4: MINI CALENDAR + TIMED AGENDA (FROM..TO) -->
+      <div class="daily-card" data-dcard="agenda" draggable="true">
+        <div class="dc-top" style="margin-bottom:6px">
+          <strong style="cursor:grab" title="اسحب لترتيب البطاقات">⋮⋮ 🗓️ أجندة المواعيد والمهام</strong>
+          <input type="date" id="dailyAgendaDateInp" style="width:132px;padding:2px 5px;font-size:11.5px" onchange="syncMiniCalFromInput();renderDailyAgendaList()">
+        </div>
+        <div class="dc-cal-hdr">
+          <button type="button" class="btn btn-sm dc-mini-btn" onclick="shiftDailyMiniCal(-1)">◀</button>
+          <span id="dailyMiniCalTitle" style="font-size:12px;font-weight:800;color:var(--primary)"></span>
+          <button type="button" class="btn btn-sm dc-mini-btn" onclick="shiftDailyMiniCal(1)">▶</button>
+        </div>
+        <div class="dc-cal-grid" id="dailyMiniCalGrid"></div>
+        <div style="display:flex;flex-direction:column;gap:5px;margin:8px 0;padding:8px;background:var(--surface-2);border-radius:8px;border:1px solid var(--border)">
+          <input type="hidden" id="dailyAgEditId" value="">
+          <input type="text" id="dailyAgTitleInp" placeholder="مثلاً: اجتماع مع الفريق / مكالمة عميل..." onkeydown="if(event.key==='Enter')promptSaveDailyAgendaUI()">
+          <div style="display:flex;gap:5px;align-items:center">
+            <label style="font-size:11px;font-weight:800;white-space:nowrap">من:</label>
+            <input type="time" id="dailyAgFromInp" style="padding:3px 5px;font-size:11.5px">
+            <label style="font-size:11px;font-weight:800;white-space:nowrap">إلى:</label>
+            <input type="time" id="dailyAgToInp" style="padding:3px 5px;font-size:11.5px">
+          </div>
+          <input type="text" id="dailyAgNoteInp" placeholder="ملاحظات إضافية (اختياري)..." style="font-size:11.5px">
+          <div class="btn-group" style="justify-content:space-between">
+            <button type="button" class="btn btn-primary btn-sm" id="dailyAgSaveBtn" onclick="promptSaveDailyAgendaUI()">➕ حفظ الموعد</button>
+            <button type="button" class="btn btn-sm" id="dailyAgCancelEditBtn" style="display:none" onclick="cancelDailyAgendaEdit()">إلغاء التعديل</button>
+          </div>
+        </div>
+        <div id="dailyAgendaList" style="display:flex;flex-direction:column;gap:5px;max-height:260px;overflow-y:auto"></div>
       </div>
     </div>
   </aside>
@@ -3502,7 +3692,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '35', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '37', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const aesPromise = deriveAesKey(pw);
@@ -3594,17 +3784,17 @@ async function triggerPwaInstall() {
 // ============================================================================
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v35', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v37', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
     nav_banks: 'البنوك والكروت', nav_loans: 'القروض والأقساط', nav_plan: 'خطة المرتب', nav_reminders: 'التذكيرات',
-    nav_car: 'صيانة السيارة', nav_assets: 'الأصول التقنية', nav_execdash: 'الداشبورد الاحترافي', nav_reports: 'التقارير المالية (22)', nav_slicers: 'Slicers',
+    nav_car: 'صيانة السيارة', nav_assets: 'الأصول التقنية', nav_execdash: 'الداشبورد الاحترافي', nav_reports: 'التقارير المالية (27)', nav_slicers: 'Slicers',
     nav_builder: 'منشئ التقارير', nav_charts: 'الرسوم البيانية', nav_ai: 'المستشار الذكي', nav_maint: 'الصيانة والنسخ', nav_settings: 'الضبط والحسابات',
     title_dash: 'الرئيسية — الموقف المالي التنفيذي', title_entry: 'تسجيل وتعديل القيود اليومية', title_db: 'قاعدة البيانات اليومية',
     title_alloc: 'مطابقة وتسوية الأرصدة (Allocation)', title_cash: 'جرد الخزنة والنقدية', title_banks: 'البنوك والكروت الائتمانية',
     title_loans: 'القروض والأقساط الشخصية', title_plan: 'خطة توزيع المرتب الشهرية', title_reminders: 'التذكيرات والمواعيد',
-    title_car: 'صيانة السيارة وحاسبة الكيلومترات', title_assets: 'الأصول التقنية والمقتنيات', title_execdash: 'الداشبورد التنفيذي الاحترافي (منفصل)', title_reports: 'التقارير المالية الاحترافية (22 تقريراً فورياً)',
+    title_car: 'صيانة السيارة وحاسبة الكيلومترات', title_assets: 'الأصول التقنية والمقتنيات', title_execdash: 'الداشبورد التنفيذي الاحترافي (منفصل)', title_reports: 'التقارير المالية الاحترافية (27 تقريراً فورياً)',
     title_slicers: 'لوحة Slicers التفاعلية', title_builder: 'منشئ التقارير الذكي', title_charts: 'الرسوم البيانية المرنة',
     title_ai: 'المستشار المالي الذكي', title_maint: 'صيانة قاعدة البيانات والنسخ الاحتياطي', title_settings: 'الضبط وإدارة الحسابات',
     syncing: 'جاري المزامنة...', btn_excel_styled: 'Excel', dash_summary_hdr: 'ملخص الموقف المالي التنفيذي',
@@ -3634,7 +3824,7 @@ const I18N = {
     rem_hdr: 'التذكيرات والمواعيد', btn_new_rem: 'تذكير جديد', car_hdr: 'صيانة السيارة والبنزين', btn_new_car: 'تسجيل حركة',
     car_oil_box: 'فارق الكيلومترات — الزيت', car_fuel_box: 'فارق الكيلومترات — البنزين', car_prev_oil: 'السابق', car_curr_oil: 'الحالي',
     car_prev_fuel: 'السابق', car_curr_fuel: 'الأحدث', car_diff_km: 'الفارق', assets_hdr: 'الأصول التقنية', btn_new_asset: 'أصل جديد',
-    reports_hdr: 'مركز التقارير الاحترافي (43 تقريراً فورياً 0ms)', slicers_hdr: 'لوحة Slicers التفاعلية', builder_hdr: 'منشئ التقارير الذكي', btn_save_tpl: 'حفظ كقالب',
+    reports_hdr: 'مركز التقارير الاحترافي (48 تقريراً فورياً 0ms)', slicers_hdr: 'لوحة Slicers التفاعلية', builder_hdr: 'منشئ التقارير الذكي', btn_save_tpl: 'حفظ كقالب',
     charts_hdr: 'الرسوم البيانية المرنة', lbl_chart_type: 'النوع', lbl_acc_type: 'الحسابات', lbl_from_month: 'من', lbl_to_month: 'إلى', lbl_drill_cat: 'حساب محدد',
     ai_hdr: 'المستشار المالي الذكي', btn_new_chat: 'جديد', btn_send: 'إرسال', ai_btn1: 'تحليل الشهر', ai_btn2: 'خطة الادخار',
     ai_q1: 'حلل مصاريف الشهر ده مقارنة بالموازنة وقولي فين أكبر تسرب وإزاي أوفر 15%؟', ai_q2: 'قيّم نسبة الادخار وصافي الثروة بتاعتي واقترح خطة للشهر الجاي',
@@ -3651,12 +3841,12 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v35', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v37', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
     nav_banks: 'Banks & Cards', nav_loans: 'Loans & Installments', nav_plan: 'Salary Plan', nav_reminders: 'Reminders',
-    nav_car: 'Car Maintenance', nav_assets: 'Tech Assets', nav_execdash: 'Executive Dashboard', nav_reports: 'Financial Reports (22)', nav_slicers: 'Slicers',
+    nav_car: 'Car Maintenance', nav_assets: 'Tech Assets', nav_execdash: 'Executive Dashboard', nav_reports: 'Financial Reports (27)', nav_slicers: 'Slicers',
     nav_builder: 'Report Builder', nav_charts: 'Charts', nav_ai: 'AI Advisor', nav_maint: 'Maintenance & Backup', nav_settings: 'Settings & COA',
     title_dash: 'Dashboard — Executive Position', title_entry: 'Journal Entry & Edit', title_db: 'Transactions Database',
     title_alloc: 'Account Allocation & Reconciliation', title_cash: 'Cash Box & Physical Count', title_banks: 'Banks & Credit Cards',
@@ -4663,6 +4853,15 @@ function renderActiveReport() {
     const tot = (agg.Needs + agg.Wants + agg.Debt) || 1;
     head.innerHTML = `<tr><th>Bucket (${y})</th><th>Total</th><th>% Share</th></tr>`;
     body.innerHTML = ['Needs','Wants','Debt'].map(k => `<tr><td><strong>${k}</strong></td><td class="num">${fmt(agg[k])}</td><td>${Math.round((agg[k]/tot)*1000)/10}%</td></tr>`).join('');
+  } else if (STATE.activeReport === 'sub_breakdown') {
+    const subAgg = {};
+    let sTot = 0;
+    STATE.summary.forEach(r => { if (r[0].startsWith(y) && r[1] === 'Expenses') { const k = r[3] + ' → ' + r[4]; subAgg[k] = (subAgg[k]||0) + r[8]; sTot += r[8]; } });
+    head.innerHTML = `<tr><th>الحساب الرئيسي ← الفرعي (${y})</th><th>الإجمالي</th><th>%</th></tr>`;
+    const ks = Object.keys(subAgg).sort((a,b)=>subAgg[b]-subAgg[a]).slice(0,200);
+    body.innerHTML = ks.map(k => `<tr><td>${esc(k)}</td><td class="num rep-val" data-v="${Math.round(subAgg[k]*100)/100}">${fmt(subAgg[k])}</td><td>${sTot>0?Math.round((subAgg[k]/sTot)*1000)/10+'%':'-'}</td></tr>`).join('');
+    const fEl = document.getElementById('repFoot');
+    if (fEl) fEl.innerHTML = `<tr><td>الإجمالي (${ks.length} بند فرعي)</td><td class="num">${fmt(sTot)}</td><td>100%</td></tr>`;
   } else {
     const subAgg = {};
     STATE.summary.forEach(r => { if (r[0].startsWith(y) && r[1] === 'Expenses') { const k = r[3] + ' → ' + r[4]; subAgg[k] = (subAgg[k]||0) + r[8]; } });
@@ -5019,7 +5218,7 @@ function runCalculateNowUI() {
 }
 
 function setTablesWidthUI(val) {
-  document.getElementById('tblWidthLbl').textContent = val + '%';
+  const _twl = document.getElementById('tblWidthLbl'); if (_twl) _twl.textContent = val + '%';
   localStorage.setItem('winget_tbl_width', val);
   document.querySelectorAll('.resizable-wrap, .table-wrap').forEach(w => { w.style.width = val + '%'; });
 }
@@ -5642,7 +5841,7 @@ renderPlanMonth = function() {
     <td><input type="checkbox" ${r.paid?'checked':''} onchange="togglePlanPaidUI(getRegRow(${regRow(r)}),this.checked)"></td>
     <td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section==='Income'?'إيراد':'مصروف/التزام'}</span></td>
     <td><strong>${esc(r.item)}</strong></td>
-    <td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
+    <td class="num">${fmt(r.amount)}</td>
     <td class="btn-group"><button class="btn btn-sm" onclick="openEditPlanModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
   </tr>`;
 
@@ -5653,7 +5852,7 @@ renderPlanMonth = function() {
     expRows.map(mkRow).join('') +
     `<tr class="plan-subtot-exp"><td colspan="3">إجمالي المصروفات والالتزامات (${expRows.length} بند)</td><td class="num">${fmt(-expTot)}</td><td></td></tr>`;
 
-  document.getElementById('planFoot').innerHTML = `<tr><td colspan="3">صافي الفائض / العجز النهائي للخطة</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
+  document.getElementById('planFoot').innerHTML = `<tr><td colspan="3">صافي الفائض / العجز النهائي للخطة</td><td class="num">${fmt(net)}</td><td></td></tr>`;
 };
 
 openCopyPlanModal = function() {
@@ -6058,7 +6257,7 @@ renderPlanMonth = function() {
     <td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section==='Income'?'إيراد':'مصروف'}</span></td>
     <td><strong>${esc(r.item)}</strong></td>
     <td><button class="btn btn-sm" onclick="togglePlanPayMethod(getRegRow(${regRow(r)}))">${r.payMethod==='كاش'?'💵 كاش':'🏦 تحويل'}</button></td>
-    <td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
+    <td class="num">${fmt(r.amount)}</td>
     <td class="btn-group"><button class="btn btn-sm" onclick="openEditPlanModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
   </tr>`;
 
@@ -6068,7 +6267,7 @@ renderPlanMonth = function() {
     `<tr class="plan-divider"><td colspan="6">═══════════════ المصروفات والالتزامات (كاش: ${fmt(cashExp)} + تحويل: ${fmt(transferExp)}) ═══════════════</td></tr>` +
     expRows.map(mkRow).join('') +
     `<tr class="plan-subtot-exp"><td colspan="4">إجمالي المصروفات والالتزامات (${expRows.length} بند)</td><td class="num">${fmt(-expTot)}</td><td></td></tr>`;
-  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(cashExp+transferExp)})</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
+  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(cashExp+transferExp)})</td><td class="num">${fmt(net)}</td><td></td></tr>`;
 };
 function togglePlanPayMethod(r) {
   r.payMethod = r.payMethod === 'كاش' ? 'تحويل' : 'كاش';
@@ -6186,7 +6385,7 @@ renderActiveReport = function() {
     body.innerHTML = months6.map(pm => {
       let mExp = 0; STATE.meta.coa.filter(c=>c.type==='Expenses').forEach(c => mExp += getBudgetForMonth(c.name, pm));
       const net = avgInc - mExp; cum += net; tInc += avgInc; tExp += mExp;
-      return `<tr><td><strong>${fmtPeriodUI(pm)}</strong></td><td class="num">${fmt(avgInc)}</td><td class="num">${fmt(mExp)}</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td class="num"><strong>${fmt(cum)}</strong></td></tr>`;
+      return `<tr><td><strong>${fmtPeriodUI(pm)}</strong></td><td class="num">${fmt(avgInc)}</td><td class="num">${fmt(mExp)}</td><td class="num">${fmt(net)}</td><td class="num"><strong>${fmt(cum)}</strong></td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>إجمالي 6 شهور</td><td class="num">${fmt(tInc)}</td><td class="num">${fmt(tExp)}</td><td class="num">${fmt(tInc-tExp)}</td><td class="num">${fmt(cum)}</td></tr>`;
     return;
@@ -6208,7 +6407,7 @@ renderActiveReport = function() {
     body.innerHTML = cats.map(c => {
       const vp = Math.round((mPrev[c]||0)*100)/100, vc = Math.round((mCur[c]||0)*100)/100;
       sP += vp; sC += vc; const diff = vc - vp; const pct = vp > 0 ? Math.round((diff/vp)*1000)/10 : (vc > 0 ? 100 : 0);
-      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(vp)}</td><td class="num">${fmt(vc)}</td><td class="num" style="0?'var(--danger)':'var(--success)'}">${fmt(diff)}</td><td><span class="badge ${pct>15?'badge-err':(pct>0?'badge-warn':'badge-ok')}">${pct>0?'+':''}${pct}%</span></td></tr>`;
+      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(vp)}</td><td class="num">${fmt(vc)}</td><td class="num">${fmt(diff)}</td><td><span class="badge ${pct>15?'badge-err':(pct>0?'badge-warn':'badge-ok')}">${pct>0?'+':''}${pct}%</span></td></tr>`;
     }).join('');
     const totPct = sP > 0 ? Math.round(((sC-sP)/sP)*1000)/10 : 0;
     foot.innerHTML = `<tr><td>الإجمالي</td><td class="num">${fmt(sP)}</td><td class="num">${fmt(sC)}</td><td class="num">${fmt(sC-sP)}</td><td>${totPct>0?'+':''}${totPct}%</td></tr>`;
@@ -6832,7 +7031,7 @@ renderActiveReport = function() {
     body.innerHTML = openItems.map(x => {
       if (x.bal > 0) sPos += x.bal; else sNeg += x.bal;
       const note = x.bal > 0 ? '🟡 لك عنده / عهدة لم تُسوّى بعد' : '🔴 عليك له / التزام مفتوح لم يُسدد بالكامل';
-      return `<tr><td><strong>${esc(x.cat)}</strong></td><td><strong>${esc(x.sub)}</strong></td><td>${fmtPeriodUI(x.lastPer)}</td><td class="num" style="0?'var(--primary)':'var(--danger)'}">${fmt(x.bal)}</td><td style="font-size:12px">${note}</td><td><button class="btn btn-sm btn-primary" onclick="jumpToAlloc('${jsEsc(x.cat)}','${jsEsc(x.sub)}')">⚖️ مطابقة</button></td></tr>`;
+      return `<tr><td><strong>${esc(x.cat)}</strong></td><td><strong>${esc(x.sub)}</strong></td><td>${fmtPeriodUI(x.lastPer)}</td><td class="num">${fmt(x.bal)}</td><td style="font-size:12px">${note}</td><td><button class="btn btn-sm btn-primary" onclick="jumpToAlloc('${jsEsc(x.cat)}','${jsEsc(x.sub)}')">⚖️ مطابقة</button></td></tr>`;
     }).join('') || '<tr><td colspan="6" style="text-align:center">✅ ممتاز! كل العُهد والأرصدة الفرعية مسوّاة 100%</td></tr>';
     foot.innerHTML = `<tr><td colspan="3">الإجمالي (لك: ${fmt(sPos)} | عليك: ${fmt(sNeg)})</td><td class="num">${fmt(sPos+sNeg)}</td><td colspan="2"></td></tr>`;
     return;
@@ -6856,7 +7055,7 @@ renderActiveReport = function() {
     body.innerHTML = cats.map(c => {
       const vp = pMap[c]||0, vc = cMap[c]||0; sP += vp; sC += vc;
       const diff = vc - vp, pct = vp > 0 ? Math.round(diff/vp*1000)/10 : (vc > 0 ? 100 : 0);
-      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(vp)}</td><td class="num">${fmt(vc)}</td><td class="num" style="0?'var(--danger)':'var(--success)'}">${fmt(diff)}</td><td><span class="badge ${diff>0?'badge-err':'badge-ok'}">${diff>0?'▲':'▼'} ${Math.abs(pct)}%</span></td></tr>`;
+      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(vp)}</td><td class="num">${fmt(vc)}</td><td class="num">${fmt(diff)}</td><td><span class="badge ${diff>0?'badge-err':'badge-ok'}">${diff>0?'▲':'▼'} ${Math.abs(pct)}%</span></td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>الإجمالي</td><td class="num">${fmt(sP)}</td><td class="num">${fmt(sC)}</td><td class="num">${fmt(sC-sP)}</td><td>${sP>0?Math.round((sC-sP)/sP*1000)/10:0}%</td></tr>`;
     return;
@@ -7137,7 +7336,7 @@ renderActiveReport = function() {
     body.innerHTML = cats.map(c => {
       const a = mA[c]||0, b = mB[c]||0; sA += a; sB += b;
       const d = b - a, p = a > 0 ? Math.round(d/a*1000)/10 : (b>0?100:0);
-      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(a)}</td><td class="num">${fmt(b)}</td><td class="num" style="0?'var(--danger)':'var(--success)'}">${fmt(d)}</td><td><span class="badge ${d>0?'badge-err':'badge-ok'}">${d>0?'+':''}${p}%</span></td></tr>`;
+      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(a)}</td><td class="num">${fmt(b)}</td><td class="num">${fmt(d)}</td><td><span class="badge ${d>0?'badge-err':'badge-ok'}">${d>0?'+':''}${p}%</span></td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>الإجمالي</td><td class="num">${fmt(sA)}</td><td class="num">${fmt(sB)}</td><td class="num">${fmt(sB-sA)}</td><td>${sA>0?Math.round((sB-sA)/sA*1000)/10:0}%</td></tr>`;
     return;
@@ -7159,7 +7358,7 @@ renderActiveReport = function() {
       const days = new Date(yy, mm, 0).getDate();
       const v = moMap[p]; totYr += v; const daily = v / days; const diff = v - avgMo;
       const tag = diff > avgMo*0.15 ? '🔴 ذروة صرف' : (diff < -avgMo*0.15 ? '🟢 شهر موفّر' : '🟡 طبيعي');
-      return `<tr><td><strong>${fmtPeriodUI(p)}</strong></td><td class="num rep-val" data-v="${Math.round(v*100)/100}">${fmt(v)}</td><td class="num">${fmt(daily)} / يوم</td><td class="num" style="0?'var(--danger)':'var(--success)'}">${diff>0?'+':''}${fmt(diff)}</td><td>${tag}</td></tr>`;
+      return `<tr><td><strong>${fmtPeriodUI(p)}</strong></td><td class="num rep-val" data-v="${Math.round(v*100)/100}">${fmt(v)}</td><td class="num">${fmt(daily)} / يوم</td><td class="num">${diff>0?'+':''}${fmt(diff)}</td><td>${tag}</td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>الإجمالي (${periods.length} شهر)</td><td class="num">${fmt(totYr)}</td><td class="num">${fmt(totYr/Math.max(1,periods.length*30))} / يوم</td><td colspan="2">المتوسط الشهري: ${fmt(avgMo)}</td></tr>`;
     return;
@@ -8549,7 +8748,7 @@ async function uploadAttachmentUI() {
 }
 async function deleteAttachmentUI(rn, fid) {
   if (!(await uiConfirm('حذف هذا المرفق وتحرير مساحته من Drive؟', '🗑️ حذف مرفق'))) return;
-  runGAS('deleteAttachment', [rn, fid], () => { toast('🗑️ تم الحذف'); loadAttachmentsTab(); }, t('syncing'));
+  runGAS('deleteAttachment', [rn], () => { toast('🗑️ تم الحذف'); loadAttachmentsTab(); }, t('syncing'));
 }
 async function purgeOldAttachUI() {
   const keep = await uiPrompt('الاحتفاظ بأحدث كام مرفق وحذف الأقدم لتحرير المساحة؟', '20', '🧹 تحرير المساحة');
@@ -10266,7 +10465,7 @@ const OPTIONAL_MODULES_META = [
   { key:'car',       name:'🚗 صيانة السيارة والبنزين',      sheets:['Queen_Repair'] },
   { key:'assets',    name:'💻 الأصول التقنية',              sheets:['Tech_Assets'] },
   { key:'execdash',  name:'🏛️ الداشبورد الاحترافي المنفصل', sheets:[] },
-  { key:'reports',   name:'📑 التقارير المالية (22)',       sheets:[] },
+  { key:'reports',   name:'📑 التقارير المالية (27)',       sheets:[] },
   { key:'insights',  name:'🧠 الذكاء والمؤشرات (21)',       sheets:[] },
   { key:'miniexcel', name:'📐 مصمم Mini-Excel A4',          sheets:['MiniExcelTemplates'] },
   { key:'slicers',   name:'🎛️ لوحة Slicers التفاعلية',      sheets:[] },
@@ -11833,7 +12032,7 @@ renderPlanMonth = function() {
     <td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section==='Income'?'إيراد':'مصروف'}</span></td>
     <td><strong>${esc(r.item)}</strong></td>
     <td><button type="button" class="btn btn-sm" onclick="togglePlanPayMethod(getRegRow(${regRow(r)}))">${r.payMethod==='كاش'?'💵 كاش':'🏦 تحويل'}</button></td>
-    <td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
+    <td class="num">${fmt(r.amount)}</td>
     <td class="btn-group"><button class="btn btn-sm" onclick="openEditPlanModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
   </tr>`;
 
@@ -11843,7 +12042,7 @@ renderPlanMonth = function() {
     `<tr class="plan-divider"><td colspan="6">═══════════════ المصروفات والالتزامات (كاش: ${fmt(cashExp)} + تحويل: ${fmt(transExp)}) ═══════════════</td></tr>` +
     expRows.map(mkRow).join('') +
     `<tr class="plan-subtot-exp"><td colspan="4">إجمالي المصروفات والالتزامات (${expRows.length} بند)</td><td class="num">${fmt(-expTot)}</td><td></td></tr>`;
-  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(sumCT)})</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
+  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(sumCT)})</td><td class="num">${fmt(net)}</td><td></td></tr>`;
 
   const box = document.getElementById('planCashTransferBox');
   if (box) {
@@ -14888,7 +15087,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v35') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v37') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -17630,7 +17829,7 @@ renderPlanMonth = function() {
       <td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section==='Income'?'إيراد':'مصروف'}</span></td>
       <td><strong>${esc(r.item)}</strong></td>
       <td><button type="button" class="btn btn-sm" onclick="togglePlanPayMethod(getRegRow(${regRow(r)}))">${r.payMethod==='كاش'?'💵 كاش':'🏦 تحويل'}</button></td>
-      <td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
+      <td class="num">${fmt(r.amount)}</td>
       <td class="btn-group no-print"><button class="btn btn-sm" onclick="openEditPlanModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
     </tr>`;
   };
@@ -17642,7 +17841,7 @@ renderPlanMonth = function() {
     expRows.map(mkRow).join('') +
     `<tr class="plan-subtot-exp"><td colspan="4">إجمالي المصروفات والالتزامات (${expCount} بند)</td><td class="num">${fmt(-expTot)}</td><td></td></tr>`;
 
-  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(sumCT)})</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
+  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(sumCT)})</td><td class="num">${fmt(net)}</td><td></td></tr>`;
 
   const box = document.getElementById('planCashTransferBox');
   if (box) {
@@ -17894,7 +18093,7 @@ function renderPlanVsBudgetReport() {
   const allBudPeriods = Array.from(new Set(Object.keys(STATE.meta?.budgetMatrix || {}).concat((STATE.summary || []).map(r => r[0])))).filter(Boolean).sort().reverse();
   if (!STATE._pvbBudPeriod) {
     const g = guessPeriodFromPlanLabel(STATE._pvbPlanMonth);
-    STATE._pvbBudPeriod = allBudPeriods.includes(g) ? g : (STATE.activeMonth || allBudPeriods[0] || '2026-12');
+    STATE._pvbBudPeriod = g || (STATE.activeMonth || allBudPeriods[0] || '2026-12');
   }
   const filterMode = STATE._pvbFilter || 'all';
 
@@ -18000,7 +18199,7 @@ function renderPlanVsBudgetReport() {
       <td>${badgeHtml}</td>
       <td class="num rep-val" data-v="${x.plan}">${fmt(x.plan)}</td>
       <td class="num rep-val" data-v="${x.bud}">${fmt(x.bud)}</td>
-      <td class="num" style="0?'var(--danger)':'var(--success)'}">${fmt(diff)}</td>
+      <td class="num">${fmt(diff)}</td>
       <td>${pct}</td>
       <td class="num">${fmt(x.act)}</td>
       <td class="no-print">${x.unmapped ? `<button type="button" class="btn btn-sm btn-primary" onclick="quickMapPlanItemFromReport('${jsEsc(x.name)}')">🔗 ربط</button>` : '—'}</td>
@@ -18197,7 +18396,7 @@ const WINGET_MASTER_DICT_V26 = [
   ['⇔ علامة الأعمدة: ON', '⇔ Col Grip: ON'],
   ['⇔ علامة الأعمدة: OFF', '⇔ Col Grip: OFF'],
   ['↺ استعادة الأعمدة', '↺ Reset Columns'],
-  ['التقارير المالية (22)', 'Financial Reports (22)'],
+  ['التقارير المالية (27)', 'Financial Reports (27)'],
   ['الذكاء والمؤشرات (21)', 'Smart Insights (21)'],
   ['18. 🗓️ ملخص الأسابيع (W1–W5)', '18. 🗓️ Weekly Summary (W1–W5)'],
   ['19. ⚖️ خطة المرتب مقابل الموازنة (Plan vs Budget)', '19. ⚖️ Salary Plan vs Budget'],
@@ -18444,6 +18643,8 @@ function renderActiveNotesBoard() {
         <div class="sn-title">${esc(n.title || 'ملاحظة')}</div>
         <div style="display:flex;gap:3px">
           <button type="button" class="sn-btn ${n.pinned?'pinned-on':''}" title="${n.pinned?'فك التثبيت':'تثبيت في الأعلى'}" onclick="toggleStickyPinUI('${jsEsc(n.id)}')">📌</button>
+          <button type="button" class="sn-btn" title="تكبير" onclick="resizeStickyNoteStepUI('${jsEsc(n.id)}',40)">➕</button>
+          <button type="button" class="sn-btn" title="تصغير" onclick="resizeStickyNoteStepUI('${jsEsc(n.id)}',-40)">➖</button>
           <button type="button" class="sn-btn" title="تعديل" onclick="openEditStickyNoteModal('${jsEsc(n.id)}')">✏️</button>
           <button type="button" class="sn-btn" title="حذف" onclick="deleteStickyNoteUI('${jsEsc(n.id)}')">🗑️</button>
         </div>
@@ -19462,7 +19663,7 @@ if (typeof WINGET_MASTER_DICT_V26 !== 'undefined') {
     ['أدوات مالية وحياتية', 'Life & Finance Tools'],
     ['🎙️ قيد بالصوت', '🎙️ Voice Entry'],
     ['📸 قيد من ريسيت', '📸 Scan Receipt'],
-    ['التقارير المالية (22)', 'Financial Reports (22)'],
+    ['التقارير المالية (27)', 'Financial Reports (27)'],
     ['الذكاء والمؤشرات (21)', 'Smart Insights (21)']
   );
 }
@@ -20790,6 +20991,1682 @@ applySmartCellStyling = function() {
     }
   });
 };
+
+
+// ============================================================================
+// WINGET EXPENSES v36 — FINAL LIVE EDITION ENGINE
+//  1. Uncluttered Topbar Menus (`🎨 العرض والتنسيق ▾`, `🧰 أدوات ▾`)
+//  2. Docked/Collapsible Daily Side Panel (`📅 يومي`): Instant 0ms Cache + Live Analog
+//     & Digital Clocks + Prev/Today/Next + Add/Edit/Delete for Verses & Wisdom +
+//     Mini Calendar + Timed Agenda (From..To) + Reminder Choice + Full Drag-and-Drop!
+//  3. Bank & Credit Card `P`/`U` Status Column + Credit Card Reconciliation Card
+//  4. Bidirectional Keyboard Layout Auto-Corrector (`اثممخ ⇄ Hello` / `jlhl ⇄ تمام`)
+//  5. Mobile Sticky Note Resize Buttons (`➕` / `➖`)
+// ============================================================================
+
+// --- 1. TOPBAR DROPDOWN MENUS ---
+function closeTopSubMenus() {
+  document.querySelectorAll('.tb-drop-pop.open').forEach(el => el.classList.remove('open'));
+}
+function toggleTopSubMenu(popId, ev) {
+  if (ev) ev.stopPropagation();
+  const pop = document.getElementById(popId);
+  if (!pop) return;
+  const wasOpen = pop.classList.contains('open');
+  closeTopSubMenus();
+  if (!wasOpen) pop.classList.add('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.tb-drop-wrap')) closeTopSubMenus();
+});
+
+// --- 2. STICKY NOTES MOBILE RESIZE STEP (+ / -) ---
+function resizeStickyNoteStepUI(noteId, delta) {
+  const n = (STATE.notesData && STATE.notesData.notes || []).find(x => x.id === noteId);
+  if (!n) return;
+  n.widthPx = Math.max(185, Math.min(540, (Number(n.widthPx) || 235) + delta));
+  n.heightPx = Math.max(155, Math.min(520, (Number(n.heightPx) || 210) + Math.round(delta * 0.75)));
+  const card = document.querySelector(`.sticky-note[data-nid="${noteId}"]`);
+  if (card) { card.style.width = n.widthPx + 'px'; card.style.height = n.heightPx + 'px'; }
+  runGAS('saveStickyNote', [n], res => { if (res && res.data) STATE.notesData = res.data; }, false);
+}
+
+// --- 3. DAILY SIDE PANEL: INSTANT 0ms CACHE + CLOCKS + MINI CAL + TIMED AGENDA + DRAG-DROP ---
+const DAILY_CACHE_LS_V36 = 'winget_daily_cache_v36';
+const DAILY_STARTER_V36 = {
+  wisdom: [
+    { rowNum: 0, id: 'S_V1', kind: 'Verse', text: '«أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي.»', ref: 'فيلبي 4: 13' },
+    { rowNum: 0, id: 'S_V2', kind: 'Verse', text: '«أَلْقِ عَلَى الرَّبِّ هَمَّكَ فَهُوَ يَعُولُكَ.»', ref: 'مزمور 55: 22' },
+    { rowNum: 0, id: 'S_V3', kind: 'Verse', text: '«الرَّبُّ نُورِي وَخَلاَصِي، مِمَّنْ أَخَافُ؟»', ref: 'مزمور 27: 1' },
+    { rowNum: 0, id: 'S_W1', kind: 'Wisdom', text: '«القناعة ليست أن تملك كل ما تريد، بل أن تشكر الله على كل ما تملك وتديره بحكمة.»', ref: 'القديس يوحنا ذهبي الفم' },
+    { rowNum: 0, id: 'S_W2', kind: 'Wisdom', text: '«لا تقاس الثروة بكثرة ما تكسب، بل بحسن تدبيرك لما في يدك.»', ref: 'سينيكا' },
+    { rowNum: 0, id: 'S_W3', kind: 'Wisdom', text: '«النظام في الوقت والمال يمنح العقل سلاماً لا يشتريه ذهب.»', ref: 'حكمة' }
+  ],
+  agenda: []
+};
+
+STATE.dailyPanelPinned = false;
+STATE._dailyCalYear = new Date().getFullYear();
+STATE._dailyCalMonth = new Date().getMonth();
+let _dailyClockTimerV36 = null;
+
+function loadDailyCachedStarter() {
+  try {
+    const raw = localStorage.getItem(DAILY_CACHE_LS_V36);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && Array.isArray(p.wisdom) && p.wisdom.length) return p;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DAILY_STARTER_V36));
+}
+
+function saveDailyCacheV36(data) {
+  try { localStorage.setItem(DAILY_CACHE_LS_V36, JSON.stringify(data)); } catch (e) {}
+}
+
+function tickDailyClocksV36() {
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  const hDeg = ((h % 12) + m / 60) * 30;
+  const mDeg = (m + s / 60) * 6;
+  const sDeg = s * 6;
+  const hh = document.getElementById('clkHourHand');
+  const mh = document.getElementById('clkMinHand');
+  const sh = document.getElementById('clkSecHand');
+  if (hh) hh.setAttribute('transform', `rotate(${hDeg} 60 60)`);
+  if (mh) mh.setAttribute('transform', `rotate(${mDeg} 60 60)`);
+  if (sh) sh.setAttribute('transform', `rotate(${sDeg} 60 60)`);
+
+  const hr12 = h % 12 || 12;
+  const ampm = h >= 12 ? (STATE.lang === 'en' ? 'PM' : 'م') : (STATE.lang === 'en' ? 'AM' : 'ص');
+  const dig = document.getElementById('dailyDigitalTime');
+  if (dig) dig.textContent = `${String(hr12).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const per = document.getElementById('dailyClockPeriodLbl');
+  if (per) per.textContent = ampm === 'ص' ? '☀️ صباحاً' : (ampm === 'م' ? '🌙 مساءً' : ampm);
+  const daysAr = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const fullD = `${daysAr[now.getDay()]}، ${now.getDate()} ${AR_MONTHS_FULL_V26[now.getMonth()]} ${now.getFullYear()}`;
+  const d1 = document.getElementById('dailyTodayFullDate');
+  const d2 = document.getElementById('dailyDigitalDate');
+  if (d1) d1.textContent = fullD;
+  if (d2) d2.textContent = fullD;
+}
+
+function ensureDailyClockRunning() {
+  tickDailyClocksV36();
+  if (!_dailyClockTimerV36) _dailyClockTimerV36 = setInterval(tickDailyClocksV36, 1000);
+}
+
+function getCurrentWisdomItem(kind) {
+  const all = (STATE.dailyData && STATE.dailyData.wisdom) || [];
+  const list = all.filter(x => (kind === 'Verse' ? x.kind === 'Verse' : x.kind !== 'Verse'));
+  if (!list.length) return null;
+  const daySeed = Math.floor(Date.now() / 86400000);
+  const idx = kind === 'Verse'
+    ? (STATE._verseIdx < 0 ? daySeed % list.length : ((STATE._verseIdx % list.length) + list.length) % list.length)
+    : (STATE._wisdomIdx < 0 ? daySeed % list.length : ((STATE._wisdomIdx % list.length) + list.length) % list.length);
+  return list[idx];
+}
+
+function stepDailyWisdom(kind, delta) {
+  const all = (STATE.dailyData && STATE.dailyData.wisdom) || [];
+  const list = all.filter(x => (kind === 'Verse' ? x.kind === 'Verse' : x.kind !== 'Verse'));
+  if (!list.length) return;
+  const daySeed = Math.floor(Date.now() / 86400000) % list.length;
+  if (kind === 'Verse') {
+    if (delta === 0) STATE._verseIdx = daySeed;
+    else {
+      const cur = STATE._verseIdx < 0 ? daySeed : STATE._verseIdx;
+      STATE._verseIdx = (cur + delta + list.length) % list.length;
+    }
+  } else {
+    if (delta === 0) STATE._wisdomIdx = daySeed;
+    else {
+      const cur = STATE._wisdomIdx < 0 ? daySeed : STATE._wisdomIdx;
+      STATE._wisdomIdx = (cur + delta + list.length) % list.length;
+    }
+  }
+  renderDailyWisdomCards();
+}
+
+function openEditCurrentWisdomModal(kind) {
+  const item = getCurrentWisdomItem(kind);
+  if (!item || !item.rowNum) {
+    toast('جارٍ مزامنة الخزان مع Google Sheets — جرّب بعد لحظة أو أضف عنصراً جديداً', true);
+    return openAddWisdomModal();
+  }
+  openModal(`
+    <div class="card-hdr"><h3>✏️ تعديل ${kind === 'Verse' ? 'الآية' : 'الحكمة'}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="field" style="margin-bottom:8px"><label>النص</label><textarea id="dwEditTxt" rows="3">${esc(item.text)}</textarea></div>
+    <div class="field" style="margin-bottom:12px"><label>المرجع / القائل</label><input type="text" id="dwEditRef" value="${esc(item.ref || '')}"></div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary" onclick="submitEditWisdomUI(${item.rowNum},'${kind}')">💾 حفظ التعديل</button>
+      <button type="button" class="btn" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+function submitEditWisdomUI(rowNum, kind) {
+  const text = (document.getElementById('dwEditTxt')?.value || '').trim();
+  const ref = (document.getElementById('dwEditRef')?.value || '').trim();
+  if (!text) return toast('أدخل النص أولاً', true);
+  closeModal();
+  runGAS('updateDailyWisdomItem', [{ rowNum, kind, text, ref }], res => {
+    if (res && res.data) { STATE.dailyData = res.data; saveDailyCacheV36(res.data); }
+    renderDailyWisdomCards();
+    toast('✅ تم حفظ التعديل بنجاح');
+  }, '💾 جاري الحفظ...');
+}
+
+async function deleteCurrentWisdomUI(kind) {
+  const item = getCurrentWisdomItem(kind);
+  if (!item || !item.rowNum) return toast('لا يمكن حذف العنصر الافتراضي قبل المزامنة', true);
+  if (!(await uiConfirm('حذف هذه الآية/الحكمة من الخزان نهائياً؟', '🗑️ حذف من الخزان'))) return;
+  runGAS('deleteDailyWisdomItem', [item.rowNum], res => {
+    if (res && res.data) { STATE.dailyData = res.data; saveDailyCacheV36(res.data); }
+    STATE._verseIdx = -1; STATE._wisdomIdx = -1;
+    renderDailyWisdomCards();
+    toast('🗑️ تم الحذف من الخزان');
+  }, false);
+}
+
+// Mini Monthly Calendar inside Daily Panel
+function syncMiniCalFromInput() {
+  const v = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const parts = v.split('-');
+  if (parts.length === 3) {
+    STATE._dailyCalYear = Number(parts[0]);
+    STATE._dailyCalMonth = Number(parts[1]) - 1;
+  }
+  renderDailyMiniCal();
+}
+
+function shiftDailyMiniCal(delta) {
+  STATE._dailyCalMonth += delta;
+  if (STATE._dailyCalMonth < 0) { STATE._dailyCalMonth = 11; STATE._dailyCalYear--; }
+  if (STATE._dailyCalMonth > 11) { STATE._dailyCalMonth = 0; STATE._dailyCalYear++; }
+  renderDailyMiniCal();
+}
+
+function selectDailyMiniCalDay(isoDate) {
+  const inp = document.getElementById('dailyAgendaDateInp');
+  if (inp) inp.value = isoDate;
+  renderDailyMiniCal();
+  renderDailyAgendaList();
+}
+
+function renderDailyMiniCal() {
+  const grid = document.getElementById('dailyMiniCalGrid');
+  const titleEl = document.getElementById('dailyMiniCalTitle');
+  if (!grid || !titleEl) return;
+  const yr = STATE._dailyCalYear, mo = STATE._dailyCalMonth;
+  titleEl.textContent = `${AR_MONTHS_FULL_V26[mo]} ${yr}`;
+
+  const selDate = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const busyDates = new Set();
+  ((STATE.dailyData && STATE.dailyData.agenda) || []).forEach(a => { if (a.date) busyDates.add(a.date); });
+  (STATE.reminders || []).forEach(r => { if (r.status === 'Active' && r.dueDate) busyDates.add(String(r.dueDate).slice(0, 10)); });
+
+  const dows = ['أح','إث','ثل','أر','خم','جم','سب'];
+  let html = dows.map(d => `<div class="dc-cal-dow">${d}</div>`).join('');
+  const firstDow = new Date(yr, mo, 1).getDay();
+  const daysInMo = new Date(yr, mo + 1, 0).getDate();
+  for (let i = 0; i < firstDow; i++) html += '<div></div>';
+  for (let d = 1; d <= daysInMo; d++) {
+    const iso = `${yr}-${String(mo + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const cls = (iso === selDate ? ' is-sel' : '') + (iso === todayIso ? ' is-today' : '');
+    const dot = busyDates.has(iso) ? '<span class="dc-cal-dot"></span>' : '';
+    html += `<div class="dc-cal-day${cls}" onclick="selectDailyMiniCalDay('${iso}')">${d}${dot}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// Timed Agenda Save with Explicit Choice: Reminders+Agenda vs Separate Agenda Only!
+function promptSaveDailyAgendaUI() {
+  const title = (document.getElementById('dailyAgTitleInp')?.value || '').trim();
+  const date = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const timeFrom = (document.getElementById('dailyAgFromInp')?.value || '').trim();
+  const timeTo = (document.getElementById('dailyAgToInp')?.value || '').trim();
+  const notes = (document.getElementById('dailyAgNoteInp')?.value || '').trim();
+  const editId = (document.getElementById('dailyAgEditId')?.value || '').trim();
+  if (!title) return toast('اكتب عنوان الموعد أو المهمة أولاً', true);
+
+  if (editId) {
+    return executeSaveDailyAgendaV36({ id: editId, date, title, timeFrom, timeTo, notes, alsoAddReminder: false });
+  }
+
+  window.__WG_PENDING_AG__ = { date, title, timeFrom, timeTo, notes };
+  const timeTxt = timeFrom ? ` (${timeFrom}${timeTo ? ' ← ' + timeTo : ''})` : '';
+  openModal(`
+    <div class="card-hdr"><h3>🗓️ أين تريد حفظ هذا الموعد؟</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="alert-item alert-info" style="margin-bottom:12px">
+      <strong>${esc(title)}</strong>${esc(timeTxt)} — بتاريخ <strong>${fmtDateUI(date)}</strong>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button type="button" class="btn btn-primary" style="justify-content:center;padding:10px" onclick="confirmDailyAgendaDest(true)">🔔 حفظ في التذكيرات + الأجندة (ليظهر في رادار التنبيهات)</button>
+      <button type="button" class="btn btn-success" style="justify-content:center;padding:10px" onclick="confirmDailyAgendaDest(false)">📓 حفظ في الأجندة المنفصلة فقط (مهام يومية شخصية)</button>
+    </div>
+  `);
+}
+
+function confirmDailyAgendaDest(alsoAddReminder) {
+  closeModal();
+  const p = window.__WG_PENDING_AG__;
+  if (!p) return;
+  executeSaveDailyAgendaV36(Object.assign({}, p, { alsoAddReminder: !!alsoAddReminder }));
+}
+
+function executeSaveDailyAgendaV36(payload) {
+  runGAS('saveDailyAgendaItem', [payload], res => {
+    if (res && res.data) { STATE.dailyData = res.data; saveDailyCacheV36(res.data); }
+    cancelDailyAgendaEdit();
+    renderDailyMiniCal();
+    renderDailyAgendaList();
+    if (payload.alsoAddReminder) STATE.loadedTabs.reminders = false;
+    toast(payload.id ? '✅ تم تحديث الموعد' : (payload.alsoAddReminder ? '🔔 تم الحفظ في الأجندة + التذكيرات!' : '📓 تم الحفظ في الأجندة المنفصلة!'));
+  }, false);
+}
+
+function editDailyAgendaUI(itemId) {
+  const it = ((STATE.dailyData && STATE.dailyData.agenda) || []).find(x => x.id === itemId);
+  if (!it) return;
+  document.getElementById('dailyAgEditId').value = it.id;
+  document.getElementById('dailyAgTitleInp').value = it.title || '';
+  document.getElementById('dailyAgFromInp').value = it.timeFrom || '';
+  document.getElementById('dailyAgToInp').value = it.timeTo || '';
+  document.getElementById('dailyAgNoteInp').value = it.notes || '';
+  document.getElementById('dailyAgSaveBtn').textContent = '💾 حفظ التعديل';
+  document.getElementById('dailyAgCancelEditBtn').style.display = 'inline-flex';
+  document.getElementById('dailyAgTitleInp').focus();
+}
+
+function cancelDailyAgendaEdit() {
+  const ids = ['dailyAgEditId','dailyAgTitleInp','dailyAgFromInp','dailyAgToInp','dailyAgNoteInp'];
+  ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  const sb = document.getElementById('dailyAgSaveBtn');
+  if (sb) sb.textContent = '➕ حفظ الموعد';
+  const cb = document.getElementById('dailyAgCancelEditBtn');
+  if (cb) cb.style.display = 'none';
+}
+
+let _agDragIdV36 = null;
+renderDailyAgendaList = function() {
+  const box = document.getElementById('dailyAgendaList');
+  if (!box) return;
+  const d = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const all = (STATE.dailyData && STATE.dailyData.agenda) || [];
+  const items = all.filter(x => x.date === d);
+  const dayRems = (STATE.reminders || []).filter(r => r.status === 'Active' && String(r.dueDate || '').slice(0, 10) === d);
+
+  let html = '';
+  if (dayRems.length) {
+    html += dayRems.map(r => `<div class="daily-ag-item" style="background:var(--warning-soft);border-color:var(--warning)">
+      <span>🔔</span>
+      <div style="flex:1;font-size:12px"><strong>${esc(r.description)}</strong><div style="font-size:10.5px;color:var(--muted)">تذكير (${esc(r.category || '')})</div></div>
+    </div>`).join('');
+  }
+  html += items.map(x => {
+    const tBadge = x.timeFrom ? `<span class="ag-time-pill">🕒 ${esc(x.timeFrom)}${x.timeTo ? ' → ' + esc(x.timeTo) : ''}</span>` : '';
+    return `<div class="daily-ag-item ${x.done ? 'done' : ''}" draggable="true" data-agid="${esc(x.id)}">
+      <span style="cursor:grab;color:var(--muted);font-size:12px" title="اسحب لترتيب المواعيد">⋮⋮</span>
+      <input type="checkbox" ${x.done ? 'checked' : ''} onchange="toggleDailyAgDoneUI('${jsEsc(x.id)}', this.checked)">
+      <div class="ag-txt" style="font-size:12.5px">
+        ${tBadge}<strong>${esc(x.title)}</strong>
+        ${x.linkedReminder ? ' <span title="مربوط بالتذكيرات">🔔</span>' : ''}
+        ${x.notes ? `<div style="font-size:11px;color:var(--muted)">${esc(x.notes)}</div>` : ''}
+      </div>
+      <button type="button" class="btn btn-sm dc-mini-btn" onclick="editDailyAgendaUI('${jsEsc(x.id)}')" title="تعديل">✏️</button>
+      <button type="button" class="btn btn-sm btn-danger dc-mini-btn" onclick="deleteDailyAgUI('${jsEsc(x.id)}')" title="حذف">✕</button>
+    </div>`;
+  }).join('');
+
+  box.innerHTML = html || '<div style="text-align:center;font-size:12px;color:var(--muted);padding:12px">لا توجد مواعيد أو مهام في هذا اليوم — أضف موعداً بالأعلى</div>';
+
+  // Wire Drag & Drop reordering on Agenda Items
+  box.querySelectorAll('.daily-ag-item[data-agid]').forEach(el => {
+    el.addEventListener('dragstart', () => { _agDragIdV36 = el.dataset.agid; el.style.opacity = '.45'; });
+    el.addEventListener('dragend', () => { _agDragIdV36 = null; el.style.opacity = ''; });
+    el.addEventListener('dragover', e => { if (_agDragIdV36 && _agDragIdV36 !== el.dataset.agid) e.preventDefault(); });
+    el.addEventListener('drop', e => {
+      e.preventDefault();
+      if (!_agDragIdV36 || _agDragIdV36 === el.dataset.agid) return;
+      const list = (STATE.dailyData && STATE.dailyData.agenda) || [];
+      const fi = list.findIndex(x => x.id === _agDragIdV36);
+      const ti = list.findIndex(x => x.id === el.dataset.agid);
+      if (fi < 0 || ti < 0) return;
+      const [mv] = list.splice(fi, 1);
+      list.splice(ti, 0, mv);
+      saveDailyCacheV36(STATE.dailyData);
+      renderDailyAgendaList();
+      runGAS('reorderDailyAgendaItems', [list.map(x => x.id)], () => {}, false);
+    });
+  });
+};
+
+// Drag & Drop Reordering for the 4 Cards inside Daily Panel (Clock / Verse / Wisdom / Agenda)
+let _dcDragKeyV36 = null;
+function initDailyCardsDragV36() {
+  const cont = document.getElementById('dailyCardsContainer');
+  if (!cont || cont.dataset.dndReady) return;
+  cont.dataset.dndReady = '1';
+
+  // Apply saved card order
+  try {
+    const raw = STATE.meta?.settings?.DailyPanelOrderJSON || localStorage.getItem('winget_daily_order_v36');
+    const order = raw ? JSON.parse(raw) : null;
+    if (Array.isArray(order)) {
+      order.forEach(k => {
+        const card = cont.querySelector(`.daily-card[data-dcard="${k}"]`);
+        if (card) cont.appendChild(card);
+      });
+    }
+  } catch (e) {}
+
+  cont.querySelectorAll('.daily-card[data-dcard]').forEach(card => {
+    card.addEventListener('dragstart', e => {
+      if (e.target.closest('.daily-ag-item')) return;
+      _dcDragKeyV36 = card.dataset.dcard;
+      card.classList.add('dragging');
+    });
+    card.addEventListener('dragend', () => { _dcDragKeyV36 = null; card.classList.remove('dragging'); });
+    card.addEventListener('dragover', e => { if (_dcDragKeyV36 && _dcDragKeyV36 !== card.dataset.dcard) e.preventDefault(); });
+    card.addEventListener('drop', e => {
+      if (!_dcDragKeyV36 || _dcDragKeyV36 === card.dataset.dcard) return;
+      e.preventDefault();
+      const src = cont.querySelector(`.daily-card[data-dcard="${_dcDragKeyV36}"]`);
+      if (src) cont.insertBefore(src, card);
+      const newOrder = Array.from(cont.querySelectorAll('.daily-card[data-dcard]')).map(c => c.dataset.dcard);
+      const js = JSON.stringify(newOrder);
+      try { localStorage.setItem('winget_daily_order_v36', js); } catch (er) {}
+      if (STATE.unlocked) runGAS('saveGeneralSettings', [{ DailyPanelOrderJSON: js }], () => {}, false);
+      toast('✅ تم حفظ ترتيب بطاقات القائمة الجانبية');
+    });
+  });
+}
+
+function toggleDailyPanelPin(forceVal) {
+  STATE.dailyPanelPinned = (typeof forceVal === 'boolean') ? forceVal : !STATE.dailyPanelPinned;
+  document.body.classList.toggle('daily-panel-pinned', STATE.dailyPanelPinned);
+  const bg = document.getElementById('dailyDrawerBg');
+  if (STATE.dailyPanelPinned && bg) bg.classList.add('open');
+  const pb = document.getElementById('dailyPinBtn');
+  if (pb) pb.style.background = STATE.dailyPanelPinned ? '#f59e0b' : 'rgba(255,255,255,.16)';
+  try { localStorage.setItem('winget_daily_pinned_v36', STATE.dailyPanelPinned ? 'Yes' : 'No'); } catch (e) {}
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ DailyPanelPinned: STATE.dailyPanelPinned ? 'Yes' : 'No' }], () => {}, false);
+}
+
+toggleDailyDrawer = function(forceVal) {
+  const bg = document.getElementById('dailyDrawerBg');
+  if (!bg) return;
+  const open = (typeof forceVal === 'boolean') ? forceVal : !bg.classList.contains('open');
+  if (!open && STATE.dailyPanelPinned) toggleDailyPanelPin(false);
+  bg.classList.toggle('open', open);
+  if (open) {
+    ensureDailyClockRunning();
+    initDailyCardsDragV36();
+    const dInp = document.getElementById('dailyAgendaDateInp');
+    if (dInp && !dInp.value) dInp.value = new Date().toISOString().slice(0, 10);
+
+    // INSTANT 0ms render from cache/starter (NEVER shows "..." waiting!)
+    if (!STATE.dailyData || !(STATE.dailyData.wisdom || []).length) {
+      STATE.dailyData = loadDailyCachedStarter();
+    }
+    renderDailyWisdomCards();
+    syncMiniCalFromInput();
+    renderDailyAgendaList();
+
+    // Background sync from Google Sheets
+    if (STATE.unlocked) {
+      runGAS('getDailyCompanionData', [], res => {
+        if (res && res.wisdom) {
+          STATE.dailyData = res;
+          STATE._dailyLoaded = true;
+          saveDailyCacheV36(res);
+          renderDailyWisdomCards();
+          renderDailyMiniCal();
+          renderDailyAgendaList();
+        }
+      }, false);
+    }
+  }
+};
+
+// --- 4. BANKS & CARDS: P / U STATUS + CREDIT CARD RECONCILIATION BOX (TO THE PIASTRE!) ---
+const CC_RECON_LS_V36 = 'winget_cc_recon_v36';
+function loadCardReconMap() {
+  try {
+    const s = STATE.meta?.settings?.CardReconJSON;
+    if (s && s !== '{}') { const p = JSON.parse(s); if (p && typeof p === 'object') return p; }
+    const ls = JSON.parse(localStorage.getItem(CC_RECON_LS_V36) || '{}');
+    return (ls && typeof ls === 'object') ? ls : {};
+  } catch (e) { return {}; }
+}
+STATE.cardReconMap = loadCardReconMap();
+
+function saveCardReconField(sheetName, field, val) {
+  STATE.cardReconMap = STATE.cardReconMap || {};
+  STATE.cardReconMap[sheetName] = STATE.cardReconMap[sheetName] || { limit: 0, lastPayment: 0, installment: 0 };
+  STATE.cardReconMap[sheetName][field] = Number(val) || 0;
+  const js = JSON.stringify(STATE.cardReconMap);
+  try { localStorage.setItem(CC_RECON_LS_V36, js); } catch (e) {}
+  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.CardReconJSON = js;
+  renderCreditCardReconCard(STATE.bankData);
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ CardReconJSON: js }], () => {}, false);
+}
+
+function cycleBankRowPUStatusUI(rowNum, curStatus, btnEl) {
+  if (!STATE.bankData) return;
+  const nextSt = curStatus === '' ? 'U' : (curStatus === 'U' ? 'P' : '');
+  const sheetName = STATE.bankData.sheetName;
+  if (btnEl) {
+    btnEl.textContent = nextSt || '—';
+    btnEl.className = 'bk-pu-btn' + (nextSt === 'U' ? ' pu-u' : (nextSt === 'P' ? ' pu-p' : ''));
+  }
+  const row = (STATE.bankData.rows || []).find(x => x.rowNum === rowNum);
+  if (row) row.puStatus = nextSt;
+  // Recompute unsettled sum live!
+  let uSum = 0, uCnt = 0;
+  (STATE.bankData.rows || []).forEach(x => { if (x.puStatus === 'U') { uSum += Math.abs(Number(x.signed) || 0); uCnt++; } });
+  STATE.bankData.unsettledSum = Math.round(uSum * 100) / 100;
+  STATE.bankData.unsettledCount = uCnt;
+  renderCreditCardReconCard(STATE.bankData);
+
+  runGAS('setBankRowPUStatus', [sheetName, rowNum, nextSt], () => {
+    const lbl = nextSt === 'U' ? 'U (Unsettled / معلّقة)' : (nextSt === 'P' ? 'P (Paid / مسدّدة)' : 'مسح العلامة');
+    toast(`✅ تم تحديث حالة الحركة إلى: ${lbl}`);
+  }, false);
+}
+
+function renderCreditCardReconCard(res) {
+  const box = document.getElementById('ccReconCard');
+  if (!box || !res) return;
+  if (!res.isCC) { box.style.display = 'none'; return; }
+  const cfg = (STATE.cardReconMap && STATE.cardReconMap[res.sheetName]) || { limit: 0, lastPayment: 0, installment: 0 };
+  const limit = Number(cfg.limit) || 0;
+  const lastPay = Number(cfg.lastPayment) || 0;
+  const inst = Number(cfg.installment) || 0;
+  const due = Math.abs(Number(res.sheetBal) || 0);
+  const unsettled = Number(res.unsettledSum) || 0;
+  const available = limit > 0 ? Math.round((limit - due - inst) * 100) / 100 : 0;
+
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <strong style="font-size:13px;color:var(--primary)">💳 مطابقة كارت الائتمان بالقرش (${esc(res.dbCategory)}) — علامة U = Unsettled • P = Paid</strong>
+      <span style="font-size:11.5px;color:var(--muted)">اضغط على عمود <strong>P/U</strong> بجانب أي حركة للتبديل بين (فارغ ← U ← P)</span>
+    </div>
+    <div class="cc-recon-grid">
+      <div class="cc-recon-item"><label>Limit (الحد الائتماني)</label><input type="number" step="0.01" value="${limit || ''}" placeholder="70000" onchange="saveCardReconField('${jsEsc(res.sheetName)}','limit',this.value)"></div>
+      <div class="cc-recon-item"><label>Last Payment (آخر سداد)</label><input type="number" step="0.01" value="${lastPay || ''}" placeholder="0.00" onchange="saveCardReconField('${jsEsc(res.sheetName)}','lastPayment',this.value)"></div>
+      <div class="cc-recon-item"><label>Available (المتاح المحسوب)</label><div class="cc-val" style="color:${available < 0 ? '#dc2626' : 'var(--text)'}">${fmt(available)}</div></div>
+      <div class="cc-recon-item"><label>Unsettled Transaction (${res.unsettledCount || 0} حركة U)</label><div class="cc-val">${fmt(unsettled)}</div></div>
+      <div class="cc-recon-item"><label>Due (المستحق / الرصيد)</label><div class="cc-val">${fmt(due)}</div></div>
+      <div class="cc-recon-item"><label>Installment (الأقساط)</label><input type="number" step="0.01" value="${inst || ''}" placeholder="0.00" onchange="saveCardReconField('${jsEsc(res.sheetName)}','installment',this.value)"></div>
+    </div>`;
+}
+
+// Upgrade renderBankData to include the clickable `P / U` column & Credit Card Reconciliation box!
+const _v35RenderBank = renderBankData;
+renderBankData = function(res) {
+  _v35RenderBank(res);
+  renderCreditCardReconCard(res);
+
+  let sumD = 0, sumE = 0, sumNet = 0;
+  document.getElementById('bankBody').innerHTML = (res.rows || []).map(r => {
+    sumD += Number(r.colD) || 0; sumE += Number(r.colE) || 0; sumNet += Number(r.signed) || 0;
+    const rid = regRow(r);
+    const pu = r.puStatus || '';
+    const puCls = pu === 'U' ? ' pu-u' : (pu === 'P' ? ' pu-p' : '');
+    return `<tr style="${!r.inDB && !r.ignored ? 'background:var(--warning-soft)' : ''}">
+      <td class="no-print"><input type="checkbox" class="bk-row-chk" data-reg="${rid}" onchange="updateBankSelCount()"></td>
+      <td style="text-align:center"><button type="button" class="bk-pu-btn${puCls}" title="اضغط للتبديل: فارغ ← U (Unsettled) ← P (Paid)" onclick="cycleBankRowPUStatusUI(${r.rowNum},'${pu}',this)">${pu || '—'}</button></td>
+      <td>${r.sl}</td><td>${fmtDateUI(r.date)}</td><td>${esc(r.description)}</td>
+      <td class="num">${fmt(r.colD)}</td><td class="num">${fmt(r.colE)}</td>
+      <td class="num">${fmt(r.signed)}</td>
+      <td class="num">${fmt(r.balance)}</td>
+      <td style="text-align:center"><input type="checkbox" class="bk-indb-chk" ${r.inDB ? 'checked' : ''} title="تحديد / إلغاء يدوي: هل هذه الحركة مسجلة بالقاعدة؟" onchange="toggleBankRowInDbUI(${r.rowNum}, this.checked)"></td>
+      <td>${r.postedJV
+        ? `<a class="jv-jump-link" onclick="jumpToJvWithReturn(${Number(r.postedJV)},'البنوك والكروت')">#${r.postedJV}</a>`
+        : (!r.inDB && !r.ignored ? `<button type="button" class="btn btn-sm btn-primary" onclick="postBankAutoJVUI(getRegRow(${rid}))" title="تجهيز قيد تلقائي للمراجعة قبل الحفظ">⚡</button>` : '—')}</td>
+      <td class="btn-group no-print">
+        <button class="btn btn-sm" onclick="openEditBankRowModal(getRegRow(${rid}))">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteBankRowUI(${r.rowNum})">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  const bf = document.getElementById('bankFoot');
+  if (bf) bf.innerHTML = `<tr><td colspan="5">إجمالي المعروض (${(res.rows || []).length} حركة)</td><td class="num">${fmt(sumD)}</td><td class="num">${fmt(sumE)}</td><td class="num">${fmt(sumNet)}</td><td class="num">${fmt(res.sheetBal)}</td><td colspan="3"></td></tr>`;
+  updateBankSelCount();
+  applySmartCellStyling();
+};
+
+// --- 5. BIDIRECTIONAL KEYBOARD LAYOUT AUTO-CORRECTOR (OFFLINE + ONLINE: اثممخ ⇄ Hello / jlhl ⇄ تمام) ---
+const KBD_FIX_V36 = (() => {
+  // Exact Arabic-101 <-> US QWERTY key mapping
+  const EN_TO_AR = {
+    'q':'ض','w':'ص','e':'ث','r':'ق','t':'ف','y':'غ','u':'ع','i':'ه','o':'خ','p':'ح','[':'ج',']':'د',
+    'a':'ش','s':'س','d':'ي','f':'ب','g':'ل','h':'ا','j':'ت','k':'ن','l':'م',';':'ك',"'":'ط',
+    'z':'ئ','x':'ء','c':'ؤ','v':'ر','b':'لا','n':'ى','m':'ة',',':'و','.':'ز','/':'ظ','`':'ذ',
+    'H':'أ','Y':'إ','G':'لأ','T':'لإ','N':'آ','B':'لآ'
+  };
+  const AR_TO_EN = {
+    'ض':'q','ص':'w','ث':'e','ق':'r','ف':'t','غ':'y','ع':'u','ه':'i','خ':'o','ح':'p','ج':'[','د':']',
+    'ش':'a','س':'s','ي':'d','ب':'f','ل':'g','ا':'h','أ':'h','إ':'y','آ':'n','ت':'j','ن':'k','م':'l',
+    'ك':';','ط':"'",'ئ':'z','ء':'x','ؤ':'c','ر':'v','ى':'n','ة':'m','و':',','ز':'.','ظ':'/','ذ':'`'
+  };
+
+  // Protected & Recognized Common English + Accounting Vocabulary (never corrupted & recognized when typed in Arabic!)
+  const EN_WORDS = new Set((
+    'hello hi hey bye thanks thank please sorry ok okay yes no good great nice fine done test note notes memo call meet meeting ' +
+    'pay paid payment buy bought purchase purchases sell sale price cost fee fees tax vat bill bills invoice receipt voucher ' +
+    'bank card credit debit cash wallet transfer tfr deposit withdraw balance budget plan salary income expense expenses total net ' +
+    'food lunch dinner breakfast coffee tea water gas fuel petrol oil car repair service uber careem taxi bus metro microbus ' +
+    'home house rent flat electric electricity internet mobile phone line orange vodafone etisalat we telecom sahl fawry instapay ' +
+    'nbe cib qnb menthum cibbank nbebank visa mastercard atm pos shop shopping market supermarket carrefour pharmacy medicine doctor ' +
+    'clothes shoes tech laptop phone app google sheets drive excel pdf word email mail zoom whatsapp work office company client ' +
+    'school kids dad mom wife family friend gift charity church club gym sport travel hotel flight ticket trip gold silver saving ' +
+    'savings loan loans installment installments debt debts accrual short over charge charges interest profit loss asset assets ' +
+    'january february march april may june july august september october november december jan feb mar apr jun jul aug sep oct nov dec ' +
+    'monday tuesday wednesday thursday friday saturday sunday today tomorrow yesterday week month year daily monthly yearly ' +
+    'from to for at in on of by with and or the a an my our your his her their this that all new old add edit delete save open close'
+  ).split(/\s+/));
+
+  // Common valid Arabic words that MUST NOT be mistaken for Arabic-typed English!
+  const AR_PROTECTED = new Set((
+    'من في على إلى الى عن مع هذا هذه ذلك تلك كان تكون يكون هو هي هم أنا انا نحن أنت انت لا لم لن ما قد ثم أو او و لكن بل ' +
+    'يوم شهر سنة ساعة وقت صباح مساء اليوم غدا أمس امس الآن الان كل بعض غير بين تحت فوق أمام امام خلف بعد قبل منذ حتى لو إذا اذا ' +
+    'شراء بيع دفع سداد تحويل سحب إيداع ايداع رصيد كاش بنك كارت فيزا قسط أقساط قرض مصروف مصاريف دخل مرتب موازنة خطة فاتورة ' +
+    'أكل اكل طعام فطار غداء عشاء شاي قهوة مياه كهرباء غاز نت انترنت موبايل تليفون بنزين سيارة عربية صيانة مواصلات أوبر اوبر ' +
+    'سوبرماركت خضار فاكهة لحمة فراخ صيدلية دواء دكتور ملابس بيت إيجار ايجار مدرسة أولاد شغل عمل شركة عميل اجتماع مكالمة مهمة ' +
+    'تمام شكرا ممتاز حاضر ماشي طيب سلام عليكم السلام أهلا اهلا صباح الخير مساء الخير الله ربنا يارب الحمد لله فوري سهل'
+  ).split(/\s+/));
+
+  const AR_COMMON_TARGETS = new Set(Array.from(AR_PROTECTED).concat([
+    'السلام','عليكم','اشتركت','اشتريت','مشتريات','طماطم','خيار','بطاطس','بصل','خبز','عيش','لبن','جبنة','فراخ','لحمة',
+    'تحويل','مصاريف','مرتب','ايجار','كهرباء','انترنت','موبايل','بنزين','صيانة','تذكير','اجتماع','مكالمة','برنامج','تطبيق',
+    'الاهلي','البنك','الكارت','فوري','كاش','حساب','قيد','تقرير','موازنة','خطة','ملاحظة','ملاحظات','دفتر','أجندة','اجندة'
+  ]));
+
+  function getDynamicEnProtected() {
+    const dyn = new Set(EN_WORDS);
+    (STATE.meta?.coa || []).forEach(c => {
+      String(c.name || '').toLowerCase().split(/[^a-z]+/).forEach(w => { if (w.length >= 2) dyn.add(w); });
+    });
+    (STATE.meta?.subCats || []).forEach(s => {
+      String(s.sub || '').toLowerCase().split(/[^a-z]+/).forEach(w => { if (w.length >= 2) dyn.add(w); });
+    });
+    return dyn;
+  }
+
+  function mapEnToAr(word) {
+    let out = '';
+    for (let i = 0; i < word.length; i++) {
+      const ch = word[i];
+      out += EN_TO_AR[ch] || EN_TO_AR[ch.toLowerCase()] || ch;
+    }
+    return out;
+  }
+
+  function mapArToEn(word) {
+    let out = '';
+    let i = 0;
+    while (i < word.length) {
+      if (word[i] === 'ل' && word[i + 1] === 'ا') { out += 'b'; i += 2; continue; }
+      out += AR_TO_EN[word[i]] || word[i];
+      i++;
+    }
+    return out;
+  }
+
+  function smartConvertWord(word, forceManual) {
+    if (!word || word.length < 2) return null;
+    const isAr = /^[\u0600-\u06FF]+$/.test(word);
+    const isEnLike = /^[A-Za-z;'\[\],./`]+$/.test(word) && /[A-Za-z]/.test(word);
+
+    if (forceManual) {
+      if (isAr) return mapArToEn(word);
+      if (isEnLike) return mapEnToAr(word);
+      return null;
+    }
+
+    const dynEn = getDynamicEnProtected();
+
+    // Direction A: Arabic letters typed when user meant English (e.g. "اثممخ" -> "hello", "بشصقغ" -> "fawry")
+    if (isAr && word.length >= 3 && !AR_PROTECTED.has(word)) {
+      const enCandidate = mapArToEn(word);
+      if (/^[a-z]+$/.test(enCandidate) && dynEn.has(enCandidate)) {
+        // Capitalize first letter nicely if it's a known proper noun / greeting
+        return enCandidate.charAt(0).toUpperCase() + enCandidate.slice(1);
+      }
+    }
+
+    // Direction B: English keys typed when user meant Arabic (e.g. "jlhl" -> "تمام", "hgsghl" -> "السلام", "hsjv;j" -> "اشتركت")
+    if (isEnLike && word.length >= 3) {
+      const low = word.toLowerCase();
+      if (dynEn.has(low)) return null; // Valid English/COA word — NEVER touch!
+      const hasMidArPunct = /[;'\[\],/`]/.test(word.slice(0, -1));
+      const noVowels = !/[aeiouy]/i.test(low) && low.length >= 3;
+      const weirdCluster = /[bcdfghjklmnpqrstvwxz]{4,}/i.test(low) || /q(?!u)/i.test(low);
+      const arCandidate = mapEnToAr(word);
+      if (/^[\u0600-\u06FF]+$/.test(arCandidate)) {
+        if (AR_COMMON_TARGETS.has(arCandidate) || hasMidArPunct || noVowels || weirdCluster) {
+          return arCandidate;
+        }
+      }
+    }
+    return null;
+  }
+
+  let _lastFix = null; // { el, start, orig, fixed }
+
+  function undoLastFix() {
+    if (!_lastFix || !_lastFix.el) return;
+    const { el, start, orig, fixed } = _lastFix;
+    const val = el.value || '';
+    if (val.slice(start, start + fixed.length) === fixed) {
+      el.value = val.slice(0, start) + orig + val.slice(start + fixed.length);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    _lastFix = null;
+  }
+
+  function isEligibleInput(el) {
+    if (!el || el.readOnly || el.disabled) return false;
+    if (el.tagName === 'TEXTAREA') return true;
+    if (el.tagName !== 'INPUT') return false;
+    const tp = (el.type || 'text').toLowerCase();
+    return tp === 'text' || tp === 'search' || tp === '';
+  }
+
+  function attachListeners() {
+    // Auto-fix on Spacebar
+    document.addEventListener('input', e => {
+      if (!STATE.kbdAutoFixEnabled) return;
+      const el = e.target;
+      if (!isEligibleInput(el) || e.inputType === 'deleteContentBackward') return;
+      const val = el.value || '';
+      const pos = el.selectionStart;
+      if (pos === null || pos < 3 || val[pos - 1] !== ' ') return;
+      const beforeSpace = val.slice(0, pos - 1);
+      const m = beforeSpace.match(/([^\s]+)$/);
+      if (!m) return;
+      const word = m[1];
+      const fixed = smartConvertWord(word, false);
+      if (!fixed || fixed === word) return;
+      const wStart = pos - 1 - word.length;
+      el.value = val.slice(0, wStart) + fixed + val.slice(pos - 1);
+      const newPos = wStart + fixed.length + 1;
+      try { el.setSelectionRange(newPos, newPos); } catch (er) {}
+      _lastFix = { el, start: wStart, orig: word, fixed };
+      toast(`⌨️ تم تصحيح الكيبورد تلقائياً: (${word} ← ${fixed}) • اضغط Alt+Z للتراجع`);
+    });
+
+    // Manual Flip (`Alt+Q`) + Instant Undo (`Alt+Z`)
+    document.addEventListener('keydown', e => {
+      const el = document.activeElement;
+      if (e.altKey && (e.key === 'z' || e.key === 'Z' || e.key === 'ئ')) {
+        if (_lastFix) { e.preventDefault(); undoLastFix(); toast('↩️ تم التراجع عن تصحيح الكلمة'); }
+        return;
+      }
+      if (e.altKey && (e.key === 'q' || e.key === 'Q' || e.key === 'ض')) {
+        if (!isEligibleInput(el)) return;
+        e.preventDefault();
+        const val = el.value || '';
+        const s = el.selectionStart || 0, en = el.selectionEnd || 0;
+        let segStart = s, segEnd = en;
+        if (s === en) {
+          const left = val.slice(0, s);
+          const m = left.match(/([^\s]+)$/);
+          if (!m) return;
+          segStart = s - m[1].length; segEnd = s;
+        }
+        const chunk = val.slice(segStart, segEnd);
+        const converted = chunk.split(/(\s+)/).map(tok => (/^\s+$/.test(tok) ? tok : (smartConvertWord(tok, true) || tok))).join('');
+        if (converted !== chunk) {
+          el.value = val.slice(0, segStart) + converted + val.slice(segEnd);
+          try { el.setSelectionRange(segStart + converted.length, segStart + converted.length); } catch (er) {}
+          _lastFix = { el, start: segStart, orig: chunk, fixed: converted };
+          toast(`⌨️ تم تحويل اللغة: ${converted}`);
+        }
+      }
+    });
+  }
+
+  return { attachListeners, undoLastFix };
+})();
+
+STATE.kbdAutoFixEnabled = (localStorage.getItem('winget_kbd_autofix_v36') !== 'No');
+
+function updateKbdAutoFixBtnUI() {
+  const b = document.getElementById('kbdFixTopBtn');
+  if (b) b.textContent = STATE.kbdAutoFixEnabled ? '⌨️ تصحيح اللغة: ON' : '⌨️ تصحيح اللغة: OFF';
+}
+
+function toggleKbdAutoFixUI() {
+  STATE.kbdAutoFixEnabled = !STATE.kbdAutoFixEnabled;
+  try { localStorage.setItem('winget_kbd_autofix_v36', STATE.kbdAutoFixEnabled ? 'Yes' : 'No'); } catch (e) {}
+  updateKbdAutoFixBtnUI();
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ KbdAutoFixEnabled: STATE.kbdAutoFixEnabled ? 'Yes' : 'No' }], () => {}, false);
+  toast(STATE.kbdAutoFixEnabled ? '⌨️ تم تفعيل مصحّح لغة الكيبورد التلقائي (اثممخ ⇄ Hello / jlhl ⇄ تمام)' : '⏸️ تم إيقاف التصحيح التلقائي (يبقى اختصار Alt+Q شغالاً يدوياً)');
+}
+
+// Boot & Lifecycle Wiring for v36
+const _v35ApplyBoot = applyBootPayload;
+applyBootPayload = function(res) {
+  _v35ApplyBoot(res);
+  STATE.cardReconMap = loadCardReconMap();
+  if (STATE.meta && STATE.meta.settings) {
+    if (STATE.meta.settings.KbdAutoFixEnabled === 'No') STATE.kbdAutoFixEnabled = false;
+    else if (STATE.meta.settings.KbdAutoFixEnabled === 'Yes') STATE.kbdAutoFixEnabled = true;
+    updateKbdAutoFixBtnUI();
+    if (STATE.meta.settings.DailyPanelPinned === 'Yes' && window.innerWidth >= 1180) {
+      toggleDailyPanelPin(true);
+      toggleDailyDrawer(true);
+    }
+  }
+  // Background preload of Daily Companion so opening it is ALWAYS 0ms fresh!
+  if (STATE.unlocked && !STATE._dailyLoaded) {
+    STATE.dailyData = loadDailyCachedStarter();
+    runGAS('getDailyCompanionData', [], d => {
+      if (d && d.wisdom) { STATE.dailyData = d; STATE._dailyLoaded = true; saveDailyCacheV36(d); }
+    }, false);
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  KBD_FIX_V36.attachListeners();
+  updateKbdAutoFixBtnUI();
+});
+
+if (typeof WINGET_MASTER_DICT_V26 !== 'undefined') {
+  WINGET_MASTER_DICT_V26.push(
+    ['🎨 العرض والتنسيق ▾', '🎨 View & Style ▾'],
+    ['🧰 أدوات ▾', '🧰 Tools ▾'],
+    ['📐 تنسيق الجداول والتصميم الحر', '📐 Table Style & Free Layout'],
+    ['🖍️ ضبط التلوين العام', '🖍️ Global Highlight Setup'],
+    ['🌓 ليلي / نهاري', '🌓 Dark / Light'],
+    ['🎨 ألوان الثيم', '🎨 Theme Colors'],
+    ['📅 القائمة الجانبية (يومي)', '📅 Daily Side Panel'],
+    ['🧮 آلة حاسبة سريعة', '🧮 Quick Calculator'],
+    ['🖨️ طباعة A4', '🖨️ Print A4'],
+    ['🔄 تحديث الشاشة', '🔄 Refresh Screen'],
+    ['⌨️ تصحيح اللغة: ON', '⌨️ Keyboard Auto-Fix: ON'],
+    ['⌨️ تصحيح اللغة: OFF', '⌨️ Keyboard Auto-Fix: OFF']
+  );
+}
+
+
+const _v35ToggleAgDone = toggleDailyAgDoneUI;
+toggleDailyAgDoneUI = function(id, done) {
+  runGAS('toggleDailyAgendaDone', [id, !!done], res => {
+    if (res && res.data) { STATE.dailyData = res.data; saveDailyCacheV36(res.data); }
+    renderDailyMiniCal();
+    renderDailyAgendaList();
+  }, false);
+};
+deleteDailyAgUI = function(id) {
+  runGAS('deleteDailyAgendaItem', [id], res => {
+    if (res && res.data) { STATE.dailyData = res.data; saveDailyCacheV36(res.data); }
+    renderDailyMiniCal();
+    renderDailyAgendaList();
+  }, false);
+};
+
+
+// ============================================================================
+// WINGET EXPENSES v37 — COMPLETE REPORTS SUITE (48 INSTANT REPORTS)
+//  - Report Category Filter Pills (for 27 Financial Reports)
+//  - NEW #1: I.O.U & Loan Side-by-Side Analysis (`iou_loan_split`)
+//  - NEW #2: Non-Zero Allocation Refs Audit (`refs_audit`) + Clickable Ref Drill-Down
+//  - NEW #3: All Accounts Excel-Style Analysis (`excel_analysis_all`)
+//  - NEW #4: 2-Month Budget vs Actual Comparison (`two_month_bud_cmp`)
+//  - NEW #5: Excel-Style From-To Filter Query Report (`adv_filter_report`)
+//  - UPGRADED #6: Main Account Totals by Month / Year / From-To (`coa_summary`)
+//  - UPGRADED #7: Sub-Account Totals by Month / Year / From-To (`sub_breakdown`)
+//  - UPGRADED #8: Multi-Year All Accounts (All Years or From-To) (`setup_dbase`)
+// ============================================================================
+
+STATE._repFinCat = 'all';
+
+function filterFinReportsCat(catKey, btn) {
+  STATE._repFinCat = catKey || 'all';
+  document.querySelectorAll('#repCatBar .rep-cat-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#repSubtabsBar .subtab-btn[data-rgrp="fin"]').forEach(b => {
+    const dis = STATE.disabledReports && STATE.disabledReports.includes(b.getAttribute('onclick')?.match(/'([^']+)'/)?.[1]);
+    if (dis) { b.style.display = 'none'; return; }
+    const show = (STATE._repFinCat === 'all' || b.dataset.rcat === STATE._repFinCat);
+    b.style.display = show ? 'inline-flex' : 'none';
+  });
+}
+
+// Show `#repCatBar` ONLY when Financial Reports tab (`reports`) is active, hide on `insights`!
+const _v36OpenTab = openTab;
+openTab = function(tab) {
+  _v36OpenTab(tab);
+  const catBar = document.getElementById('repCatBar');
+  if (catBar) {
+    if (tab === 'reports') {
+      catBar.style.display = 'flex';
+      filterFinReportsCat(STATE._repFinCat || 'all', catBar.querySelector(`.rep-cat-pill[data-rcat="${STATE._repFinCat || 'all'}"]`));
+    } else if (tab === 'insights') {
+      catBar.style.display = 'none';
+    }
+  }
+};
+
+// Shared Period Matcher Helper for `coa_summary` and `sub_breakdown` (Month / Year / From-To Months)
+function getV37PeriodRangeAndMatcher(prefix) {
+  const allPers = Array.from(new Set((STATE.summary || []).map(r => r[0]).filter(Boolean))).sort();
+  const modeKey = '_' + prefix + 'Mode';
+  const mKey = '_' + prefix + 'Month';
+  const yKey = '_' + prefix + 'Year';
+  const pfKey = '_' + prefix + 'PerFrom';
+  const ptKey = '_' + prefix + 'PerTo';
+
+  const mode = STATE[modeKey] || 'year';
+  const selM = STATE[mKey] || document.getElementById('repMonthSel')?.value || STATE.activeMonth || (allPers[allPers.length - 1] || '2026-12');
+  const selY = STATE[yKey] || document.getElementById('repYearSel')?.value || selM.slice(0, 4);
+  const pFrom = STATE[pfKey] || (selY + '-01');
+  const pTo = STATE[ptKey] || selM;
+
+  let label = '';
+  let matchFn = () => true;
+  if (mode === 'month') {
+    label = formatHumanPeriodV26(selM);
+    matchFn = (per) => per === selM;
+  } else if (mode === 'year') {
+    label = `سنة ${selY}`;
+    matchFn = (per) => String(per || '').startsWith(selY + '-');
+  } else if (mode === 'range') {
+    const a = pFrom <= pTo ? pFrom : pTo;
+    const b = pFrom <= pTo ? pTo : pFrom;
+    label = `من ${a} إلى ${b}`;
+    matchFn = (per) => per >= a && per <= b;
+  } else {
+    label = 'جميع السنوات (تراكمي)';
+    matchFn = () => true;
+  }
+
+  const years = Array.from(new Set(allPers.map(p => p.slice(0, 4)))).sort().reverse();
+  const controlsHtml = `
+    <select data-no-search="1" style="width:128px" onchange="STATE.${modeKey}=this.value;renderActiveReport()">
+      <option value="month" ${mode==='month'?'selected':''}>📅 شهر محدد</option>
+      <option value="year" ${mode==='year'?'selected':''}>📆 سنة كاملة</option>
+      <option value="range" ${mode==='range'?'selected':''}>↔️ فترة (من — إلى)</option>
+      <option value="all" ${mode==='all'?'selected':''}>🌐 كل السنوات</option>
+    </select>
+    ${mode === 'month' ? `<input type="month" value="${esc(selM)}" style="width:130px" onchange="STATE.${mKey}=this.value;renderActiveReport()">` : ''}
+    ${mode === 'year' ? `<select data-no-search="1" style="width:88px" onchange="STATE.${yKey}=this.value;renderActiveReport()">${years.map(y=>`<option value="${y}" ${y===selY?'selected':''}>${y}</option>`).join('')}</select>` : ''}
+    ${mode === 'range' ? `<input type="month" value="${esc(pFrom)}" style="width:125px" onchange="STATE.${pfKey}=this.value;renderActiveReport()"><span>←</span><input type="month" value="${esc(pTo)}" style="width:125px" onchange="STATE.${ptKey}=this.value;renderActiveReport()">` : ''}
+  `;
+  return { mode, label, matchFn, controlsHtml };
+}
+
+// --- NEW REPORT 1: I.O.U & LOAN SIDE-BY-SIDE ANALYSIS (`iou_loan_split`) ---
+function jumpToAllocForSub(mainCat, subCat) {
+  openTab('alloc');
+  setTimeout(() => {
+    const cSel = document.getElementById('allocAccSel');
+    if (cSel) { cSel.value = mainCat; if (typeof onAllocCatChange === 'function') onAllocCatChange(); }
+    setTimeout(() => {
+      const sSel = document.getElementById('allocSubSel');
+      if (sSel && subCat && subCat !== '(عام)') sSel.value = subCat;
+      STATE.allocPage = 1;
+      loadAllocRows();
+    }, 80);
+  }, 60);
+}
+
+function renderIouLoanReportV37() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const coaNames = (STATE.meta?.coa || []).map(c => c.name);
+  const autoPick = (patterns, fallback) => {
+    for (let i = 0; i < patterns.length; i++) {
+      const hit = coaNames.find(n => patterns[i].test(n));
+      if (hit) return hit;
+    }
+    return fallback;
+  };
+  if (!STATE._iouMainAcc) STATE._iouMainAcc = autoPick([/^i\.?o\.?u$/i, /iou/i, /سلف/i], coaNames[0] || 'I.O.U');
+  if (!STATE._loanMainAcc) STATE._loanMainAcc = autoPick([/^loans?$/i, /personal.*loan/i, /قرض|قروض/i], coaNames[1] || 'Loan');
+  const showZero = (STATE._iouShowZero !== false); // default: true (just like Excel screenshot showing active + zero rows!)
+
+  const accOpts = (sel) => coaNames.map(n => `<option value="${esc(n)}" ${n===sel?'selected':''}>${esc(n)}</option>`).join('');
+  if (extra) {
+    extra.innerHTML = `
+      <label style="font-size:11.5px;font-weight:800">الجدول 1:</label>
+      <select data-no-search="1" style="width:130px" onchange="STATE._iouMainAcc=this.value;renderIouLoanReportV37()">${accOpts(STATE._iouMainAcc)}</select>
+      <label style="font-size:11.5px;font-weight:800">الجدول 2:</label>
+      <select data-no-search="1" style="width:130px" onchange="STATE._loanMainAcc=this.value;renderIouLoanReportV37()">${accOpts(STATE._loanMainAcc)}</select>
+      <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;cursor:pointer">
+        <input type="checkbox" ${showZero?'checked':''} onchange="STATE._iouShowZero=this.checked;renderIouLoanReportV37()" style="width:14px;height:14px"> إظهار الصفرية
+      </label>`;
+  }
+
+  const collectSubs = (mainAcc) => {
+    const map = {};
+    // Seed from COA SubCategories so zero-balance people appear just like the Excel table!
+    (STATE.meta?.subCats || []).forEach(sc => {
+      if (sc.main === mainAcc && sc.sub) map[sc.sub] = 0;
+    });
+    (STATE.summary || []).forEach(r => {
+      if (r[3] === mainAcc) {
+        const sub = r[4] || '(عام)';
+        map[sub] = (map[sub] || 0) + (Number(r[8]) || 0);
+      }
+    });
+    let list = Object.keys(map).map(sub => {
+      const bal = Math.round(map[sub] * 100) / 100;
+      return { sub, bal: Math.abs(bal) < 0.005 ? 0 : bal };
+    });
+    if (!showZero) list = list.filter(x => Math.abs(x.bal) >= 0.005);
+    list.sort((a, b) => Math.abs(b.bal) - Math.abs(a.bal) || a.sub.localeCompare(b.sub));
+    const total = Math.round(list.reduce((s, x) => s + x.bal, 0) * 100) / 100;
+    const activeCnt = list.filter(x => Math.abs(x.bal) >= 0.005).length;
+    return { list, total, activeCnt };
+  };
+
+  const d1 = collectSubs(STATE._iouMainAcc);
+  const d2 = collectSubs(STATE._loanMainAcc);
+
+  if (banner) banner.textContent = `💳 تحليل ${STATE._iouMainAcc} (${fmt(d1.total)}) و ${STATE._loanMainAcc} (${fmt(d2.total)}) — رصيد تراكمي حتى اليوم`;
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), 'رصيد تراكمي — جميع السنوات');
+
+  const renderBox = (title, mainAcc, data, tblId) => `
+    <div class="iou-loan-box">
+      <div class="iou-loan-hdr">
+        <span>${esc(title)} <small style="opacity:.82;font-weight:600">(${data.activeCnt} نشط)</small></span>
+        <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)" onclick="exportTableStyled('${tblId}','${jsEsc(title)}_Analysis')">📥 Excel</button>
+      </div>
+      <div class="table-wrap" style="border:none;border-radius:0;max-height:58vh">
+        <table id="${tblId}">
+          <thead><tr><th>الاسم / الحساب الفرعي</th><th style="width:140px">الرصيد</th><th style="width:72px" class="no-print">مطابقة</th></tr></thead>
+          <tbody>${data.list.map(x => {
+            const activeCls = Math.abs(x.bal) >= 0.005 ? ' iou-active-cell' : '';
+            return `<tr>
+              <td><strong>${esc(x.sub)}</strong></td>
+              <td class="num${activeCls}">${fmt(x.bal)}</td>
+              <td class="no-print" style="text-align:center"><button type="button" class="btn btn-sm" onclick="jumpToAllocForSub('${jsEsc(mainAcc)}','${jsEsc(x.sub)}')" title="فتح شاشة المطابقة لهذا الشخص">⚖️</button></td>
+            </tr>`;
+          }).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--muted)">لا توجد حركات</td></tr>'}</tbody>
+          <tfoot><tr><td><strong>Total (${esc(title)})</strong></td><td class="num"><strong>${fmt(data.total)}</strong></td><td class="no-print"></td></tr></tfoot>
+        </table>
+      </div>
+    </div>`;
+
+  if (rich) {
+    rich.innerHTML = `<div class="iou-loan-grid">
+      ${renderBox(STATE._iouMainAcc, STATE._iouMainAcc, d1, 'iouSplitTbl1')}
+      ${renderBox(STATE._loanMainAcc, STATE._loanMainAcc, d2, 'iouSplitTbl2')}
+    </div>`;
+  }
+
+  // Also populate unified printable/exportable table below (combined view for unified Excel export!)
+  head.innerHTML = `<tr><th>المجموعة</th><th>الحساب الفرعي (الشخص / الجهة)</th><th>الحالة</th><th>الرصيد التراكمي</th></tr>`;
+  const combined = d1.list.map(x => Object.assign({ grp: STATE._iouMainAcc }, x)).concat(d2.list.map(x => Object.assign({ grp: STATE._loanMainAcc }, x)));
+  body.innerHTML = combined.map(x => `<tr>
+    <td><strong>${esc(x.grp)}</strong></td>
+    <td>${esc(x.sub)}</td>
+    <td>${Math.abs(x.bal)>=0.005?'<span class="badge badge-warn">مفتوح</span>':'<span class="badge badge-ok">مصفّر</span>'}</td>
+    <td class="num${Math.abs(x.bal)>=0.005?' iou-active-cell':''}">${fmt(x.bal)}</td>
+  </tr>`).join('');
+  foot.innerHTML = `<tr><td colspan="3">الإجمالي الموحّد (${esc(STATE._iouMainAcc)} + ${esc(STATE._loanMainAcc)})</td><td class="num">${fmt(d1.total + d2.total)}</td></tr>`;
+}
+
+// --- NEW REPORT 2: NON-ZERO ALLOCATION REFS AUDIT (`refs_audit`) ---
+function openRefDetailRowsModal(refVal) {
+  runGAS('getRefDetailRows', [refVal], rows => {
+    const arr = Array.isArray(rows) ? rows : [];
+    let tot = 0;
+    arr.forEach(r => tot += Number(r.amount) || 0);
+    openModal(`
+      <div class="card-hdr">
+        <h3>🔎 حركات المرجع Ref #${esc(refVal)} (${arr.length} حركة • المتبقي: ${fmt(tot)})</h3>
+        <div class="btn-group">
+          <button type="button" class="btn btn-success btn-sm" onclick="exportTableStyled('refDetModalTbl','Ref_${jsEsc(refVal)}')">📥 Excel</button>
+          <button class="btn btn-sm" onclick="closeModal()">✕</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height:55vh">
+        <table id="refDetModalTbl">
+          <thead><tr><th>مسلسل</th><th>القيد</th><th>التاريخ</th><th>الحساب الرئيسي</th><th>الفرعي</th><th>البيان</th><th>المبلغ</th></tr></thead>
+          <tbody>${arr.map(r => `<tr>
+            <td>${r.ser}</td>
+            <td><a class="jv-jump-link" onclick="closeModal();jumpToJvWithReturn(${r.jv},'مراجعة المراجع')">#${r.jv}</a></td>
+            <td>${fmtDateUI(r.date)}</td>
+            <td><strong>${esc(r.category)}</strong></td>
+            <td>${esc(r.subCategory || '')}</td>
+            <td>${esc(r.description || '')}</td>
+            <td class="num">${fmt(r.amount)}</td>
+          </tr>`).join('')}</tbody>
+          <tfoot><tr><td colspan="6">المتبقي (Rest)</td><td class="num">${fmt(tot)}</td></tr></tfoot>
+        </table>
+      </div>
+    `);
+    applySmartCellStyling();
+  }, '🔎 جاري تحميل حركات المرجع...');
+}
+
+function renderRefsAuditReportV37(forceReload) {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const onlyNonZero = (STATE._refsOnlyNonZero !== false); // default: Non-Zero only!
+  if (extra) {
+    extra.innerHTML = `
+      <select data-no-search="1" style="width:190px" onchange="STATE._refsOnlyNonZero=(this.value==='nz');renderRefsAuditReportV37(true)">
+        <option value="nz" ${onlyNonZero?'selected':''}>⚠️ المراجع غير الصفرية فقط (Rest ≠ 0)</option>
+        <option value="all" ${!onlyNonZero?'selected':''}>📋 كل المراجع (1، 2، 3...)</option>
+      </select>
+      <button type="button" class="btn btn-sm btn-primary" onclick="renderRefsAuditReportV37(true)">🔄 إعادة فحص</button>`;
+  }
+
+  const cacheKey = onlyNonZero ? 'nz' : 'all';
+  if (forceReload || !STATE._refsAuditCache || STATE._refsAuditCache.key !== cacheKey) {
+    if (banner) banner.textContent = '🔎 جاري فحص جميع مراجع المطابقة (Allocation Ref) في قاعدة البيانات...';
+    head.innerHTML = '<tr><th>Ref</th><th>عدد الحركات</th><th>الحسابات</th><th>من تاريخ</th><th>إلى تاريخ</th><th>المتبقي (Rest)</th><th>عرض</th></tr>';
+    body.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:18px">⏳ جاري فحص جميع المراجع...</td></tr>';
+    foot.innerHTML = '';
+    runGAS('getAllocationRefsAudit', [onlyNonZero], res => {
+      STATE._refsAuditCache = { key: cacheKey, data: res };
+      if (STATE.activeReport === 'refs_audit') renderRefsAuditReportV37(false);
+    }, false);
+    return;
+  }
+
+  const res = STATE._refsAuditCache.data || { refs: [], stats: {} };
+  const st = res.stats || {};
+  const list = res.refs || [];
+  if (banner) banner.textContent = `🔎 مراجعة مراجع المطابقة (Ref & Rest) — غير الصفرية: ${st.nonZeroCount || 0} من إجمالي ${st.totalRefs || 0} مرجع`;
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), 'فحص كامل لقاعدة البيانات');
+
+  if (rich) {
+    rich.innerHTML = `<div class="kpi-grid kpi-grid-slim">
+      <div class="kpi-card"><div class="kpi-lbl">إجمالي المراجع بالسيستم</div><div class="kpi-val">${(st.totalRefs || 0).toLocaleString()}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">مراجع متزنة (Rest = 0)</div><div class="kpi-val">${(st.balancedCount || 0).toLocaleString()}</div></div>
+      <div class="kpi-card" style="border-inline-start-color:${(st.nonZeroCount||0)>0?'var(--danger)':'var(--success)'}"><div class="kpi-lbl">⚠️ مراجع غير صفرية (Rest ≠ 0)</div><div class="kpi-val">${(st.nonZeroCount || 0).toLocaleString()}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">إجمالي الفروق (Net Rest)</div><div class="kpi-val">${fmt(st.totalRestNet || 0)}</div></div>
+    </div>`;
+  }
+
+  let sCnt = 0, sRest = 0;
+  head.innerHTML = '<tr><th>Ref (المرجع)</th><th>عدد الحركات</th><th>الحسابات</th><th>من تاريخ</th><th>إلى تاريخ</th><th>المتبقي (Rest)</th><th class="no-print">الحركات</th></tr>';
+  body.innerHTML = list.map(r => {
+    sCnt += Number(r.count) || 0; sRest += Number(r.rest) || 0;
+    return `<tr>
+      <td><strong>${esc(r.ref)}</strong></td>
+      <td class="num">${r.count}</td>
+      <td>${esc(r.cats)}${r.subs ? ` <small style="color:var(--muted)">(${esc(r.subs)})</small>` : ''}</td>
+      <td>${fmtDateUI(r.firstDate)}</td>
+      <td>${fmtDateUI(r.lastDate)}</td>
+      <td class="num">${fmt(r.rest)}</td>
+      <td class="no-print"><button type="button" class="btn btn-sm btn-primary" onclick="openRefDetailRowsModal('${jsEsc(r.ref)}')">🔍 عرض</button></td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--success)">✅ ممتاز! جميع المراجع متزنة وإجمالي كل مرجع = صفر تماماً.</td></tr>`;
+  foot.innerHTML = `<tr><td>الإجمالي (${list.length} مرجع)</td><td class="num">${sCnt.toLocaleString()}</td><td colspan="3"></td><td class="num">${fmt(sRest)}</td><td class="no-print"></td></tr>`;
+}
+
+// --- NEW REPORT 3: ALL ACCOUNTS EXCEL-STYLE ANALYSIS (`excel_analysis_all`) ---
+function renderExcelAllAccountsReportV37() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+  if (rich) rich.innerHTML = '';
+
+  const yr = document.getElementById('repYearSel')?.value || '2026';
+  const typeFlt = STATE._xlAllType || 'ALL';
+  const showZeroCols = !!STATE._xlShowZero;
+  if (extra) {
+    extra.innerHTML = `
+      <select data-no-search="1" style="width:155px" onchange="STATE._xlAllType=this.value;renderActiveReport()">
+        <option value="ALL" ${typeFlt==='ALL'?'selected':''}>كل الحسابات (All Types)</option>
+        <option value="Expenses" ${typeFlt==='Expenses'?'selected':''}>المصروفات (Expenses)</option>
+        <option value="Income" ${typeFlt==='Income'?'selected':''}>الإيرادات (Income)</option>
+        <option value="Affliates" ${typeFlt==='Affliates'?'selected':''}>الأصول والالتزامات (Affliates)</option>
+        <option value="Memo" ${typeFlt==='Memo'?'selected':''}>مذكرة (Memo)</option>
+      </select>
+      <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer">
+        <input type="checkbox" ${showZeroCols?'checked':''} onchange="STATE._xlShowZero=this.checked;renderActiveReport()" style="width:15px;height:15px"> إظهار Median و Min(بالصفر)
+      </label>`;
+  }
+
+  if (banner) banner.textContent = `⭐ تحليل كل الحسابات (Excel Style - ${typeFlt === 'ALL' ? 'الكل' : typeFlt}) — سنة ${yr}`;
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), `عن سنة ${yr}`);
+
+  const coaTypeMap = {};
+  (STATE.meta?.coa || []).forEach(c => { coaTypeMap[c.name] = c.type || 'Expenses'; });
+
+  const mat = {}; // cat -> { type, months[12] }
+  const colTots = new Array(12).fill(0);
+  (STATE.summary || []).forEach(r => {
+    if (!String(r[0] || '').startsWith(yr + '-')) return;
+    const tp = r[1] || coaTypeMap[r[3]] || 'Expenses';
+    if (typeFlt !== 'ALL' && tp !== typeFlt) return;
+    const mi = Number(r[0].slice(5, 7)) - 1;
+    if (mi < 0 || mi > 11) return;
+    if (!mat[r[3]]) mat[r[3]] = { type: tp, months: new Array(12).fill(0) };
+    mat[r[3]].months[mi] += Number(r[8]) || 0;
+    colTots[mi] += Number(r[8]) || 0;
+  });
+
+  const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map(m => m + '-' + yr.slice(2));
+  head.innerHTML = `<tr>
+    <th>Category</th>
+    <th>Type</th>
+    <th class="xl-bud">Budget</th>
+    <th class="xl-avg">Average (بدون 0)</th>
+    <th class="xl-avg">Average (÷12)</th>
+    ${showZeroCols ? '<th>Median</th>' : ''}
+    <th class="xl-max">MAX</th>
+    <th class="xl-min">Min (بدون 0)</th>
+    ${showZeroCols ? '<th class="xl-min">Min (بالصفر)</th>' : ''}
+    ${mNames.map(mn => `<th>${mn}</th>`).join('')}
+    <th>Total</th>
+  </tr>`;
+
+  const typeOrder = ['Expenses', 'Income', 'Affliates', 'Affiliates', 'Memo'];
+  const orderedCats = (STATE.meta?.coa || []).map(c => c.name).filter(n => mat[n]);
+  Object.keys(mat).forEach(k => { if (!orderedCats.includes(k)) orderedCats.push(k); });
+  orderedCats.sort((a, b) => {
+    const ia = typeOrder.indexOf(mat[a].type), ib = typeOrder.indexOf(mat[b].type);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+
+  let sumBud = 0, grandTot = 0;
+  let lastTp = '';
+  const colSpanAll = showZeroCols ? 21 : 19;
+  const rowsHtml = [];
+  orderedCats.forEach(cat => {
+    const obj = mat[cat];
+    if (typeFlt === 'ALL' && obj.type !== lastTp) {
+      lastTp = obj.type;
+      rowsHtml.push(`<tr class="rep-grp-hdr-row"><td colspan="${colSpanAll}">📂 ${esc(obj.type)}</td></tr>`);
+    }
+    const arr = obj.months;
+    const tot = arr.reduce((s, x) => s + x, 0);
+    grandTot += tot;
+    const nz = arr.filter(x => Math.abs(x) >= 0.005);
+    const avgNZ = nz.length ? (tot / nz.length) : 0;
+    const avg12 = tot / 12;
+    const sorted = arr.slice().sort((a, b) => a - b);
+    const med = (sorted[5] + sorted[6]) / 2;
+    const maxV = Math.max(...arr);
+    const minNZ = nz.length ? Math.min(...nz) : 0;
+    const min0 = Math.min(...arr);
+    const bud = obj.type === 'Expenses' ? getBudgetForMonth(cat, yr + '-12') : 0;
+    sumBud += bud;
+    rowsHtml.push(`<tr>
+      <td><strong>${esc(cat)}</strong></td>
+      <td><span class="badge badge-info">${esc(obj.type)}</span></td>
+      <td class="num">${fmt(bud)}</td>
+      <td class="num">${fmt(avgNZ)}</td>
+      <td class="num">${fmt(avg12)}</td>
+      ${showZeroCols ? `<td class="num">${fmt(med)}</td>` : ''}
+      <td class="num">${fmt(maxV)}</td>
+      <td class="num">${fmt(minNZ)}</td>
+      ${showZeroCols ? `<td class="num">${fmt(min0)}</td>` : ''}
+      ${arr.map((v, mi) => `<td class="num rep-val" data-col="${mi}" data-v="${Math.round(v*100)/100}">${fmt(v)}</td>`).join('')}
+      <td class="num"><strong>${fmt(tot)}</strong></td>
+    </tr>`);
+  });
+
+  body.innerHTML = rowsHtml.join('') || `<tr><td colspan="${colSpanAll}" style="text-align:center;color:var(--muted)">لا توجد حركات في سنة ${yr}</td></tr>`;
+  foot.innerHTML = `<tr>
+    <td colspan="2">الإجمالي الكلي (${orderedCats.length} حساب)</td>
+    <td class="num">${fmt(sumBud)}</td>
+    <td colspan="${showZeroCols ? 6 : 4}"></td>
+    ${colTots.map(v => `<td class="num">${fmt(v)}</td>`).join('')}
+    <td class="num"><strong>${fmt(grandTot)}</strong></td>
+  </tr>`;
+}
+
+// --- NEW REPORT 4: 2-MONTH BUDGET VS ACTUAL COMPARISON (`two_month_bud_cmp`) ---
+function renderTwoMonthBudgetCmpV37() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const allPers = Array.from(new Set((STATE.summary || []).map(r => r[0]).filter(Boolean))).sort();
+  if (!STATE._tmM2) STATE._tmM2 = document.getElementById('repMonthSel')?.value || STATE.activeMonth || (allPers[allPers.length - 1] || '2026-12');
+  if (!STATE._tmM1) {
+    const [yy, mm] = STATE._tmM2.split('-').map(Number);
+    const pd = new Date(yy, mm - 2, 1);
+    STATE._tmM1 = pd.getFullYear() + '-' + String(pd.getMonth() + 1).padStart(2, '0');
+  }
+  const scope = STATE._tmScope || 'ALL';
+
+  if (extra) {
+    extra.innerHTML = `
+      <label style="font-size:11.5px;font-weight:800">الشهر 1:</label>
+      <input type="month" value="${esc(STATE._tmM1)}" style="width:130px" onchange="STATE._tmM1=this.value;renderTwoMonthBudgetCmpV37()">
+      <label style="font-size:11.5px;font-weight:800">الشهر 2:</label>
+      <input type="month" value="${esc(STATE._tmM2)}" style="width:130px" onchange="STATE._tmM2=this.value;renderTwoMonthBudgetCmpV37()">
+      <select data-no-search="1" style="width:145px" onchange="STATE._tmScope=this.value;renderTwoMonthBudgetCmpV37()">
+        <option value="ALL" ${scope==='ALL'?'selected':''}>كل الحسابات (الكل)</option>
+        <option value="Expenses" ${scope==='Expenses'?'selected':''}>المصروفات فقط</option>
+        <option value="Income" ${scope==='Income'?'selected':''}>الإيرادات فقط</option>
+      </select>`;
+  }
+
+  const m1 = STATE._tmM1, m2 = STATE._tmM2;
+  const m1Lbl = fmtPeriodUI(m1), m2Lbl = fmtPeriodUI(m2);
+  if (banner) banner.textContent = `⚖️ مقارنة فعلي وموازنة بين شهرين: ${m1Lbl} مقابل ${m2Lbl}`;
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), `${m1Lbl} ⇄ ${m2Lbl}`);
+
+  const a1 = {}, a2 = {};
+  (STATE.summary || []).forEach(r => {
+    if (r[0] === m1) a1[r[3]] = (a1[r[3]] || 0) + (Number(r[8]) || 0);
+    if (r[0] === m2) a2[r[3]] = (a2[r[3]] || 0) + (Number(r[8]) || 0);
+  });
+
+  const coa = (STATE.meta?.coa || []).filter(c => scope === 'ALL' || c.type === scope);
+  const groups = ['Expenses', 'Income', 'Affliates', 'Memo'];
+  let htmlRows = '';
+  let gA1 = 0, gB1 = 0, gA2 = 0, gB2 = 0;
+  let expA1 = 0, expB1 = 0, expA2 = 0, expB2 = 0;
+
+  groups.forEach(tp => {
+    const items = coa.filter(c => c.type === tp || (tp === 'Affliates' && c.type === 'Affiliates'));
+    let sA1 = 0, sB1 = 0, sA2 = 0, sB2 = 0;
+    const grpRows = [];
+    items.forEach(c => {
+      const v1 = Math.round((a1[c.name] || 0) * 100) / 100;
+      const b1 = tp === 'Expenses' ? getBudgetForMonth(c.name, m1) : 0;
+      const v2 = Math.round((a2[c.name] || 0) * 100) / 100;
+      const b2 = tp === 'Expenses' ? getBudgetForMonth(c.name, m2) : 0;
+      if (!v1 && !b1 && !v2 && !b2) return;
+      const d1 = Math.round((v1 - b1) * 100) / 100;
+      const d2 = Math.round((v2 - b2) * 100) / 100;
+      const diffM = Math.round((v1 - v2) * 100) / 100;
+      sA1 += v1; sB1 += b1; sA2 += v2; sB2 += b2;
+      grpRows.push(`<tr>
+        <td><strong>${esc(c.name)}</strong></td>
+        <td class="num rep-val" data-v="${v1}">${fmt(v1)}</td>
+        <td class="num">${fmt(b1)}</td>
+        <td class="num">${fmt(d1)}</td>
+        <td class="num rep-val" data-v="${v2}">${fmt(v2)}</td>
+        <td class="num">${fmt(b2)}</td>
+        <td class="num">${fmt(d2)}</td>
+        <td class="num"><strong>${fmt(diffM)}</strong></td>
+      </tr>`);
+    });
+    if (grpRows.length) {
+      if (scope === 'ALL') htmlRows += `<tr class="rep-grp-hdr-row"><td colspan="8">📂 ${esc(tp)}</td></tr>`;
+      htmlRows += grpRows.join('');
+      htmlRows += `<tr style="background:var(--surface-2);font-weight:900">
+        <td><strong>إجمالي ${esc(tp)}</strong></td>
+        <td class="num">${fmt(sA1)}</td><td class="num">${fmt(sB1)}</td><td class="num">${fmt(sA1 - sB1)}</td>
+        <td class="num">${fmt(sA2)}</td><td class="num">${fmt(sB2)}</td><td class="num">${fmt(sA2 - sB2)}</td>
+        <td class="num">${fmt(sA1 - sA2)}</td>
+      </tr>`;
+      if (tp === 'Expenses') { expA1 = sA1; expB1 = sB1; expA2 = sA2; expB2 = sB2; }
+      gA1 += sA1; gB1 += sB1; gA2 += sA2; gB2 += sB2;
+    }
+  });
+
+  if (rich) {
+    rich.innerHTML = `<div class="kpi-grid kpi-grid-slim">
+      <div class="kpi-card"><div class="kpi-lbl">مصروفات ${m1Lbl}</div><div class="kpi-val">${fmt(expA1)}</div><div class="kpi-sub">موازنة: ${fmt(expB1)}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">مصروفات ${m2Lbl}</div><div class="kpi-val">${fmt(expA2)}</div><div class="kpi-sub">موازنة: ${fmt(expB2)}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">الفرق بين الشهرين (M1 − M2)</div><div class="kpi-val">${fmt(expA1 - expA2)}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">انحراف موازنة ${m2Lbl}</div><div class="kpi-val">${fmt(expA2 - expB2)}</div></div>
+    </div>`;
+  }
+
+  head.innerHTML = `<tr>
+    <th>Category</th>
+    <th style="background:#fef9c3;color:#0f172a">${esc(m1Lbl)}</th>
+    <th>Budget 1</th>
+    <th>Diff 1</th>
+    <th style="background:#fef9c3;color:#0f172a">${esc(m2Lbl)}</th>
+    <th>Budget 2</th>
+    <th>Diff 2</th>
+    <th>Diff (${esc(m1Lbl)} − ${esc(m2Lbl)})</th>
+  </tr>`;
+  body.innerHTML = htmlRows || '<tr><td colspan="8" style="text-align:center;color:var(--muted)">لا توجد بيانات للشهرين المختارين</td></tr>';
+  foot.innerHTML = `<tr>
+    <td>الإجمالي العام (Grand Total)</td>
+    <td class="num">${fmt(gA1)}</td><td class="num">${fmt(gB1)}</td><td class="num">${fmt(gA1 - gB1)}</td>
+    <td class="num">${fmt(gA2)}</td><td class="num">${fmt(gB2)}</td><td class="num">${fmt(gA2 - gB2)}</td>
+    <td class="num">${fmt(gA1 - gA2)}</td>
+  </tr>`;
+}
+
+// --- NEW REPORT 5: EXCEL-STYLE VERTICAL FILTERS (FROM — TO) REPORT (`adv_filter_report`) ---
+function renderAdvFilterReportV37() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  if (banner) banner.textContent = '🎛️ استعلام الفلاتر الشامل (من — إلى) — حدّد أي فلاتر واضغط «🔍 عرض النتائج»';
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), 'فلاتر مرنة على كامل قاعدة البيانات');
+  if (extra) {
+    extra.innerHTML = `<button type="button" class="btn btn-sm" onclick="openTab('maint')">🛡️ فتح شاشة الصيانة الكاملة</button>`;
+  }
+
+  const coaOpts = '<option value="">— الكل —</option>' + (STATE.meta?.coa || []).map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+  const f = STATE._advFltState || { perF: STATE.activeMonth || '2026-12', perT: STATE.activeMonth || '2026-12' };
+
+  if (rich) {
+    rich.innerHTML = `
+      <div style="overflow-x:auto">
+        <table class="xl-flt-table">
+          <thead><tr><th>Filters</th><th>From</th><th>To</th></tr></thead>
+          <tbody>
+            <tr><td>Type</td><td colspan="2"><select id="afType" data-no-search="1"><option value="">— الكل —</option><option value="Expenses">Expenses</option><option value="Income">Income</option><option value="Affliates">Affliates</option><option value="Memo">Memo</option></select></td></tr>
+            <tr><td>Code</td><td><input type="number" id="afCodeF" placeholder="من كود"></td><td><input type="number" id="afCodeT" placeholder="إلى كود"></td></tr>
+            <tr><td>Period</td><td><input type="month" id="afPerF" value="${esc(f.perF || '')}"></td><td><input type="month" id="afPerT" value="${esc(f.perT || '')}"></td></tr>
+            <tr><td>Date</td><td><input type="date" id="afDateF"></td><td><input type="date" id="afDateT"></td></tr>
+            <tr><td>Category</td><td colspan="2"><select id="afCat">${coaOpts}</select></td></tr>
+            <tr><td>Sub Category</td><td colspan="2"><input type="text" id="afSub" placeholder="اسم الحساب الفرعي..."></td></tr>
+            <tr><td>Description</td><td colspan="2"><input type="text" id="afDesc" placeholder="كلمة في البيان..."></td></tr>
+            <tr><td>Amount</td><td><input type="number" step="0.01" id="afAmtF" placeholder="من مبلغ"></td><td><input type="number" step="0.01" id="afAmtT" placeholder="إلى مبلغ"></td></tr>
+            <tr><td>Marker</td><td colspan="2"><select id="afMarker" data-no-search="1"><option value="">— الكل —</option><option value="Allocated">Allocated</option><option value="Not Allocated">Not Allocated</option></select></td></tr>
+            <tr><td>Allocation Ref</td><td><input type="text" id="afRefF" placeholder="من مرجع"></td><td><input type="text" id="afRefT" placeholder="إلى مرجع"></td></tr>
+            <tr><td>J.V Number</td><td><input type="number" id="afJvF" placeholder="من JV"></td><td><input type="number" id="afJvT" placeholder="إلى JV"></td></tr>
+            <tr><td>Cash</td><td colspan="2"><select id="afCash" data-no-search="1"><option value="">— الكل —</option><option value="Yes">Yes</option><option value="No">No</option></select></td></tr>
+            <tr><td>Analysis</td><td colspan="2"><input type="text" id="afAnalysis" placeholder="كلمة في التحليل..."></td></tr>
+            <tr><td>Tag</td><td colspan="2"><input type="text" id="afTag" placeholder="الوسم (Tag)..."></td></tr>
+            <tr><td>Entry Date</td><td><input type="date" id="afEntF"></td><td><input type="date" id="afEntT"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-group no-print" style="margin-bottom:6px">
+        <button type="button" class="btn btn-primary" onclick="runAdvFilterReportV37()">🔍 عرض النتائج حسب الفلاتر</button>
+        <button type="button" class="btn" onclick="clearAdvFilterReportV37()">🧹 مسح الفلاتر</button>
+      </div>`;
+  }
+  head.innerHTML = '<tr><th>مسلسل</th><th>القيد</th><th>التاريخ</th><th>الفترة</th><th>النوع</th><th>الحساب الرئيسي</th><th>الفرعي</th><th>البيان</th><th>الحالة</th><th>المرجع</th><th>نقدي</th><th>المبلغ</th></tr>';
+  if (!STATE._advFltLastRows) {
+    body.innerHTML = '<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:16px">حدّد أي فلاتر في الجدول بالأعلى واضغط <strong>🔍 عرض النتائج</strong></td></tr>';
+    foot.innerHTML = '';
+  }
+}
+
+function clearAdvFilterReportV37() {
+  ['afType','afCodeF','afCodeT','afPerF','afPerT','afDateF','afDateT','afCat','afSub','afDesc','afAmtF','afAmtT','afMarker','afRefF','afRefT','afJvF','afJvT','afCash','afAnalysis','afTag','afEntF','afEntT'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  STATE._advFltLastRows = null;
+}
+
+function runAdvFilterReportV37() {
+  const g = id => (document.getElementById(id)?.value || '').trim();
+  const filters = {
+    type: g('afType'), codeFrom: g('afCodeF'), codeTo: g('afCodeT'),
+    periodFrom: g('afPerF'), periodTo: g('afPerT'),
+    dateFrom: g('afDateF'), dateTo: g('afDateT'),
+    category: g('afCat'), subCategory: g('afSub'), description: g('afDesc'),
+    amountFrom: g('afAmtF'), amountTo: g('afAmtT'),
+    marker: g('afMarker'), refFrom: g('afRefF'), refTo: g('afRefT'),
+    jvFrom: g('afJvF'), jvTo: g('afJvT'),
+    cash: g('afCash'), analysis: g('afAnalysis'), tag: g('afTag'),
+    entryDateFrom: g('afEntF'), entryDateTo: g('afEntT'),
+    page: 1, pageSize: 500, fullScan: true
+  };
+  STATE._advFltState = { perF: filters.periodFrom, perT: filters.periodTo };
+  runGAS('queryDatabase', [filters], res => {
+    const rows = (res && res.rows) || [];
+    STATE._advFltLastRows = rows;
+    const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+    const banner = document.getElementById('repPeriodBanner');
+    if (banner) banner.textContent = `🎛️ نتائج الفلاتر: ${(res.totalMatched || rows.length).toLocaleString()} حركة • الإجمالي الكلي: ${fmt(res.totalSum || 0)}`;
+    head.innerHTML = '<tr><th>مسلسل</th><th>القيد</th><th>التاريخ</th><th>الفترة</th><th>النوع</th><th>الحساب الرئيسي</th><th>الفرعي</th><th>البيان</th><th>الحالة</th><th>المرجع</th><th>نقدي</th><th>المبلغ</th></tr>';
+    body.innerHTML = rows.map(r => `<tr>
+      <td>${r.ser}</td>
+      <td><a class="jv-jump-link" onclick="jumpToJvWithReturn(${r.jv},'استعلام الفلاتر')">#${r.jv}</a></td>
+      <td>${fmtDateUI(r.date)}</td>
+      <td>${esc(r.period)}</td>
+      <td>${esc(r.type)}</td>
+      <td><strong>${esc(r.category)}</strong></td>
+      <td>${esc(r.subCategory || '')}</td>
+      <td>${esc(r.description || '')}</td>
+      <td><span class="badge ${r.marker==='Allocated'?'badge-ok':'badge-warn'}">${esc(r.marker || '')}</span></td>
+      <td>${esc(r.ref || '—')}</td>
+      <td>${esc(r.cash || '')}</td>
+      <td class="num">${fmt(r.amount)}</td>
+    </tr>`).join('') || '<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:16px">لا توجد حركات مطابقة للفلاتر المختارة</td></tr>';
+    foot.innerHTML = `<tr><td colspan="11">إجمالي النتائج (${(res.totalMatched || rows.length).toLocaleString()} حركة — معروض ${rows.length})</td><td class="num">${fmt(res.totalSum || 0)}</td></tr>`;
+    applySmartCellStyling();
+  }, '🎛️ جاري تنفيذ الاستعلام...');
+}
+
+// --- UPGRADED REPORT 6: MAIN ACCOUNT TOTALS (MONTH / YEAR / FROM-TO — `coa_summary`) ---
+function renderCoaSummaryUpgradedV37() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+  if (rich) rich.innerHTML = '';
+
+  const pInfo = getV37PeriodRangeAndMatcher('coa');
+  const typeFlt = STATE._coaTypeFlt || 'ALL';
+  const picked = STATE._coaPick || '';
+  const mainOpts = '<option value="">— كل الحسابات الرئيسية —</option>' + (STATE.meta?.coa || []).map(c => `<option value="${esc(c.name)}" ${picked===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
+
+  if (extra) {
+    extra.innerHTML = `
+      ${pInfo.controlsHtml}
+      <select data-no-search="1" style="width:130px" onchange="STATE._coaTypeFlt=this.value;renderActiveReport()">
+        <option value="ALL" ${typeFlt==='ALL'?'selected':''}>كل الأنواع</option>
+        <option value="Expenses" ${typeFlt==='Expenses'?'selected':''}>Expenses</option>
+        <option value="Income" ${typeFlt==='Income'?'selected':''}>Income</option>
+        <option value="Affliates" ${typeFlt==='Affliates'?'selected':''}>Affliates</option>
+        <option value="Memo" ${typeFlt==='Memo'?'selected':''}>Memo</option>
+      </select>
+      <select style="width:175px" onchange="STATE._coaPick=this.value;renderActiveReport()">${mainOpts}</select>`;
+  }
+
+  if (banner) banner.textContent = `📊 إجمالي الحسابات الرئيسية — ${pInfo.label}${picked ? ' • تفصيل: ' + picked : ''}`;
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), pInfo.label);
+
+  if (!picked) {
+    const bal = {}, cnt = {};
+    (STATE.summary || []).forEach(r => {
+      if (!pInfo.matchFn(r[0])) return;
+      if (typeFlt !== 'ALL' && r[1] !== typeFlt) return;
+      bal[r[3]] = (bal[r[3]] || 0) + (Number(r[8]) || 0);
+      cnt[r[3]] = (cnt[r[3]] || 0) + (Number(r[9]) || 0);
+    });
+    let sTot = 0, sCnt = 0;
+    head.innerHTML = `<tr><th>الكود</th><th>الحساب الرئيسي (اضغط لتفصيل الفرعي)</th><th>النوع</th><th>عدد الحركات</th><th>الإجمالي (${esc(pInfo.label)})</th></tr>`;
+    body.innerHTML = (STATE.meta?.coa || []).map(c => {
+      if (typeFlt !== 'ALL' && c.type !== typeFlt) return '';
+      const v = Math.round((bal[c.name] || 0) * 100) / 100, n = cnt[c.name] || 0;
+      if (!v && !n) return '';
+      sTot += v; sCnt += n;
+      return `<tr style="cursor:pointer" onclick="STATE._coaPick='${jsEsc(c.name)}';renderActiveReport()"><td>${c.code}</td><td><strong>${esc(c.name)}</strong> 🔍</td><td>${esc(c.type)}</td><td class="num">${n.toLocaleString()}</td><td class="num rep-val" data-v="${v}">${fmt(v)}</td></tr>`;
+    }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد حركات في الفترة المختارة</td></tr>';
+    foot.innerHTML = `<tr><td colspan="3">الإجمالي الكلي</td><td class="num">${sCnt.toLocaleString()}</td><td class="num">${fmt(sTot)}</td></tr>`;
+  } else {
+    const subMap = {}, subCnt = {};
+    (STATE.summary || []).forEach(r => {
+      if (r[3] === picked && pInfo.matchFn(r[0])) {
+        const s = r[4] || '(بدون فرعي)';
+        subMap[s] = (subMap[s] || 0) + (Number(r[8]) || 0);
+        subCnt[s] = (subCnt[s] || 0) + (Number(r[9]) || 0);
+      }
+    });
+    const keys = Object.keys(subMap).sort((a, b) => Math.abs(subMap[b]) - Math.abs(subMap[a]));
+    let sTot = 0, sCnt = 0;
+    head.innerHTML = `<tr><th>الحساب الرئيسي</th><th>الحساب الفرعي</th><th>عدد الحركات</th><th>الإجمالي (${esc(pInfo.label)})</th></tr>`;
+    body.innerHTML = keys.map(s => {
+      const v = Math.round(subMap[s] * 100) / 100, n = subCnt[s] || 0;
+      sTot += v; sCnt += n;
+      return `<tr><td><strong>${esc(picked)}</strong></td><td>${esc(s)}</td><td class="num">${n.toLocaleString()}</td><td class="num rep-val" data-v="${v}">${fmt(v)}</td></tr>`;
+    }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد حركات فرعية في هذه الفترة</td></tr>';
+    foot.innerHTML = `<tr><td colspan="2">إجمالي (${esc(picked)}) • <a href="#" onclick="STATE._coaPick='';renderActiveReport();return false;">↩️ رجوع لكل الحسابات</a></td><td class="num">${sCnt.toLocaleString()}</td><td class="num">${fmt(sTot)}</td></tr>`;
+  }
+}
+
+// --- UPGRADED REPORT 7: SUB-ACCOUNT TOTALS (MONTH / YEAR / FROM-TO — `sub_breakdown`) ---
+function renderSubBreakdownUpgradedV37() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+  if (rich) rich.innerHTML = '';
+
+  const pInfo = getV37PeriodRangeAndMatcher('sub');
+  const typeFlt = STATE._subTypeFlt || 'ALL';
+  const mainFlt = STATE._subMainFlt || '';
+  const srch = (STATE._subSearch || '').trim().toLowerCase();
+  const mainOpts = '<option value="">— كل الحسابات الرئيسية —</option>' + (STATE.meta?.coa || []).map(c => `<option value="${esc(c.name)}" ${mainFlt===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
+
+  if (extra) {
+    extra.innerHTML = `
+      ${pInfo.controlsHtml}
+      <select data-no-search="1" style="width:120px" onchange="STATE._subTypeFlt=this.value;renderActiveReport()">
+        <option value="ALL" ${typeFlt==='ALL'?'selected':''}>كل الأنواع</option>
+        <option value="Expenses" ${typeFlt==='Expenses'?'selected':''}>Expenses</option>
+        <option value="Income" ${typeFlt==='Income'?'selected':''}>Income</option>
+        <option value="Affliates" ${typeFlt==='Affliates'?'selected':''}>Affliates</option>
+      </select>
+      <select style="width:155px" onchange="STATE._subMainFlt=this.value;renderActiveReport()">${mainOpts}</select>
+      <input type="text" value="${esc(STATE._subSearch || '')}" placeholder="بحث في الفرعي..." style="width:130px" onchange="STATE._subSearch=this.value;renderActiveReport()">`;
+  }
+
+  if (banner) banner.textContent = `📊 إجمالي الحسابات الفرعية (Sub-Accounts) — ${pInfo.label}`;
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), pInfo.label);
+
+  const agg = {};
+  (STATE.summary || []).forEach(r => {
+    if (!pInfo.matchFn(r[0])) return;
+    if (typeFlt !== 'ALL' && r[1] !== typeFlt) return;
+    if (mainFlt && r[3] !== mainFlt) return;
+    const sub = r[4] || '(بدون فرعي)';
+    if (srch && !sub.toLowerCase().includes(srch) && !String(r[3] || '').toLowerCase().includes(srch)) return;
+    const k = r[3] + '||' + sub + '||' + r[1];
+    if (!agg[k]) agg[k] = { cat: r[3], sub, type: r[1], amt: 0, cnt: 0 };
+    agg[k].amt += Number(r[8]) || 0;
+    agg[k].cnt += Number(r[9]) || 0;
+  });
+
+  const list = Object.values(agg).sort((a, b) => Math.abs(b.amt) - Math.abs(a.amt));
+  let sAmt = 0, sCnt = 0;
+  const absTot = list.reduce((s, x) => s + Math.abs(x.amt), 0) || 1;
+  head.innerHTML = `<tr><th>الحساب الرئيسي</th><th>الحساب الفرعي</th><th>النوع</th><th>عدد الحركات</th><th>الإجمالي (${esc(pInfo.label)})</th><th>%</th></tr>`;
+  body.innerHTML = list.slice(0, 500).map(x => {
+    const v = Math.round(x.amt * 100) / 100;
+    sAmt += v; sCnt += x.cnt;
+    return `<tr>
+      <td><strong>${esc(x.cat)}</strong></td>
+      <td>${esc(x.sub)}</td>
+      <td><span class="badge badge-info">${esc(x.type)}</span></td>
+      <td class="num">${x.cnt.toLocaleString()}</td>
+      <td class="num rep-val" data-v="${v}">${fmt(v)}</td>
+      <td>${Math.round((Math.abs(v) / absTot) * 1000) / 10}%</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">لا توجد حركات فرعية مطابقة</td></tr>';
+  foot.innerHTML = `<tr><td colspan="3">الإجمالي (${list.length} حساب فرعي)</td><td class="num">${sCnt.toLocaleString()}</td><td class="num">${fmt(sAmt)}</td><td>100%</td></tr>`;
+}
+
+// --- UPGRADED REPORT 8: MULTI-YEAR ALL ACCOUNTS (ALL YEARS OR FROM-TO — `setup_dbase`) ---
+function renderMultiYearAllAccountsV37() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+  if (rich) rich.innerHTML = '';
+
+  const allYrs = Array.from(new Set((STATE.summary || []).map(r => String(r[0] || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)))).sort();
+  const typeFlt = STATE._myTypeFlt || 'ALL';
+  const useRange = !!STATE._myUseRange;
+  const yF = document.getElementById('repYearFrom')?.value || allYrs[0] || '2016';
+  const yT = document.getElementById('repYearSel')?.value || allYrs[allYrs.length - 1] || '2026';
+  const yrs = useRange ? allYrs.filter(y => y >= yF && y <= yT) : allYrs;
+
+  if (extra) {
+    extra.innerHTML = `
+      <select data-no-search="1" style="width:155px" onchange="STATE._myTypeFlt=this.value;renderActiveReport()">
+        <option value="ALL" ${typeFlt==='ALL'?'selected':''}>كل الحسابات (All Types)</option>
+        <option value="Expenses" ${typeFlt==='Expenses'?'selected':''}>المصروفات (Expenses)</option>
+        <option value="Income" ${typeFlt==='Income'?'selected':''}>الإيرادات (Income)</option>
+        <option value="Affliates" ${typeFlt==='Affliates'?'selected':''}>الأصول والالتزامات (Affliates)</option>
+        <option value="Memo" ${typeFlt==='Memo'?'selected':''}>مذكرة (Memo)</option>
+      </select>
+      <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;cursor:pointer">
+        <input type="checkbox" ${useRange?'checked':''} onchange="STATE._myUseRange=this.checked;renderActiveReport()" style="width:14px;height:14px"> تطبيق نطاق (من سنة ← إلى سنة)
+      </label>`;
+  }
+
+  const yrLbl = useRange ? `من ${yF} إلى ${yT}` : `جميع السنوات (${allYrs[0] || ''}–${allYrs[allYrs.length - 1] || ''})`;
+  if (banner) banner.textContent = `📆 إجماليات السنوات لكل الحسابات (${typeFlt === 'ALL' ? 'الكل' : typeFlt}) — ${yrLbl}`;
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), yrLbl);
+
+  const coaTypeMap = {};
+  (STATE.meta?.coa || []).forEach(c => { coaTypeMap[c.name] = c.type || 'Expenses'; });
+
+  const mat = {}, yrTots = {};
+  yrs.forEach(y => yrTots[y] = 0);
+  (STATE.summary || []).forEach(r => {
+    const yr = String(r[0] || '').slice(0, 4);
+    if (!yrs.includes(yr)) return;
+    const tp = r[1] || coaTypeMap[r[3]] || 'Expenses';
+    if (typeFlt !== 'ALL' && tp !== typeFlt) return;
+    if (!mat[r[3]]) mat[r[3]] = { type: tp, byYr: {} };
+    mat[r[3]].byYr[yr] = (mat[r[3]].byYr[yr] || 0) + (Number(r[8]) || 0);
+    yrTots[yr] += Number(r[8]) || 0;
+  });
+
+  const typeOrder = ['Expenses', 'Income', 'Affliates', 'Affiliates', 'Memo'];
+  const cats = (STATE.meta?.coa || []).map(c => c.name).filter(n => mat[n]);
+  Object.keys(mat).forEach(k => { if (!cats.includes(k)) cats.push(k); });
+  cats.sort((a, b) => {
+    const ia = typeOrder.indexOf(mat[a].type), ib = typeOrder.indexOf(mat[b].type);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+
+  head.innerHTML = `<tr><th>Category</th><th>Type</th><th style="background:var(--primary-soft)">الإجمالي (${useRange?'النطاق':'منذ البداية'})</th>${yrs.map(y => `<th>${y}</th>`).join('')}</tr>`;
+
+  let grandAll = 0, lastTp = '';
+  const colSpan = yrs.length + 3;
+  const rowsHtml = [];
+  cats.forEach(cat => {
+    const obj = mat[cat];
+    if (typeFlt === 'ALL' && obj.type !== lastTp) {
+      lastTp = obj.type;
+      rowsHtml.push(`<tr class="rep-grp-hdr-row"><td colspan="${colSpan}">📂 ${esc(obj.type)}</td></tr>`);
+    }
+    let tot = 0;
+    const tds = yrs.map((yr, ci) => {
+      const v = Math.round((obj.byYr[yr] || 0) * 100) / 100;
+      tot += v;
+      return `<td class="num rep-val" data-col="${ci}" data-v="${v}">${fmt(v)}</td>`;
+    }).join('');
+    grandAll += tot;
+    rowsHtml.push(`<tr><td><strong>${esc(cat)}</strong></td><td><span class="badge badge-info">${esc(obj.type)}</span></td><td class="num"><strong>${fmt(tot)}</strong></td>${tds}</tr>`);
+  });
+
+  body.innerHTML = rowsHtml.join('') || `<tr><td colspan="${colSpan}" style="text-align:center;color:var(--muted)">لا توجد بيانات</td></tr>`;
+  foot.innerHTML = `<tr><td colspan="2">الإجمالي الكلي (${cats.length} حساب)</td><td class="num"><strong>${fmt(grandAll)}</strong></td>${yrs.map(y => `<td class="num">${fmt(yrTots[y])}</td>`).join('')}</tr>`;
+}
+
+// --- DISPATCH ALL 8 NEW / UPGRADED REPORTS CLEANLY INSIDE `renderActiveReport` ---
+const _v36RenderActiveReport = renderActiveReport;
+renderActiveReport = function() {
+  const rk = STATE.activeReport;
+  if (rk === 'iou_loan_split') { initReportsSelectors(false); renderIouLoanReportV37(); applySmartCellStyling(); return; }
+  if (rk === 'refs_audit') { initReportsSelectors(false); renderRefsAuditReportV37(false); applySmartCellStyling(); return; }
+  if (rk === 'excel_analysis_all') { initReportsSelectors(false); renderExcelAllAccountsReportV37(); applySmartCellStyling(); return; }
+  if (rk === 'two_month_bud_cmp') { initReportsSelectors(false); renderTwoMonthBudgetCmpV37(); applySmartCellStyling(); return; }
+  if (rk === 'adv_filter_report') { initReportsSelectors(false); renderAdvFilterReportV37(); applySmartCellStyling(); return; }
+  if (rk === 'coa_summary') { initReportsSelectors(false); renderCoaSummaryUpgradedV37(); applySmartCellStyling(); return; }
+  if (rk === 'sub_breakdown') { initReportsSelectors(false); renderSubBreakdownUpgradedV37(); applySmartCellStyling(); return; }
+  if (rk === 'setup_dbase') { initReportsSelectors(false); renderMultiYearAllAccountsV37(); applySmartCellStyling(); return; }
+  return _v36RenderActiveReport();
+};
+
+if (typeof WINGET_MASTER_DICT_V26 !== 'undefined') {
+  WINGET_MASTER_DICT_V26.push(
+    ['⭐ تحليل كل الحسابات (Excel All)', '⭐ All Accounts Analysis (Excel)'],
+    ['💳 تحليل I.O.U و Loan', '💳 I.O.U & Loan Analysis'],
+    ['🔎 مراجعة المراجع غير الصفرية (Ref & Rest)', '🔎 Non-Zero Refs Audit (Ref & Rest)'],
+    ['⚖️ مقارنة شهرين: فعلي وموازنة', '⚖️ 2-Month Budget vs Actual'],
+    ['🎛️ استعلام الفلاتر (من — إلى)', '🎛️ Filters Query (From — To)'],
+    ['⭐ تحليل Excel والسنوات', '⭐ Excel & Multi-Year'],
+    ['📊 الحسابات والفرعي', '📊 Accounts & Sub-Accounts'],
+    ['⚖️ الموازنة والمقارنات', '⚖️ Budget & Comparisons'],
+    ['💳 I.O.U والقروض والمراجع والفلاتر', '💳 I.O.U, Loans, Refs & Filters'],
+    ['🏛️ القوائم المالية', '🏛️ Financial Statements']
+  );
+}
 
 
 if ('serviceWorker' in navigator) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

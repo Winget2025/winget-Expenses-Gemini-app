@@ -1,5 +1,5 @@
-// Winget Expenses v25 — Offline-First Auto-Updating Service Worker
-const CACHE_NAME = 'winget-expenses-v25';
+// Winget Expenses v28 — Offline-First Auto-Updating Service Worker
+const CACHE_NAME = 'winget-expenses-v28';
 const CORE_ASSETS = [
   './',
   './index.html',

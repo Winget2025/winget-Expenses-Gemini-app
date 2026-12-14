@@ -119,16 +119,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           APP_VER=$(node -p "'v' + (require('./package.json').version || '37').split('.')[0]")
-          cp android/app/build/outputs/apk/debug/app-debug.apk Winget_Expenses_Latest.apk
+          APK_NAME="Winget_Expenses_${APP_VER}.apk"
+          echo "APP_VER=$APP_VER" >> "$GITHUB_ENV"
+          echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$APK_NAME"
           if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest Winget_Expenses_Latest.apk --clobber
+            gh release view latest --json assets --jq '.assets[].name | select(endswith(".apk"))' | while IFS= read -r old; do
+              [ -n "$old" ] && gh release delete-asset latest "$old" --yes || true
+            done
+            gh release upload latest "$APK_NAME" --clobber
             gh release edit latest --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub."
           else
-            gh release create latest Winget_Expenses_Latest.apk --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub." --latest
+            gh release create latest "$APK_NAME" --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub." --latest
           fi
 
       - name: Upload Backup Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Winget_Expenses_v37_APK
-          path: Winget_Expenses_Latest.apk
+          name: Winget_Expenses_${{ env.APP_VER }}_APK
+          path: ${{ env.APK_NAME }}

@@ -118,7 +118,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APP_VER=$(node -p "'v' + (require('./package.json').version || '35').split('.')[0]")
+          APP_VER=$(node -p "'v' + (require('./package.json').version || '37').split('.')[0]")
           cp android/app/build/outputs/apk/debug/app-debug.apk Winget_Expenses_Latest.apk
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest Winget_Expenses_Latest.apk --clobber
@@ -130,5 +130,5 @@ jobs:
       - name: Upload Backup Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Winget_Expenses_Latest_APK
+          name: Winget_Expenses_v37_APK
           path: Winget_Expenses_Latest.apk

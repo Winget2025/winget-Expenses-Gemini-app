@@ -23,17 +23,101 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install Capacitor & Build Android APK
+      - name: Install Capacitor & Sync Android
         run: |
           npm install
           npx cap add android || true
           npx cap sync android
+
+      - name: Apply Winget Expenses App Icon & Permissions to Android APK
+        run: |
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --break-system-packages pillow || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
+          python3 - << 'EOF'
+          import os, glob
+          from PIL import Image
+
+          src = Image.open('www/icon-512.png').convert('RGBA')
+          res_base = 'android/app/src/main/res'
+
+          # 1. Remove default Capacitor vector/bitmap launcher foregrounds that could override our icon
+          for pat in [
+              'drawable*/ic_launcher_foreground.*',
+              'drawable*/ic_launcher_background.*',
+              'mipmap-anydpi-v26/ic_launcher*.xml',
+          ]:
+              for f in glob.glob(os.path.join(res_base, pat)):
+                  os.remove(f)
+
+          # 2. Generate crisp icons for all 5 Android densities (mdpi -> xxxhdpi)
+          sizes = {
+              'mdpi': (48, 108),
+              'hdpi': (72, 162),
+              'xhdpi': (96, 216),
+              'xxhdpi': (144, 324),
+              'xxxhdpi': (192, 432),
+          }
+          for d, (s, fg) in sizes.items():
+              out_dir = os.path.join(res_base, f'mipmap-{d}')
+              os.makedirs(out_dir, exist_ok=True)
+              ic = src.resize((s, s), Image.LANCZOS)
+              ic.save(os.path.join(out_dir, 'ic_launcher.png'))
+              ic.save(os.path.join(out_dir, 'ic_launcher_round.png'))
+
+              canvas = Image.new('RGBA', (fg, fg), (15, 29, 74, 255))
+              inner = int(fg * 0.66)
+              pad = (fg - inner) // 2
+              fg_ic = src.resize((inner, inner), Image.LANCZOS)
+              canvas.paste(fg_ic, (pad, pad), fg_ic)
+              canvas.save(os.path.join(out_dir, 'ic_launcher_foreground.png'))
+
+          # 3. Write Adaptive Icon XMLs (Android 8 -> 15+) explicitly pointing to our PNG foreground & navy background
+          anydpi = os.path.join(res_base, 'mipmap-anydpi-v26')
+          os.makedirs(anydpi, exist_ok=True)
+          adaptive_xml = (
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+              '    <background android:drawable="@color/ic_launcher_background"/>\n'
+              '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+              '</adaptive-icon>\n'
+          )
+          for fname in ['ic_launcher.xml', 'ic_launcher_round.xml']:
+              with open(os.path.join(anydpi, fname), 'w', encoding='utf-8') as f:
+                  f.write(adaptive_xml)
+
+          bg_xml = os.path.join(res_base, 'values', 'ic_launcher_background.xml')
+          os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
+          with open(bg_xml, 'w', encoding='utf-8') as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0F1D4A</color>\n</resources>\n')
+
+          # 4. Ensure AndroidManifest.xml includes Microphone & Camera permissions for Voice-to-JV & Receipt-to-JV
+          manifest_path = 'android/app/src/main/AndroidManifest.xml'
+          if os.path.exists(manifest_path):
+              with open(manifest_path, 'r', encoding='utf-8') as f:
+                  mtxt = f.read()
+              perms = [
+                  'android.permission.RECORD_AUDIO',
+                  'android.permission.MODIFY_AUDIO_SETTINGS',
+                  'android.permission.CAMERA',
+              ]
+              add_tags = ''.join(
+                  f'    <uses-permission android:name="{p}" />\n'
+                  for p in perms if p not in mtxt
+              )
+              if add_tags and '</manifest>' in mtxt:
+                  mtxt = mtxt.replace('</manifest>', add_tags + '</manifest>', 1)
+                  with open(manifest_path, 'w', encoding='utf-8') as f:
+                      f.write(mtxt)
+          print('Applied Winget Expenses Serif W icons + Android mic/camera permissions successfully!')
+          EOF
+
+      - name: Build Android APK
+        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload Winget_Expenses_v25.apk
+      - name: Upload Winget_Expenses_v28.apk
         uses: actions/upload-artifact@v4
         with:
-          name: Winget_Expenses_v25_APK
+          name: Winget_Expenses_v28_APK
           path: android/app/build/outputs/apk/debug/app-debug.apk

@@ -1461,7 +1461,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v28</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v34</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -2832,7 +2832,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v28)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v34)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -3245,6 +3245,13 @@
 <div class="dialog-bg" id="dialogBg"><div class="dialog-box" id="dialogBox"></div></div>
 
 <script>
+window.addEventListener('error', function(e) {
+  var el = document.getElementById('loginErr');
+  if (el && document.getElementById('lockOverlay') && document.getElementById('lockOverlay').classList.contains('show')) {
+    el.textContent = '⚠️ ' + (e.message || 'Error');
+  }
+});
+
 
 // ============================================================================
 // WINGET EXPENSES v19 — DUAL-MODE ENGINE (GOOGLE APPS SCRIPT + STANDALONE OFFLINE PWA/APK)
@@ -3456,7 +3463,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '28', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '34', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const aesPromise = deriveAesKey(pw);
@@ -3548,7 +3555,7 @@ async function triggerPwaInstall() {
 // ============================================================================
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v28', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v34', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -3605,7 +3612,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v28', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v34', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -14842,7 +14849,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v28') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v34') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -18603,7 +18610,7 @@ function openVoiceToJvModal() {
       </div>
     </div>
     <div class="field" style="margin-bottom:8px"><label>أو ارفع ملف فويس جاهز (.mp3 / .m4a / .ogg / .wav / .webm)</label>
-      <div style="display:flex;gap:6px"><input type="file" id="vUploadFileInp" accept="audio/*"><button type="button" class="btn btn-primary btn-sm" onclick="parseUploadedVoiceUI()">⚡ تحليل الفويس</button></div>
+      <div style="display:flex;gap:6px"><input type="file" id="vUploadFileInp" accept="${'audio/' + '*'}"><button type="button" class="btn btn-primary btn-sm" onclick="parseUploadedVoiceUI()">⚡ تحليل الفويس</button></div>
     </div>
   `);
 }
@@ -18671,7 +18678,7 @@ function openReceiptToJvModal() {
     <p style="font-size:12px;color:var(--muted);margin:0 0 10px">صوّر أي فاتورة أو ريسيت (عربي أو إنجليزي) — سيقرأ النظام كل صنف ويوزّعه على بنده الصحيح في شجرة حساباتك ويُرفق صورة الريسيت تلقائياً كمستند للقيد!</p>
     <div class="field" style="margin-bottom:8px">
       <label>📷 صوّر بالكاميرا أو اختر صورة الريسيت</label>
-      <input type="file" id="rcptFileInp" accept="image/*" capture="environment">
+      <input type="file" id="rcptFileInp" accept="${'image/' + '*'}" capture="environment">
     </div>
     <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:12px;cursor:pointer">
       <input type="checkbox" id="rcptGroupSimChk" style="width:15px;height:15px"> تجميع الأصناف المتشابهة في نفس البند بسطر واحد (أو اتركه فارغاً لعمل سطر لكل صنف)
@@ -19717,7 +19724,7 @@ openVoiceToJvModal = function() {
       </div>
     </div>
     <div class="field" style="margin-bottom:8px"><label>أو ارفع ملف فويس جاهز (.mp3 / .m4a / .ogg / .wav / .webm)</label>
-      <div style="display:flex;gap:6px"><input type="file" id="vUploadFileInp" accept="audio/*"><button type="button" class="btn btn-primary btn-sm" onclick="parseUploadedVoiceUI()">${online ? '⚡ تحليل الفويس' : '💾 حفظ أوفلاين'}</button></div>
+      <div style="display:flex;gap:6px"><input type="file" id="vUploadFileInp" accept="${'audio/' + '*'}"><button type="button" class="btn btn-primary btn-sm" onclick="parseUploadedVoiceUI()">${online ? '⚡ تحليل الفويس' : '💾 حفظ أوفلاين'}</button></div>
     </div>
     ${qCnt > 0 ? `<div style="margin-top:8px;text-align:center"><button type="button" class="btn btn-sm" onclick="closeModal();openOfflineMediaQueueModal()">📥 فتح صندوق الوسائط المعلّقة (${qCnt})</button></div>` : ''}
   `);
@@ -19794,7 +19801,7 @@ openReceiptToJvModal = function() {
     </div>
     <div class="field" style="margin-bottom:8px">
       <label>📷 صوّر بالكاميرا أو اختر صورة الريسيت</label>
-      <input type="file" id="rcptFileInp" accept="image/*" capture="environment">
+      <input type="file" id="rcptFileInp" accept="${'image/' + '*'}" capture="environment">
     </div>
     <div class="field" style="margin-bottom:8px">
       <label>ملاحظة قصيرة اختيارية (اسم المحل / الفاتورة)</label>
@@ -20005,6 +20012,16 @@ if (typeof WINGET_MASTER_DICT_V26 !== 'undefined') {
   );
 }
 
+
+if ('serviceWorker' in navigator) {
+  var _wgSwRefreshed = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function() {
+    if (!_wgSwRefreshed) { _wgSwRefreshed = true; window.location.reload(); }
+  });
+  navigator.serviceWorker.getRegistrations().then(function(rs) {
+    rs.forEach(function(r) { r.update().catch(function() {}); });
+  });
+}
 </script>
 </body>
 </html>

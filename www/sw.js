@@ -1,5 +1,5 @@
-// Winget Expenses v28 — Offline-First Auto-Updating Service Worker
-const CACHE_NAME = 'winget-expenses-v28';
+// Winget Expenses v34 — Instant-Update Offline-First Service Worker
+const CACHE_NAME = 'winget-expenses-v34';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,7 @@ const CORE_ASSETS = [
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(
-    caches.open(CACHE_NAME).then(cache => Promise.allSettled(CORE_ASSETS.map(u => cache.add(u))))
+    caches.open(CACHE_NAME).then(cache => Promise.allSettled(CORE_ASSETS.map(u => cache.add(new Request(u, { cache: 'reload' })))))
   );
 });
 
@@ -30,11 +30,13 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) return;
 
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     e.respondWith(
-      fetch(req).then(resp => {
-        const copy = resp.clone();
-        caches.open(CACHE_NAME).then(c => c.put(req, copy));
+      fetch(new Request(req.url, { cache: 'no-cache' })).then(resp => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, copy));
+        }
         return resp;
       }).catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
     );
@@ -43,8 +45,10 @@ self.addEventListener('fetch', e => {
 
   e.respondWith(
     caches.match(req).then(cached => cached || fetch(req).then(resp => {
-      const copy = resp.clone();
-      caches.open(CACHE_NAME).then(c => c.put(req, copy));
+      if (resp && resp.ok) {
+        const copy = resp.clone();
+        caches.open(CACHE_NAME).then(c => c.put(req, copy));
+      }
       return resp;
     }).catch(() => cached))
   );

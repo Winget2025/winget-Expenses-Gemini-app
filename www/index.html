@@ -1419,6 +1419,14 @@
       border: 1.5px solid var(--primary); cursor: zoom-in; flex-shrink: 0;
     }
 
+  
+    /* ===== v35 STRICT GOLDEN ACCOUNTING COLORS (POS=BLACK, NEG=RED, ZERO='-') ===== */
+    table td.num, table th.num, table tfoot td.num { color: var(--text); font-variant-numeric: tabular-nums; }
+    table td.num.num-pos, table tfoot td.num.num-pos { color: var(--text) !important; }
+    table td.num.num-neg, table tfoot td.num.num-neg { color: #dc2626 !important; }
+    table td.num.num-zero, table tfoot td.num.num-zero { color: var(--muted) !important; }
+    .bk-indb-chk { width: 16px; height: 16px; cursor: pointer; accent-color: #16a34a; vertical-align: middle; }
+
   </style>
 </head>
 <body>
@@ -1461,7 +1469,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v34</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v35</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -1740,7 +1748,9 @@
           <div class="btn-group no-print" style="margin-top:10px;justify-content:flex-end">
             <button class="btn" id="entryCancelBtn" style="display:none" onclick="cancelEditJV()">↩️ <span data-i18n="btn_cancel_edit">إلغاء التعديل</span></button>
             <button class="btn btn-danger" id="entryDelBtn" style="display:none" onclick="deleteEditingJVUI()">🗑️ <span data-i18n="btn_del_jv_perm">حذف القيد نهائياً</span></button>
-            <div id="entryOfflineMediaBanner" class="alert-item no-print" style="display:none;margin-bottom:8px;border:1.5px solid var(--primary);background:var(--primary-soft)"></div>
+            <div id="entryPostSaveBar" class="alert-item no-print" style="display:none;margin-bottom:8px;background:var(--success-soft);border:1.5px solid var(--success)"></div>
+          <div id="entryBankLinkBar" class="alert-item no-print" style="display:none;margin-bottom:8px;background:var(--warning-soft);border:1.5px solid var(--warning)"></div>
+          <div id="entryOfflineMediaBanner" class="alert-item no-print" style="display:none;margin-bottom:8px;border:1.5px solid var(--primary);background:var(--primary-soft)"></div>
           <div id="entryStagedMediaBar" class="alert-item alert-info no-print" style="display:none;margin-bottom:8px"></div>
           <div id="entrySmartHints" class="entry-smart-hints no-print" style="display:none"></div>
           <button class="btn btn-primary" id="entrySaveBtn" onclick="submitJournalEntry()">💾 <span data-i18n="btn_save_jv">حفظ وترحيل القيد</span></button>
@@ -1755,6 +1765,7 @@
             <h3>📋 <span data-i18n="db_hdr">قاعدة البيانات اليومية</span></h3>
             <div class="btn-group no-print">
               <button type="button" class="card-fold-btn no-print" onclick="toggleFilterBox('dbFilterBox',this)" title="طي / إظهار الفلاتر">▾</button>
+              <button type="button" class="btn btn-sm" id="dbFindUnmergedBtn" onclick="openUnmergedJVsModal()" title="فحص وعرض أي حركات متوازنة على نفس التاريخ بأرقام JV مختلفة وتحتاج للدمج">🔎 قيود تحتاج دمج</button>
               <button class="btn btn-sm" id="dbMergeSelBtn" style="opacity:.65" onclick="mergeSelectedDbRows()" title="حدّد سطرين أو أكثر بأرقام JV مختلفة لدمجهم في قيد واحد">🔗 <span data-i18n="btn_merge_sel">دمج المحدد في قيد</span> <span id="dbMergeSelCnt">(0)</span></button>
               <button class="btn btn-success btn-sm" onclick="exportTableStyled('dbTable','Database_Export')">📥 Excel</button>
             </div>
@@ -1852,6 +1863,19 @@
               <tbody id="allocBody"></tbody>
               <tfoot id="allocFoot"></tfoot>
             </table>
+          </div>
+          <div class="btn-group no-print" id="allocPagerBar" style="justify-content:space-between;align-items:center;margin-top:8px;padding:6px 10px;background:var(--surface-2);border-radius:8px;border:1px solid var(--border)">
+            <span id="allocTotalSummary" style="font-size:12px;font-weight:800;color:var(--primary)">إجمالي الحركات غير المطابقة: —</span>
+            <div class="btn-group">
+              <select id="allocPageSizeSel" data-no-search="1" style="width:115px" onchange="STATE.allocPage=1;loadAllocRows()">
+                <option value="200">200 / صفحة</option>
+                <option value="500" selected>500 / صفحة</option>
+                <option value="1000">1000 / صفحة</option>
+              </select>
+              <button type="button" class="btn btn-sm" id="allocPrevBtn" onclick="changeAllocPage(-1)">◀ السابق</button>
+              <span id="allocPageLabel" style="font-size:12px;font-weight:800;padding:0 6px">صفحة 1 من 1</span>
+              <button type="button" class="btn btn-sm" id="allocNextBtn" onclick="changeAllocPage(1)">التالي ▶</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1956,23 +1980,24 @@
               <button class="btn btn-sm" onclick="openManageBanksModal()">⚙️ إدارة البنوك</button>
               <button class="btn btn-sm btn-success" onclick="openBankImportModal()">📤 استيراد كشف CSV</button>
               <button class="btn btn-primary btn-sm" onclick="openAddBankRowModal()">➕ <span data-i18n="btn_add_bank_row">إضافة حركة</span></button>
-              <button class="btn btn-warn btn-sm" onclick="linkMissingBankJVsUI()">🔗 <span data-i18n="btn_link_jvs">ربط أرقام القيود المفقودة</span></button>
+              <button type="button" class="btn btn-warn btn-sm" id="bankBatchJvBtn" onclick="openBankBatchAutoJVPreview()" title="جهّز قيداً تلقائياً للحركات المحددة للمراجعة والتعديل قبل الحفظ">⚡ قيد تلقائي للمحدد <span id="bankSelCnt">(0)</span></button>
+              <button class="btn btn-sm" onclick="linkMissingBankJVsUI()">🔗 <span data-i18n="btn_link_jvs">ربط أرقام القيود المفقودة</span></button>
               <button class="btn btn-sm" id="restoreBankDiffBtn" onclick="openIgnoredBankDiffsModal()"></button>
               <button class="btn btn-success btn-sm" onclick="exportTableStyled('bankTable','Bank_Statement')">📥 Excel</button>
             </div>
           </div>
           <div class="kpi-grid" id="bankKpis"></div>
-          <div class="card" style="background:var(--warning-soft);border-color:var(--warning)" id="bankDiffsCard">
+          <div class="table-wrap">
+            <table id="bankTable"><thead><tr><th style="width:32px" data-nosort="1"><input type="checkbox" id="bkChkAll" onchange="document.querySelectorAll('.bk-row-chk').forEach(c=>c.checked=this.checked);updateBankSelCount()"></th><th>#</th><th data-i18n="col_date">التاريخ</th><th data-i18n="col_desc">البيان</th><th id="bkColDHdr"></th><th id="bkColEHdr"></th><th data-i18n="col_net">الصافي</th><th data-i18n="col_balance">الرصيد</th><th data-i18n="col_indb">بالقاعدة</th><th data-i18n="col_jv">رقم القيد</th><th data-nosort="1" data-i18n="col_actions">إجراءات</th></tr></thead><tbody id="bankBody"></tbody><tfoot id="bankFoot"></tfoot></table>
+          </div>
+          <div class="card" style="background:var(--warning-soft);border-color:var(--warning);margin-top:12px;margin-bottom:0" id="bankDiffsCard">
             <div class="card-hdr" style="border-color:rgba(180,83,9,.25)">
               <h3 id="bankDiffTitle"></h3>
               <button class="btn btn-success btn-sm no-print" onclick="exportTableStyled('bankDiffTable','Bank_Variances')">📥 Excel</button>
             </div>
-            <div class="table-wrap" style="background:var(--surface);max-height:220px">
+            <div class="table-wrap" style="background:var(--surface);max-height:240px">
               <table id="bankDiffTable"><thead><tr><th>#</th><th data-i18n="col_date">التاريخ</th><th data-i18n="col_desc">البيان</th><th data-i18n="col_net">الصافي</th><th data-i18n="col_actions">إجراءات</th></tr></thead><tbody id="bankDiffBody"></tbody></table>
             </div>
-          </div>
-          <div class="table-wrap">
-            <table id="bankTable"><thead><tr><th>#</th><th data-i18n="col_date">التاريخ</th><th data-i18n="col_desc">البيان</th><th id="bkColDHdr"></th><th id="bkColEHdr"></th><th data-i18n="col_net">الصافي</th><th data-i18n="col_balance">الرصيد</th><th data-i18n="col_indb">بالقاعدة</th><th data-i18n="col_jv">رقم القيد</th><th data-nosort="1" data-i18n="col_actions">إجراءات</th></tr></thead><tbody id="bankBody"></tbody><tfoot id="bankFoot"></tfoot></table>
           </div>
         </div>
       </section>
@@ -2832,7 +2857,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v34)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v35)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -3245,6 +3270,20 @@
 <div class="dialog-bg" id="dialogBg"><div class="dialog-box" id="dialogBox"></div></div>
 
 <script>
+
+// v35 Safe Row Registry (Eliminates ALL JSON.stringify inside HTML onclick/onchange — Zero DOM XSS!)
+window.__WG_ROW_REG__ = window.__WG_ROW_REG__ || new Map();
+window.__WG_ROW_SEQ__ = window.__WG_ROW_SEQ__ || 0;
+function regRow(obj) {
+  if (window.__WG_ROW_SEQ__ > 20000) { window.__WG_ROW_REG__.clear(); window.__WG_ROW_SEQ__ = 0; }
+  const id = ++window.__WG_ROW_SEQ__;
+  window.__WG_ROW_REG__.set(id, obj);
+  return id;
+}
+function getRegRow(id) {
+  return window.__WG_ROW_REG__.get(Number(id));
+}
+
 window.addEventListener('error', function(e) {
   var el = document.getElementById('loginErr');
   if (el && document.getElementById('lockOverlay') && document.getElementById('lockOverlay').classList.contains('show')) {
@@ -3327,6 +3366,7 @@ async function triggerPwaInstall() {
     });
   }
   let _AES_KEY = null;
+  let _MEM_PW = '';
   async function deriveAesKey(pw) {
     if (!pw || !window.crypto || !crypto.subtle) return null;
     try {
@@ -3341,7 +3381,6 @@ async function triggerPwaInstall() {
       );
     } catch (e) { return null; }
   }
-  // Expose closure-safe AES-256-GCM helpers for v28 Offline Media Vault (Key stays private inside closure!)
   window.__WG_ENCRYPT_OBJ__ = async function(obj) {
     if (!_AES_KEY || !window.crypto || !crypto.subtle) return null;
     try {
@@ -3463,7 +3502,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '34', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '35', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const aesPromise = deriveAesKey(pw);
@@ -3471,7 +3510,7 @@ async function triggerPwaInstall() {
           try {
             const res = await remotePost({ action: 'auth', password: pw });
             if (res && res.ok) {
-              window.__WG_MEM_PW__ = String(pw || '');
+              _MEM_PW = String(pw || '');
               _AES_KEY = await aesPromise;
               localStorage.setItem(PW_HASH_KEY, await shaLocal(pw));
             }
@@ -3488,14 +3527,14 @@ async function triggerPwaInstall() {
         }
         const curH = await shaLocal(pw);
         if (curH === savedH) {
-          window.__WG_MEM_PW__ = String(pw || '');
+          _MEM_PW = String(pw || '');
           _AES_KEY = await aesPromise;
           return doneOk({ ok: true, token: 'OFFLINE_LOCAL_SESSION', offline: true });
         }
         doneOk({ ok: false });
       },
       logoutSession: async tok => {
-        window.__WG_MEM_PW__ = '';
+        _MEM_PW = '';
         _AES_KEY = null;
         if (navigator.onLine && tok && tok !== 'OFFLINE_LOCAL_SESSION') {
           try { await remotePost({ action: 'logout', token: tok }); } catch (e) {}
@@ -3506,9 +3545,9 @@ async function triggerPwaInstall() {
         const cachePrefix = CACHEABLE_READS[fnName];
         const cacheKey = cachePrefix ? (cachePrefix + (args && args[0] && typeof args[0] === 'string' ? '_' + args[0] : '')) : null;
         let activeTok = token;
-        if (navigator.onLine && activeTok === 'OFFLINE_LOCAL_SESSION' && window.__WG_MEM_PW__ && getConn().url && getConn().key) {
+        if (navigator.onLine && activeTok === 'OFFLINE_LOCAL_SESSION' && _MEM_PW && getConn().url && getConn().key) {
           try {
-            const upg = await remotePost({ action: 'auth', password: window.__WG_MEM_PW__ });
+            const upg = await remotePost({ action: 'auth', password: _MEM_PW });
             if (upg && upg.ok && upg.token) {
               activeTok = upg.token;
               if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(activeTok);
@@ -3555,7 +3594,7 @@ async function triggerPwaInstall() {
 // ============================================================================
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v34', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v35', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -3612,7 +3651,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v34', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v35', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -3717,7 +3756,7 @@ const STATE = {
 
 const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function t(k) { return (I18N[STATE.lang] && I18N[STATE.lang][k]) || I18N.ar[k] || k; }
-function fmt(n) { return (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fmt(n) { const v = Number(n) || 0; if (Math.abs(v) < 0.005) return '-'; return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 function jsEsc(s) { return String(s || '').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/\r|\n/g,' '); }
 
@@ -4004,7 +4043,7 @@ function refreshCurrentTab() {
 
 function hydrateDropdowns() {
   if (!STATE.meta) return;
-  const opts = '<option value="">ALL / الكل</option>' + STATE.meta.coa.map(c => `<option value="${esc(c.name)}">${c.code} - ${esc(c.name)}</option>`).join('');
+  const opts = '<option value="">ALL / الكل</option>' + STATE.meta.coa.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
   ['dbFilterCat','mCat','chCat','allocAccSel'].forEach(id => {
     const el = document.getElementById(id);
     if (el) { const prev = el.value; el.innerHTML = opts; if (prev) el.value = prev; }
@@ -4209,7 +4248,7 @@ function addEntryRow(prefill) {
   const rD = (prefill && prefill.date) ? prefill.date : defD;
   const rP = (prefill && prefill.period) ? prefill.period : rD.slice(0, 7);
   const coa = (STATE.meta && STATE.meta.coa) || [];
-  const catOpts = '<option value="">—</option>' + coa.map(c => `<option value="${esc(c.name)}" ${prefill && prefill.category===c.name?'selected':''}>${c.code} - ${esc(c.name)}</option>`).join('');
+  const catOpts = '<option value="">—</option>' + coa.map(c => `<option value="${esc(c.name)}" ${prefill && prefill.category===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
   const tr = document.createElement('tr');
   tr.innerHTML = `
     <td class="row-idx">${idx}</td>
@@ -4347,13 +4386,13 @@ function renderDbTable(res, bodyId, isMaint) {
     let st = '';
     if (tc.enabled && expSet.has(r.ser)) st = `background:${tc.expColor};`;
     else if (tc.enabled && incSet.has(r.ser)) st = `background:${tc.incColor};`;
-    const acts = `<button class="btn btn-sm" onclick='openEditDbRowModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deleteDbRowUI(${r.rowNum},${r.ser})">🗑️</button>`;
+    const acts = `<button class="btn btn-sm" onclick="openEditDbRowModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteDbRowUI(${r.rowNum},${r.ser})">🗑️</button>`;
     if (isMaint) return `<tr style="${st}"><td>${r.ser}</td><td>#${r.jv}</td><td>${fmtDateUI(r.date)}</td><td>${fmtPeriodUI(r.period)}</td><td>${r.code}</td><td>${esc(r.type)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.subCategory)}</td><td>${esc(r.description)}</td><td>${esc(r.analysis)}</td><td class="num">${fmt(r.amount)}</td><td>${esc(r.cash)}</td><td>${esc(r.marker)}</td><td>${esc(r.entryMode)}</td><td class="btn-group">${acts}</td></tr>`;
-    return `<tr style="${st}"><td><input type="checkbox" class="db-chk" value="${r.rowNum}"></td><td>${r.ser}</td><td><a href="#" onclick="document.getElementById('recallJvInput').value=${r.jv};openTab('entry');recallJVUI(false);return false;" style="font-weight:800;color:var(--primary)">#${r.jv}</a></td><td>${fmtDateUI(r.date)}</td><td>${fmtPeriodUI(r.period)}</td><td>${esc(r.type)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.subCategory)}</td><td>${esc(r.description)}</td><td>${esc(r.analysis)}</td><td class="num" style="color:${r.amount<0?'var(--success)':'var(--text)'}">${fmt(r.amount)}</td><td>${esc(r.cash)}</td><td><span class="badge ${r.marker==='Allocated'?'badge-ok':'badge-warn'}">${r.marker==='Allocated'?'✓':'•'}</span></td><td class="btn-group">${acts}</td></tr>`;
+    return `<tr style="${st}"><td><input type="checkbox" class="db-chk" value="${r.rowNum}"></td><td>${r.ser}</td><td><a href="#" onclick="document.getElementById('recallJvInput').value=${r.jv};openTab('entry');recallJVUI(false);return false;" style="font-weight:800;color:var(--primary)">#${r.jv}</a></td><td>${fmtDateUI(r.date)}</td><td>${fmtPeriodUI(r.period)}</td><td>${esc(r.type)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.subCategory)}</td><td>${esc(r.description)}</td><td>${esc(r.analysis)}</td><td class="num" style="'var(--success)':'var(--text)'}">${fmt(r.amount)}</td><td>${esc(r.cash)}</td><td><span class="badge ${r.marker==='Allocated'?'badge-ok':(r.marker==='Not Allocated'?'badge-warn':'badge-info')}">${esc(r.marker||'Not Allocated')}</span></td><td class="btn-group">${acts}</td></tr>`;
   }).join('') || `<tr><td colspan="${isMaint?15:14}" style="text-align:center">—</td></tr>`;
 }
 function openEditDbRowModal(r) {
-  const catOpts = STATE.meta.coa.map(c => `<option value="${esc(c.name)}" ${c.name===r.category?'selected':''}>${c.code} - ${esc(c.name)}</option>`).join('');
+  const catOpts = STATE.meta.coa.map(c => `<option value="${esc(c.name)}" ${c.name===r.category?'selected':''}>${esc(c.name)}</option>`).join('');
   openModal(`<div class="card-hdr"><h3>✏️ #${r.ser} (JV #${r.jv})</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
     <div class="grid-2"><div class="field"><label>Date</label><input type="date" id="edDate" value="${r.date}"></div><div class="field"><label>Period</label><input type="month" id="edPeriod" value="${r.period}"></div>
     <div class="field"><label>JV</label><input type="number" id="edJV" value="${r.jv}"></div><div class="field"><label>Account</label><select id="edCat">${catOpts}</select></div>
@@ -4445,8 +4484,8 @@ function renderBankData(res) {
     <div class="kpi-card"><div class="kpi-lbl">Unposted</div><div class="kpi-val">${res.diffs.length}</div><div class="kpi-sub">${fmt(res.unpostedSum)}</div></div>`;
   document.getElementById('bankDiffsCard').style.display = res.diffs.length ? 'block' : 'none';
   document.getElementById('bankDiffTitle').textContent = `⚠️ Variances (${res.diffs.length})`;
-  document.getElementById('bankDiffBody').innerHTML = res.diffs.map(d => `<tr><td>${d.sl}</td><td>${fmtDateUI(d.date)}</td><td><strong>${esc(d.description)}</strong></td><td class="num">${fmt(d.signed)}</td><td class="btn-group"><button class="btn btn-sm btn-primary" onclick='postBankAutoJVUI(${JSON.stringify(d).replace(/'/g,"&#39;")})'>⚡ Auto JV</button><button class="btn btn-sm btn-warn" onclick='ignoreBankDiffUI(${JSON.stringify(d).replace(/'/g,"&#39;")})'>🙈 Ignore</button></td></tr>`).join('');
-  document.getElementById('bankBody').innerHTML = res.rows.map(r => `<tr style="${!r.inDB&&!r.ignored?'background:var(--warning-soft)':''}"><td>${r.sl}</td><td>${fmtDateUI(r.date)}</td><td>${esc(r.description)}</td><td class="num">${r.colD?fmt(r.colD):''}</td><td class="num">${r.colE?fmt(r.colE):''}</td><td class="num" style="color:${r.signed<0?'var(--danger)':'var(--success)'}">${fmt(r.signed)}</td><td class="num">${fmt(r.balance)}</td><td>${r.inDB?'<span class="badge badge-ok">✓</span>':(r.ignored?'<span class="badge badge-info">Ignored</span>':'<span class="badge badge-warn">Unposted</span>')}</td><td>${r.postedJV?`<a href="#" onclick="document.getElementById('recallJvInput').value=${r.postedJV};openTab('entry');recallJVUI(false);return false;" style="font-weight:800;color:var(--primary)">#${r.postedJV}</a>`:(!r.inDB&&!r.ignored?`<button class="btn btn-sm btn-primary" onclick='postBankAutoJVUI(${JSON.stringify(r).replace(/'/g,"&#39;")})'>⚡</button>`:'—')}</td></tr>`).join('');
+  document.getElementById('bankDiffBody').innerHTML = res.diffs.map(d => `<tr><td>${d.sl}</td><td>${fmtDateUI(d.date)}</td><td><strong>${esc(d.description)}</strong></td><td class="num">${fmt(d.signed)}</td><td class="btn-group"><button class="btn btn-sm btn-primary" onclick="postBankAutoJVUI(getRegRow(${regRow(d)}))">⚡ Auto JV</button><button class="btn btn-sm btn-warn" onclick="ignoreBankDiffUI(getRegRow(${regRow(d)}))">🙈 Ignore</button></td></tr>`).join('');
+  document.getElementById('bankBody').innerHTML = res.rows.map(r => `<tr style="${!r.inDB&&!r.ignored?'background:var(--warning-soft)':''}"><td>${r.sl}</td><td>${fmtDateUI(r.date)}</td><td>${esc(r.description)}</td><td class="num">${r.colD?fmt(r.colD):''}</td><td class="num">${r.colE?fmt(r.colE):''}</td><td class="num" style="'var(--danger)':'var(--success)'}">${fmt(r.signed)}</td><td class="num">${fmt(r.balance)}</td><td>${r.inDB?'<span class="badge badge-ok">✓</span>':(r.ignored?'<span class="badge badge-info">Ignored</span>':'<span class="badge badge-warn">Unposted</span>')}</td><td>${r.postedJV?`<a href="#" onclick="document.getElementById('recallJvInput').value=${r.postedJV};openTab('entry');recallJVUI(false);return false;" style="font-weight:800;color:var(--primary)">#${r.postedJV}</a>`:(!r.inDB&&!r.ignored?`<button class="btn btn-sm btn-primary" onclick="postBankAutoJVUI(getRegRow(${regRow(r)}))">⚡</button>`:'—')}</td></tr>`).join('');
 }
 function linkMissingBankJVsUI() {
   runGAS('linkMissingBankJVs', [STATE.bankData.sheetName], res => { toast(`🔗 Linked ${res.linked} JVs!`); loadBankTab(STATE.bankData.sheetName); }, t('syncing'));
@@ -4490,7 +4529,7 @@ function selectLoanTab(idx) {
       ${Object.keys(grpSums).slice(0,3).map(g => `<div class="kpi-card"><div class="kpi-lbl">${esc(g)}</div><div class="kpi-val" style="font-size:15px">${fmt(grpSums[g])}</div></div>`).join('')}
       <div class="kpi-card" style="display:flex;align-items:center"><button class="btn btn-primary btn-sm" onclick="openInstallmentModal()">➕ Add Installment</button></div>`;
     document.getElementById('loanSchedHead').innerHTML = `<tr><th>Group</th><th>Item</th><th>Amount</th><th>Date</th><th>Edit / Delete</th></tr>`;
-    document.getElementById('loanSchedBody').innerHTML = rows.map(r => `<tr><td><strong>${esc(r.group)}</strong></td><td>${esc(r.item)}</td><td class="num">${fmt(r.amount)}</td><td>${fmtDateUI(r.date)}</td><td class="btn-group"><button class="btn btn-sm" onclick='openInstallmentModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deleteInstUI(${r.rowNum})">🗑️</button></td></tr>`).join('');
+    document.getElementById('loanSchedBody').innerHTML = rows.map(r => `<tr><td><strong>${esc(r.group)}</strong></td><td>${esc(r.item)}</td><td class="num">${fmt(r.amount)}</td><td>${fmtDateUI(r.date)}</td><td class="btn-group"><button class="btn btn-sm" onclick="openInstallmentModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteInstUI(${r.rowNum})">🗑️</button></td></tr>`).join('');
     return;
   }
   const l = STATE.loansData.loans[idx]; if (!l) return;
@@ -4530,7 +4569,7 @@ function renderPlanMonth() {
   let inc = 0, exp = 0, paidExp = 0;
   rows.forEach(r => { if (r.section === 'Income' || r.amount > 0) inc += Math.abs(r.amount); else { exp += Math.abs(r.amount); if (r.paid) paidExp += Math.abs(r.amount); } });
   document.getElementById('planKpis').innerHTML = `<div class="kpi-card"><div class="kpi-lbl">Income</div><div class="kpi-val" style="color:var(--success)">${fmt(inc)}</div></div><div class="kpi-card"><div class="kpi-lbl">Expenses</div><div class="kpi-val" style="color:var(--danger)">${fmt(exp)}</div></div><div class="kpi-card"><div class="kpi-lbl">Paid ✓</div><div class="kpi-val">${fmt(paidExp)}</div></div><div class="kpi-card"><div class="kpi-lbl">Net</div><div class="kpi-val" style="color:${inc-exp>=0?'var(--success)':'var(--danger)'}">${fmt(inc-exp)}</div></div>`;
-  document.getElementById('planBody').innerHTML = rows.map(r => `<tr><td><input type="checkbox" ${r.paid?'checked':''} onchange='togglePlanPaidUI(${JSON.stringify(r).replace(/'/g,"&#39;")},this.checked)'></td><td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section}</span></td><td><strong>${esc(r.item)}</strong></td><td class="num">${fmt(r.amount)}</td><td class="btn-group"><button class="btn btn-sm" onclick='openEditPlanModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td></tr>`).join('');
+  document.getElementById('planBody').innerHTML = rows.map(r => `<tr><td><input type="checkbox" ${r.paid?'checked':''} onchange="togglePlanPaidUI(getRegRow(${regRow(r)}),this.checked)"></td><td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section}</span></td><td><strong>${esc(r.item)}</strong></td><td class="num">${fmt(r.amount)}</td><td class="btn-group"><button class="btn btn-sm" onclick="openEditPlanModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td></tr>`).join('');
 }
 function addPlanItemUI() { const month = document.getElementById('planMonthSel').value || 'New', item = document.getElementById('planNewItem').value.trim(), amt = Number(document.getElementById('planNewAmt').value)||0, sec = document.getElementById('planNewSec').value; if (!item) return; runGAS('addPlanItem', [{ month, item, amount: sec==='Expense'?-Math.abs(amt):Math.abs(amt), paid: false, section: sec }], r => { STATE.planData = r.data; document.getElementById('planNewItem').value=''; document.getElementById('planNewAmt').value=''; renderPlanMonth(); toast('✅'); }, t('syncing')); }
 function togglePlanPaidUI(r, p) { r.paid = p; runGAS('updatePlanItem', [r], res => { STATE.planData = res.data; renderPlanMonth(); }, false); }
@@ -4540,14 +4579,14 @@ async function deletePlanItemUI(rn) { if (await uiConfirm('هل أنت متأك�
 function openCopyPlanModal() { const s = document.getElementById('planMonthSel').value; openModal(`<div class="card-hdr"><h3>📋 Copy Plan</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="field" style="margin-bottom:8px"><label>Source</label><input type="text" value="${esc(s)}" readonly></div><div class="field" style="margin-bottom:10px"><label>Target Month</label><input type="text" id="copyTargetMonth"></div><button class="btn btn-primary" onclick="submitCopyPlan('${jsEsc(s)}')">📋 Copy</button>`); }
 function submitCopyPlan(s) { const tg = document.getElementById('copyTargetMonth').value.trim(); if (!tg) return; runGAS('copyPlanMonth', [s, tg], r => { closeModal(); STATE.planData = r.data; document.getElementById('planMonthSel').innerHTML = r.data.months.map(m => `<option value="${esc(m)}" ${m===tg?'selected':''}>${esc(m)}</option>`).join(''); renderPlanMonth(); toast(`✅ ${r.copiedCount}`); }, t('syncing')); }
 
-function loadRemindersTab() { runGAS('getRemindersData', [], rows => { STATE.reminders = rows; document.getElementById('remBody').innerHTML = rows.map(r => `<tr><td><strong>${fmtDateUI(r.dueDate)}</strong></td><td>${esc(r.category)}</td><td>${esc(r.description)}</td><td class="num">${fmt(r.amount)}</td><td>${esc(r.frequency)}</td><td><span class="badge ${r.status==='Active'?'badge-info':'badge-ok'}">${esc(r.status)}</span></td><td class="btn-group"><button class="btn btn-sm" onclick='openReminderModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deleteReminderUI(${r.rowNum})">🗑️</button></td></tr>`).join(''); }, t('syncing')); }
+function loadRemindersTab() { runGAS('getRemindersData', [], rows => { STATE.reminders = rows; document.getElementById('remBody').innerHTML = rows.map(r => `<tr><td><strong>${fmtDateUI(r.dueDate)}</strong></td><td>${esc(r.category)}</td><td>${esc(r.description)}</td><td class="num">${fmt(r.amount)}</td><td>${esc(r.frequency)}</td><td><span class="badge ${r.status==='Active'?'badge-info':'badge-ok'}">${esc(r.status)}</span></td><td class="btn-group"><button class="btn btn-sm" onclick="openReminderModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteReminderUI(${r.rowNum})">🗑️</button></td></tr>`).join(''); }, t('syncing')); }
 function openReminderModal(r) { openModal(`<div class="card-hdr"><h3>🔔 Reminder</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Due Date</label><input type="date" id="rmDate" value="${r?r.dueDate:new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Category</label><input type="text" id="rmCat" value="${esc(r?r.category:'')}"></div><div class="field"><label>Amount</label><input type="number" id="rmAmt" value="${r?r.amount:0}"></div><div class="field"><label>Frequency</label><input type="text" id="rmFreq" value="${esc(r?r.frequency:'Every 1 Month')}"></div><div class="field"><label>Status</label><select id="rmStat"><option value="Active" ${!r||r.status==='Active'?'selected':''}>Active</option><option value="Done" ${r&&r.status!=='Active'?'selected':''}>Done</option></select></div></div><div class="field" style="margin-top:8px"><label>Description</label><input type="text" id="rmDesc" value="${esc(r?r.description:'')}"></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="saveReminderUI(${r?r.rowNum:0})">💾 Save</button></div>`); }
 function saveReminderUI(rn) { runGAS('saveReminder', [{ rowNum: rn, dueDate: document.getElementById('rmDate').value, category: document.getElementById('rmCat').value, description: document.getElementById('rmDesc').value, amount: document.getElementById('rmAmt').value, frequency: document.getElementById('rmFreq').value, status: document.getElementById('rmStat').value }], () => { closeModal(); loadRemindersTab(); toast('✅'); }, t('syncing')); }
 async function deleteReminderUI(rn) { if (await uiConfirm('هل أنت متأكد من حذف هذا التذكير؟', '🗑️ تأكيد الحذف')) runGAS('deleteReminder', [rn], () => loadRemindersTab(), false); }
 
 function openCarModal(r) { openModal(`<div class="card-hdr"><h3>🚗 Car</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Date</label><input type="date" id="crDate" value="${r?r.date:new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Type</label><select id="crCat"><option ${r&&r.category==='بنزين'?'selected':''}>بنزين</option><option ${r&&r.category==='تغيير زيت'?'selected':''}>تغيير زيت</option><option ${r&&r.category==='صيانه'?'selected':''}>صيانه</option></select></div><div class="field"><label>Amount</label><input type="number" step="0.01" id="crAmt" value="${r?r.amount:0}"></div><div class="field"><label>Odometer KM</label><input type="number" id="crKm" value="${r&&r.km?r.km:''}"></div></div><div class="field" style="margin-top:8px"><label>Desc</label><input type="text" id="crDesc" value="${esc(r?r.description:'')}"></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="saveCarUI(${r?r.rowNum:0})">💾 Save</button></div>`); }
 
-function loadAssetsTab() { runGAS('getTechAssetsData', [], rows => { STATE.assets = rows; document.getElementById('assetsBody').innerHTML = rows.map(r => `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.capacity)}</td><td>${esc(r.model)}</td><td class="num">${r.qty}</td><td class="btn-group"><button class="btn btn-sm" onclick='openAssetModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deleteAssetUI(${r.rowNum})">🗑️</button></td></tr>`).join(''); }, t('syncing')); }
+function loadAssetsTab() { runGAS('getTechAssetsData', [], rows => { STATE.assets = rows; document.getElementById('assetsBody').innerHTML = rows.map(r => `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.capacity)}</td><td>${esc(r.model)}</td><td class="num">${r.qty}</td><td class="btn-group"><button class="btn btn-sm" onclick="openAssetModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteAssetUI(${r.rowNum})">🗑️</button></td></tr>`).join(''); }, t('syncing')); }
 function openAssetModal(r) { openModal(`<div class="card-hdr"><h3>💻 Asset</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Type</label><input type="text" id="asType" value="${esc(r?r.type:'')}"></div><div class="field"><label>Capacity</label><input type="text" id="asCap" value="${esc(r?r.capacity:'')}"></div><div class="field"><label>Model</label><input type="text" id="asMod" value="${esc(r?r.model:'')}"></div><div class="field"><label>Qty</label><input type="number" id="asQty" value="${r?r.qty:1}"></div></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="saveAssetUI(${r?r.rowNum:0})">💾 Save</button></div>`); }
 function saveAssetUI(rn) { runGAS('saveTechAsset', [{ rowNum: rn, type: document.getElementById('asType').value, capacity: document.getElementById('asCap').value, model: document.getElementById('asMod').value, qty: document.getElementById('asQty').value }], () => { closeModal(); loadAssetsTab(); toast('✅'); }, t('syncing')); }
 async function deleteAssetUI(rn) { if (await uiConfirm('هل أنت متأكد من حذف هذا الأصل؟', '🗑️ تأكيد الحذف')) runGAS('deleteTechAsset', [rn], () => loadAssetsTab(), false); }
@@ -4615,7 +4654,7 @@ function renderActiveReport() {
     head.innerHTML = '<tr><th>Year</th><th>Income</th><th>Expenses</th><th>Net Savings</th><th>Savings Rate %</th></tr>';
     body.innerHTML = Object.keys(yrs).sort().reverse().map(yr => {
       const o = yrs[yr], net = o.inc - o.exp, sr = o.inc > 0 ? Math.round((net/o.inc)*1000)/10 : 0;
-      return `<tr><td><strong>${yr}</strong></td><td class="num" style="color:var(--success)">${fmt(o.inc)}</td><td class="num" style="color:var(--danger)">${fmt(o.exp)}</td><td class="num">${fmt(net)}</td><td><span class="badge ${sr>=20?'badge-ok':'badge-warn'}">${sr}%</span></td></tr>`;
+      return `<tr><td><strong>${yr}</strong></td><td class="num">${fmt(o.inc)}</td><td class="num">${fmt(o.exp)}</td><td class="num">${fmt(net)}</td><td><span class="badge ${sr>=20?'badge-ok':'badge-warn'}">${sr}%</span></td></tr>`;
     }).join('');
   } else if (STATE.activeReport === 'needs_wants') {
     const bkMap = {}; STATE.meta.coa.forEach(c => bkMap[c.name] = c.bucket || 'Wants');
@@ -5028,7 +5067,7 @@ function renderCarTableOnly() {
   let sumShown = 0;
   document.getElementById('carBody').innerHTML = rows.slice(0, 400).map(r => {
     sumShown += Number(r.amount) || 0;
-    return `<tr><td>${fmtDateUI(r.date)}</td><td><span class="badge badge-info">${esc(r.category||'—')}</span></td><td>${esc(r.description||'—')}</td><td class="num">${r.km?r.km.toLocaleString()+' KM':'—'}</td><td class="num">${fmt(r.amount)}</td><td class="btn-group"><button class="btn btn-sm" onclick='openCarModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deleteCarUI(${r.rowNum})">🗑️</button></td></tr>`;
+    return `<tr><td>${fmtDateUI(r.date)}</td><td><span class="badge badge-info">${esc(r.category||'—')}</span></td><td>${esc(r.description||'—')}</td><td class="num">${r.km?r.km.toLocaleString()+' KM':'—'}</td><td class="num">${fmt(r.amount)}</td><td class="btn-group"><button class="btn btn-sm" onclick="openCarModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteCarUI(${r.rowNum})">🗑️</button></td></tr>`;
   }).join('') || '<tr><td colspan="6" style="text-align:center">—</td></tr>';
   document.getElementById('carFoot').innerHTML = `<tr><td colspan="4">الإجمالي (${rows.length.toLocaleString()} حركة)</td><td class="num">${fmt(onlyDesc ? sumShown : STATE.carData.totalCost)}</td><td></td></tr>`;
 }
@@ -5097,7 +5136,7 @@ loadAssetsTab = function() {
     let totQty = 0;
     document.getElementById('assetsBody').innerHTML = rows.map(r => {
       totQty += Number(r.qty) || 0;
-      return `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.capacity)}</td><td>${esc(r.model)}</td><td class="num">${r.qty}</td><td class="btn-group"><button class="btn btn-sm" onclick='openAssetModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deleteAssetUI(${r.rowNum})">🗑️</button></td></tr>`;
+      return `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.capacity)}</td><td>${esc(r.model)}</td><td class="num">${r.qty}</td><td class="btn-group"><button class="btn btn-sm" onclick="openAssetModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteAssetUI(${r.rowNum})">🗑️</button></td></tr>`;
     }).join('');
     document.getElementById('assetsFoot').innerHTML = `<tr><td colspan="3">الإجمالي (${rows.length} بند)</td><td class="num">${totQty}</td><td></td></tr>`;
   }, t('syncing'));
@@ -5179,7 +5218,7 @@ renderActiveReport = function() {
     body.innerHTML = Object.keys(yrs).sort().reverse().map(yr => {
       const o = yrs[yr], net = o.inc - o.exp, sr = o.inc > 0 ? Math.round((net/o.inc)*1000)/10 : 0;
       sInc += o.inc; sExp += o.exp;
-      return `<tr><td><strong>${yr}</strong></td><td class="num" style="color:var(--success)">${fmt(o.inc)}</td><td class="num rep-val" data-v="${Math.round(o.exp*100)/100}" style="color:var(--danger)">${fmt(o.exp)}</td><td class="num">${fmt(net)}</td><td><span class="badge ${sr>=20?'badge-ok':'badge-warn'}">${sr}%</span></td></tr>`;
+      return `<tr><td><strong>${yr}</strong></td><td class="num">${fmt(o.inc)}</td><td class="num rep-val" data-v="${Math.round(o.exp*100)/100}">${fmt(o.exp)}</td><td class="num">${fmt(net)}</td><td><span class="badge ${sr>=20?'badge-ok':'badge-warn'}">${sr}%</span></td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>الإجمالي (All Years)</td><td class="num">${fmt(sInc)}</td><td class="num">${fmt(sExp)}</td><td class="num">${fmt(sInc-sExp)}</td><td>${sInc>0?Math.round(((sInc-sExp)/sInc)*1000)/10:0}%</td></tr>`;
   } else if (STATE.activeReport === 'needs_wants') {
@@ -5452,7 +5491,7 @@ function renderAssetsRows(rows) {
   let totQty = 0;
   document.getElementById('assetsBody').innerHTML = rows.map(r => {
     totQty += Number(r.qty) || 0;
-    return `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.capacity)}</td><td>${esc(r.model)}</td><td class="num">${r.qty}</td><td class="btn-group"><button class="btn btn-sm" onclick='openAssetModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deleteAssetUI(${r.rowNum})">🗑️</button></td></tr>`;
+    return `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.capacity)}</td><td>${esc(r.model)}</td><td class="num">${r.qty}</td><td class="btn-group"><button class="btn btn-sm" onclick="openAssetModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteAssetUI(${r.rowNum})">🗑️</button></td></tr>`;
   }).join('');
   document.getElementById('assetsFoot').innerHTML = `<tr><td colspan="3">الإجمالي (${rows.length} بند)</td><td class="num">${totQty}</td><td></td></tr>`;
 }
@@ -5539,12 +5578,12 @@ renderBankData = function(res) {
     return `<tr style="${!r.inDB&&!r.ignored?'background:var(--warning-soft)':''}">
       <td>${r.sl}</td><td>${fmtDateUI(r.date)}</td><td>${esc(r.description)}</td>
       <td class="num">${r.colD?fmt(r.colD):''}</td><td class="num">${r.colE?fmt(r.colE):''}</td>
-      <td class="num" style="color:${r.signed<0?'var(--danger)':'var(--success)'}">${fmt(r.signed)}</td>
+      <td class="num" style="'var(--danger)':'var(--success)'}">${fmt(r.signed)}</td>
       <td class="num">${fmt(r.balance)}</td>
       <td>${r.inDB?'<span class="badge badge-ok">✓</span>':(r.ignored?'<span class="badge badge-info">Ignored</span>':'<span class="badge badge-warn">Unposted</span>')}</td>
-      <td>${r.postedJV?`<a href="#" onclick="document.getElementById('recallJvInput').value=${r.postedJV};openTab('entry');recallJVUI(false);return false;" style="font-weight:800;color:var(--primary)">#${r.postedJV}</a>`:(!r.inDB&&!r.ignored?`<button class="btn btn-sm btn-primary" onclick='postBankAutoJVUI(${JSON.stringify(r).replace(/'/g,"&#39;")})'>⚡</button>`:'—')}</td>
+      <td>${r.postedJV?`<a href="#" onclick="document.getElementById('recallJvInput').value=${r.postedJV};openTab('entry');recallJVUI(false);return false;" style="font-weight:800;color:var(--primary)">#${r.postedJV}</a>`:(!r.inDB&&!r.ignored?`<button class="btn btn-sm btn-primary" onclick="postBankAutoJVUI(getRegRow(${regRow(r)}))">⚡</button>`:'—')}</td>
       <td class="btn-group">
-        <button class="btn btn-sm" onclick='openEditBankRowModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button>
+        <button class="btn btn-sm" onclick="openEditBankRowModal(getRegRow(${regRow(r)}))">✏️</button>
         <button class="btn btn-sm btn-danger" onclick="deleteBankRowUI(${r.rowNum})">🗑️</button>
       </td>
     </tr>`;
@@ -5600,11 +5639,11 @@ renderPlanMonth = function() {
     <div class="kpi-card" style="border-inline-start-color:${net>=0?'var(--success)':'var(--danger)'}"><div class="kpi-lbl">صافي الفائض / العجز</div><div class="kpi-val" style="color:${net>=0?'var(--success)':'var(--danger)'}">${fmt(net)}</div></div>`;
 
   const mkRow = r => `<tr>
-    <td><input type="checkbox" ${r.paid?'checked':''} onchange='togglePlanPaidUI(${JSON.stringify(r).replace(/'/g,"&#39;")},this.checked)'></td>
+    <td><input type="checkbox" ${r.paid?'checked':''} onchange="togglePlanPaidUI(getRegRow(${regRow(r)}),this.checked)"></td>
     <td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section==='Income'?'إيراد':'مصروف/التزام'}</span></td>
     <td><strong>${esc(r.item)}</strong></td>
-    <td class="num" style="color:${r.amount>=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
-    <td class="btn-group"><button class="btn btn-sm" onclick='openEditPlanModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
+    <td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
+    <td class="btn-group"><button class="btn btn-sm" onclick="openEditPlanModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
   </tr>`;
 
   document.getElementById('planBody').innerHTML =
@@ -5614,7 +5653,7 @@ renderPlanMonth = function() {
     expRows.map(mkRow).join('') +
     `<tr class="plan-subtot-exp"><td colspan="3">إجمالي المصروفات والالتزامات (${expRows.length} بند)</td><td class="num">${fmt(-expTot)}</td><td></td></tr>`;
 
-  document.getElementById('planFoot').innerHTML = `<tr><td colspan="3">صافي الفائض / العجز النهائي للخطة</td><td class="num" style="color:${net>=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
+  document.getElementById('planFoot').innerHTML = `<tr><td colspan="3">صافي الفائض / العجز النهائي للخطة</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
 };
 
 openCopyPlanModal = function() {
@@ -5645,7 +5684,7 @@ function renderRemindersRows(rows) {
     <td><span class="badge ${r.status==='Active'?'badge-warn':'badge-ok'}">${r.status==='Active'?'نشط':'مكتمل'}</span></td>
     <td class="btn-group">
       <button class="btn btn-sm btn-success" onclick="completeReminderUI(${r.rowNum})" title="إتمام وتجديد التاريخ تلقائياً">✅ تم</button>
-      <button class="btn btn-sm" onclick='openReminderModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button>
+      <button class="btn btn-sm" onclick="openReminderModal(getRegRow(${regRow(r)}))">✏️</button>
       <button class="btn btn-sm btn-danger" onclick="deleteReminderUI(${r.rowNum})">🗑️</button>
     </td>
   </tr>`).join('');
@@ -5918,7 +5957,7 @@ const _v5PopSet = populateSettingsUI;
 populateSettingsUI = function() {
   if (STATE.meta && document.getElementById('sShortOverCode')) {
     const sel = document.getElementById('sShortOverCode');
-    sel.innerHTML = STATE.meta.coa.map(c => `<option value="${c.code}">${c.code} - ${esc(c.name)}</option>`).join('');
+    sel.innerHTML = STATE.meta.coa.map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join('');
   }
   _v5PopSet();
   if (STATE.meta && STATE.meta.settings) {
@@ -6015,12 +6054,12 @@ renderPlanMonth = function() {
     <div class="kpi-card"><div class="kpi-lbl">تم تنفيذه ✓ / الصافي</div><div class="kpi-val" style="font-size:13.5px">${fmt(paidExp)} | <span style="color:${net>=0?'var(--success)':'var(--danger)'}">${fmt(net)}</span></div></div>`;
 
   const mkRow = r => `<tr>
-    <td><input type="checkbox" ${r.paid?'checked':''} onchange='togglePlanPaidUI(${JSON.stringify(r).replace(/'/g,"&#39;")},this.checked)'></td>
+    <td><input type="checkbox" ${r.paid?'checked':''} onchange="togglePlanPaidUI(getRegRow(${regRow(r)}),this.checked)"></td>
     <td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section==='Income'?'إيراد':'مصروف'}</span></td>
     <td><strong>${esc(r.item)}</strong></td>
-    <td><button class="btn btn-sm" onclick='togglePlanPayMethod(${JSON.stringify(r).replace(/'/g,"&#39;")})'>${r.payMethod==='كاش'?'💵 كاش':'🏦 تحويل'}</button></td>
-    <td class="num" style="color:${r.amount>=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
-    <td class="btn-group"><button class="btn btn-sm" onclick='openEditPlanModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
+    <td><button class="btn btn-sm" onclick="togglePlanPayMethod(getRegRow(${regRow(r)}))">${r.payMethod==='كاش'?'💵 كاش':'🏦 تحويل'}</button></td>
+    <td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
+    <td class="btn-group"><button class="btn btn-sm" onclick="openEditPlanModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
   </tr>`;
 
   document.getElementById('planBody').innerHTML =
@@ -6029,7 +6068,7 @@ renderPlanMonth = function() {
     `<tr class="plan-divider"><td colspan="6">═══════════════ المصروفات والالتزامات (كاش: ${fmt(cashExp)} + تحويل: ${fmt(transferExp)}) ═══════════════</td></tr>` +
     expRows.map(mkRow).join('') +
     `<tr class="plan-subtot-exp"><td colspan="4">إجمالي المصروفات والالتزامات (${expRows.length} بند)</td><td class="num">${fmt(-expTot)}</td><td></td></tr>`;
-  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(cashExp+transferExp)})</td><td class="num" style="color:${net>=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
+  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(cashExp+transferExp)})</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
 };
 function togglePlanPayMethod(r) {
   r.payMethod = r.payMethod === 'كاش' ? 'تحويل' : 'كاش';
@@ -6098,7 +6137,7 @@ renderActiveReport = function() {
     body.innerHTML = STATE.meta.coa.map(c => {
       const b = Math.round((bal[c.name]||0)*100)/100; if (!b) return '';
       netSum += b;
-      return `<tr><td>${c.code}</td><td><strong>${esc(c.name)}</strong></td><td>${c.type}</td><td class="num rep-val" data-v="${b}" style="color:${b<0?'var(--success)':'var(--text)'}">${fmt(b)}</td></tr>`;
+      return `<tr><td>${c.code}</td><td><strong>${esc(c.name)}</strong></td><td>${c.type}</td><td class="num rep-val" data-v="${b}" style="'var(--success)':'var(--text)'}">${fmt(b)}</td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td colspan="3">صافي الميزان (النقدية الدفترية = ${fmt(-netSum)})</td><td class="num">${fmt(netSum)}</td></tr>`;
     return;
@@ -6107,7 +6146,7 @@ renderActiveReport = function() {
   // NEW REPORT 8: Main COA Summary + Optional Sub-Account Drilldown (#8)
   if (STATE.activeReport === 'coa_summary') {
     if (banner) banner.textContent = `📌 إجمالي شجرة الحسابات الرئيسية (${yFrom}–${yTo}) + اختيار حساب فرعي`;
-    const mainOpts = '<option value="">— كل الحسابات الرئيسية —</option>' + STATE.meta.coa.map(c => `<option value="${esc(c.name)}" ${STATE._coaPick===c.name?'selected':''}>${c.code} - ${esc(c.name)}</option>`).join('');
+    const mainOpts = '<option value="">— كل الحسابات الرئيسية —</option>' + STATE.meta.coa.map(c => `<option value="${esc(c.name)}" ${STATE._coaPick===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
     extra.innerHTML = `<select style="width:210px" onchange="STATE._coaPick=this.value;renderActiveReport()">${mainOpts}</select>`;
     const picked = STATE._coaPick || '';
     if (!picked) {
@@ -6147,7 +6186,7 @@ renderActiveReport = function() {
     body.innerHTML = months6.map(pm => {
       let mExp = 0; STATE.meta.coa.filter(c=>c.type==='Expenses').forEach(c => mExp += getBudgetForMonth(c.name, pm));
       const net = avgInc - mExp; cum += net; tInc += avgInc; tExp += mExp;
-      return `<tr><td><strong>${fmtPeriodUI(pm)}</strong></td><td class="num" style="color:var(--success)">${fmt(avgInc)}</td><td class="num" style="color:var(--danger)">${fmt(mExp)}</td><td class="num" style="color:${net>=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td class="num"><strong>${fmt(cum)}</strong></td></tr>`;
+      return `<tr><td><strong>${fmtPeriodUI(pm)}</strong></td><td class="num">${fmt(avgInc)}</td><td class="num">${fmt(mExp)}</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td class="num"><strong>${fmt(cum)}</strong></td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>إجمالي 6 شهور</td><td class="num">${fmt(tInc)}</td><td class="num">${fmt(tExp)}</td><td class="num">${fmt(tInc-tExp)}</td><td class="num">${fmt(cum)}</td></tr>`;
     return;
@@ -6169,7 +6208,7 @@ renderActiveReport = function() {
     body.innerHTML = cats.map(c => {
       const vp = Math.round((mPrev[c]||0)*100)/100, vc = Math.round((mCur[c]||0)*100)/100;
       sP += vp; sC += vc; const diff = vc - vp; const pct = vp > 0 ? Math.round((diff/vp)*1000)/10 : (vc > 0 ? 100 : 0);
-      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(vp)}</td><td class="num">${fmt(vc)}</td><td class="num" style="color:${diff>0?'var(--danger)':'var(--success)'}">${fmt(diff)}</td><td><span class="badge ${pct>15?'badge-err':(pct>0?'badge-warn':'badge-ok')}">${pct>0?'+':''}${pct}%</span></td></tr>`;
+      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(vp)}</td><td class="num">${fmt(vc)}</td><td class="num" style="0?'var(--danger)':'var(--success)'}">${fmt(diff)}</td><td><span class="badge ${pct>15?'badge-err':(pct>0?'badge-warn':'badge-ok')}">${pct>0?'+':''}${pct}%</span></td></tr>`;
     }).join('');
     const totPct = sP > 0 ? Math.round(((sC-sP)/sP)*1000)/10 : 0;
     foot.innerHTML = `<tr><td>الإجمالي</td><td class="num">${fmt(sP)}</td><td class="num">${fmt(sC)}</td><td class="num">${fmt(sC-sP)}</td><td>${totPct>0?'+':''}${totPct}%</td></tr>`;
@@ -6192,7 +6231,7 @@ renderActiveReport = function() {
       const bk = Math.round(assMap[k]*100)/100;
       const mkt = k === 'Gold' ? Math.max(bk, goldLiveVal) : bk;
       sBook += bk; sMkt += mkt;
-      return `<tr><td><strong>${esc(k)}</strong>${k==='Gold'?` <small>(~${goldGrams}g × ${fmt(gPrice)})</small>`:''}</td><td class="num">${fmt(bk)}</td><td class="num" style="color:var(--primary)">${fmt(mkt)}</td><td class="num" style="color:var(--success)">${fmt(mkt-bk)}</td></tr>`;
+      return `<tr><td><strong>${esc(k)}</strong>${k==='Gold'?` <small>(~${goldGrams}g × ${fmt(gPrice)})</small>`:''}</td><td class="num">${fmt(bk)}</td><td class="num">${fmt(mkt)}</td><td class="num">${fmt(mkt-bk)}</td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>إجمالي الأصول</td><td class="num">${fmt(sBook)}</td><td class="num">${fmt(sMkt)}</td><td class="num">${fmt(sMkt-sBook)}</td></tr>`;
     return;
@@ -6509,7 +6548,7 @@ loadAllocRows = function() {
 
 // Upgrade Edit DB Row Modal to include Marker, Ref, AllocationDate & Extra Analysis (#4, #5, #6)
 openEditDbRowModal = function(r) {
-  const catOpts = STATE.meta.coa.map(c => `<option value="${esc(c.name)}" ${c.name===r.category?'selected':''}>${c.code} - ${esc(c.name)}</option>`).join('');
+  const catOpts = STATE.meta.coa.map(c => `<option value="${esc(c.name)}" ${c.name===r.category?'selected':''}>${esc(c.name)}</option>`).join('');
   const markers = (STATE.meta.customMarkers || ['Allocated', 'Not Allocated']);
   const mOpts = markers.map(m => `<option value="${esc(m)}" ${m===r.marker?'selected':''}>${esc(m)}</option>`).join('');
   const extraCols = STATE.meta.extraAnalysisCols || [];
@@ -6572,7 +6611,7 @@ runMaintQuery = function() {
     lastEditFrom: document.getElementById('mEdF')?.value || '', lastEditTo: document.getElementById('mEdT')?.value || ''
   }], res => {
     document.getElementById('maintBody').innerHTML = res.rows.map(r => {
-      const acts = `<button class="btn btn-sm" onclick='openEditDbRowModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deleteDbRowUI(${r.rowNum},${r.ser})">🗑️</button>`;
+      const acts = `<button class="btn btn-sm" onclick="openEditDbRowModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteDbRowUI(${r.rowNum},${r.ser})">🗑️</button>`;
       return `<tr><td>${r.ser}</td><td>#${r.jv}</td><td>${fmtDateUI(r.date)}</td><td>${fmtPeriodUI(r.period)}</td><td>${r.code}</td><td>${esc(r.type)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.subCategory)}</td><td>${esc(r.description)}</td><td>${esc(r.analysis)}</td><td class="num">${fmt(r.amount)}</td><td>${esc(r.cash)}</td><td>${esc(r.marker)}</td><td>${esc(r.ref||'—')}</td><td>${r.allocationDate?fmtDateUI(r.allocationDate):'—'}</td><td>${esc(r.entryMode)}</td><td class="btn-group">${acts}</td></tr>`;
     }).join('') || '<tr><td colspan="17" style="text-align:center">—</td></tr>';
     toast(`${res.totalMatched.toLocaleString()} | ${fmt(res.totalSum)}`);
@@ -6729,7 +6768,7 @@ renderActiveReport = function() {
     body.innerHTML = list.map(x => {
       totSaveMo += x.saveMo; totSaveYr += x.saveYr;
       const tip = x.bucket==='Wants' ? '🎯 هدف سهل ومثالي للتوفير السريع' : (x.bucket==='Debt' ? '🏦 ينخفض تلقائياً بانتهاء قرض CIB' : '📌 بند أساسي — وفّر بترشيد الاستهلاك فقط');
-      return `<tr><td><strong>${esc(x.cat)}</strong></td><td><span class="badge ${x.bucket==='Wants'?'badge-warn':'badge-info'}">${x.bucket}</span></td><td class="num">${fmt(x.moAvg)}</td><td class="num" style="color:var(--success)">+${fmt(x.saveMo)}</td><td class="num" style="color:var(--success)"><strong>+${fmt(x.saveYr)}</strong></td><td style="font-size:12px">${tip}</td></tr>`;
+      return `<tr><td><strong>${esc(x.cat)}</strong></td><td><span class="badge ${x.bucket==='Wants'?'badge-warn':'badge-info'}">${x.bucket}</span></td><td class="num">${fmt(x.moAvg)}</td><td class="num">+${fmt(x.saveMo)}</td><td class="num"><strong>+${fmt(x.saveYr)}</strong></td><td style="font-size:12px">${tip}</td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td colspan="3">إجمالي التوفير المحتمل (${cutPct}%)</td><td class="num">${fmt(totSaveMo)}</td><td class="num">${fmt(totSaveYr)}</td><td></td></tr>`;
     return;
@@ -6766,7 +6805,7 @@ renderActiveReport = function() {
     const wantsList = Object.keys(wantsMap).map(c => ({ c, mo: wantsMap[c]/mCnt })).sort((a,b)=>b.mo-a.mo);
     head.innerHTML = `<tr><th>بند متغير (Wants) للمساهمة في الهدف</th><th>متوسطك الشهري</th><th>مساهمة مقترحة (25%)</th><th>تأثيرها خلال ${goalMonths} شهر</th></tr>`;
     let s25 = 0;
-    body.innerHTML = wantsList.map(w => { const cut = w.mo*0.25; s25 += cut; return `<tr><td><strong>${esc(w.c)}</strong></td><td class="num">${fmt(w.mo)}</td><td class="num" style="color:var(--success)">+${fmt(cut)}</td><td class="num"><strong>+${fmt(cut*goalMonths)}</strong></td></tr>`; }).join('');
+    body.innerHTML = wantsList.map(w => { const cut = w.mo*0.25; s25 += cut; return `<tr><td><strong>${esc(w.c)}</strong></td><td class="num">${fmt(w.mo)}</td><td class="num">+${fmt(cut)}</td><td class="num"><strong>+${fmt(cut*goalMonths)}</strong></td></tr>`; }).join('');
     foot.innerHTML = `<tr><td colspan="2">إجمالي المساهمة من ترشيد 25% من المتغيرات</td><td class="num">${fmt(s25)}</td><td class="num">${fmt(s25*goalMonths)}</td></tr>`;
     return;
   }
@@ -6793,7 +6832,7 @@ renderActiveReport = function() {
     body.innerHTML = openItems.map(x => {
       if (x.bal > 0) sPos += x.bal; else sNeg += x.bal;
       const note = x.bal > 0 ? '🟡 لك عنده / عهدة لم تُسوّى بعد' : '🔴 عليك له / التزام مفتوح لم يُسدد بالكامل';
-      return `<tr><td><strong>${esc(x.cat)}</strong></td><td><strong>${esc(x.sub)}</strong></td><td>${fmtPeriodUI(x.lastPer)}</td><td class="num" style="color:${x.bal>0?'var(--primary)':'var(--danger)'}">${fmt(x.bal)}</td><td style="font-size:12px">${note}</td><td><button class="btn btn-sm btn-primary" onclick="jumpToAlloc('${jsEsc(x.cat)}','${jsEsc(x.sub)}')">⚖️ مطابقة</button></td></tr>`;
+      return `<tr><td><strong>${esc(x.cat)}</strong></td><td><strong>${esc(x.sub)}</strong></td><td>${fmtPeriodUI(x.lastPer)}</td><td class="num" style="0?'var(--primary)':'var(--danger)'}">${fmt(x.bal)}</td><td style="font-size:12px">${note}</td><td><button class="btn btn-sm btn-primary" onclick="jumpToAlloc('${jsEsc(x.cat)}','${jsEsc(x.sub)}')">⚖️ مطابقة</button></td></tr>`;
     }).join('') || '<tr><td colspan="6" style="text-align:center">✅ ممتاز! كل العُهد والأرصدة الفرعية مسوّاة 100%</td></tr>';
     foot.innerHTML = `<tr><td colspan="3">الإجمالي (لك: ${fmt(sPos)} | عليك: ${fmt(sNeg)})</td><td class="num">${fmt(sPos+sNeg)}</td><td colspan="2"></td></tr>`;
     return;
@@ -6817,7 +6856,7 @@ renderActiveReport = function() {
     body.innerHTML = cats.map(c => {
       const vp = pMap[c]||0, vc = cMap[c]||0; sP += vp; sC += vc;
       const diff = vc - vp, pct = vp > 0 ? Math.round(diff/vp*1000)/10 : (vc > 0 ? 100 : 0);
-      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(vp)}</td><td class="num">${fmt(vc)}</td><td class="num" style="color:${diff>0?'var(--danger)':'var(--success)'}">${fmt(diff)}</td><td><span class="badge ${diff>0?'badge-err':'badge-ok'}">${diff>0?'▲':'▼'} ${Math.abs(pct)}%</span></td></tr>`;
+      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(vp)}</td><td class="num">${fmt(vc)}</td><td class="num" style="0?'var(--danger)':'var(--success)'}">${fmt(diff)}</td><td><span class="badge ${diff>0?'badge-err':'badge-ok'}">${diff>0?'▲':'▼'} ${Math.abs(pct)}%</span></td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>الإجمالي</td><td class="num">${fmt(sP)}</td><td class="num">${fmt(sC)}</td><td class="num">${fmt(sC-sP)}</td><td>${sP>0?Math.round((sC-sP)/sP*1000)/10:0}%</td></tr>`;
     return;
@@ -7098,7 +7137,7 @@ renderActiveReport = function() {
     body.innerHTML = cats.map(c => {
       const a = mA[c]||0, b = mB[c]||0; sA += a; sB += b;
       const d = b - a, p = a > 0 ? Math.round(d/a*1000)/10 : (b>0?100:0);
-      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(a)}</td><td class="num">${fmt(b)}</td><td class="num" style="color:${d>0?'var(--danger)':'var(--success)'}">${fmt(d)}</td><td><span class="badge ${d>0?'badge-err':'badge-ok'}">${d>0?'+':''}${p}%</span></td></tr>`;
+      return `<tr><td><strong>${esc(c)}</strong></td><td class="num">${fmt(a)}</td><td class="num">${fmt(b)}</td><td class="num" style="0?'var(--danger)':'var(--success)'}">${fmt(d)}</td><td><span class="badge ${d>0?'badge-err':'badge-ok'}">${d>0?'+':''}${p}%</span></td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>الإجمالي</td><td class="num">${fmt(sA)}</td><td class="num">${fmt(sB)}</td><td class="num">${fmt(sB-sA)}</td><td>${sA>0?Math.round((sB-sA)/sA*1000)/10:0}%</td></tr>`;
     return;
@@ -7120,7 +7159,7 @@ renderActiveReport = function() {
       const days = new Date(yy, mm, 0).getDate();
       const v = moMap[p]; totYr += v; const daily = v / days; const diff = v - avgMo;
       const tag = diff > avgMo*0.15 ? '🔴 ذروة صرف' : (diff < -avgMo*0.15 ? '🟢 شهر موفّر' : '🟡 طبيعي');
-      return `<tr><td><strong>${fmtPeriodUI(p)}</strong></td><td class="num rep-val" data-v="${Math.round(v*100)/100}">${fmt(v)}</td><td class="num">${fmt(daily)} / يوم</td><td class="num" style="color:${diff>0?'var(--danger)':'var(--success)'}">${diff>0?'+':''}${fmt(diff)}</td><td>${tag}</td></tr>`;
+      return `<tr><td><strong>${fmtPeriodUI(p)}</strong></td><td class="num rep-val" data-v="${Math.round(v*100)/100}">${fmt(v)}</td><td class="num">${fmt(daily)} / يوم</td><td class="num" style="0?'var(--danger)':'var(--success)'}">${diff>0?'+':''}${fmt(diff)}</td><td>${tag}</td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td>الإجمالي (${periods.length} شهر)</td><td class="num">${fmt(totYr)}</td><td class="num">${fmt(totYr/Math.max(1,periods.length*30))} / يوم</td><td colspan="2">المتوسط الشهري: ${fmt(avgMo)}</td></tr>`;
     return;
@@ -7138,7 +7177,7 @@ renderActiveReport = function() {
     });
     const list = Object.values(map).sort((a,b) => b.amt - a.amt);
     head.innerHTML = `<tr><th>مصدر الدخل (Category)</th><th>التفصيل (SubCategory)</th><th>عدد الحركات</th><th>الإجمالي (${yTo})</th><th>النسبة %</th></tr>`;
-    body.innerHTML = list.map(x => `<tr><td><strong>${esc(x.cat)}</strong></td><td>${esc(x.sub)}</td><td class="num">${x.cnt}</td><td class="num" style="color:var(--success)"><strong>${fmt(x.amt)}</strong></td><td><span class="badge badge-ok">${tot?Math.round(x.amt/tot*1000)/10:0}%</span></td></tr>`).join('');
+    body.innerHTML = list.map(x => `<tr><td><strong>${esc(x.cat)}</strong></td><td>${esc(x.sub)}</td><td class="num">${x.cnt}</td><td class="num"><strong>${fmt(x.amt)}</strong></td><td><span class="badge badge-ok">${tot?Math.round(x.amt/tot*1000)/10:0}%</span></td></tr>`).join('');
     foot.innerHTML = `<tr><td colspan="3">إجمالي الدخل (${yTo})</td><td class="num">${fmt(tot)}</td><td>100%</td></tr>`;
     return;
   }
@@ -7157,7 +7196,7 @@ renderActiveReport = function() {
       rows.push({ name: tName, bal: b, kind });
     });
     head.innerHTML = `<tr><th>الحساب / المحفظة</th><th>التصنيف</th><th>الرصيد الحالي</th><th>الحصة من السيولة %</th></tr>`;
-    body.innerHTML = rows.map(r => `<tr><td><strong>${esc(r.name)}</strong></td><td><span class="badge badge-info">${r.kind}</span></td><td class="num" style="color:${r.bal<0?'var(--danger)':'var(--success)'}">${fmt(r.bal)}</td><td>${r.bal>0&&posTot?Math.round(r.bal/posTot*1000)/10+'%':'—'}</td></tr>`).join('');
+    body.innerHTML = rows.map(r => `<tr><td><strong>${esc(r.name)}</strong></td><td><span class="badge badge-info">${r.kind}</span></td><td class="num" style="'var(--danger)':'var(--success)'}">${fmt(r.bal)}</td><td>${r.bal>0&&posTot?Math.round(r.bal/posTot*1000)/10+'%':'—'}</td></tr>`).join('');
     foot.innerHTML = `<tr><td colspan="2">صافي السيولة بعد الكروت (موجب: ${fmt(posTot)} | كروت: ${fmt(negTot)})</td><td class="num">${fmt(posTot+negTot)}</td><td>100%</td></tr>`;
     return;
   }
@@ -7187,7 +7226,7 @@ renderActiveReport = function() {
       totDebt += d.amt;
       const mos = d.prio === 4 ? 'مجدول (8%)' : (Math.ceil(d.amt / Math.max(1000, extraMo)) + ' شهر');
       if (d.prio < 4) cumMonths += Math.ceil(d.amt / Math.max(1000, extraMo));
-      return `<tr><td><span class="badge ${d.prio===1?'badge-err':(d.prio===2?'badge-warn':'badge-ok')}">#${d.prio}</span></td><td><strong>${esc(d.name)}</strong></td><td class="num" style="color:var(--danger)">${fmt(d.amt)}</td><td class="num">${mos}</td><td style="font-size:12px">${d.advice}</td></tr>`;
+      return `<tr><td><span class="badge ${d.prio===1?'badge-err':(d.prio===2?'badge-warn':'badge-ok')}">#${d.prio}</span></td><td><strong>${esc(d.name)}</strong></td><td class="num">${fmt(d.amt)}</td><td class="num">${mos}</td><td style="font-size:12px">${d.advice}</td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td colspan="2">إجمالي الالتزامات (${debts.length} بند)</td><td class="num">${fmt(totDebt)}</td><td colspan="2">تصفية كل الديون الشخصية والكروت خلال ~${cumMonths} شهر</td></tr>`;
     return;
@@ -7409,7 +7448,7 @@ addEntryRow = function(prefill) {
   const rD = (prefill && prefill.date) ? prefill.date : defD;
   const rP = (prefill && prefill.period) ? prefill.period : rD.slice(0, 7);
   const coa = (STATE.meta && STATE.meta.coa) || [];
-  const catOpts = '<option value="">—</option>' + coa.map(c => `<option value="${esc(c.name)}" ${prefill && prefill.category===c.name?'selected':''}>${c.code} - ${esc(c.name)}</option>`).join('');
+  const catOpts = '<option value="">—</option>' + coa.map(c => `<option value="${esc(c.name)}" ${prefill && prefill.category===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
 
   const cellHtml = {
     idx: `<td class="row-idx" data-colkey="idx">${idx}</td>`,
@@ -9049,7 +9088,7 @@ runMaintQuery = function() {
   }], res => {
     STATE._lastMaintRes = res;
     document.getElementById('maintBody').innerHTML = res.rows.map(r => {
-      const acts = `<button class="btn btn-sm" onclick='openEditDbRowModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deleteDbRowUI(${r.rowNum},${r.ser})">🗑️</button>`;
+      const acts = `<button class="btn btn-sm" onclick="openEditDbRowModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteDbRowUI(${r.rowNum},${r.ser})">🗑️</button>`;
       return `<tr data-amt="${r.amount}"><td>${r.ser}</td><td>#${r.jv}</td><td>${fmtDateUI(r.date)}</td><td>${fmtPeriodUI(r.period)}</td><td>${r.code}</td><td>${esc(r.type)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.subCategory)}</td><td>${esc(r.description)}</td><td>${esc(r.analysis)}</td><td class="num">${fmt(r.amount)}</td><td>${esc(r.cash)}</td><td>${esc(r.marker)}</td><td>${esc(r.ref||'—')}</td><td>${r.allocationDate?fmtDateUI(r.allocationDate):'—'}</td><td>${esc(r.entryMode)}</td><td class="btn-group">${acts}</td></tr>`;
     }).join('') || '<tr><td colspan="17" style="text-align:center">—</td></tr>';
     applyMaintColVis();
@@ -9269,7 +9308,7 @@ const _v81Hydrate2 = hydrateDropdowns;
 hydrateDropdowns = function() { _v81Hydrate2(); syncBankDropdownUI(); };
 
 function openNewBankModal() {
-  const catOpts = (STATE.meta?.coa || []).map(c => `<option value="${esc(c.name)}">${c.code} - ${esc(c.name)}</option>`).join('');
+  const catOpts = (STATE.meta?.coa || []).map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
   openModal(`<div class="card-hdr"><h3>➕ إضافة دفتر بنك أو كارت ائتمان جديد</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
     <div class="grid-2">
       <div class="field"><label>اسم البنك / الكارت (للعرض)</label><input type="text" id="nbName" placeholder="مثال: بنك مصر توفير"></div>
@@ -10173,7 +10212,7 @@ renderActiveReport = function() {
 
     rich.innerHTML = `<div class="ratio-card ${spikes.length?'warn':'good'}"><strong>🎯 تم رصد ${spikes.length} قفزة صرف غير معتادة خلال سنة ${yTo}</strong> بإجمالي صرف زائد فوق المعتاد قدره <strong>${fmt(totalExcess)} جنيه</strong>. راجع أعلى البنود لمعرفة سبب الطفرة.</div>`;
     head.innerHTML = `<tr><th>الشهر</th><th>البند</th><th>الصرف الفعلي</th><th>متوسط البند الشهري</th><th>الزيادة فوق المتوسط</th><th>نسبة القفزة %</th></tr>`;
-    body.innerHTML = spikes.map(s => `<tr><td><strong>${fmtPeriodUI(s.per)}</strong></td><td><strong>${esc(s.cat)}</strong></td><td class="num">${fmt(s.val)}</td><td class="num">${fmt(s.avg)}</td><td class="num" style="color:var(--danger)">+${fmt(s.excess)}</td><td><span class="badge badge-err">+${s.pctOver}%</span></td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">✅ ممتاز! لا توجد قفزات صرف شاذة تتجاوز العتبة المختارة</td></tr>';
+    body.innerHTML = spikes.map(s => `<tr><td><strong>${fmtPeriodUI(s.per)}</strong></td><td><strong>${esc(s.cat)}</strong></td><td class="num">${fmt(s.val)}</td><td class="num">${fmt(s.avg)}</td><td class="num">+${fmt(s.excess)}</td><td><span class="badge badge-err">+${s.pctOver}%</span></td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">✅ ممتاز! لا توجد قفزات صرف شاذة تتجاوز العتبة المختارة</td></tr>';
     foot.innerHTML = `<tr><td colspan="4">إجمالي الصرف الزائد عن المتوسط (${spikes.length} حالة)</td><td class="num">${fmt(totalExcess)}</td><td></td></tr>`;
     applySmartCellStyling();
     return;
@@ -11790,12 +11829,12 @@ renderPlanMonth = function() {
     <div class="kpi-card"><div class="kpi-lbl">تم تنفيذه ✓ / الصافي</div><div class="kpi-val" style="font-size:13.5px">${fmt(paidExp)} | <span style="color:${net>=0?'var(--success)':'var(--danger)'}">${fmt(net)}</span></div></div>`;
 
   const mkRow = r => `<tr>
-    <td><input type="checkbox" ${r.paid?'checked':''} onchange='togglePlanPaidUI(${JSON.stringify(r).replace(/'/g,"&#39;")},this.checked)'></td>
+    <td><input type="checkbox" ${r.paid?'checked':''} onchange="togglePlanPaidUI(getRegRow(${regRow(r)}),this.checked)"></td>
     <td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section==='Income'?'إيراد':'مصروف'}</span></td>
     <td><strong>${esc(r.item)}</strong></td>
-    <td><button type="button" class="btn btn-sm" onclick='togglePlanPayMethod(${JSON.stringify(r).replace(/'/g,"&#39;")})'>${r.payMethod==='كاش'?'💵 كاش':'🏦 تحويل'}</button></td>
-    <td class="num" style="color:${r.amount>=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
-    <td class="btn-group"><button class="btn btn-sm" onclick='openEditPlanModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
+    <td><button type="button" class="btn btn-sm" onclick="togglePlanPayMethod(getRegRow(${regRow(r)}))">${r.payMethod==='كاش'?'💵 كاش':'🏦 تحويل'}</button></td>
+    <td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
+    <td class="btn-group"><button class="btn btn-sm" onclick="openEditPlanModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
   </tr>`;
 
   document.getElementById('planBody').innerHTML =
@@ -11804,7 +11843,7 @@ renderPlanMonth = function() {
     `<tr class="plan-divider"><td colspan="6">═══════════════ المصروفات والالتزامات (كاش: ${fmt(cashExp)} + تحويل: ${fmt(transExp)}) ═══════════════</td></tr>` +
     expRows.map(mkRow).join('') +
     `<tr class="plan-subtot-exp"><td colspan="4">إجمالي المصروفات والالتزامات (${expRows.length} بند)</td><td class="num">${fmt(-expTot)}</td><td></td></tr>`;
-  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(sumCT)})</td><td class="num" style="color:${net>=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
+  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(sumCT)})</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
 
   const box = document.getElementById('planCashTransferBox');
   if (box) {
@@ -13468,7 +13507,7 @@ function renderActiveSubledger() {
     <td class="num">${fmt(r.runBal)}</td>
     <td>${esc(r.notes || '-')}</td>
     <td class="btn-group no-print">
-      <button class="btn btn-sm" onclick='editSubledgerLineUI(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button>
+      <button class="btn btn-sm" onclick="editSubledgerLineUI(getRegRow(${regRow(r)}))">✏️</button>
       <button class="btn btn-sm btn-danger" onclick="deleteSubledgerLineUI(${r.rowNum})">🗑️</button>
     </td>
   </tr>`).join('') || '<tr><td colspan="7" style="text-align:center">لا توجد حركات في هذا الدفتر بعد</td></tr>';
@@ -14849,7 +14888,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v34') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v35') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -15100,7 +15139,7 @@ addEntryRow = function(prefill) {
   const rD = (prefill && prefill.date) ? prefill.date : defD;
   const rP = (prefill && prefill.period) ? prefill.period : rD.slice(0, 7);
   const coa = (STATE.meta && STATE.meta.coa) || [];
-  const catOpts = '<option value="">—</option>' + coa.map(c => `<option value="${esc(c.name)}" ${prefill && prefill.category===c.name?'selected':''}>${c.code} - ${esc(c.name)}</option>`).join('');
+  const catOpts = '<option value="">—</option>' + coa.map(c => `<option value="${esc(c.name)}" ${prefill && prefill.category===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
   const markers = (STATE.meta && STATE.meta.customMarkers) || ['Not Allocated', 'Allocated'];
   const curMrk = (prefill && prefill.marker) || 'Not Allocated';
   const mrkOpts = markers.map(m => `<option value="${esc(m)}" ${curMrk===m?'selected':''}>${esc(m)}</option>`).join('');
@@ -17584,15 +17623,15 @@ renderPlanMonth = function() {
 
   const mkRow = r => {
     if (isPlanCustomDivider(r)) {
-      return `<tr class="plan-custom-divider" data-divider-rn="${r.rowNum}"><td colspan="6"><div class="pdiv-inner"><span class="pdiv-line">══════</span><span>📌 ${esc(r.item)}</span><span class="pdiv-line">══════</span><span class="pdiv-acts no-print"><button type="button" class="btn btn-sm" onclick='editPlanDividerUI(${JSON.stringify(r).replace(/'/g,"&#39;")})' title="تعديل الفاصل">✏️</button><button type="button" class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})" title="حذف الفاصل">🗑️</button></span></div></td></tr>`;
+      return `<tr class="plan-custom-divider" data-divider-rn="${r.rowNum}"><td colspan="6"><div class="pdiv-inner"><span class="pdiv-line">══════</span><span>📌 ${esc(r.item)}</span><span class="pdiv-line">══════</span><span class="pdiv-acts no-print"><button type="button" class="btn btn-sm" onclick="editPlanDividerUI(getRegRow(${regRow(r)}))" title="تعديل الفاصل">✏️</button><button type="button" class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})" title="حذف الفاصل">🗑️</button></span></div></td></tr>`;
     }
     return `<tr>
-      <td><input type="checkbox" ${r.paid?'checked':''} onchange='togglePlanPaidUI(${JSON.stringify(r).replace(/'/g,"&#39;")},this.checked)'></td>
+      <td><input type="checkbox" ${r.paid?'checked':''} onchange="togglePlanPaidUI(getRegRow(${regRow(r)}),this.checked)"></td>
       <td><span class="badge ${r.section==='Income'?'badge-ok':'badge-warn'}">${r.section==='Income'?'إيراد':'مصروف'}</span></td>
       <td><strong>${esc(r.item)}</strong></td>
-      <td><button type="button" class="btn btn-sm" onclick='togglePlanPayMethod(${JSON.stringify(r).replace(/'/g,"&#39;")})'>${r.payMethod==='كاش'?'💵 كاش':'🏦 تحويل'}</button></td>
-      <td class="num" style="color:${r.amount>=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
-      <td class="btn-group no-print"><button class="btn btn-sm" onclick='openEditPlanModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
+      <td><button type="button" class="btn btn-sm" onclick="togglePlanPayMethod(getRegRow(${regRow(r)}))">${r.payMethod==='كاش'?'💵 كاش':'🏦 تحويل'}</button></td>
+      <td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(r.amount)}</td>
+      <td class="btn-group no-print"><button class="btn btn-sm" onclick="openEditPlanModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deletePlanItemUI(${r.rowNum})">🗑️</button></td>
     </tr>`;
   };
 
@@ -17603,7 +17642,7 @@ renderPlanMonth = function() {
     expRows.map(mkRow).join('') +
     `<tr class="plan-subtot-exp"><td colspan="4">إجمالي المصروفات والالتزامات (${expCount} بند)</td><td class="num">${fmt(-expTot)}</td><td></td></tr>`;
 
-  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(sumCT)})</td><td class="num" style="color:${net>=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
+  document.getElementById('planFoot').innerHTML = `<tr><td colspan="4">صافي الفائض / العجز (كاش + تحويل = ${fmt(sumCT)})</td><td class="num" style="=0?'var(--success)':'var(--danger)'}">${fmt(net)}</td><td></td></tr>`;
 
   const box = document.getElementById('planCashTransferBox');
   if (box) {
@@ -17961,7 +18000,7 @@ function renderPlanVsBudgetReport() {
       <td>${badgeHtml}</td>
       <td class="num rep-val" data-v="${x.plan}">${fmt(x.plan)}</td>
       <td class="num rep-val" data-v="${x.bud}">${fmt(x.bud)}</td>
-      <td class="num" style="color:${diff>0?'var(--danger)':'var(--success)'}">${fmt(diff)}</td>
+      <td class="num" style="0?'var(--danger)':'var(--success)'}">${fmt(diff)}</td>
       <td>${pct}</td>
       <td class="num">${fmt(x.act)}</td>
       <td class="no-print">${x.unmapped ? `<button type="button" class="btn btn-sm btn-primary" onclick="quickMapPlanItemFromReport('${jsEsc(x.name)}')">🔗 ربط</button>` : '—'}</td>
@@ -18882,7 +18921,7 @@ renderRemindersRows = function(rows) {
     <td class="btn-group no-print">
       ${r.isIgnored ? `<button type="button" class="btn btn-sm btn-primary" onclick="unignoreReminderAlertUI('${jsEsc(r.remId)}')" title="إعادة هذا التذكير لقائمة التنبيهات">🔔 إعادة للتنبيه</button>` : ''}
       ${r.isActive ? `<button type="button" class="btn btn-sm btn-success" onclick="completeReminderUI(${r.rowNum})" title="إتمام وتجديد التاريخ تلقائياً">✅ تم</button>` : ''}
-      <button type="button" class="btn btn-sm" onclick='openReminderModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button>
+      <button type="button" class="btn btn-sm" onclick="openReminderModal(getRegRow(${regRow(r)}))">✏️</button>
       <button type="button" class="btn btn-sm btn-danger" onclick="deleteReminderUI(${r.rowNum})">🗑️</button>
     </td>
   </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد تذكيرات في هذا القسم</td></tr>';
@@ -19052,7 +19091,7 @@ function renderAllLifeTools() {
       <td class="num">${fmt(t)}</td><td class="num">${fmt(s)}</td><td class="num">${fmt(rem)}</td>
       <td><div class="goal-bar-wrap"><div class="goal-bar-fill" style="width:${pct}%"></div></div> <strong>${pct}%</strong></td>
       <td>${fmtDateUI(g.TargetDate)}</td><td class="num">${mReq ? fmt(mReq) + '/شهر' : '✅ مكتمل'}</td>
-      <td class="btn-group no-print"><button class="btn btn-sm" onclick='openLifeGoalModal(${JSON.stringify(g).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="delLifeItemUI('goals',${g.rowNum})">🗑️</button></td>
+      <td class="btn-group no-print"><button class="btn btn-sm" onclick="openLifeGoalModal(getRegRow(${regRow(g)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="delLifeItemUI('goals',${g.rowNum})">🗑️</button></td>
     </tr>`;
   }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted)">أضف أول هدف ادخار (طوارئ، دهب، سفر، سيارة...)</td></tr>';
   document.getElementById('ltGoalsFoot').innerHTML = `<tr><td>الإجمالي (${goals.length} هدف)</td><td class="num">${fmt(gTgt)}</td><td class="num">${fmt(gSav)}</td><td class="num">${fmt(Math.max(0,gTgt-gSav))}</td><td colspan="4">${gTgt?Math.round(gSav/gTgt*1000)/10+'%':''}</td></tr>`;
@@ -19066,7 +19105,7 @@ function renderAllLifeTools() {
   document.getElementById('ltShopBody').innerHTML = shop.map(x => {
     const p = Number(x.EstPrice) || 0; sTot += p; if (x.Bought) sBought += p;
     return `<tr style="${x.Bought?'opacity:.65;text-decoration:line-through':''}">
-      <td><input type="checkbox" ${x.Bought?'checked':''} onchange='toggleShopBoughtUI(${JSON.stringify(x).replace(/'/g,"&#39;")},this.checked)'></td>
+      <td><input type="checkbox" ${x.Bought?'checked':''} onchange="toggleShopBoughtUI(getRegRow(${regRow(x)}),this.checked)"></td>
       <td><strong>${esc(x.Item)}</strong></td><td>${esc(x.Category)}</td><td class="num">${fmt(p)}</td><td>${esc(x.Notes||'')}</td>
       <td class="btn-group no-print"><button class="btn btn-sm btn-danger" onclick="delLifeItemUI('shopping',${x.rowNum})">🗑️</button></td>
     </tr>`;
@@ -19083,7 +19122,7 @@ function renderAllLifeTools() {
       <td class="num">${fmt(sh)}</td><td class="num">${cnt}</td><td class="num">${fmt(totP)}</td>
       <td class="num">${g.PaidMonths} / ${cnt}</td><td>${esc(g.TurnMonth||'')}</td>
       <td><span class="badge ${g.Status==='مكتملة'?'badge-ok':'badge-info'}">${esc(g.Status||'نشطة')}</span></td>
-      <td class="btn-group no-print"><button class="btn btn-sm" onclick='openLifeGam3yaModal(${JSON.stringify(g).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="delLifeItemUI('gam3yat',${g.rowNum})">🗑️</button></td>
+      <td class="btn-group no-print"><button class="btn btn-sm" onclick="openLifeGam3yaModal(getRegRow(${regRow(g)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="delLifeItemUI('gam3yat',${g.rowNum})">🗑️</button></td>
     </tr>`;
   }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted)">لا توجد جمعيات أو سلف مسجلة</td></tr>';
   document.getElementById('ltGamFoot').innerHTML = `<tr><td>الإجمالي النشط</td><td class="num">${fmt(gMon)}</td><td></td><td class="num">${fmt(gPay)}</td><td colspan="4"></td></tr>`;
@@ -19093,10 +19132,10 @@ function renderAllLifeTools() {
   document.getElementById('ltRecBody').innerHTML = rec.map(r => {
     if (r.Active) rTot += Math.abs(Number(r.Amount) || 0);
     return `<tr>
-      <td><input type="checkbox" ${r.Active?'checked':''} onchange='toggleRecurActiveUI(${JSON.stringify(r).replace(/'/g,"&#39;")},this.checked)'></td>
+      <td><input type="checkbox" ${r.Active?'checked':''} onchange="toggleRecurActiveUI(getRegRow(${regRow(r)}),this.checked)"></td>
       <td><strong>${esc(r.Title)}</strong></td><td>${esc(r.Category)}</td><td>${esc(r.SubCategory||'')}</td>
       <td class="num">${fmt(r.Amount)}</td><td>${esc(r.Cash||'Yes')}</td><td class="num">يوم ${r.DayOfMonth||1}</td>
-      <td class="btn-group no-print"><button class="btn btn-sm" onclick='openLifeRecurModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button><button class="btn btn-sm btn-danger" onclick="delLifeItemUI('recurring',${r.rowNum})">🗑️</button></td>
+      <td class="btn-group no-print"><button class="btn btn-sm" onclick="openLifeRecurModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="delLifeItemUI('recurring',${r.rowNum})">🗑️</button></td>
     </tr>`;
   }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted)">أضف فواتيرك الدورية الثابتة (نت، إيجار، اشتراكات...) لترحيلها بضغطة واحدة</td></tr>';
   document.getElementById('ltRecFoot').innerHTML = `<tr><td colspan="4">إجمالي القيود الدورية النشطة شهرياً</td><td class="num">${fmt(rTot)}</td><td colspan="3"></td></tr>`;
@@ -19109,8 +19148,8 @@ function renderAllLifeTools() {
       <td><strong>${esc(d.DocName)}</strong></td><td><span class="badge badge-info">${esc(d.DocType||'وثيقة')}</span></td>
       <td>${esc(d.NumberOrRef||'—')}</td><td>${fmtDateUI(d.ExpiryDate)}</td><td>${remBadge}</td><td>${esc(d.Notes||'')}</td>
       <td class="btn-group no-print">
-        ${d.ExpiryDate ? `<button class="btn btn-sm btn-primary" title="إضافة تذكير قبل الانتهاء بشهر" onclick='addDocExpiryReminderUI(${JSON.stringify(d).replace(/'/g,"&#39;")})'>🔔</button>` : ''}
-        <button class="btn btn-sm" onclick='openLifeDocModal(${JSON.stringify(d).replace(/'/g,"&#39;")})'>✏️</button>
+        ${d.ExpiryDate ? `<button class="btn btn-sm btn-primary" title="إضافة تذكير قبل الانتهاء بشهر" onclick="addDocExpiryReminderUI(getRegRow(${regRow(d)}))">🔔</button>` : ''}
+        <button class="btn btn-sm" onclick="openLifeDocModal(getRegRow(${regRow(d)}))">✏️</button>
         <button class="btn btn-sm btn-danger" onclick="delLifeItemUI('docs',${d.rowNum})">🗑️</button>
       </td>
     </tr>`;
@@ -20013,15 +20052,747 @@ if (typeof WINGET_MASTER_DICT_V26 !== 'undefined') {
 }
 
 
-if ('serviceWorker' in navigator) {
-  var _wgSwRefreshed = false;
-  navigator.serviceWorker.addEventListener('controllerchange', function() {
-    if (!_wgSwRefreshed) { _wgSwRefreshed = true; window.location.reload(); }
-  });
-  navigator.serviceWorker.getRegistrations().then(function(rs) {
-    rs.forEach(function(r) { r.update().catch(function() {}); });
-  });
+// ============================================================================
+// WINGET EXPENSES v35 — FINAL HARDENED, AUDITED & POLISHED PRODUCTION RELEASE
+// ============================================================================
+
+function syncNextJvUI(nextJvVal) {
+  const n = Number(nextJvVal);
+  if (!n || n < 1) return;
+  if (STATE.meta && STATE.meta.settings) {
+    const cur = Number(STATE.meta.settings.NextJV) || 1;
+    STATE.meta.settings.NextJV = String(Math.max(cur, n));
+  }
+  if (!STATE.editingJV) {
+    const el = document.getElementById('entryNextJV');
+    if (el) el.value = 'JV #' + (STATE.meta?.settings?.NextJV || n);
+  }
 }
+
+const _v34SmartCell = applySmartCellStyling;
+applySmartCellStyling = function() {
+  _v34SmartCell();
+  document.querySelectorAll('table:not(#entryLinesTable):not(#mxTable) tbody td.num, table:not(#entryLinesTable):not(#mxTable) tfoot td.num').forEach(td => {
+    if (td.querySelector('button, input, select')) return;
+    const raw = (td.textContent || '').trim();
+    if (!raw || raw === '-' || raw === '—') {
+      td.classList.remove('num-pos', 'num-neg');
+      td.classList.add('num-zero');
+      return;
+    }
+    const cleaned = raw.replace(/[,%]/g, '').replace(/\s*(KM|كم|EGP|جنيه|KB|\/شهر|\/ يوم)$/i, '').trim();
+    const v = Number(cleaned);
+    if (!isNaN(v)) {
+      if (Math.abs(v) < 0.005) {
+        if (!td.querySelector('span')) td.textContent = '-';
+        td.classList.remove('num-pos', 'num-neg');
+        td.classList.add('num-zero');
+      } else if (v < 0) {
+        td.classList.remove('num-pos', 'num-zero');
+        td.classList.add('num-neg');
+      } else {
+        td.classList.remove('num-neg', 'num-zero');
+        td.classList.add('num-pos');
+      }
+    }
+  });
+};
+
+// Right-Click Alignment for Disconnected Multi-Cell Selections (`selcells`!)
+const _v34ApplyAlignChoice = applyCustomAlignChoice;
+applyCustomAlignChoice = function(al) {
+  const ctx = window._alignCtx;
+  if (ctx && ctx.scope === 'selcells') {
+    const map = STATE.customAlignMap || (STATE.customAlignMap = {});
+    const cells = Array.from(document.querySelectorAll('td.xl-cell-picked'));
+    cells.forEach(td => {
+      const tbl = td.closest('table');
+      if (!tbl) return;
+      const tKey = getTableOrderKey(tbl) || tbl.id || 'tbl';
+      const tr = td.parentElement;
+      const cIdx = Array.from(tr.children).indexOf(td);
+      const ths = Array.from(tbl.querySelectorAll('thead th'));
+      const ck = (ths[cIdx] && (ths[cIdx].dataset.colkey || ths[cIdx].dataset.ucol)) || String(cIdx);
+      const tbody = td.closest('tbody');
+      if (!tbody) return;
+      const rIdx = Array.from(tbody.children).indexOf(tr);
+      const k = `cell:${tKey}:${ck}:${rIdx}`;
+      if (al === 'reset') {
+        delete map[k];
+        delete map['sty:' + k];
+        ['text-align','background','color','font-weight','font-size'].forEach(p => td.style.removeProperty(p));
+      } else {
+        map[k] = al;
+      }
+    });
+    persistCustomAlignMap();
+    applyAllCustomAlignments();
+    applyAllCustomCardNamesAndStyles();
+    closeAlignPop();
+    const alAr = al === 'right' ? 'يمين' : (al === 'center' ? 'وسط' : (al === 'left' ? 'يسار' : 'افتراضي'));
+    toast(`✅ تم ضبط محاذاة ${cells.length} خلية محددة (${alAr}) وحفظها تلقائياً`);
+    return;
+  }
+  _v34ApplyAlignChoice(al);
+};
+
+// Bilingual Right-Click Rename Modal (AR + Optional EN Auto-Dictionary)
+function openBilingualRenameModal(modalTitle, curAr, onSaveCb) {
+  const curEn = (STATE.customDict && STATE.customDict[curAr]) || '';
+  window.__WG_REN_CB__ = onSaveCb;
+  openModal(`
+    <div class="card-hdr"><h3>✏️ ${esc(modalTitle)}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 10px">اكتب الاسم الجديد (اتركه فارغاً لاستعادة الاسم الأصلي). وإذا أضفت الترجمة الإنجليزية بالأسفل سيُترجم هذا العنوان تلقائياً عند التبديل بين عربي/إنجليزي (مع عدم ترجمة نصوص القيود):</p>
+    <div class="field" style="margin-bottom:8px"><label>الاسم الجديد (عربي / الافتراضي)</label><input type="text" id="biRenArInp" value="${esc(curAr)}"></div>
+    <div class="field" style="margin-bottom:12px"><label>الترجمة الإنجليزية (اختياري — للترجمة التلقائية عند تحويل اللغة EN)</label><input type="text" id="biRenEnInp" dir="ltr" value="${esc(curEn)}" placeholder="Optional English title..."></div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary" onclick="submitBilingualRenameModal()">💾 حفظ التسمية</button>
+      <button type="button" class="btn" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+  setTimeout(() => document.getElementById('biRenArInp')?.focus(), 40);
+}
+function submitBilingualRenameModal() {
+  const ar = (document.getElementById('biRenArInp')?.value || '').trim();
+  const en = (document.getElementById('biRenEnInp')?.value || '').trim();
+  closeModal();
+  if (ar && en) {
+    STATE.customDict = STATE.customDict || {};
+    STATE.customDict[ar] = en;
+    persistCustomDict();
+  }
+  if (typeof window.__WG_REN_CB__ === 'function') window.__WG_REN_CB__(ar, en);
+  translateDynamicUI();
+}
+
+renameCurrentHeaderFromPop = async function() {
+  const ctx = window._alignCtx;
+  if (!ctx || !ctx.tbl) return;
+  closeAlignPop();
+  const fullKey = `${ctx.tKey}::${ctx.colKey}`;
+  const curName = (STATE.customColNames && STATE.customColNames[fullKey]) || (ctx.el.textContent || '').replace(/[⇅▲▼⋮⇔]/g, '').trim();
+  openBilingualRenameModal('إعادة تسمية عنوان العمود', curName, (ar) => {
+    if (!ar) delete STATE.customColNames[fullKey];
+    else STATE.customColNames[fullKey] = ar;
+    persistCustomColNames();
+    applyAllCustomColNames();
+    toast(ar ? `✏️ تم تغيير اسم العمود إلى (${ar})` : '↺ تمت استعادة الاسم الأصلي للعمود');
+  });
+};
+
+renameCurrentElementFromPop = async function() {
+  const ctx = window._alignCtx;
+  if (!ctx) return;
+  if (ctx.isKpi) {
+    closeAlignPop();
+    const curName = (STATE.customCardNames && STATE.customCardNames[ctx.kpiKey]) || (ctx.el.querySelector('.kpi-lbl, .eh-lbl')?.textContent || '').trim();
+    openBilingualRenameModal('إعادة تسمية الكارت', curName, (ar) => {
+      if (!ar) delete STATE.customCardNames[ctx.kpiKey];
+      else STATE.customCardNames[ctx.kpiKey] = ar;
+      persistCustomCardNames();
+      applyAllCustomCardNamesAndStyles();
+      toast(ar ? `✏️ تم تغيير اسم الكارت إلى (${ar})` : '↺ تمت استعادة اسم الكارت');
+    });
+    return;
+  }
+  if (ctx.isTitle) {
+    closeAlignPop();
+    const curName = (STATE.customCardNames && STATE.customCardNames[ctx.titleKey]) || (ctx.el.textContent || '').replace(/[▾▸⤢⤡↕]/g, '').trim();
+    openBilingualRenameModal('إعادة تسمية عنوان البطاقة', curName, (ar) => {
+      if (!ar) delete STATE.customCardNames[ctx.titleKey];
+      else STATE.customCardNames[ctx.titleKey] = ar;
+      persistCustomCardNames();
+      applyAllCustomCardNamesAndStyles();
+      toast(ar ? `✏️ تم تغيير العنوان إلى (${ar})` : '↺ تمت استعادة العنوان الأصلي');
+    });
+    return;
+  }
+  await renameCurrentHeaderFromPop();
+};
+
+// Database Screen: Find Unmerged JVs Modal
+function openUnmergedJVsModal(yrOpt) {
+  const yr = yrOpt || '';
+  runGAS('findUnmergedCandidateJVs', [yr], res => {
+    const pairs = (res && res.pairs) || [];
+    const years = Array.from(new Set((STATE.summary || []).map(r => String(r[0] || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)))).sort().reverse();
+    openModal(`
+      <div class="card-hdr">
+        <h3>🔎 قيود متوازنة تحتاج دمج (${res.totalPairs || 0} زوج — ${esc(res.year || '')})</h3>
+        <div class="btn-group">
+          <select id="unmYrSel" data-no-search="1" style="width:130px" onchange="openUnmergedJVsModal(this.value)">
+            <option value="" ${!yr?'selected':''}>الأحدث (5000 صف)</option>
+            ${years.map(y => `<option value="${y}" ${yr===y?'selected':''}>سنة ${y}</option>`).join('')}
+          </select>
+          <button type="button" class="btn btn-success btn-sm" onclick="exportTableStyled('unmergedJvsTbl','Unmerged_JVs')">📥 Excel</button>
+          <button class="btn btn-sm" onclick="closeModal()">✕</button>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 8px">هذه الحركات المتتالية تقع في نفس التاريخ ومجموعها = صفر لكنها مسجلة بأرقام قيد JV مختلفة — اضغط <strong>🔗 دمج</strong> لتوحيد رقم قيد أي زوج فوراً، أو اضغط على رقم القيد لمعاينته:</p>
+      <div class="table-wrap" style="max-height:54vh">
+        <table id="unmergedJvsTbl">
+          <thead><tr><th>التاريخ</th><th>الطرف الأول</th><th>الطرف الثاني</th><th>المبلغ</th><th>أرقام JV الحالية</th><th class="no-print">دمج</th></tr></thead>
+          <tbody>${pairs.map(p => `<tr>
+            <td>${fmtDateUI(p.date)}</td>
+            <td><strong>${esc(p.cat1)}</strong><div style="font-size:10.5px;color:var(--muted)">${esc(p.desc1)}</div></td>
+            <td><strong>${esc(p.cat2)}</strong><div style="font-size:10.5px;color:var(--muted)">${esc(p.desc2)}</div></td>
+            <td class="num">${fmt(Math.abs(p.amt1))}</td>
+            <td><a class="jv-jump-link" onclick="jumpToJvWithReturn(${p.jv1},'قيود تحتاج دمج')">#${p.jv1}</a> + <a class="jv-jump-link" onclick="jumpToJvWithReturn(${p.jv2},'قيود تحتاج دمج')">#${p.jv2}</a></td>
+            <td class="no-print"><button type="button" class="btn btn-warn btn-sm" onclick="mergeUnmergedPairNow(${p.row1},${p.row2},'${jsEsc(yr)}')">🔗 دمج</button></td>
+          </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--success)">✅ ممتاز! لا توجد حركات متوازنة منفصلة تحتاج دمج في هذا النطاق.</td></tr>'}</tbody>
+        </table>
+      </div>
+    `);
+    applySmartCellStyling();
+  }, '🔎 جاري فحص القيود التي تحتاج دمج...');
+}
+
+function mergeUnmergedPairNow(row1, row2, yr) {
+  runGAS('mergeRowsIntoJV', [[row1, row2]], res => {
+    if (res && res.nextJV) syncNextJvUI(res.nextJV);
+    toast(`🔗 تم دمج الحركتين تحت القيد #${res.jv} بنجاح!`);
+    openUnmergedJVsModal(yr);
+    if (STATE.currentTab === 'db') loadDatabaseTab(STATE.dbPage);
+  }, '🔗 جاري الدمج...');
+}
+
+// Allocation Screen: True Total Count + Pagination
+STATE.allocPage = 1;
+STATE.allocTotalPages = 1;
+
+function changeAllocPage(delta) {
+  const next = Math.max(1, Math.min(STATE.allocTotalPages || 1, (STATE.allocPage || 1) + delta));
+  if (next === STATE.allocPage) return;
+  STATE.allocPage = next;
+  loadAllocRows();
+}
+
+loadAllocRows = function() {
+  const cat = document.getElementById('allocAccSel').value || '';
+  const sub = document.getElementById('allocSubSel').value || '';
+  const dF = document.getElementById('allocFromDate').value || '';
+  const dT = document.getElementById('allocToDate').value || '';
+  const srch = (document.getElementById('allocSearch').value || '').trim();
+  const aF = document.getElementById('allocAmtF').value;
+  const aT = document.getElementById('allocAmtT').value;
+  const mkr = document.getElementById('allocMarkerSel').value || 'Not Allocated';
+  const pageSize = Number(document.getElementById('allocPageSizeSel')?.value) || 500;
+  const page = Math.max(1, Number(STATE.allocPage) || 1);
+
+  runGAS('getUnallocatedForAccount', [{
+    category: cat, subCategory: sub,
+    dateFrom: dF, dateTo: dT, search: srch,
+    amountFrom: aF, amountTo: aT, marker: mkr,
+    page: page, pageSize: pageSize
+  }], res => {
+    const rows = Array.isArray(res) ? res : (res.rows || []);
+    const totalMatched = Array.isArray(res) ? rows.length : (Number(res.totalMatched) || rows.length);
+    const totalSum = Array.isArray(res) ? rows.reduce((s, r) => s + (Number(r.amount) || 0), 0) : (Number(res.totalSum) || 0);
+    const totalPages = Array.isArray(res) ? 1 : (Number(res.totalPages) || 1);
+
+    STATE.allocRows = rows;
+    STATE.allocTotalPages = totalPages;
+
+    const alCnt = document.getElementById('alCount');
+    if (alCnt) alCnt.textContent = totalMatched.toLocaleString();
+
+    const sumLbl = document.getElementById('allocTotalSummary');
+    if (sumLbl) sumLbl.textContent = `عرض ${rows.length.toLocaleString()} من إجمالي ${totalMatched.toLocaleString()} حركة (${mkr === 'ALL' ? 'الكل' : mkr}) • صافي كل النتائج: ${fmt(totalSum)}`;
+    const pgLbl = document.getElementById('allocPageLabel');
+    if (pgLbl) pgLbl.textContent = `صفحة ${page} من ${totalPages}`;
+    const prevB = document.getElementById('allocPrevBtn'), nextB = document.getElementById('allocNextBtn');
+    if (prevB) prevB.disabled = page <= 1;
+    if (nextB) nextB.disabled = page >= totalPages;
+
+    let pageSum = 0;
+    document.getElementById('allocBody').innerHTML = rows.map((r, i) => {
+      pageSum += Number(r.amount) || 0;
+      return `<tr>
+        <td><input type="checkbox" class="al-chk" data-idx="${i}" onchange="recalcAllocUI()"></td>
+        <td>${r.ser}</td>
+        <td><a class="jv-jump-link" onclick="jumpToJvWithReturn(${r.jv},'مطابقة الأرصدة')">#${r.jv}</a></td>
+        <td>${fmtDateUI(r.date)}</td>
+        <td><strong>${esc(r.category)}</strong></td><td>${esc(r.subCategory)}</td>
+        <td>${esc(r.description)}</td>
+        <td>${r.ref ? `<span class="badge badge-info">${esc(r.ref)}</span>` : '—'}</td>
+        <td>${r.allocationDate ? fmtDateUI(r.allocationDate) : '—'}</td>
+        <td class="num">${fmt(r.amount)}</td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--muted)">لا توجد حركات مطابقة لشروط البحث</td></tr>';
+
+    const af = document.getElementById('allocFoot');
+    if (af) af.innerHTML = `<tr><td colspan="9">إجمالي الصفحة (${rows.length} من ${totalMatched.toLocaleString()} حركة)</td><td class="num">${fmt(pageSum)}</td></tr>`;
+    recalcAllocUI();
+    applySmartCellStyling();
+  }, t('syncing'));
+};
+
+// Banks & Cards: Manual In-DB Checkbox + Multi-Select Auto-JV Preview + Style Learning
+const BANK_STYLES_LS_KEY = 'winget_bank_auto_styles_v35';
+STATE._pendingBankLink = null;
+
+function loadBankStyleRules() {
+  try {
+    const s = STATE.meta?.settings?.BankAutoStyleRulesJSON;
+    if (s && s !== '[]') { const p = JSON.parse(s); if (Array.isArray(p)) return p; }
+    const ls = JSON.parse(localStorage.getItem(BANK_STYLES_LS_KEY) || '[]');
+    return Array.isArray(ls) ? ls : [];
+  } catch (e) { return []; }
+}
+STATE.bankStyleRules = loadBankStyleRules();
+
+function persistBankStyleRules() {
+  const json = JSON.stringify(STATE.bankStyleRules || []);
+  try { localStorage.setItem(BANK_STYLES_LS_KEY, json); } catch (e) {}
+  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.BankAutoStyleRulesJSON = json;
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ BankAutoStyleRulesJSON: json }], () => {}, false);
+}
+
+function updateBankSelCount() {
+  const cnt = document.querySelectorAll('.bk-row-chk:checked').length;
+  const el = document.getElementById('bankSelCnt');
+  if (el) el.textContent = `(${cnt})`;
+  const btn = document.getElementById('bankBatchJvBtn');
+  if (btn) btn.style.opacity = cnt > 0 ? '1' : '0.72';
+}
+
+function toggleBankRowInDbUI(rowNum, checked) {
+  if (!STATE.bankData) return;
+  const sheetName = STATE.bankData.sheetName;
+  runGAS('toggleBankRowInDB', [sheetName, rowNum, !!checked], () => {
+    toast(checked ? '✅ تم تعليم الحركة كـ «بالقاعدة»' : '↩️ تم إلغاء علامة «بالقاعدة»');
+    loadBankTab(sheetName);
+  }, false);
+}
+
+function matchBankStyleRule(bankCat, desc) {
+  const rules = STATE.bankStyleRules || [];
+  const dLow = String(desc || '').toLowerCase();
+  for (let i = 0; i < rules.length; i++) {
+    const r = rules[i];
+    if (r.keyword && dLow.includes(String(r.keyword).toLowerCase()) && (!r.bankCat || r.bankCat === bankCat)) {
+      return r;
+    }
+  }
+  return null;
+}
+
+function guessCounterCategoryForBank(desc) {
+  const d = String(desc || '').toLowerCase();
+  const coa = (STATE.meta?.coa || []).map(c => c.name);
+  const pick = (names) => names.find(n => coa.includes(n));
+  if (/fawry|فوري/.test(d)) return pick(['Fawry', 'General']) || 'General';
+  if (/uber|careem|بنزين|fuel|sahl|gas/.test(d)) return pick(['Transportation', 'Gas', 'General']) || 'General';
+  if (/we |internet|orange|vodafone|etisalat|mobile/.test(d)) return pick(['Internet', 'Mobile', 'Vodafone Cash', 'General']) || 'General';
+  if (/electric|كهرباء/.test(d)) return pick(['Electric', 'General']) || 'General';
+  if (/water|مياه/.test(d)) return pick(['Water', 'General']) || 'General';
+  if (/carrefour|market|food|restaurant|talabat/.test(d)) return pick(['Food', 'General']) || 'General';
+  if (/pharmacy|صيدلي|medicine|doctor/.test(d)) return pick(['Medicine', 'General']) || 'General';
+  if (/fee|charge|interest|فوائد|عمولة|instapay/.test(d)) return pick(['Bank Charge', 'General']) || 'General';
+  return pick(['General']) || (coa[0] || 'General');
+}
+
+function buildPreviewLinesForBankRows(bankRows) {
+  const bankCat = STATE.bankData.dbCategory;
+  const lines = [];
+  bankRows.forEach(r => {
+    const amt = Math.round((Number(r.signed) || 0) * 100) / 100;
+    const absAmt = Math.abs(amt);
+    const dt = r.date || new Date().toISOString().slice(0, 10);
+    const per = dt.slice(0, 7);
+    lines.push({ date: dt, period: per, category: bankCat, subCategory: '', description: r.description, amount: amt, cash: 'No', tag: 'BankAuto' });
+
+    const rule = matchBankStyleRule(bankCat, r.description);
+    if (rule && Array.isArray(rule.counterLines) && rule.counterLines.length) {
+      let rem = -amt;
+      rule.counterLines.forEach((cl, ci) => {
+        let cAmt = 0;
+        if (cl.mode === 'fixed') {
+          cAmt = amt < 0 ? Math.abs(Number(cl.val) || 0) : -Math.abs(Number(cl.val) || 0);
+        } else if (cl.mode === 'pct') {
+          const v = Math.round(absAmt * (Number(cl.val) || 0) / 100 * 100) / 100;
+          cAmt = amt < 0 ? v : -v;
+        } else {
+          cAmt = Math.round(rem * 100) / 100;
+        }
+        if (ci === rule.counterLines.length - 1 && cl.mode === 'remainder') {
+          cAmt = Math.round(rem * 100) / 100;
+        }
+        rem = Math.round((rem - cAmt) * 100) / 100;
+        lines.push({ date: dt, period: per, category: cl.category, subCategory: cl.subCategory || '', description: cl.desc || r.description, amount: cAmt, cash: 'No', tag: 'BankAuto' });
+      });
+    } else {
+      const counter = guessCounterCategoryForBank(r.description);
+      lines.push({ date: dt, period: per, category: counter, subCategory: '', description: r.description, amount: -amt, cash: 'No', tag: 'BankAuto' });
+    }
+  });
+  return lines;
+}
+
+function openBankAutoJVPreview(bankRows) {
+  if (!bankRows || !bankRows.length) return toast('اختر حركة واحدة على الأقل أولاً', true);
+  const sheetName = STATE.bankData.sheetName;
+  const dbCategory = STATE.bankData.dbCategory;
+  const lines = buildPreviewLinesForBankRows(bankRows);
+
+  STATE._pendingBankLink = {
+    sheetName,
+    dbCategory,
+    rows: bankRows.map(r => ({ rowNum: r.rowNum, sl: r.sl, date: r.date, description: r.description, signed: r.signed }))
+  };
+
+  openTab('entry');
+  if (STATE.editingJV) cancelEditMode();
+  const balSw = document.getElementById('balancedSwitch');
+  if (balSw && !balSw.checked) { balSw.checked = true; updateEntryBalanceUI(); }
+  const tbody = document.getElementById('entryLinesBody');
+  if (tbody) tbody.innerHTML = '';
+  lines.forEach(l => addEntryRow(l));
+  updateEntryBalanceUI();
+  renderEntryBankLinkBar();
+  toast(`⚡ تم تجهيز القيد للمراجعة (${bankRows.length} حركة بنك) — عدّل كما تريد (مثلاً فصل العمولة) ثم اضغط حفظ وترحيل!`);
+}
+
+function renderEntryBankLinkBar() {
+  const bar = document.getElementById('entryBankLinkBar');
+  if (!bar) return;
+  const ctx = STATE._pendingBankLink;
+  if (!ctx) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+  bar.style.display = 'flex';
+  bar.innerHTML = `
+    <div style="flex:1">
+      <strong>🏦 قيد تلقائي مرتبط بـ (${esc(ctx.dbCategory)} — ${ctx.rows.length} حركة):</strong>
+      عدّل السطور بحرية (مثلاً اقسم 1010 إلى 1000 فوري + 10 مصاريف بنكية)، وعند الحفظ سيُكتب رقم القيد تلقائياً في شيت البنك!
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentEntryAsBankStyleRule()" title="احفظ هذا الأسلوب وتقسيم العمولة ليتكرر تلقائياً في الحركات المشابهة مستقبلاً">💾 حفظ هذا الأسلوب</button>
+      <button type="button" class="btn btn-sm" onclick="STATE._pendingBankLink=null;renderEntryBankLinkBar();openTab('banks')">↩️ رجوع للبنك</button>
+    </div>`;
+}
+
+async function saveCurrentEntryAsBankStyleRule() {
+  const ctx = STATE._pendingBankLink;
+  if (!ctx || !ctx.rows.length) return;
+  const defKw = String(ctx.rows[0].description || '').trim().slice(0, 28);
+  const kw = await uiPrompt('اكتب الكلمة الدالة من بيان البنك التي يُطبّق عليها هذا الأسلوب تلقائياً مستقبلاً (مثلاً: Fawry Yellow Card):', defKw, '💾 حفظ أسلوب القيد التلقائي');
+  if (!kw || !kw.trim()) return;
+
+  const bankCat = ctx.dbCategory;
+  const counterLines = [];
+  document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
+    const cat = tr.querySelector('.e-cat')?.value || '';
+    const sub = tr.querySelector('.e-sub')?.value || '';
+    const desc = tr.querySelector('.e-desc')?.value || '';
+    const amt = Math.abs(Number(tr.querySelector('.e-amt')?.value) || 0);
+    if (!cat || cat === bankCat || !amt) return;
+    counterLines.push({ category: cat, subCategory: sub, desc, amt });
+  });
+  if (!counterLines.length) return toast('أضف سطر الطرف المقابل أولاً قبل حفظ الأسلوب', true);
+
+  const sorted = counterLines.slice().sort((a, b) => a.amt - b.amt);
+  const structured = sorted.map((cl, idx) => ({
+    category: cl.category,
+    subCategory: cl.subCategory,
+    desc: cl.desc,
+    mode: (idx === sorted.length - 1) ? 'remainder' : 'fixed',
+    val: (idx === sorted.length - 1) ? 0 : cl.amt
+  }));
+
+  STATE.bankStyleRules = (STATE.bankStyleRules || []).filter(r => String(r.keyword).toLowerCase() !== kw.trim().toLowerCase());
+  STATE.bankStyleRules.unshift({ keyword: kw.trim(), bankCat, counterLines: structured });
+  persistBankStyleRules();
+  toast(`💾 تم حفظ أسلوب (${kw.trim()}) — سيُجهَّز بنفس التقسيمة تلقائياً في كل مرة قادمة!`);
+}
+
+postBankAutoJVUI = function(r) {
+  openBankAutoJVPreview([r]);
+};
+
+function openBankBatchAutoJVPreview() {
+  const chks = Array.from(document.querySelectorAll('.bk-row-chk:checked'));
+  if (!chks.length) return toast('حدّد حركة أو أكثر من الجدول أولاً لعمل قيد تلقائي', true);
+  const selected = chks.map(c => getRegRow(c.dataset.reg)).filter(Boolean);
+  openBankAutoJVPreview(selected);
+}
+
+renderBankData = function(res) {
+  document.getElementById('bkColDHdr').textContent = res.isCC ? 'Debit' : 'Deposit (+)';
+  document.getElementById('bkColEHdr').textContent = res.isCC ? 'Payment' : 'Withdraw (-)';
+  document.getElementById('restoreBankDiffBtn').textContent = `↩️ (${res.ignoredDiffs.length})`;
+  const gap = res.sheetBal - res.dbBal;
+  document.getElementById('bankKpis').innerHTML = `
+    <div class="kpi-card"><div class="kpi-lbl">رصيد كشف البنك</div><div class="kpi-val">${fmt(res.sheetBal)}</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">رصيد القاعدة (${esc(res.dbCategory)})</div><div class="kpi-val">${fmt(res.dbBal)}</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">الفرق (Diff)</div><div class="kpi-val" style="color:${Math.abs(gap)<0.05?'var(--text)':'var(--danger)'}">${fmt(gap)}</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">غير مرحّل (Unposted)</div><div class="kpi-val">${res.diffs.length}</div><div class="kpi-sub">${fmt(res.unpostedSum)}</div></div>`;
+
+  document.getElementById('bankDiffsCard').style.display = res.diffs.length ? 'block' : 'none';
+  document.getElementById('bankDiffTitle').textContent = `⚠️ حركات غير موجودة بالقاعدة / Variances (${res.diffs.length})`;
+  document.getElementById('bankDiffBody').innerHTML = res.diffs.map(d => {
+    const rid = regRow(d);
+    return `<tr>
+      <td>${d.sl}</td><td>${fmtDateUI(d.date)}</td><td><strong>${esc(d.description)}</strong></td>
+      <td class="num">${fmt(d.signed)}</td>
+      <td class="btn-group no-print">
+        <button class="btn btn-sm btn-primary" onclick="postBankAutoJVUI(getRegRow(${rid}))">⚡ تجهيز قيد</button>
+        <button class="btn btn-sm btn-warn" onclick="ignoreBankDiffUI(getRegRow(${rid}))">🙈 تجاهل</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  let sumD = 0, sumE = 0, sumNet = 0;
+  document.getElementById('bankBody').innerHTML = res.rows.map(r => {
+    sumD += Number(r.colD) || 0; sumE += Number(r.colE) || 0; sumNet += Number(r.signed) || 0;
+    const rid = regRow(r);
+    return `<tr style="${!r.inDB && !r.ignored ? 'background:var(--warning-soft)' : ''}">
+      <td class="no-print"><input type="checkbox" class="bk-row-chk" data-reg="${rid}" onchange="updateBankSelCount()"></td>
+      <td>${r.sl}</td><td>${fmtDateUI(r.date)}</td><td>${esc(r.description)}</td>
+      <td class="num">${fmt(r.colD)}</td><td class="num">${fmt(r.colE)}</td>
+      <td class="num">${fmt(r.signed)}</td>
+      <td class="num">${fmt(r.balance)}</td>
+      <td style="text-align:center"><input type="checkbox" class="bk-indb-chk" ${r.inDB ? 'checked' : ''} title="تحديد / إلغاء يدوي: هل هذه الحركة مسجلة بالقاعدة؟" onchange="toggleBankRowInDbUI(${r.rowNum}, this.checked)"></td>
+      <td>${r.postedJV
+        ? `<a class="jv-jump-link" onclick="jumpToJvWithReturn(${Number(r.postedJV)},'البنوك والكروت')">#${r.postedJV}</a>`
+        : (!r.inDB && !r.ignored ? `<button type="button" class="btn btn-sm btn-primary" onclick="postBankAutoJVUI(getRegRow(${rid}))" title="تجهيز قيد تلقائي للمراجعة قبل الحفظ">⚡</button>` : '—')}</td>
+      <td class="btn-group no-print">
+        <button class="btn btn-sm" onclick="openEditBankRowModal(getRegRow(${rid}))">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteBankRowUI(${r.rowNum})">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  const bf = document.getElementById('bankFoot');
+  if (bf) bf.innerHTML = `<tr><td colspan="4">إجمالي المعروض (${res.rows.length} حركة)</td><td class="num">${fmt(sumD)}</td><td class="num">${fmt(sumE)}</td><td class="num">${fmt(sumNet)}</td><td class="num">${fmt(res.sheetBal)}</td><td colspan="3"></td></tr>`;
+  updateBankSelCount();
+  applySmartCellStyling();
+  standardizeAllCardHeaders();
+};
+
+// Post-Save Quick Actions Bar
+STATE._lastSavedJV = null;
+
+function showEntryPostSaveBar(jvNum, linesSnap) {
+  STATE._lastSavedJV = { jv: jvNum, lines: linesSnap || [] };
+  const bar = document.getElementById('entryPostSaveBar');
+  if (!bar) return;
+  bar.style.display = 'flex';
+  bar.innerHTML = `
+    <div style="flex:1;font-weight:800;color:var(--success)">
+      ✅ تم حفظ وترحيل القيد <strong>#${jvNum}</strong> بنجاح! (${(linesSnap||[]).length} سطر)
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary btn-sm" onclick="viewSavedJvModal(${jvNum})">👁️ عرض القيد #${jvNum}</button>
+      <button type="button" class="btn btn-sm" onclick="printSavedJvQuick(${jvNum})">🖨️ طباعة السند</button>
+      <button type="button" class="btn btn-sm" onclick="document.getElementById('recallJvInput').value=${jvNum};recallJVUI(false)">✏️ تعديل</button>
+      <button type="button" class="btn btn-sm" onclick="document.getElementById('entryPostSaveBar').style.display='none'">✕</button>
+    </div>`;
+}
+
+function viewSavedJvModal(jvNum) {
+  runGAS('getJVLines', [jvNum, false], lines => {
+    const arr = Array.isArray(lines) ? lines : [];
+    let tDr = 0, tCr = 0;
+    arr.forEach(l => { const a = Number(l.amount) || 0; if (a > 0) tDr += a; else tCr += Math.abs(a); });
+    openModal(`
+      <div class="card-hdr">
+        <h3>📄 سند قيد يومية رقم #${jvNum}</h3>
+        <div class="btn-group">
+          <button type="button" class="btn btn-sm" onclick="printSavedJvQuick(${jvNum})">🖨️ طباعة السند</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="exportTableStyled('viewJvModalTbl','JV_${jvNum}')">📥 Excel</button>
+          <button class="btn btn-sm" onclick="closeModal()">✕</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="viewJvModalTbl">
+          <thead><tr><th>#</th><th>التاريخ</th><th>الحساب الرئيسي</th><th>الفرعي</th><th>البيان</th><th>نقدي</th><th>المبلغ</th></tr></thead>
+          <tbody>${arr.map((l, i) => `<tr><td>${i+1}</td><td>${fmtDateUI(l.date)}</td><td><strong>${esc(l.category)}</strong></td><td>${esc(l.subCategory||'')}</td><td>${esc(l.description||'')}</td><td>${esc(l.cash||'')}</td><td class="num">${fmt(l.amount)}</td></tr>`).join('')}</tbody>
+          <tfoot><tr><td colspan="6">المدين: ${fmt(tDr)} | الدائن: ${fmt(tCr)} | الصافي:</td><td class="num">${fmt(tDr - tCr)}</td></tr></tfoot>
+        </table>
+      </div>
+    `);
+    applySmartCellStyling();
+  }, '🔍 جاري عرض القيد...');
+}
+
+function printSavedJvQuick(jvNum) {
+  closeModal();
+  document.getElementById('recallJvInput').value = String(jvNum);
+  runGAS('getJVLines', [jvNum, false], lines => {
+    const arr = Array.isArray(lines) ? lines : [];
+    if (!arr.length) return toast('القيد غير موجود', true);
+    let tDr = 0, tCr = 0;
+    arr.forEach(l => { const a = Number(l.amount) || 0; if (a > 0) tDr += a; else tCr += Math.abs(a); });
+    const closeScr = '</scr' + 'ipt>';
+    const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>سند قيد #${jvNum}</title>
+      <style>body{font-family:Cairo,Arial,sans-serif;padding:20px;color:#0f172a}h2{margin:0 0 6px;color:#1e3a8a}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:7px 9px;font-size:12.5px}th{background:#f1f5f9}.num{text-align:center;font-weight:700}.neg{color:#dc2626}</style></head><body>
+      <h2>Winget Expenses — سند قيد يومية #${jvNum}</h2>
+      <div style="font-size:12px;color:#475569">التاريخ: ${fmtDateUI(arr[0].date)} • عدد السطور: ${arr.length}</div>
+      <table><thead><tr><th>#</th><th>التاريخ</th><th>الحساب الرئيسي</th><th>الفرعي</th><th>البيان</th><th>نقدي</th><th>المبلغ</th></tr></thead>
+      <tbody>${arr.map((l,i)=>`<tr><td>${i+1}</td><td>${fmtDateUI(l.date)}</td><td><strong>${esc(l.category)}</strong></td><td>${esc(l.subCategory||'')}</td><td>${esc(l.description||'')}</td><td>${esc(l.cash||'')}</td><td class="num ${l.amount<0?'neg':''}">${fmt(l.amount)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><th colspan="6">المدين: ${fmt(tDr)} | الدائن: ${fmt(tCr)} | الصافي</th><th class="num">${fmt(tDr - tCr)}</th></tr></tfoot></table>
+      <script>window.onload=function(){window.print();};${closeScr}</body></html>`;
+    const w = window.open('', '_blank', 'width=860,height=650');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+    else viewSavedJvModal(jvNum);
+  }, false);
+}
+
+submitJournalEntry = function() {
+  const isBal = document.getElementById('balancedSwitch').checked;
+  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
+  const lines = [];
+  document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
+    const cat = tr.querySelector('.e-cat')?.value;
+    const amt = Number(tr.querySelector('.e-amt')?.value) || 0;
+    const rD = tr.querySelector('.e-date')?.value || defD;
+    if (cat && amt !== 0) {
+      const extraVals = extraCols.map((_, ei) => (tr.querySelector(`.e-extra-an[data-eidx="${ei}"]`)?.value || '').trim());
+      lines.push({
+        date: rD, period: tr.querySelector('.e-period')?.value || rD.slice(0, 7),
+        category: cat, subCategory: tr.querySelector('.e-sub')?.value || '',
+        description: tr.querySelector('.e-desc')?.value || '', analysis: tr.querySelector('.e-analysis')?.value || '',
+        amount: amt, cash: tr.querySelector('.e-cash')?.value || 'Yes',
+        marker: tr.querySelector('.e-marker')?.value || 'Not Allocated',
+        tag: tr.querySelector('.e-tag')?.value || '', extraAnalysis: extraVals
+      });
+    }
+  });
+  if (!lines.length) return toast('❌ أدخل سطراً واحداً على الأقل بحساب ومبلغ', true);
+  if (isBal) {
+    const sum = Math.round(lines.reduce((s, l) => s + l.amount, 0) * 100) / 100;
+    if (Math.abs(sum) > 0.01) return toast(`❌ القيد المتوازن غير متزن بفرق: ${fmt(sum)}`, true);
+  }
+  if (!navigator.onLine && !STATE.editingJV) { queueEntryOffline({ balanced: isBal, date: defD, lines }); return; }
+
+  const isMan = STATE.calcMode === 'Manual';
+  const wasEditing = !!STATE.editingJV;
+  const fn = wasEditing ? 'updateJV' : 'saveJournalEntry';
+  const payload = wasEditing
+    ? { jv: STATE.editingJV, balanced: isBal, date: defD, lines, manualMode: isMan }
+    : { balanced: isBal, date: defD, lines, manualMode: isMan };
+  const bankLinkCtx = STATE._pendingBankLink ? Object.assign({}, STATE._pendingBankLink) : null;
+  const hasAtt = !!(STATE._stagedMediaAtt || document.getElementById('eAttFile')?.files?.[0] || (document.getElementById('eAttUrl')?.value || '').trim());
+
+  runGAS(fn, [payload], async res => {
+    const savedJV = res.jv;
+    syncNextJvUI(res.nextJV || (savedJV + 1));
+
+    if (bankLinkCtx && bankLinkCtx.rows && bankLinkCtx.rows.length) {
+      STATE._pendingBankLink = null;
+      renderEntryBankLinkBar();
+      runGAS('markBankRowsPostedJV', [bankLinkCtx.sheetName, bankLinkCtx.rows.map(r => r.rowNum), savedJV], () => {
+        if (STATE.bankData && STATE.bankData.sheetName === bankLinkCtx.sheetName) loadBankTab(bankLinkCtx.sheetName);
+      }, false);
+    }
+
+    if (hasAtt) {
+      try {
+        const attPayload = await buildEntryAttachmentPayload(savedJV, defD, lines[0].description || lines[0].category);
+        STATE._stagedMediaAtt = null; showStagedMediaBar();
+        if (attPayload) {
+          runGAS('uploadAttachment', [attPayload], () => toast(`✅ تم ترحيل القيد #${savedJV} + حفظ المرفق تلقائياً!`), '📎 جاري حفظ المستند في Drive...');
+        }
+      } catch (e) { toast(`✅ تم حفظ القيد #${savedJV} (تعذر رفع المرفق: ${e.message})`, true); }
+    } else {
+      toast(wasEditing ? `✅ تم تحديث القيد #${savedJV} بنجاح!` : `✅ تم حفظ وترحيل القيد #${savedJV} بنجاح!`);
+    }
+
+    resetEntryForm();
+    clearEntryAttachmentInputs();
+    STATE.loadedTabs.db = false;
+    showEntryPostSaveBar(savedJV, lines);
+    if (res.deferredCalc) { STATE.pendingCalcs++; updateCalcModeUI(); }
+    else runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+  }, '💾 جاري حفظ القيد...');
+};
+
+const _v34ApplyBoot = applyBootPayload;
+applyBootPayload = function(res) {
+  _v34ApplyBoot(res);
+  STATE.bankStyleRules = loadBankStyleRules();
+  if (STATE.meta && STATE.meta.settings && STATE.meta.settings.NextJV) {
+    syncNextJvUI(STATE.meta.settings.NextJV);
+  }
+};
+
+if (typeof WINGET_MASTER_DICT_V26 !== 'undefined') {
+  WINGET_MASTER_DICT_V26.push(
+    ['🔎 قيود تحتاج دمج', '🔎 JVs Needing Merge'],
+    ['⚡ قيد تلقائي للمحدد', '⚡ Auto JV Selected'],
+    ['⚡ تجهيز قيد', '⚡ Prepare JV'],
+    ['🙈 تجاهل', '🙈 Ignore'],
+    ['💾 حفظ هذا الأسلوب', '💾 Save Style Rule'],
+    ['↩️ رجوع للبنك', '↩️ Back to Bank'],
+    ['◀ السابق', '◀ Prev'],
+    ['التالي ▶', 'Next ▶'],
+    ['رصيد كشف البنك', 'Statement Balance'],
+    ['الفرق (Diff)', 'Difference'],
+    ['غير مرحّل (Unposted)', 'Unposted'],
+    ['بالقاعدة', 'In DB'],
+    ['رقم القيد', 'JV #']
+  );
+}
+
+
+// ============================================================================
+// v35 FINAL POLISH: UNIVERSAL NextJV SYNC + AUTO MULTI-CELL SCOPE + KPI GOLDEN COLORS
+// ============================================================================
+
+// 1. Central runGAS wrapper: ANY JV-creating backend call returning `res.nextJV` immediately syncs NextJV UI!
+const _v35OrigRunGAS = runGAS;
+runGAS = function(fn, args, onOk, loaderMode) {
+  const wrappedOk = function(res) {
+    if (res && typeof res === 'object') {
+      if (res.nextJV) syncNextJvUI(res.nextJV);
+      else if (res.jv && /^(saveJournalEntry|postBankAutoJV|postCashShortOverJV|reverseJV|mergeRowsIntoJV)$/.test(fn)) {
+        syncNextJvUI(Number(res.jv) + 1);
+      }
+    }
+    if (typeof onOk === 'function') return onOk(res);
+  };
+  return _v35OrigRunGAS(fn, args, wrappedOk, loaderMode);
+};
+
+// 2. Auto-activate `selcells` scope on right-click whenever user selected disconnected cells (Ctrl+Click / Touch Select)!
+const _v35PrevOpenAlign = openAlignPopForElement;
+openAlignPopForElement = function(el, clientX, clientY) {
+  _v35PrevOpenAlign(el, clientX, clientY);
+  const picked = document.querySelectorAll('td.xl-cell-picked');
+  if (picked.length > 0 && el && el.closest && el.closest('table') && !el.closest('thead')) {
+    if (picked.length > 1 || el.classList.contains('xl-cell-picked')) {
+      setAlignPopScope('selcells');
+    }
+  }
+};
+
+// 3. Enforce Strict Golden Accounting Color Rule on ALL Numeric KPI Cards too (Pos=Black, Neg=Red, Zero='-')!
+const _v35PrevSmartStyle = applySmartCellStyling;
+applySmartCellStyling = function() {
+  _v35PrevSmartStyle();
+  document.querySelectorAll('.kpi-card .kpi-val, .exec-hero .kpi-val, .exec-hero .eh-val').forEach(el => {
+    if (el.querySelector('button, input, select, span')) return;
+    const raw = (el.textContent || '').trim();
+    if (!raw) return;
+    // Skip non-accounting status cards like "OK ✅", "85 / 100", "1.6x", "0.8 شهر", "62.6%", "55,458" (counts)
+    if (/[a-zA-Z\u0600-\u06FF%\/|]/.test(raw)) return;
+    const cleaned = raw.replace(/,/g, '').trim();
+    const v = Number(cleaned);
+    if (!isNaN(v)) {
+      if (Math.abs(v) < 0.005) {
+        el.textContent = '-';
+        el.style.setProperty('color', 'var(--muted)', 'important');
+      } else if (v < 0) {
+        el.style.setProperty('color', '#dc2626', 'important');
+      } else {
+        el.style.setProperty('color', 'var(--text)', 'important');
+      }
+    }
+  });
+};
+
+
+if ('serviceWorker' in navigator) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }
 </script>
 </body>
 </html>

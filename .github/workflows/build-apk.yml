@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -18,7 +21,7 @@ jobs:
           node-version: 20
 
       - name: Setup Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -39,7 +42,6 @@ jobs:
           src = Image.open('www/icon-512.png').convert('RGBA')
           res_base = 'android/app/src/main/res'
 
-          # 1. Remove default Capacitor vector/bitmap launcher icons that could override ours
           for pat in [
               'drawable*/ic_launcher_foreground.*',
               'drawable*/ic_launcher_background.*',
@@ -48,7 +50,6 @@ jobs:
               for f in glob.glob(os.path.join(res_base, pat)):
                   os.remove(f)
 
-          # 2. Generate crisp icons for all 5 Android densities (mdpi -> xxxhdpi)
           sizes = {
               'mdpi': (48, 108),
               'hdpi': (72, 162),
@@ -70,7 +71,6 @@ jobs:
               canvas.paste(fg_ic, (pad, pad), fg_ic)
               canvas.save(os.path.join(out_dir, 'ic_launcher_foreground.png'))
 
-          # 3. Write Adaptive Icon XMLs (Android 8 -> 15+) pointing to our PNG foreground & navy background
           anydpi = os.path.join(res_base, 'mipmap-anydpi-v26')
           os.makedirs(anydpi, exist_ok=True)
           adaptive_xml = (
@@ -89,7 +89,6 @@ jobs:
           with open(bg_xml, 'w', encoding='utf-8') as f:
               f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0F1D4A</color>\n</resources>\n')
 
-          # 4. Ensure AndroidManifest.xml includes Microphone & Camera permissions for Voice-to-JV & Receipt-to-JV
           manifest_path = 'android/app/src/main/AndroidManifest.xml'
           if os.path.exists(manifest_path):
               with open(manifest_path, 'r', encoding='utf-8') as f:
@@ -107,7 +106,6 @@ jobs:
                   mtxt = mtxt.replace('</manifest>', add_tags + '</manifest>', 1)
                   with open(manifest_path, 'w', encoding='utf-8') as f:
                       f.write(mtxt)
-          print('Applied Winget Expenses Serif W icons + Android mic/camera permissions successfully!')
           EOF
 
       - name: Build Android APK
@@ -116,8 +114,21 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload Winget_Expenses_v35.apk
+      - name: Publish Permanent Latest APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APP_VER=$(node -p "'v' + (require('./package.json').version || '35').split('.')[0]")
+          cp android/app/build/outputs/apk/debug/app-debug.apk Winget_Expenses_Latest.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest Winget_Expenses_Latest.apk --clobber
+            gh release edit latest --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub."
+          else
+            gh release create latest Winget_Expenses_Latest.apk --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub." --latest
+          fi
+
+      - name: Upload Backup Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Winget_Expenses_v35_APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Winget_Expenses_Latest_APK
+          path: Winget_Expenses_Latest.apk

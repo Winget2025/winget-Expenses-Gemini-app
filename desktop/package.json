@@ -1,0 +1,61 @@
+{
+  "name": "winget-expenses-desktop",
+  "productName": "Winget Expenses",
+  "version": "38.0.0",
+  "description": "Winget Expenses Enterprise Personal Accounting (Online & Offline Desktop App)",
+  "author": "Winget Tech",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis msi --x64"
+  },
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.wingettech.expenses",
+    "productName": "Winget Expenses",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "www/**/*",
+      "icon.ico"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Winget Expenses",
+      "artifactName": "Winget_Expenses_v${version}_Setup.exe"
+    },
+    "msi": {
+      "oneClick": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Winget Expenses",
+      "artifactName": "Winget_Expenses_v${version}.msi"
+    }
+  }
+}

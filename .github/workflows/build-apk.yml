@@ -32,7 +32,7 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
-      - name: Apply Winget Expenses App Icon & Permissions to Android APK
+      - name: Apply Winget Icon, Permissions & Native Android Biometric Bridge
         run: |
           python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --break-system-packages pillow || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
           python3 - << 'EOF'
@@ -97,6 +97,7 @@ jobs:
                   'android.permission.RECORD_AUDIO',
                   'android.permission.MODIFY_AUDIO_SETTINGS',
                   'android.permission.CAMERA',
+                  'android.permission.USE_BIOMETRIC',
               ]
               add_tags = ''.join(
                   f'    <uses-permission android:name="{p}" />\n'
@@ -106,6 +107,224 @@ jobs:
                   mtxt = mtxt.replace('</manifest>', add_tags + '</manifest>', 1)
                   with open(manifest_path, 'w', encoding='utf-8') as f:
                       f.write(mtxt)
+
+          gradle_path = 'android/app/build.gradle'
+          if os.path.exists(gradle_path):
+              with open(gradle_path, 'r', encoding='utf-8') as f:
+                  gtxt = f.read()
+              bio_dep = 'implementation "androidx.biometric:biometric:1.1.0"'
+              if bio_dep not in gtxt and 'dependencies {' in gtxt:
+                  gtxt = gtxt.replace('dependencies {', 'dependencies {\n    ' + bio_dep, 1)
+                  with open(gradle_path, 'w', encoding='utf-8') as f:
+                      f.write(gtxt)
+
+          pkg_dir = 'android/app/src/main/java/com/wingettech/expenses'
+          os.makedirs(pkg_dir, exist_ok=True)
+
+          bridge_java = """package com.wingettech.expenses;
+
+          import android.content.Context;
+          import android.content.SharedPreferences;
+          import android.security.keystore.KeyGenParameterSpec;
+          import android.security.keystore.KeyProperties;
+          import android.util.Base64;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebView;
+          import androidx.annotation.NonNull;
+          import androidx.appcompat.app.AppCompatActivity;
+          import androidx.biometric.BiometricManager;
+          import androidx.biometric.BiometricPrompt;
+          import androidx.core.content.ContextCompat;
+          import org.json.JSONObject;
+          import java.nio.charset.StandardCharsets;
+          import java.security.KeyStore;
+          import java.util.concurrent.Executor;
+          import javax.crypto.Cipher;
+          import javax.crypto.KeyGenerator;
+          import javax.crypto.SecretKey;
+          import javax.crypto.spec.GCMParameterSpec;
+
+          public class WingetBiometricBridge {
+              private static final String KEY_ALIAS = "winget_bio_aes256_v38";
+              private static final String PREFS_NAME = "winget_bio_vault_v38";
+              private static final int AUTH_TYPES = BiometricManager.Authenticators.BIOMETRIC_STRONG | BiometricManager.Authenticators.BIOMETRIC_WEAK;
+              private final AppCompatActivity activity;
+              private final WebView webView;
+
+              public WingetBiometricBridge(AppCompatActivity activity, WebView webView) {
+                  this.activity = activity;
+                  this.webView = webView;
+              }
+
+              private SecretKey getOrCreateKey() throws Exception {
+                  KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+                  ks.load(null);
+                  if (ks.containsAlias(KEY_ALIAS)) {
+                      return (SecretKey) ks.getKey(KEY_ALIAS, null);
+                  }
+                  KeyGenerator kg = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+                  KeyGenParameterSpec spec = new KeyGenParameterSpec.Builder(
+                          KEY_ALIAS,
+                          KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT
+                  )
+                          .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                          .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                          .setKeySize(256)
+                          .build();
+                  kg.init(spec);
+                  return kg.generateKey();
+              }
+
+              private void dispatchJs(final String jsonPayload) {
+                  activity.runOnUiThread(() -> {
+                      if (webView != null) {
+                          webView.evaluateJavascript("if(window.__WG_BIO_CB__){window.__WG_BIO_CB__(" + jsonPayload + ");}", null);
+                      }
+                  });
+              }
+
+              @JavascriptInterface
+              public String isAvailable() {
+                  try {
+                      int status = BiometricManager.from(activity).canAuthenticate(AUTH_TYPES);
+                      return status == BiometricManager.BIOMETRIC_SUCCESS ? "true" : "false";
+                  } catch (Exception e) {
+                      return "false";
+                  }
+              }
+
+              @JavascriptInterface
+              public String hasSaved() {
+                  SharedPreferences sp = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                  return (sp.contains("enc_pw") && sp.contains("enc_iv")) ? "true" : "false";
+              }
+
+              @JavascriptInterface
+              public void clear() {
+                  SharedPreferences sp = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                  sp.edit().clear().apply();
+              }
+
+              @JavascriptInterface
+              public void savePassword(final String pw) {
+                  if (pw == null || pw.isEmpty()) {
+                      dispatchJs("{\\"ok\\":false,\\"action\\":\\"save\\",\\"error\\":\\"Empty password\\"}");
+                      return;
+                  }
+                  activity.runOnUiThread(() -> {
+                      try {
+                          Executor exec = ContextCompat.getMainExecutor(activity);
+                          BiometricPrompt prompt = new BiometricPrompt(activity, exec, new BiometricPrompt.AuthenticationCallback() {
+                              @Override
+                              public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                                  try {
+                                      SecretKey key = getOrCreateKey();
+                                      Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                                      cipher.init(Cipher.ENCRYPT_MODE, key);
+                                      byte[] iv = cipher.getIV();
+                                      byte[] ct = cipher.doFinal(pw.getBytes(StandardCharsets.UTF_8));
+                                      SharedPreferences sp = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                                      sp.edit()
+                                              .putString("enc_iv", Base64.encodeToString(iv, Base64.NO_WRAP))
+                                              .putString("enc_pw", Base64.encodeToString(ct, Base64.NO_WRAP))
+                                              .apply();
+                                      dispatchJs("{\\"ok\\":true,\\"action\\":\\"save\\"}");
+                                  } catch (Exception ex) {
+                                      dispatchJs("{\\"ok\\":false,\\"action\\":\\"save\\",\\"error\\":" + JSONObject.quote(String.valueOf(ex.getMessage())) + "}");
+                                  }
+                              }
+
+                              @Override
+                              public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                                  dispatchJs("{\\"ok\\":false,\\"action\\":\\"save\\",\\"error\\":" + JSONObject.quote(errString.toString()) + "}");
+                              }
+                          });
+                          BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
+                                  .setTitle("تفعيل الدخول بالبصمة")
+                                  .setSubtitle("ضع بصمتك لربطها بحساب Winget Expenses")
+                                  .setNegativeButtonText("إلغاء")
+                                  .setAllowedAuthenticators(AUTH_TYPES)
+                                  .build();
+                          prompt.authenticate(info);
+                      } catch (Exception ex) {
+                          dispatchJs("{\\"ok\\":false,\\"action\\":\\"save\\",\\"error\\":" + JSONObject.quote(String.valueOf(ex.getMessage())) + "}");
+                      }
+                  });
+              }
+
+              @JavascriptInterface
+              public void authenticate() {
+                  if (!"true".equals(hasSaved())) {
+                      dispatchJs("{\\"ok\\":false,\\"action\\":\\"auth\\",\\"error\\":\\"Not configured\\"}");
+                      return;
+                  }
+                  activity.runOnUiThread(() -> {
+                      try {
+                          Executor exec = ContextCompat.getMainExecutor(activity);
+                          BiometricPrompt prompt = new BiometricPrompt(activity, exec, new BiometricPrompt.AuthenticationCallback() {
+                              @Override
+                              public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                                  try {
+                                      SharedPreferences sp = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                                      byte[] iv = Base64.decode(sp.getString("enc_iv", ""), Base64.NO_WRAP);
+                                      byte[] ct = Base64.decode(sp.getString("enc_pw", ""), Base64.NO_WRAP);
+                                      SecretKey key = getOrCreateKey();
+                                      Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                                      cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(128, iv));
+                                      String plainPw = new String(cipher.doFinal(ct), StandardCharsets.UTF_8);
+                                      dispatchJs("{\\"ok\\":true,\\"action\\":\\"auth\\",\\"pw\\":" + JSONObject.quote(plainPw) + "}");
+                                  } catch (Exception ex) {
+                                      clear();
+                                      dispatchJs("{\\"ok\\":false,\\"action\\":\\"auth\\",\\"error\\":\\"يرجى الدخول بكلمة المرور وإعادة تفعيل البصمة\\"}");
+                                  }
+                              }
+
+                              @Override
+                              public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                                  dispatchJs("{\\"ok\\":false,\\"action\\":\\"auth\\",\\"error\\":" + JSONObject.quote(errString.toString()) + "}");
+                              }
+                          });
+                          BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
+                                  .setTitle("Winget Expenses")
+                                  .setSubtitle("ضع بصمتك للدخول الآمن")
+                                  .setNegativeButtonText("استخدام كلمة المرور")
+                                  .setAllowedAuthenticators(AUTH_TYPES)
+                                  .build();
+                          prompt.authenticate(info);
+                      } catch (Exception ex) {
+                          dispatchJs("{\\"ok\\":false,\\"action\\":\\"auth\\",\\"error\\":" + JSONObject.quote(String.valueOf(ex.getMessage())) + "}");
+                      }
+                  });
+              }
+          }
+          """
+          bridge_lines = [line[10:] if line.startswith('          ') else line for line in bridge_java.splitlines()]
+          with open(os.path.join(pkg_dir, 'WingetBiometricBridge.java'), 'w', encoding='utf-8') as f:
+              f.write('\n'.join(bridge_lines) + '\n')
+
+          main_act_java = """package com.wingettech.expenses;
+
+          import android.os.Bundle;
+          import android.webkit.WebView;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  try {
+                      if (this.bridge != null && this.bridge.getWebView() != null) {
+                          WebView wv = this.bridge.getWebView();
+                          wv.addJavascriptInterface(new WingetBiometricBridge(this, wv), "WingetAndroidBio");
+                      }
+                  } catch (Exception ignored) {}
+              }
+          }
+          """
+          main_lines = [line[10:] if line.startswith('          ') else line for line in main_act_java.splitlines()]
+          with open(os.path.join(pkg_dir, 'MainActivity.java'), 'w', encoding='utf-8') as f:
+              f.write('\n'.join(main_lines) + '\n')
+          print('Applied Winget icon, permissions & AndroidX BiometricPrompt bridge successfully!')
           EOF
 
       - name: Build Android APK
@@ -118,7 +337,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APP_VER=$(node -p "'v' + (require('./package.json').version || '37').split('.')[0]")
+          APP_VER=$(node -p "'v' + (require('./package.json').version || '38').split('.')[0]")
           APK_NAME="Winget_Expenses_${APP_VER}.apk"
           echo "APP_VER=$APP_VER" >> "$GITHUB_ENV"
           echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"
@@ -128,9 +347,9 @@ jobs:
               [ -n "$old" ] && gh release delete-asset latest "$old" --yes || true
             done
             gh release upload latest "$APK_NAME" --clobber
-            gh release edit latest --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub."
+            gh release edit latest --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد والويندوز ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub."
           else
-            gh release create latest "$APK_NAME" --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub." --latest
+            gh release create latest "$APK_NAME" --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد والويندوز ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub." --latest
           fi
 
       - name: Upload Backup Artifact

@@ -36,7 +36,7 @@ jobs:
           if (Test-Path desktop/www) { Remove-Item -Recurse -Force desktop/www }
           Copy-Item -Recurse -Force www desktop/www
 
-          node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('desktop/package.json','utf8'));p.version=process.env.FULL_VER;fs.writeFileSync('desktop/package.json',JSON.stringify(p,null,2));"
+          node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('desktop/package.json','utf8'));p.version=process.argv[1];if(p.build&&p.build.msi){delete p.build.msi.createDesktopShortcut;delete p.build.msi.createStartMenuShortcut;p.build.msi.warningsAsErrors=false;p.build.msi.perMachine=false;}fs.writeFileSync('desktop/package.json',JSON.stringify(p,null,2));" "$ver"
 
           python -m pip install --quiet pillow
           python -c "from PIL import Image; im=Image.open('www/icon-512.png').convert('RGBA'); im.save('desktop/icon.ico', format='ICO', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)])"
@@ -44,19 +44,22 @@ jobs:
       - name: Install Electron & Build Windows Setup (.exe) + MSI (.msi)
         shell: pwsh
         working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: |
           npm install
-          npx electron-builder --win nsis --x64
-          npx electron-builder --win msi --x64
+          npx electron-builder --win nsis --x64 --publish never
+          npx electron-builder --win msi --x64 --publish never
 
       - name: Publish Windows EXE & MSI to GitHub Releases
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          $ErrorActionPreference = 'Continue'
           $shortVer = $env:APP_VER
-          $exeSrc = Get-ChildItem -Path desktop/dist -Filter "*.exe" | Where-Object { $_.Name -notlike "*blockmap*" } | Select-Object -First 1
-          $msiSrc = Get-ChildItem -Path desktop/dist -Filter "*.msi" | Select-Object -First 1
+          $exeSrc = Get-ChildItem -Path desktop/dist -Filter "*.exe" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike "*blockmap*" } | Select-Object -First 1
+          $msiSrc = Get-ChildItem -Path desktop/dist -Filter "*.msi" -ErrorAction SilentlyContinue | Select-Object -First 1
 
           $exeName = "Winget_Expenses_${shortVer}_Setup.exe"
           $msiName = "Winget_Expenses_${shortVer}.msi"
@@ -65,14 +68,17 @@ jobs:
           if ($exeSrc) { Copy-Item $exeSrc.FullName $exeName -Force; $uploadFiles += $exeName }
           if ($msiSrc) { Copy-Item $msiSrc.FullName $msiName -Force; $uploadFiles += $msiName }
 
-          $relExists = $true
+          if ($uploadFiles.Count -eq 0) {
+            throw "No .exe or .msi files were produced in desktop/dist!"
+          }
+
           gh release view latest *> $null
-          if ($LASTEXITCODE -ne 0) { $relExists = $false }
+          $relExists = ($LASTEXITCODE -eq 0)
 
           if ($relExists) {
             $oldAssets = gh release view latest --json assets --jq '.assets[].name | select(endswith(".exe") or endswith(".msi"))'
             foreach ($old in $oldAssets) {
-              if ($old) { gh release delete-asset latest $old --yes }
+              if ($old) { gh release delete-asset latest $old --yes *> $null }
             }
             gh release upload latest @uploadFiles --clobber
             gh release edit latest --title "Winget Expenses ($shortVer)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد والويندوز ($shortVer) — تتحدث تلقائياً مع كل تحديث على GitHub."

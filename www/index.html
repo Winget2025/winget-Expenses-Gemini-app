@@ -1533,6 +1533,57 @@
     .xl-flt-table input, .xl-flt-table select { width: 100%; padding: 4px 6px; font-size: 12px; }
     .rep-grp-hdr-row td { background: var(--primary-soft) !important; color: var(--primary) !important; font-weight: 900 !important; font-size: 12.5px; }
 
+  
+    /* ===== v38 EXCEL-GRADE COLUMN RESIZER FIX + LIVE WIDTH BADGE ===== */
+    table.col-resized-fixed {
+      table-layout: fixed !important;
+      width: auto;
+      min-width: 0 !important;
+      max-width: none !important;
+    }
+    table.col-resized-fixed th {
+      overflow: visible !important;
+      text-overflow: ellipsis;
+      box-sizing: border-box !important;
+    }
+    table.col-resized-fixed td {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-sizing: border-box !important;
+    }
+    table#entryLinesTable.col-resized-fixed td { overflow: visible !important; }
+    thead th { position: sticky; top: 0; }
+    th .col-resizer {
+      position: absolute !important; top: 0 !important; bottom: 0 !important;
+      left: -6px !important; right: auto !important; width: 14px !important;
+      cursor: col-resize !important; z-index: 25 !important;
+      touch-action: none !important; user-select: none !important;
+      border: none !important; background: transparent !important;
+      display: flex; align-items: center; justify-content: center;
+    }
+    html[dir="ltr"] th .col-resizer { left: auto !important; right: -6px !important; }
+    th .col-resizer::before {
+      content: ''; width: 2px; height: 60%; border-radius: 2px;
+      background: rgba(100, 116, 139, 0.32); transition: .12s; pointer-events: none;
+    }
+    th .col-resizer:hover::before, th .col-resizer.resizing::before {
+      width: 4px; height: 100%; background: var(--primary);
+    }
+    th .col-resizer:hover, th .col-resizer.resizing {
+      background: rgba(37, 99, 235, 0.14) !important;
+    }
+    .col-resize-guide {
+      position: fixed; top: 0; bottom: 0; width: 2px; background: var(--primary);
+      z-index: 9998; pointer-events: none; display: none;
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.55);
+    }
+    .col-resize-badge {
+      position: fixed; z-index: 9999; pointer-events: none; display: none;
+      background: #0f1d4a; color: #fff; font-size: 11.5px; font-weight: 800;
+      padding: 3px 9px; border-radius: 99px; box-shadow: 0 4px 12px rgba(0,0,0,.28);
+      font-variant-numeric: tabular-nums;
+    }
+
   </style>
 </head>
 <body>
@@ -1545,6 +1596,7 @@
     <p style="margin:0 0 16px;font-size:12.5px;color:var(--muted)" data-i18n="lock_sub">أدخل كلمة المرور للدخول الآمن</p>
     <input type="password" id="loginPwInput" placeholder="••••" autofocus style="text-align:center;font-size:18px;letter-spacing:4px;margin-bottom:12px" onkeydown="if(event.key==='Enter')submitLogin()">
     <button class="btn btn-primary" style="width:100%;justify-content:center;padding:9px" onclick="submitLogin()">🔓 <span data-i18n="btn_unlock">دخول</span></button>
+    <button type="button" class="btn btn-success" id="bioUnlockBtn" style="display:none;width:100%;justify-content:center;padding:9px;margin-top:8px;font-weight:900" onclick="triggerAndroidBiometricLogin()">👆 <span>الدخول بالبصمة</span></button>
     <div id="pwaLockControls" style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
       <button type="button" class="btn btn-success btn-sm" id="pwaInstallLockBtn" style="display:none;width:100%;justify-content:center" onclick="triggerPwaInstall()">📲 تثبيت التطبيق على الموبايل / الكمبيوتر</button>
       <button type="button" class="btn btn-sm" id="pwaConfigBtn" style="display:none;width:100%;justify-content:center" onclick="openPwaConnectionSetup()">🔗 إعداد ربط Google Sheets (مرة واحدة)</button>
@@ -1575,7 +1627,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v37</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v38</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -1684,6 +1736,7 @@
             <button class="btn btn-sm" id="dailyDrawerTopBtn" onclick="closeTopSubMenus();toggleDailyDrawer()" title="فتح / إخفاء القائمة الجانبية: الساعة + آية وحكمة + الأجندة">📅 القائمة الجانبية (يومي)</button>
             <button class="btn btn-sm" onclick="closeTopSubMenus();openMiniCalcModal()" title="آلة حاسبة سريعة">🧮 آلة حاسبة سريعة</button>
             <button class="btn btn-sm" onclick="closeTopSubMenus();smartPrintA4()" title="طباعة A4 احترافية">🖨️ طباعة A4</button>
+            <button class="btn btn-sm" id="topBioSetupBtn" style="display:none" onclick="closeTopSubMenus();openEnableAndroidBioModal()" title="تفعيل أو إدارة الدخول بالبصمة على الموبايل">👆 إعداد البصمة (للموبايل)</button>
             <button class="btn btn-sm btn-primary" onclick="closeTopSubMenus();refreshCurrentTab()" title="تحديث بيانات الشاشة الحالية">🔄 تحديث الشاشة</button>
           </div>
         </div>
@@ -2896,6 +2949,18 @@
                 <div class="field" style="margin-bottom:8px"><label data-i18n="s_old_pw">كلمة المرور الحالية</label><input type="password" id="sOldPw"></div>
                 <div class="field" style="margin-bottom:10px"><label data-i18n="s_new_pw">كلمة المرور الجديدة</label><input type="password" id="sNewPw"></div>
                 <button class="btn btn-danger btn-sm" onclick="changePasswordUI()">🔑 <span data-i18n="btn_upd_pw">تحديث كلمة المرور</span></button>
+                <div id="androidBioSettingsRow" style="display:none;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <div>
+                      <strong style="font-size:12.5px;color:var(--primary)">👆 الدخول بالبصمة على الموبايل (Android Keystore)</strong>
+                      <div id="androidBioStatusLbl" style="font-size:11px;color:var(--muted)">غير مفعّل</div>
+                    </div>
+                    <div class="btn-group">
+                      <button type="button" class="btn btn-primary btn-sm" id="androidBioEnableBtn" onclick="openEnableAndroidBioModal()">👆 تفعيل البصمة</button>
+                      <button type="button" class="btn btn-danger btn-sm" id="androidBioDisableBtn" style="display:none" onclick="disableAndroidBioUI()">🗑️ إلغاء البصمة</button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="card" id="periodLockSettingsCard" style="margin-top:10px;background:var(--surface-2);border:1.5px solid var(--border)">
@@ -2992,7 +3057,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v37)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v38)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -3349,6 +3414,10 @@
     </div>
   </div>
   <div id="alignRenameRow" style="display:none;margin-top:7px;padding-top:7px;border-top:1px dashed var(--border)">
+    <div id="alignColWidthRow" style="display:none;gap:4px;margin-bottom:5px">
+      <button type="button" class="btn btn-sm" style="flex:1;justify-content:center" onclick="autoFitCurrentColFromPop()">↔️ توسيع تلقائي (Auto-Fit)</button>
+      <button type="button" class="btn btn-sm" style="flex:1;justify-content:center" onclick="setExactColWidthFromPop()">📏 تحديد العرض</button>
+    </div>
     <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" id="alignRenameBtn" onclick="renameCurrentElementFromPop()">✏️ إعادة تسمية النص / العنوان</button>
   </div>
 </div>
@@ -3692,7 +3761,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '37', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '38', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const aesPromise = deriveAesKey(pw);
@@ -3784,7 +3853,7 @@ async function triggerPwaInstall() {
 // ============================================================================
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v37', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v38', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -3841,7 +3910,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v37', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v38', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -15087,7 +15156,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v37') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v38') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -21674,6 +21743,8 @@ const KBD_FIX_V36 = (() => {
 
   function isEligibleInput(el) {
     if (!el || el.readOnly || el.disabled) return false;
+    if (el.id && /^(pwaKeyInp|pwaUrlInp|biRenEnInp|eAttUrl|attUrlInp|sAiKey|loginPwInput|sOldPw|sNewPw|bioSetupPwInp)$/i.test(el.id)) return false;
+    if (el.dataset && el.dataset.noKbdFix === '1') return false;
     if (el.tagName === 'TEXTAREA') return true;
     if (el.tagName !== 'INPUT') return false;
     const tp = (el.type || 'text').toLowerCase();
@@ -22669,7 +22740,423 @@ if (typeof WINGET_MASTER_DICT_V26 !== 'undefined') {
 }
 
 
-if ('serviceWorker' in navigator) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }
+// ============================================================================
+// WINGET EXPENSES v38 — EXCEL-GRADE COLUMN RESIZER + ANDROID NATIVE BIOMETRIC
+// ============================================================================
+
+(function initColResizeVisualsV38() {
+  if (!document.getElementById('colResizeGuideV38')) {
+    const g = document.createElement('div');
+    g.id = 'colResizeGuideV38';
+    g.className = 'col-resize-guide no-print';
+    document.body.appendChild(g);
+  }
+  if (!document.getElementById('colResizeBadgeV38')) {
+    const b = document.createElement('div');
+    b.id = 'colResizeBadgeV38';
+    b.className = 'col-resize-badge no-print';
+    document.body.appendChild(b);
+  }
+})();
+
+function applyExactTableWidthsV38(tbl, ths, widths) {
+  const cols = ensureTableColgroup(tbl, ths);
+  let totalW = 0;
+  ths.forEach((h, i) => {
+    const w = Math.max(40, Math.min(1100, Math.round(widths[i] || 90)));
+    cols[i].style.width = w + 'px';
+    h.style.width = w + 'px';
+    h.style.minWidth = '';
+    h.style.maxWidth = '';
+    totalW += w;
+  });
+  tbl.classList.add('col-resized-fixed');
+  tbl.style.setProperty('width', totalW + 'px', 'important');
+  return totalW;
+}
+
+function measureColAutoFitWidthV38(tbl, colIdx) {
+  const ths = Array.from(tbl.querySelectorAll('thead th'));
+  const th = ths[colIdx];
+  if (!th) return 110;
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;visibility:hidden;white-space:nowrap;font-size:13px;font-weight:800;font-family:inherit;';
+  document.body.appendChild(probe);
+
+  let maxPx = 56;
+  const measureText = (txt, bold) => {
+    probe.style.fontWeight = bold ? '800' : '600';
+    probe.textContent = String(txt || '').trim();
+    return Math.ceil(probe.getBoundingClientRect().width);
+  };
+
+  const thTxt = (th.textContent || '').replace(/[⇅▲▼⋮⇔]/g, '').trim();
+  maxPx = Math.max(maxPx, measureText(thTxt, true) + 34);
+
+  const rows = Array.from(tbl.querySelectorAll('tbody tr:not(.pg-hidden), tfoot tr')).slice(0, 120);
+  rows.forEach(tr => {
+    const td = tr.children[colIdx];
+    if (!td || td.colSpan > 1) return;
+    if (td.querySelector('input, select')) {
+      maxPx = Math.max(maxPx, 115);
+      return;
+    }
+    const txt = (td.textContent || '').trim();
+    if (txt) maxPx = Math.max(maxPx, measureText(txt, false) + 26);
+  });
+
+  probe.remove();
+  return Math.max(52, Math.min(540, maxPx));
+}
+
+function saveTableColWidthsV38(tbl, ths) {
+  const tKey = getTableOrderKey(tbl) || tbl.id || '';
+  if (!tKey) return;
+  const cols = tbl.querySelectorAll('colgroup col');
+  ths.forEach((h, i) => {
+    const ck = h.dataset.colkey || h.dataset.ucol || String(i);
+    const w = parseInt((cols[i] && cols[i].style.width) || h.style.width, 10) || Math.round(h.getBoundingClientRect().width);
+    if (w >= 40) SAVED_COL_W_V18[tKey + '__' + ck] = w;
+  });
+  try { localStorage.setItem(COL_W_V18_KEY, JSON.stringify(SAVED_COL_W_V18)); } catch (er) {}
+}
+
+function autoFitTableColumnV38(tbl, colIdx) {
+  const ths = Array.from(tbl.querySelectorAll('thead th'));
+  if (!ths.length || colIdx < 0 || colIdx >= ths.length) return;
+  const curCols = tbl.querySelectorAll('colgroup col');
+  const widths = ths.map((h, i) => {
+    const w = parseInt((curCols[i] && curCols[i].style.width) || h.style.width, 10) || Math.round(h.getBoundingClientRect().width);
+    return Math.max(44, w || 90);
+  });
+  const fitW = measureColAutoFitWidthV38(tbl, colIdx);
+  widths[colIdx] = fitW;
+  applyExactTableWidthsV38(tbl, ths, widths);
+  saveTableColWidthsV38(tbl, ths);
+  toast(`↔️ تم ضبط عرض العمود تلقائياً (${fitW}px)`);
+}
+
+function autoFitCurrentColFromPop() {
+  const ctx = window._alignCtx;
+  if (!ctx || !ctx.tbl || ctx.colIdx === undefined || ctx.colIdx < 0) return;
+  closeAlignPop();
+  autoFitTableColumnV38(ctx.tbl, ctx.colIdx);
+}
+
+async function setExactColWidthFromPop() {
+  const ctx = window._alignCtx;
+  if (!ctx || !ctx.tbl || ctx.colIdx === undefined || ctx.colIdx < 0) return;
+  closeAlignPop();
+  const ths = Array.from(ctx.tbl.querySelectorAll('thead th'));
+  const th = ths[ctx.colIdx];
+  const curW = Math.round((th && th.getBoundingClientRect().width) || 120);
+  const val = await uiPrompt('اكتب عرض العمود المطلوب بالبيكسل (من 45 إلى 900):', String(curW), '📏 تحديد عرض العمود');
+  if (val === null) return;
+  const newW = Math.max(45, Math.min(900, Math.round(Number(val) || curW)));
+  const curCols = ctx.tbl.querySelectorAll('colgroup col');
+  const widths = ths.map((h, i) => {
+    const w = parseInt((curCols[i] && curCols[i].style.width) || h.style.width, 10) || Math.round(h.getBoundingClientRect().width);
+    return Math.max(44, w || 90);
+  });
+  widths[ctx.colIdx] = newW;
+  applyExactTableWidthsV38(ctx.tbl, ths, widths);
+  saveTableColWidthsV38(ctx.tbl, ths);
+  toast(`📏 تم ضبط عرض العمود إلى ${newW}px وحفظه`);
+}
+
+const _v37OpenAlignPop = openAlignPopForElement;
+openAlignPopForElement = function(el, clientX, clientY) {
+  _v37OpenAlignPop(el, clientX, clientY);
+  const wRow = document.getElementById('alignColWidthRow');
+  const ctx = window._alignCtx;
+  if (wRow) {
+    wRow.style.display = (ctx && ctx.tbl && !ctx.isTitle && !ctx.isKpi && ctx.colIdx >= 0) ? 'flex' : 'none';
+  }
+};
+
+attachColumnResizers = function() {
+  if (window._isResizingCol) return;
+  document.querySelectorAll('table').forEach(tbl => {
+    const ths = Array.from(tbl.querySelectorAll('thead th'));
+    if (!ths.length) return;
+    const tKey = getTableOrderKey(tbl) || tbl.id || '';
+
+    let anySaved = false;
+    const savedList = ths.map((th, idx) => {
+      const ck = th.dataset.colkey || th.dataset.ucol || String(idx);
+      const w = tKey ? Number(SAVED_COL_W_V18[tKey + '__' + ck] || 0) : 0;
+      if (w >= 40) anySaved = true;
+      return w;
+    });
+
+    if (anySaved) {
+      const widths = ths.map((th, idx) => savedList[idx] >= 40 ? savedList[idx] : Math.max(60, Math.round(th.getBoundingClientRect().width) || 100));
+      applyExactTableWidthsV38(tbl, ths, widths);
+    } else if (tbl.id === 'repMainTable') {
+      tbl.classList.remove('col-resized-fixed');
+      tbl.style.removeProperty('width');
+      const cg = tbl.querySelector('colgroup'); if (cg) cg.remove();
+      ths.forEach(th => { th.style.width = ''; th.style.minWidth = ''; th.style.maxWidth = ''; });
+    }
+
+    ths.forEach(th => {
+      const oldH = th.querySelector('.col-resizer');
+      if (oldH && oldH.dataset.v38 === '1') return;
+      if (oldH) oldH.remove();
+
+      const handle = document.createElement('div');
+      handle.className = 'col-resizer no-print';
+      handle.dataset.v38 = '1';
+      handle.title = STATE.lang === 'en'
+        ? 'Drag to resize • Double-click to Auto-Fit'
+        : 'اسحب لتوسيع/تضييق العمود • دبل كليك للضبط التلقائي (Auto-Fit)';
+      handle.setAttribute('draggable', 'false');
+
+      handle.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+      handle.addEventListener('dragstart', e => { e.preventDefault(); e.stopPropagation(); });
+
+      handle.addEventListener('pointerenter', () => {
+        if (th.getAttribute('draggable') === 'true') {
+          th.dataset.prevDragV38 = 'true';
+          th.setAttribute('draggable', 'false');
+        }
+      });
+      handle.addEventListener('pointerleave', () => {
+        if (!window._isResizingCol && th.dataset.prevDragV38 === 'true') {
+          th.setAttribute('draggable', 'true');
+          delete th.dataset.prevDragV38;
+        }
+      });
+
+      handle.addEventListener('dblclick', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const allTh = Array.from(tbl.querySelectorAll('thead th'));
+        const curIdx = allTh.indexOf(th);
+        if (curIdx >= 0) autoFitTableColumnV38(tbl, curIdx);
+      });
+
+      handle.addEventListener('pointerdown', e => {
+        if (e.button && e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        window._isResizingCol = true;
+        try { handle.setPointerCapture(e.pointerId); } catch (er) {}
+
+        const allTh = Array.from(tbl.querySelectorAll('thead th'));
+        const curIdx = allTh.indexOf(th);
+        if (curIdx < 0) { window._isResizingCol = false; return; }
+        const prevDrags = allTh.map(h => h.dataset.prevDragV38 || h.getAttribute('draggable'));
+        allTh.forEach(h => h.setAttribute('draggable', 'false'));
+
+        const curCols = tbl.querySelectorAll('colgroup col');
+        const widths = allTh.map((h, i) => {
+          const w = parseInt((curCols[i] && curCols[i].style.width) || h.style.width, 10) || Math.round(h.getBoundingClientRect().width);
+          return Math.max(44, w || 90);
+        });
+        applyExactTableWidthsV38(tbl, allTh, widths);
+
+        const startX = e.clientX;
+        const startW = widths[curIdx];
+        const isRtl = document.documentElement.dir !== 'ltr';
+        handle.classList.add('resizing');
+        document.body.style.cursor = 'col-resize';
+
+        const guide = document.getElementById('colResizeGuideV38');
+        const badge = document.getElementById('colResizeBadgeV38');
+        if (guide) { guide.style.display = 'block'; guide.style.left = e.clientX + 'px'; }
+        if (badge) { badge.style.display = 'block'; badge.textContent = `↔ ${startW}px`; badge.style.left = Math.min(window.innerWidth - 95, Math.max(8, e.clientX - 35)) + 'px'; badge.style.top = Math.max(8, e.clientY - 34) + 'px'; }
+
+        const onMove = mv => {
+          mv.preventDefault();
+          const delta = isRtl ? (startX - mv.clientX) : (mv.clientX - startX);
+          const newW = Math.max(44, Math.min(1100, Math.round(startW + delta)));
+          widths[curIdx] = newW;
+          applyExactTableWidthsV38(tbl, allTh, widths);
+          if (guide) guide.style.left = mv.clientX + 'px';
+          if (badge) {
+            badge.textContent = `↔ ${newW}px`;
+            badge.style.left = Math.min(window.innerWidth - 95, Math.max(8, mv.clientX - 35)) + 'px';
+            badge.style.top = Math.max(8, mv.clientY - 34) + 'px';
+          }
+        };
+
+        const onUp = up => {
+          handle.classList.remove('resizing');
+          document.body.style.cursor = '';
+          if (guide) guide.style.display = 'none';
+          if (badge) badge.style.display = 'none';
+          try { handle.releasePointerCapture(up.pointerId); } catch (er) {}
+          handle.removeEventListener('pointermove', onMove);
+          handle.removeEventListener('pointerup', onUp);
+          handle.removeEventListener('pointercancel', onUp);
+          document.removeEventListener('pointermove', onMove);
+          document.removeEventListener('pointerup', onUp);
+
+          allTh.forEach((h, i) => {
+            delete h.dataset.prevDragV38;
+            if (prevDrags[i] === 'true') h.setAttribute('draggable', 'true');
+            else if (prevDrags[i]) h.setAttribute('draggable', prevDrags[i]);
+            else h.removeAttribute('draggable');
+          });
+          saveTableColWidthsV38(tbl, allTh);
+          window._isResizingCol = false;
+          window._justResizedCol = true;
+          setTimeout(() => { window._justResizedCol = false; }, 260);
+        };
+
+        handle.addEventListener('pointermove', onMove);
+        handle.addEventListener('pointerup', onUp);
+        handle.addEventListener('pointercancel', onUp);
+        document.addEventListener('pointermove', onMove);
+        document.addEventListener('pointerup', onUp);
+      });
+
+      th.appendChild(handle);
+    });
+  });
+};
+
+const _v37SmartStyleForResize = applySmartCellStyling;
+applySmartCellStyling = function() {
+  _v37SmartStyleForResize();
+  if (!window._isResizingCol) attachColumnResizers();
+};
+
+// --- 2. NATIVE ANDROID BIOMETRIC (FINGERPRINT / FACE) ENGINE ---
+function isAndroidBioSupported() {
+  try {
+    return !!(window.WingetAndroidBio && typeof window.WingetAndroidBio.isAvailable === 'function' && String(window.WingetAndroidBio.isAvailable()) === 'true');
+  } catch (e) { return false; }
+}
+function hasAndroidBioSaved() {
+  try {
+    return isAndroidBioSupported() && String(window.WingetAndroidBio.hasSaved()) === 'true';
+  } catch (e) { return false; }
+}
+
+function refreshAndroidBioUI() {
+  const sup = isAndroidBioSupported();
+  const saved = hasAndroidBioSaved();
+
+  const lockBtn = document.getElementById('bioUnlockBtn');
+  if (lockBtn) lockBtn.style.display = (sup && saved) ? 'inline-flex' : 'none';
+
+  const setRow = document.getElementById('androidBioSettingsRow');
+  if (setRow) setRow.style.display = sup ? 'block' : 'none';
+
+  const topBtn = document.getElementById('topBioSetupBtn');
+  if (topBtn) topBtn.style.display = sup ? 'inline-flex' : 'none';
+
+  const lbl = document.getElementById('androidBioStatusLbl');
+  const enBtn = document.getElementById('androidBioEnableBtn');
+  const disBtn = document.getElementById('androidBioDisableBtn');
+  if (lbl) lbl.textContent = saved ? '✅ مفعّل — يمكنك الدخول ببصمة الموبايل فوراً (مشفر بـ AndroidKeyStore)' : 'غير مفعّل — اضغط تفعيل لربط بصمتك';
+  if (enBtn) enBtn.textContent = saved ? '🔄 تحديث البصمة' : '👆 تفعيل البصمة';
+  if (disBtn) disBtn.style.display = saved ? 'inline-flex' : 'none';
+}
+
+window.__WG_BIO_CB__ = function(res) {
+  if (!res) return;
+  if (res.action === 'auth') {
+    if (res.ok && res.pw) {
+      const inp = document.getElementById('loginPwInput');
+      if (inp) inp.value = String(res.pw);
+      submitLogin();
+    } else if (res.error && !/cancel|إلغاء|negative|user/i.test(String(res.error))) {
+      const errEl = document.getElementById('loginErr');
+      if (errEl) errEl.textContent = '⚠️ ' + res.error;
+    }
+  } else if (res.action === 'save') {
+    if (res.ok) {
+      refreshAndroidBioUI();
+      toast('✅ تم تفعيل الدخول بالبصمة على الموبايل بنجاح! (مشفر بشريحة الأمان)');
+    } else if (res.error) {
+      toast('⚠️ لم يتم تفعيل البصمة: ' + res.error, true);
+    }
+  }
+};
+
+function triggerAndroidBiometricLogin() {
+  if (!hasAndroidBioSaved()) return;
+  try { window.WingetAndroidBio.authenticate(); }
+  catch (e) { toast('⚠️ تعذر فتح حساس البصمة: ' + e.message, true); }
+}
+
+function openEnableAndroidBioModal() {
+  if (!isAndroidBioSupported()) return toast('هذه الميزة تعمل على تطبيق الأندرويد (APK) المزوّد بحساس بصمة فقط.', true);
+  openModal(`
+    <div class="card-hdr"><h3>👆 تفعيل الدخول بالبصمة على الموبايل</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">أدخل كلمة مرور التطبيق مرة واحدة للتحقق، ثم ضع بصمتك لربطها وحفظها مشفّرة داخل شريحة الأمان بالموبايل (<strong>AndroidKeyStore AES-256</strong>):</p>
+    <div class="field" style="margin-bottom:12px"><label>كلمة المرور الحالية</label><input type="password" id="bioSetupPwInp" placeholder="••••" onkeydown="if(event.key==='Enter')submitEnableAndroidBioUI()"></div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary" onclick="submitEnableAndroidBioUI()">👆 تأكيد وتفعيل البصمة</button>
+      <button type="button" class="btn" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+  setTimeout(() => document.getElementById('bioSetupPwInp')?.focus(), 50);
+}
+
+function submitEnableAndroidBioUI() {
+  const pw = (document.getElementById('bioSetupPwInp')?.value || '').trim();
+  if (!pw) return toast('أدخل كلمة المرور أولاً', true);
+  runGAS('verifyPassword', [pw], res => {
+    if (!res || !res.ok) return toast('❌ كلمة المرور غير صحيحة', true);
+    closeModal();
+    try { window.WingetAndroidBio.savePassword(pw); }
+    catch (e) { toast('⚠️ تعذر حفظ البصمة: ' + e.message, true); }
+  }, '🔐 جاري التحقق من كلمة المرور...');
+}
+
+async function disableAndroidBioUI() {
+  if (!(await uiConfirm('هل تريد إلغاء الدخول بالبصمة ومسحها من هذا الموبايل؟', '🗑️ إلغاء البصمة'))) return;
+  try { window.WingetAndroidBio.clear(); } catch (e) {}
+  refreshAndroidBioUI();
+  toast('🗑️ تم إلغاء الدخول بالبصمة من هذا الجهاز');
+}
+
+const _v37ChangePasswordUI = changePasswordUI;
+changePasswordUI = function() {
+  if (hasAndroidBioSaved()) {
+    try { window.WingetAndroidBio.clear(); } catch (e) {}
+    refreshAndroidBioUI();
+  }
+  return _v37ChangePasswordUI();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  refreshAndroidBioUI();
+  const isNativeApp = /Electron|Capacitor/i.test(navigator.userAgent || '') || !!window.WingetAndroidBio || !!window.Capacitor;
+  if (isNativeApp) {
+    ['pwaInstallLockBtn', 'pwaInstallTopBtn'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.style.display = 'none';
+    });
+  }
+  if (hasAndroidBioSaved() && !STATE.unlocked) {
+    setTimeout(() => {
+      const ov = document.getElementById('lockOverlay');
+      if (ov && ov.classList.contains('show') && !STATE.unlocked) {
+        triggerAndroidBiometricLogin();
+      }
+    }, 550);
+  }
+});
+
+const _v37LockForBio = lockAppNow;
+lockAppNow = function() {
+  _v37LockForBio();
+  refreshAndroidBioUI();
+};
+const _v37BootForBio = applyBootPayload;
+applyBootPayload = function(res) {
+  _v37BootForBio(res);
+  refreshAndroidBioUI();
+  setTimeout(attachColumnResizers, 150);
+};
+
+
+if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }
 </script>
 </body>
 </html>

@@ -337,7 +337,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APP_VER=$(node -p "'v' + (require('./package.json').version || '38').split('.')[0]")
+          APP_VER=$(node -p "'v' + (require('./package.json').version || '42').split('.')[0]")
           APK_NAME="Winget_Expenses_${APP_VER}.apk"
           echo "APP_VER=$APP_VER" >> "$GITHUB_ENV"
           echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"

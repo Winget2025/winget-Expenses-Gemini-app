@@ -32,12 +32,19 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
-      - name: Apply Winget Icon, Permissions & Native Android Biometric Bridge
+      - name: Apply Winget Icon, VersionCode, Permanent Signing & Biometric Bridge
+        env:
+          HAS_RELEASE_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
         run: |
           python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --break-system-packages pillow || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
           python3 - << 'EOF'
-          import os, glob
+          import os, glob, json, re
           from PIL import Image
+
+          with open('package.json', 'r', encoding='utf-8') as f:
+              pkg_ver = str(json.load(f).get('version', '43.0.0')).strip()
+          major_num = int(re.match(r'^(\d+)', pkg_ver).group(1)) if re.match(r'^(\d+)', pkg_ver) else 43
+          has_ks = (os.environ.get('HAS_RELEASE_KEYSTORE', '').lower() == 'true')
 
           src = Image.open('www/icon-512.png').convert('RGBA')
           res_base = 'android/app/src/main/res'
@@ -112,11 +119,39 @@ jobs:
           if os.path.exists(gradle_path):
               with open(gradle_path, 'r', encoding='utf-8') as f:
                   gtxt = f.read()
+
+              gtxt = re.sub(r'versionCode\s+\d+', f'versionCode {major_num}', gtxt)
+              gtxt = re.sub(r'versionName\s+"[^"]*"', f'versionName "{pkg_ver}"', gtxt)
+
               bio_dep = 'implementation "androidx.biometric:biometric:1.1.0"'
               if bio_dep not in gtxt and 'dependencies {' in gtxt:
                   gtxt = gtxt.replace('dependencies {', 'dependencies {\n    ' + bio_dep, 1)
-                  with open(gradle_path, 'w', encoding='utf-8') as f:
-                      f.write(gtxt)
+
+              if has_ks and 'signingConfigs {' not in gtxt:
+                  signing_block = (
+                      '    signingConfigs {\n'
+                      '        release {\n'
+                      '            storeFile file("winget-release.keystore")\n'
+                      '            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")\n'
+                      '            keyAlias System.getenv("ANDROID_KEY_ALIAS")\n'
+                      '            keyPassword System.getenv("ANDROID_KEY_PASSWORD")\n'
+                      '        }\n'
+                      '    }\n'
+                  )
+                  bt_pos = gtxt.find('buildTypes {')
+                  if bt_pos != -1:
+                      head_g = gtxt[:bt_pos]
+                      tail_g = gtxt[bt_pos:]
+                      tail_g = re.sub(
+                          r'(\brelease\s*\{)',
+                          r'\1\n            signingConfig signingConfigs.release',
+                          tail_g,
+                          count=1
+                      )
+                      gtxt = head_g + signing_block + '    ' + tail_g
+
+              with open(gradle_path, 'w', encoding='utf-8') as f:
+                  f.write(gtxt)
 
           pkg_dir = 'android/app/src/main/java/com/wingettech/expenses'
           os.makedirs(pkg_dir, exist_ok=True)
@@ -324,32 +359,56 @@ jobs:
           main_lines = [line[10:] if line.startswith('          ') else line for line in main_act_java.splitlines()]
           with open(os.path.join(pkg_dir, 'MainActivity.java'), 'w', encoding='utf-8') as f:
               f.write('\n'.join(main_lines) + '\n')
-          print('Applied Winget icon, permissions & AndroidX BiometricPrompt bridge successfully!')
+          print(f'Configured Winget Android v{pkg_ver} (versionCode={major_num}, signedRelease={has_ks})!')
           EOF
 
-      - name: Build Android APK
+      - name: Build Android APK (Permanent Signed Release or Debug Fallback)
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          if [ -n "$ANDROID_KEYSTORE_B64" ]; then
+            echo "🔐 Decoding permanent release keystore for seamless in-place Android updates..."
+            printf '%s' "$ANDROID_KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > android/app/winget-release.keystore
+            cd android
+            chmod +x gradlew
+            ./gradlew assembleRelease
+            rm -f app/winget-release.keystore
+            if [ ! -f app/build/outputs/apk/release/app-release.apk ]; then
+              echo "❌ Signed app-release.apk was not generated!" >&2
+              ls -la app/build/outputs/apk/release/ || true
+              exit 1
+            fi
+            echo "APK_SRC=android/app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_ENV"
+            echo "SIGN_MODE=Signed Release (In-Place Update Ready)" >> "$GITHUB_ENV"
+          else
+            echo "⚠️ ANDROID_KEYSTORE_B64 secret not set yet — falling back to Debug APK."
+            cd android
+            chmod +x gradlew
+            ./gradlew assembleDebug
+            echo "APK_SRC=android/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
+            echo "SIGN_MODE=Debug (Add Keystore Secrets for In-Place Updates)" >> "$GITHUB_ENV"
+          fi
 
       - name: Publish Permanent Latest APK to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APP_VER=$(node -p "'v' + (require('./package.json').version || '42').split('.')[0]")
+          APP_VER=$(node -p "'v' + (require('./package.json').version || '43').split('.')[0]")
           APK_NAME="Winget_Expenses_${APP_VER}.apk"
           echo "APP_VER=$APP_VER" >> "$GITHUB_ENV"
           echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"
-          cp android/app/build/outputs/apk/debug/app-debug.apk "$APK_NAME"
+          cp "$APK_SRC" "$APK_NAME"
           if gh release view latest >/dev/null 2>&1; then
             gh release view latest --json assets --jq '.assets[].name | select(endswith(".apk"))' | while IFS= read -r old; do
               [ -n "$old" ] && gh release delete-asset latest "$old" --yes || true
             done
             gh release upload latest "$APK_NAME" --clobber
-            gh release edit latest --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد والويندوز ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub."
+            gh release edit latest --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت والتحديث المباشر على الأندرويد والويندوز ($APP_VER) — [$SIGN_MODE]"
           else
-            gh release create latest "$APK_NAME" --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت المباشر على الأندرويد والويندوز ($APP_VER) — تتحدث تلقائياً مع كل تحديث على GitHub." --latest
+            gh release create latest "$APK_NAME" --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت والتحديث المباشر على الأندرويد والويندوز ($APP_VER) — [$SIGN_MODE]" --latest
           fi
 
       - name: Upload Backup Artifact

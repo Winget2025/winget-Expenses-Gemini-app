@@ -1,7 +1,7 @@
 {
   "name": "winget-expenses-desktop",
   "productName": "Winget Expenses",
-  "version": "38.0.0",
+  "version": "42.0.0",
   "description": "Winget Expenses Enterprise Personal Accounting (Online & Offline Desktop App)",
   "author": "Winget Tech",
   "main": "main.js",
@@ -52,10 +52,10 @@
     },
     "msi": {
       "oneClick": false,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
       "shortcutName": "Winget Expenses",
-      "artifactName": "Winget_Expenses_v${version}.msi"
+      "artifactName": "Winget_Expenses_v${version}.msi",
+      "warningsAsErrors": false,
+      "perMachine": false
     }
   }
 }

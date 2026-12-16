@@ -1584,6 +1584,149 @@
       font-variant-numeric: tabular-nums;
     }
 
+  
+    /* ===== v39 MOBILE COMBO-BOX CLEAR BTN + CHART HIGHLIGHT ROW + DAILY HUB ===== */
+    .scb-wrap .scb-clear {
+      position: absolute; top: 50%; transform: translateY(-50%); left: 22px; right: auto;
+      width: 18px; height: 18px; border-radius: 50%; border: none;
+      background: rgba(100,116,139,.18); color: var(--text); font-size: 10px; font-weight: 900;
+      cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 4; padding: 0;
+    }
+    html[dir="ltr"] .scb-wrap .scb-clear { left: auto; right: 22px; }
+    .scb-wrap.scb-focused .scb-clear, .scb-wrap:hover .scb-clear { display: inline-flex; }
+    .scb-wrap .scb-clear:hover { background: var(--danger); color: #fff; }
+    .scb-wrap .scb-arrow { cursor: pointer !important; pointer-events: auto !important; padding: 0 5px; z-index: 4; }
+    .scb-wrap .scb-input { padding-inline-end: 42px !important; }
+    .scb-menu { max-height: 270px !important; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+    .scb-opt { padding: 8px 10px !important; min-height: 34px; display: flex; align-items: center; }
+    tr.chart-row-hi td {
+      background: rgba(37, 99, 235, 0.16) !important;
+      font-weight: 900 !important;
+      border-top: 2px solid var(--primary) !important;
+      border-bottom: 2px solid var(--primary) !important;
+    }
+    #chartDataBody tr { cursor: pointer; }
+    .calc-tape-box {
+      max-height: 110px; overflow-y: auto; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 7px; padding: 5px 8px; margin-bottom: 7px; font-size: 11.5px;
+    }
+
+  
+    /* ===== v40 CLEAN 7-GROUP REPORTS HUB + CRISP PERIOD HEADER BADGE ===== */
+    #repSubtabsBar {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+      margin-bottom: 8px;
+    }
+    #repHeaderPeriodBadge {
+      background: linear-gradient(90deg, #dbeafe, #eff6ff) !important;
+      color: #1e3a8a !important;
+      border: 1px solid #93c5fd !important;
+      font-weight: 800 !important;
+      padding: 3px 10px !important;
+    }
+    [data-theme="dark"] #repHeaderPeriodBadge {
+      background: rgba(37, 99, 235, .25) !important;
+      color: #bfdbfe !important;
+      border-color: rgba(96, 165, 250, .45) !important;
+    }
+    .rep-flt-dim { opacity: 0.42; transition: opacity .15s; }
+    .rep-flt-dim:hover { opacity: 1; }
+
+  
+    /* ===== v41 LTS: INDIVIDUAL REPORT STARS + MOBILE UX + MANUAL BANNER + RECEIPT SPLIT ===== */
+    #repSubtabsBar .subtab-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .rep-fav-star {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 50%;
+      font-size: 13.5px; line-height: 1; cursor: pointer;
+      color: var(--muted); opacity: 0.65; transition: transform .15s, color .15s, opacity .15s;
+      margin-inline-start: 2px;
+    }
+    .rep-fav-star:hover { transform: scale(1.25); color: #f59e0b; opacity: 1; }
+    .rep-fav-star.lit { color: #f59e0b !important; opacity: 1 !important; text-shadow: 0 0 7px rgba(245, 158, 11, 0.7); }
+    .subtab-btn.active .rep-fav-star { color: rgba(255,255,255,0.8); }
+    .subtab-btn.active .rep-fav-star.lit { color: #fde047 !important; text-shadow: 0 0 8px rgba(253, 224, 71, 0.85); }
+    .fav-tile-badge-rep {
+      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 99px;
+      background: #dbeafe; color: #1e40af; margin-top: 3px;
+    }
+    [data-theme="dark"] .fav-tile-badge-rep { background: rgba(59,130,246,.22); color: #93c5fd; }
+
+    /* Manual Mode Pending Calculations Safety Banner */
+    .manual-pending-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border: 1.5px solid #d97706; color: #78350f;
+      border-radius: 10px; padding: 8px 13px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 12.5px; font-weight: 800; box-shadow: 0 3px 10px rgba(217,119,6,.15);
+    }
+    [data-theme="dark"] .manual-pending-banner {
+      background: rgba(217,119,6,.22); color: #fde68a; border-color: #f59e0b;
+    }
+
+    /* Split Receipt Review Strip inside Entry Screen */
+    .receipt-split-box {
+      width: 100%; margin-top: 8px; padding: 8px;
+      background: var(--surface); border: 1.5px dashed var(--primary); border-radius: 9px;
+      text-align: center; max-height: 310px; overflow: auto;
+    }
+    .receipt-split-box img {
+      max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+      box-shadow: 0 4px 14px rgba(0,0,0,.14);
+    }
+
+    /* Mobile Floating Quick-Entry FAB (Hidden on Desktop, Shown on Mobile <= 900px) */
+    .mob-fab-wrap { display: none; }
+    @media (max-width: 900px) {
+      .daily-side-rail-btn { display: none !important; }
+      .mob-fab-wrap {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+        position: fixed; left: 14px; bottom: 18px; z-index: 1450;
+      }
+      .mob-fab-btn {
+        width: 54px; height: 54px; border-radius: 50%; border: none;
+        background: linear-gradient(135deg, #2563eb, #1e3a8a); color: #fff;
+        font-size: 28px; font-weight: 900; line-height: 1;
+        box-shadow: 0 6px 20px rgba(30, 58, 138, .45); cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: transform .18s;
+      }
+      .mob-fab-wrap.open .mob-fab-btn { transform: rotate(45deg); background: #dc2626; }
+      .mob-fab-menu {
+        display: none; flex-direction: column; gap: 6px;
+        background: var(--surface); border: 1.5px solid var(--border);
+        border-radius: 12px; padding: 8px; box-shadow: 0 12px 28px rgba(15, 23, 42, .28);
+      }
+      .mob-fab-wrap.open .mob-fab-menu { display: flex; }
+      .mob-fab-menu .btn { width: 165px; justify-content: flex-start; font-weight: 800; }
+      .calc-grid { gap: 5px !important; }
+      .calc-grid .btn { min-height: 44px; font-size: 16px !important; }
+      .modal-box { max-width: 96vw !important; padding: 12px !important; }
+    }
+
+  
+    /* ===== v42 LTS: PURCHASE / PRICE / MERCHANT TRACKER STYLES ===== */
+    body.hide-purchase-cols .pcol-cell { display: none !important; }
+    .pt-search-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 9px; margin-bottom: 8px;
+    }
+    .pt-chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px;
+      font-size: 11px; font-weight: 800; background: var(--surface); border: 1px solid var(--border);
+      cursor: pointer; transition: .12s;
+    }
+    .pt-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .pt-up-badge {
+      display: inline-block; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 900;
+      background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
+    }
+    [data-theme="dark"] .pt-up-badge { background: rgba(59,130,246,.2); color: #93c5fd; border-color: rgba(96,165,250,.35); }
+
   </style>
 </head>
 <body>
@@ -1627,7 +1770,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v38</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v42 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -1654,6 +1797,7 @@
           <button class="nav-btn" data-tab="cash" onclick="openTab('cash')"><span class="ico">💵</span><span class="lbl" data-i18n="nav_cash">جرد الكاش</span></button>
           <button class="nav-btn" data-tab="subledger" onclick="openTab('subledger')"><span class="ico">📓</span><span class="lbl" data-i18n="nav_subledger">الدفتر المساعد</span></button>
           <button class="nav-btn" data-tab="notes" onclick="openTab('notes')"><span class="ico">🗒️</span><span class="lbl" data-i18n="nav_notes">دفاتر الملاحظات</span></button>
+          <button class="nav-btn" data-tab="dailyhub" onclick="openTab('dailyhub')"><span class="ico">📅</span><span class="lbl" data-i18n="nav_dailyhub">يومي والأجندة</span></button>
         </div>
       </div>
 
@@ -1673,15 +1817,27 @@
 
       <!-- GROUP 3: REPORTS & ANALYTICS -->
       <div class="nav-grp" id="ng-reports">
-        <button class="nav-grp-hdr" onclick="toggleNavGroup('ng-reports')"><span data-i18n="grp_analytics">التقارير والتحليلات</span><span class="grp-chev">▾</span></button>
+        <button class="nav-grp-hdr" onclick="toggleNavGroup('ng-reports')"><span data-i18n="grp_reports_hub">مركز التقارير (50)</span><span class="grp-chev">▾</span></button>
+        <div class="nav-grp-body">
+          <button class="nav-btn" data-tab="reports" onclick="openTab('reports')"><span class="ico">⭐</span><span class="lbl" data-i18n="nav_rep_excel">Excel والسنوات (6)</span></button>
+          <button class="nav-btn" data-tab="rep_budget" onclick="openTab('rep_budget')"><span class="ico">⚖️</span><span class="lbl" data-i18n="nav_rep_budget">الموازنة والمقارنات (7)</span></button>
+          <button class="nav-btn" data-tab="rep_accounts" onclick="openTab('rep_accounts')"><span class="ico">📊</span><span class="lbl" data-i18n="nav_rep_accounts">الحسابات والفرعي (8)</span></button>
+          <button class="nav-btn" data-tab="rep_audit" onclick="openTab('rep_audit')"><span class="ico">💳</span><span class="lbl" data-i18n="nav_rep_audit">I.O.U والقروض والمراجع (6)</span></button>
+          <button class="nav-btn" data-tab="rep_statements" onclick="openTab('rep_statements')"><span class="ico">🏛️</span><span class="lbl" data-i18n="nav_rep_statements">القوائم والسيولة (7)</span></button>
+          <button class="nav-btn" data-tab="insights" onclick="openTab('insights')"><span class="ico">🧠</span><span class="lbl" data-i18n="nav_rep_health">المؤشرات والادخار (7)</span></button>
+          <button class="nav-btn" data-tab="rep_patterns" onclick="openTab('rep_patterns')"><span class="ico">🔍</span><span class="lbl" data-i18n="nav_rep_patterns">الأنماط والتسرب (9)</span></button>
+        </div>
+      </div>
+
+      <!-- GROUP 3B: ANALYTICS, DESIGNERS & AI -->
+      <div class="nav-grp" id="ng-analytics">
+        <button class="nav-grp-hdr" onclick="toggleNavGroup('ng-analytics')"><span data-i18n="grp_analytics_tools">التحليلات والأدوات</span><span class="grp-chev">▾</span></button>
         <div class="nav-grp-body">
           <button class="nav-btn" data-tab="execdash" onclick="openTab('execdash')"><span class="ico">🏛️</span><span class="lbl" data-i18n="nav_execdash">الداشبورد الاحترافي</span></button>
-          <button class="nav-btn" data-tab="reports" onclick="openTab('reports')"><span class="ico">📑</span><span class="lbl" data-i18n="nav_reports">التقارير المالية (27)</span></button>
-          <button class="nav-btn" data-tab="insights" onclick="openTab('insights')"><span class="ico">🧠</span><span class="lbl" data-i18n="nav_insights">الذكاء والمؤشرات (21)</span></button>
           <button class="nav-btn" data-tab="miniexcel" onclick="openTab('miniexcel')"><span class="ico">📐</span><span class="lbl" data-i18n="nav_miniexcel">مصمم Mini-Excel</span></button>
           <button class="nav-btn" data-tab="slicers" onclick="openTab('slicers')"><span class="ico">🎛️</span><span class="lbl" data-i18n="nav_slicers">Slicers</span></button>
           <button class="nav-btn" data-tab="builder" onclick="openTab('builder')"><span class="ico">🧩</span><span class="lbl" data-i18n="nav_builder">منشئ التقارير</span></button>
-          <button class="nav-btn" data-tab="charts" onclick="openTab('charts')"><span class="ico">📊</span><span class="lbl" data-i18n="nav_charts">الرسوم البيانية</span></button>
+          <button class="nav-btn" data-tab="charts" onclick="openTab('charts')"><span class="ico">📈</span><span class="lbl" data-i18n="nav_charts">الرسوم البيانية</span></button>
           <button class="nav-btn" data-tab="ai" onclick="openTab('ai')"><span class="ico">🤖</span><span class="lbl" data-i18n="nav_ai">المستشار الذكي</span></button>
         </div>
       </div>
@@ -1770,6 +1926,7 @@
       </section>
 
       <section id="sec-dash" class="tab-sec">
+        <div class="manual-pending-banner no-print" data-mpb="1" style="display:none"></div>
         <div class="card" id="card-dash-kpi">
           <div class="card-hdr">
             <h3>📊 <span data-i18n="dash_summary_hdr">ملخص الموقف المالي التنفيذي</span></h3>
@@ -1839,6 +1996,8 @@
               <button class="btn btn-sm" onclick="recallJVUI(true)">📑 <span data-i18n="btn_duplicate">تكرار</span></button>
               <button class="btn btn-sm btn-warn" onclick="reverseJVUI()">↩️ <span data-i18n="btn_reverse">عكس</span></button>
               <button class="btn btn-success btn-sm" onclick="exportEntryDraftExcel()">📥 Excel</button>
+              <button type="button" class="btn btn-sm" id="togglePurchColsBtn" onclick="togglePurchaseColsUI()" title="إظهار أو إخفاء أعمدة الصنف والكمية والمحل (اختياري)">🛒 تفاصيل الصنف: ON</button>
+              <button type="button" class="btn btn-sm" onclick="autoSplitEntryLinesFromDescV42()" title="تفصيص البيان تلقائياً إلى: الصنف + الكمية/الوحدة + المحل/الجهة">🪄 تفصيص البيان</button>
               <button class="btn btn-primary btn-sm" onclick="printJournalVoucher()" title="طباعة سند قيد يومية رسمي A4">🖨️ طباعة السند</button>
             </div>
           </div>
@@ -1882,6 +2041,9 @@
                   <th style="min-width:74px" data-colkey="cash" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_cash">نقدي</th>
                   <th style="min-width:112px" data-colkey="marker" data-nosort="1" class="col-draggable" draggable="true">الحالة</th>
                   <th style="min-width:105px" data-colkey="analysis" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_analysis">التحليل</th>
+                  <th style="min-width:110px" data-colkey="item" data-nosort="1" class="col-draggable pcol-cell" draggable="true" title="اسم الصنف الصافي (مثلاً: جبنة رومي) لتتبع الأسعار">الصنف</th>
+                  <th style="min-width:92px" data-colkey="qty" data-nosort="1" class="col-draggable pcol-cell" draggable="true" title="الكمية والوحدة (مثلاً: 1.5 كيلو أو 2 علبة) لحساب سعر الوحدة تلقائياً">الكمية/الوحدة</th>
+                  <th style="min-width:110px" data-colkey="merch" data-nosort="1" class="col-draggable pcol-cell" draggable="true" title="المحل أو البائع أو الجهة (اشتريتها من مين أو رايحة لمين)">المحل/الجهة</th>
                   <th style="min-width:85px" data-colkey="tag" data-nosort="1" class="col-draggable" draggable="true" data-i18n="col_tag">الوسم</th>
                   <th style="width:36px" data-colkey="del" data-nosort="1" data-i18n="col_del">حذف</th>
                 </tr>
@@ -2305,6 +2467,7 @@
       
       <!-- ==================== STANDALONE EXECUTIVE DASHBOARD (v7.0) ==================== -->
       <section id="sec-execdash" class="tab-sec" style="display:none">
+        <div class="manual-pending-banner no-print" data-mpb="1" style="display:none"></div>
         <div class="card">
           <div class="card-hdr">
             <h3>🏛️ <span data-i18n="title_execdash">الداشبورد التنفيذي الاحترافي (منفصل عن التقارير)</span></h3>
@@ -2347,9 +2510,10 @@
 
       <!-- ==================== 12. 7 EXECUTIVE REPORTS (0ms CLIENT-SIDE FROM v2.0!) ==================== -->
       <section id="sec-reports" class="tab-sec" style="display:none">
+        <div class="manual-pending-banner no-print" data-mpb="1" style="display:none"></div>
         <div class="card">
           <div class="card-hdr">
-            <h3>📑 <span data-i18n="reports_hdr">مركز التقارير الاحترافي (48 تقريراً فورياً 0ms)</span> <span id="repHeaderPeriodBadge" class="badge badge-info" style="font-size:11.5px;margin-inline-start:6px"></span></h3>
+            <h3><span id="repCardMainTitle">📑 مركز التقارير الاحترافي</span> <span id="repHeaderPeriodBadge" class="badge badge-info" style="font-size:11.5px;margin-inline-start:6px;white-space:normal"></span></h3>
             <div class="btn-group no-print">
               <select id="repMonthSel" style="width:112px" onchange="renderActiveReport()" title="الشهر"></select>
               <select id="repYearFrom" style="width:82px" onchange="renderActiveReport()" title="من سنة"></select>
@@ -2369,7 +2533,7 @@
               <button class="btn btn-sm btn-root-del" onclick="removeCurrentReportFromRoots()" title="إلغاء هذا التقرير نهائياً من السيستم وكأنه لم يكن">🗑️ إلغاء هذا التقرير</button>
             </div>
           </div>
-          <div class="rep-cat-bar no-print" id="repCatBar">
+          <div class="rep-cat-bar no-print" id="repCatBar" style="display:none !important">
             <button type="button" class="rep-cat-pill active" data-rcat="all" onclick="filterFinReportsCat('all',this)">📋 الكل (27)</button>
             <button type="button" class="rep-cat-pill" data-rcat="xl" onclick="filterFinReportsCat('xl',this)">⭐ تحليل Excel والسنوات</button>
             <button type="button" class="rep-cat-pill" data-rcat="coa" onclick="filterFinReportsCat('coa',this)">📊 الحسابات والفرعي</button>
@@ -2378,63 +2542,65 @@
             <button type="button" class="rep-cat-pill" data-rcat="stmt" onclick="filterFinReportsCat('stmt',this)">🏛️ القوائم المالية</button>
           </div>
           <div class="subtabs no-print" id="repSubtabsBar">
-            <button class="subtab-btn active" data-rgrp="fin" data-rcat="xl" onclick="selectReport('excel_analysis',this)">⭐ تحليل المصروفات (Excel Style)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('excel_analysis_all',this)">⭐ تحليل كل الحسابات (Excel All)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" onclick="selectReport('iou_loan_split',this)">💳 تحليل I.O.U و Loan</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" onclick="selectReport('refs_audit',this)">🔎 مراجعة المراجع غير الصفرية (Ref &amp; Rest)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('two_month_bud_cmp',this)">⚖️ مقارنة شهرين: فعلي وموازنة</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" onclick="selectReport('adv_filter_report',this)">🎛️ استعلام الفلاتر (من — إلى)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('setup_month',this)">1. Setup - Month</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('analysis_year',this)">2. Analysis - 12M</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('setup_dbase',this)">3. Multi-Year (كل الحسابات)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('trial_bal',this)">4. Trial Balance</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('net_worth',this)">5. Net Worth &amp; Savings</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('needs_wants',this)">6. Needs / Wants / Debt</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('sub_breakdown',this)">7. إجمالي الحسابات الفرعية (شهر/سنة/من-إلى)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('coa_summary',this)">8. إجمالي الحسابات الرئيسية (شهر/سنة/من-إلى)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('recurring_exp',this)">9. 🔁 المصاريف المتكررة</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('yoy_compare',this)">10. 📅 مقارنة سنتين YoY</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('income_sources',this)">11. 💎 مصادر الدخل</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" onclick="selectReport('banks_wallets',this)">12. 🏦 البنوك والمحافظ</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('balance_sheet',this)">13. ⚖️ الميزانية العمومية</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('cash_flow_stmt',this)">14. 💵 التدفقات النقدية</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('quarterly_pl',this)">15. 📊 قائمة الدخل الربعية (Q1–Q4)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('cal_view',this)">16. 📅 التقويم المالي الشهري</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" onclick="selectReport('tags_analysis',this)">17. 🏷️ تحليل التحليل والوسوم</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('weekly_summary',this)">18. 🗓️ ملخص الأسابيع (W1–W5)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" onclick="selectReport('plan_vs_budget',this)">19. ⚖️ خطة المرتب مقابل الموازنة (Plan vs Budget)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" onclick="selectReport('cashflow_forecast',this)">20. 🔮 توقّع السيولة (6 شهور قادمة)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" onclick="selectReport('yoy_growth',this)">21. 🏆 مقارنة السنوات (YoY Growth)</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('fin_ratios',this)">1. 📊 المؤشرات المالية الذكية</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('savings_tips',this)">2. 💡 نصائح التوفير</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('goal_planner',this)">3. 🎯 مخطط الأهداف</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('aff_watchdog',this)">4. 🕵️ رادار العُهد المفتوحة</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('forecast_6m',this)">5. 🔮 توقع التدفق النقدي 6M</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('inflation_yoy',this)">6. 📈 التضخم الشخصي YoY%</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('gold_valuation',this)">7. 🥇 تقييم الذهب الحي</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('mom_compare',this)">8. 📊 مقارنة شهر بشهر MoM%</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('cash_vs_bank',this)">9. 💵 نقدي مقابل بنكي</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('seasonal_heat',this)">10. 🔥 الخريطة الموسمية</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('spend_velocity',this)">11. 🗓️ سرعة الصرف اليومي</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('debt_payoff',this)">12. 📉 تسريع سداد الديون</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('data_quality',this)">13. 🔎 تدقيق جودة البيانات</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('fire_calc',this)">14. 🔥 الحرية المالية والطوارئ (FIRE)</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('outlier_radar',this)">15. 🎯 كاشف الانحرافات الشاذة</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('interest_giving',this)">16. 📋 الفوائد والرسوم والتأمينات</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('dow_spend',this)">17. 📆 الصرف حسب أيام الأسبوع</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('pay_methods',this)">18. 💳 توزيع طرق الدفع والحسابات</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('personal_inflation',this)">19. 📈 معدل التضخم الشخصي</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('car_cost_km',this)">20. 🚗 تكلفة الكيلومتر للسيارة</button>
-            <button class="subtab-btn" data-rgrp="ins" onclick="selectReport('leak_detector',this)">21. 🔍 كاشف المصاريف الخفية</button>
+            <button class="subtab-btn active" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('excel_analysis',this)">⭐ تحليل المصروفات (Excel Style)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('excel_analysis_all',this)">⭐ تحليل كل الحسابات (Excel All)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('iou_loan_split',this)">💳 تحليل I.O.U و Loan</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('refs_audit',this)">🔎 مراجعة المراجع غير الصفرية (Ref &amp; Rest)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('two_month_bud_cmp',this)">⚖️ مقارنة شهرين: فعلي وموازنة</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('adv_filter_report',this)">🎛️ استعلام الفلاتر (من — إلى)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_budget" onclick="selectReport('setup_month',this)">1. Setup - Month</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('analysis_year',this)">2. Analysis - 12M</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('setup_dbase',this)">3. Multi-Year (كل الحسابات)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('trial_bal',this)">4. Trial Balance</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('net_worth',this)">5. Net Worth &amp; Savings</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('needs_wants',this)">6. Needs / Wants / Debt</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('sub_breakdown',this)">7. إجمالي الحسابات الفرعية (شهر/سنة/من-إلى)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('price_tracker',this)">🛒 متتبع الأسعار والمشتريات (الصنف والكمية)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('coa_summary',this)">8. إجمالي الحسابات الرئيسية (شهر/سنة/من-إلى)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('recurring_exp',this)">9. 🔁 المصاريف المتكررة</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('yoy_compare',this)">10. 📅 مقارنة سنتين YoY</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('income_sources',this)">11. 💎 مصادر الدخل</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('banks_wallets',this)">12. 🏦 البنوك والمحافظ</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('balance_sheet',this)">13. ⚖️ الميزانية العمومية</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('cash_flow_stmt',this)">14. 💵 التدفقات النقدية</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('quarterly_pl',this)">15. 📊 قائمة الدخل الربعية (Q1–Q4)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('cal_view',this)">16. 📅 التقويم المالي الشهري</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('tags_analysis',this)">17. 🏷️ تحليل التحليل والوسوم</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('weekly_summary',this)">18. 🗓️ ملخص الأسابيع (W1–W5)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('plan_vs_budget',this)">19. ⚖️ خطة المرتب مقابل الموازنة (Plan vs Budget)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('cashflow_forecast',this)">20. 🔮 توقّع السيولة (6 شهور قادمة)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('yoy_growth',this)">21. 🏆 مقارنة السنوات (YoY Growth)</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('fin_ratios',this)">1. 📊 المؤشرات المالية الذكية</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('savings_tips',this)">2. 💡 نصائح التوفير</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('goal_planner',this)">3. 🎯 مخطط الأهداف</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_audit" onclick="selectReport('aff_watchdog',this)">4. 🕵️ رادار العُهد المفتوحة</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_statements" onclick="selectReport('forecast_6m',this)">5. 🔮 توقع التدفق النقدي 6M</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('inflation_yoy',this)">6. 📈 التضخم الشخصي YoY%</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_statements" onclick="selectReport('gold_valuation',this)">7. 🥇 تقييم الذهب الحي</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_budget" onclick="selectReport('mom_compare',this)">8. 📊 مقارنة شهر بشهر MoM%</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_accounts" onclick="selectReport('cash_vs_bank',this)">9. 💵 نقدي مقابل بنكي</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('seasonal_heat',this)">10. 🔥 الخريطة الموسمية</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('spend_velocity',this)">11. 🗓️ سرعة الصرف اليومي</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('debt_payoff',this)">12. 📉 تسريع سداد الديون</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_audit" onclick="selectReport('data_quality',this)">13. 🔎 تدقيق جودة البيانات</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('fire_calc',this)">14. 🔥 الحرية المالية والطوارئ (FIRE)</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('outlier_radar',this)">15. 🎯 كاشف الانحرافات الشاذة</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('interest_giving',this)">16. 📋 الفوائد والرسوم والتأمينات</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('dow_spend',this)">17. 📆 الصرف حسب أيام الأسبوع</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('pay_methods',this)">18. 💳 توزيع طرق الدفع والحسابات</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('personal_inflation',this)">19. 📈 معدل التضخم الشخصي</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('car_cost_km',this)">20. 🚗 تكلفة الكيلومتر للسيارة</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('leak_detector',this)">21. 🔍 كاشف المصاريف الخفية</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('merchants_report',this)">22. 🏪 تحليل المحلات والجهات (من مين / لمين)</button>
           </div>
 
           <!-- TOP-N & BOTTOM-N HIGHLIGHT TOOLBAR (#6) -->
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px">
             <div class="period-banner" id="repPeriodBanner">📌 ...</div>
             <div class="btn-group no-print" id="repExtraControls"></div>
-            <button type="button" class="card-fold-btn no-print" onclick="toggleFilterBox('repHlBarBox',this)" title="طي / إظهار أدوات التلوين">▾</button>
+            
           </div>
-          <div id="repHlBarBox" class="hl-bar no-print filter-box">
+          <div id="repHlBarBox" class="hl-bar no-print" style="display:none !important">
             <span>🔴 <strong data-i18n="hl_top_lbl">أعلى مصروف:</strong></span>
             <input type="number" id="repTopN" value="3" min="0" max="50" title="عدد أعلى المصروفات للتلوين بالأحمر">
             <span>🟢 <strong data-i18n="hl_bot_lbl">أقل مصروف:</strong></span>
@@ -2515,6 +2681,7 @@
 
       <!-- ==================== 15. FLEXIBLE CHARTS (0ms CLIENT-SIDE!) ==================== -->
       <section id="sec-charts" class="tab-sec" style="display:none">
+        <div class="manual-pending-banner no-print" data-mpb="1" style="display:none"></div>
         <div class="card">
           <div class="card-hdr">
             <h3>📊 <span data-i18n="charts_hdr">الرسوم البيانية المرنة (فوري 0ms)</span></h3>
@@ -2531,8 +2698,9 @@
             <div class="field"><label data-i18n="lbl_to_month">إلى</label><input type="month" id="chTo" onchange="renderChartsTab()"></div>
             <div class="field"><label data-i18n="lbl_drill_cat">حساب محدد</label><select id="chCat" onchange="renderChartsTab()"></select></div>
           </div>
-          <div class="two-col">
-            <div style="height:360px;position:relative"><canvas id="mainAnalyticsChart"></canvas></div>
+          <div id="chartHighlightBar" class="alert-item alert-info no-print" style="display:none;margin-bottom:8px;justify-content:space-between;align-items:center"></div>
+          <div class="two-col" id="chartsTwoColWrap">
+            <div id="mainChartBox" style="height:380px;min-height:360px;position:relative;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;resize:both;overflow:hidden"><canvas id="mainAnalyticsChart"></canvas></div>
             <div class="table-wrap" style="max-height:360px"><table id="chartDataTable"><thead><tr><th data-i18n="col_item">البند</th><th data-i18n="col_total">الإجمالي</th><th data-i18n="col_tx_cnt">العدد</th><th data-i18n="col_pct">%</th></tr></thead><tbody id="chartDataBody"></tbody><tfoot id="chartDataFoot"></tfoot></table></div>
           </div>
         </div>
@@ -2824,6 +2992,154 @@
         </div>
       </section>
 
+      <!-- v39 FULL-SCREEN DAILY COMPANION & SPACIOUS AGENDA WORKSPACE -->
+      <section id="sec-dailyhub" class="tab-sec" style="display:none">
+        <div class="card">
+          <div class="card-hdr">
+            <h3>📅 <span data-i18n="dailyhub_hdr">يومي — الساعة وآية اليوم وحكمة وأجندة المواعيد الشاملة</span></h3>
+            <div class="btn-group no-print">
+              <button type="button" class="btn btn-sm" onclick="openAddWisdomModal()">➕ إضافة آية/حكمة للخزان</button>
+              <button type="button" class="btn btn-sm" onclick="toggleDailyDrawer()" title="فتح القائمة الجانبية السريعة">📌 القائمة الجانبية السريعة</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="exportDailyAgendaExcelV39()">📥 Excel</button>
+            </div>
+          </div>
+          <div class="grid-3" id="dailyHubTopCards" style="margin-bottom:12px">
+            <div class="card daily-clock-card" style="margin-bottom:0" data-dhcard="clock" draggable="true">
+              <div class="card-hdr" style="margin-bottom:6px">
+                <h4 style="margin:0;cursor:grab">🕰️ الساعة والتاريخ الآن</h4>
+                <span id="dhClockPeriodLbl" class="badge badge-info"></span>
+              </div>
+              <div class="dc-clock-wrap" style="justify-content:center">
+                <svg id="dhAnalogSvg" viewBox="0 0 120 120" width="118" height="118" style="flex-shrink:0">
+  <circle cx="60" cy="60" r="56.5" fill="var(--surface)" stroke="var(--primary)" stroke-width="3.2"/>
+  <line x1="86.0" y1="15.0" x2="87.4" y2="12.5" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="105.0" y1="34.0" x2="107.5" y2="32.6" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="110.5" y1="60.0" x2="114.8" y2="60.0" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="105.0" y1="86.0" x2="107.5" y2="87.4" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="86.0" y1="105.0" x2="87.4" y2="107.5" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="60.0" y1="110.5" x2="60.0" y2="114.8" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="34.0" y1="105.0" x2="32.6" y2="107.5" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="15.0" y1="86.0" x2="12.5" y2="87.4" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="9.5" y1="60.0" x2="5.2" y2="60.0" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="15.0" y1="34.0" x2="12.5" y2="32.6" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="34.0" y1="15.0" x2="32.6" y2="12.5" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="60.0" y1="9.5" x2="60.0" y2="5.2" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="80.8" y="26.8" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">1</text>
+  <text x="95.9" y="42.0" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">2</text>
+  <text x="101.5" y="63.6" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--primary)">3</text>
+  <text x="95.9" y="83.5" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">4</text>
+  <text x="80.8" y="98.6" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">5</text>
+  <text x="60.0" y="105.1" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--primary)">6</text>
+  <text x="39.3" y="98.6" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">7</text>
+  <text x="24.1" y="83.5" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">8</text>
+  <text x="18.5" y="63.6" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--primary)">9</text>
+  <text x="24.1" y="42.0" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">10</text>
+  <text x="39.2" y="26.8" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">11</text>
+  <text x="60.0" y="22.1" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--primary)">12</text>
+  <line id="dhClkHourHand" x1="60" y1="60" x2="60" y2="34" stroke="var(--text)" stroke-width="3.6" stroke-linecap="round"/>
+  <line id="dhClkMinHand" x1="60" y1="60" x2="60" y2="23" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+  <line id="dhClkSecHand" x1="60" y1="67" x2="60" y2="18" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="60" cy="60" r="3.6" fill="var(--primary)"/>
+</svg>
+                <div style="text-align:center">
+                  <div id="dhDigitalTime" class="dc-digital-time" dir="ltr" style="font-size:25px">00:00:00</div>
+                  <div id="dhDigitalDate" style="font-size:12px;color:var(--muted);margin-top:4px;font-weight:800"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card daily-verse-card" style="margin-bottom:0" data-dhcard="verse" draggable="true">
+              <div class="card-hdr" style="margin-bottom:6px">
+                <h4 style="margin:0;cursor:grab">📖 آية اليوم</h4>
+                <div class="btn-group no-print" style="gap:3px">
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Verse',-1)" title="السابق">◀</button>
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Verse',0)" title="آية اليوم">اليوم</button>
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Verse',1)" title="التالي">▶</button>
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="openEditCurrentWisdomModal('Verse')" title="تعديل">✏️</button>
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="deleteCurrentWisdomUI('Verse')" title="حذف">🗑️</button>
+                </div>
+              </div>
+              <div id="dhVerseText" class="dc-quote" style="font-size:14px"></div>
+              <div id="dhVerseRef" class="dc-ref"></div>
+            </div>
+            <div class="card daily-wisdom-card" style="margin-bottom:0" data-dhcard="wisdom" draggable="true">
+              <div class="card-hdr" style="margin-bottom:6px">
+                <h4 style="margin:0;cursor:grab">💡 حكمة وأقوال آباء وحكماء</h4>
+                <div class="btn-group no-print" style="gap:3px">
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Wisdom',-1)" title="السابق">◀</button>
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Wisdom',0)" title="حكمة اليوم">اليوم</button>
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="stepDailyWisdom('Wisdom',1)" title="التالي">▶</button>
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="openEditCurrentWisdomModal('Wisdom')" title="تعديل">✏️</button>
+                  <button type="button" class="btn btn-sm dc-mini-btn" onclick="deleteCurrentWisdomUI('Wisdom')" title="حذف">🗑️</button>
+                </div>
+              </div>
+              <div id="dhWisdomText" class="dc-quote" style="font-size:14px"></div>
+              <div id="dhWisdomRef" class="dc-ref"></div>
+            </div>
+          </div>
+
+          <div class="two-col" style="grid-template-columns:minmax(275px, 340px) 1fr;gap:14px;align-items:start">
+            <div class="card" style="margin-bottom:0;background:var(--surface-2)">
+              <div class="card-hdr" style="margin-bottom:8px">
+                <h4 style="margin:0">🗓️ التقويم الشهري</h4>
+                <input type="date" id="dhDateInp" style="width:136px;padding:3px 6px;font-size:12px" onchange="syncDhCalFromInput();renderDailyHubTab()">
+              </div>
+              <div class="dc-cal-hdr">
+                <button type="button" class="btn btn-sm dc-mini-btn" onclick="shiftDailyMiniCal(-1);renderDailyHubTab()">◀</button>
+                <span id="dhMiniCalTitle" style="font-size:12.5px;font-weight:900;color:var(--primary)"></span>
+                <button type="button" class="btn btn-sm dc-mini-btn" onclick="shiftDailyMiniCal(1);renderDailyHubTab()">▶</button>
+              </div>
+              <div class="dc-cal-grid" id="dhMiniCalGrid"></div>
+              <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:6px">
+                <input type="hidden" id="dhAgEditId" value="">
+                <input type="text" id="dhAgTitleInp" placeholder="عنوان الاجتماع أو المكالمة أو المهمة..." onkeydown="if(event.key==='Enter')promptSaveDailyHubAgendaUI()">
+                <div style="display:flex;gap:6px;align-items:center">
+                  <label style="font-size:11.5px;font-weight:800">من:</label>
+                  <input type="time" id="dhAgFromInp" style="padding:4px 6px;font-size:12px">
+                  <label style="font-size:11.5px;font-weight:800">إلى:</label>
+                  <input type="time" id="dhAgToInp" style="padding:4px 6px;font-size:12px">
+                </div>
+                <input type="text" id="dhAgNoteInp" placeholder="تفاصيل وملاحظات إضافية (اختياري)..." style="font-size:12px">
+                <div class="btn-group">
+                  <button type="button" class="btn btn-primary btn-sm" id="dhAgSaveBtn" onclick="promptSaveDailyHubAgendaUI()">➕ حفظ الموعد</button>
+                  <button type="button" class="btn btn-sm" id="dhAgCancelEditBtn" style="display:none" onclick="cancelDailyHubEdit()">إلغاء التعديل</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0">
+              <div class="card-hdr" style="margin-bottom:8px">
+                <h4 style="margin:0" id="dhTableTitle">📋 جدول مواعيد ومهام اليوم</h4>
+                <div class="btn-group no-print">
+                  <select id="dhViewScopeSel" data-no-search="1" style="width:155px" onchange="renderDailyHubTab()">
+                    <option value="day">📅 مواعيد اليوم المختار</option>
+                    <option value="month">🗓️ كل مواعيد الشهر</option>
+                    <option value="all">🌐 كل الأجندة (الكل)</option>
+                  </select>
+                  <button type="button" class="btn btn-success btn-sm" onclick="exportTableStyled('dailyHubTable','Winget_Daily_Agenda')">📥 Excel</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table id="dailyHubTable">
+                  <thead>
+                    <tr>
+                      <th style="width:40px" data-nosort="1">تم</th>
+                      <th style="width:105px">التاريخ</th>
+                      <th style="width:125px">الوقت (من ← إلى)</th>
+                      <th>الموعد / المهمة</th>
+                      <th>ملاحظات</th>
+                      <th style="width:95px">المكان</th>
+                      <th style="width:88px" data-nosort="1" class="no-print">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dailyHubBody"></tbody>
+                  <tfoot id="dailyHubFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== LIFE & FINANCIAL TOOLS HUB (أدوات مالية وحياتية v27) ==================== -->
       <section id="sec-lifetools" class="tab-sec" style="display:none">
         <div class="card">
@@ -3057,7 +3373,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v38)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v42 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -3443,18 +3759,37 @@
           <span id="dailyClockPeriodLbl" style="font-size:11px;color:var(--muted);font-weight:700"></span>
         </div>
         <div class="dc-clock-wrap">
-          <svg id="dailyAnalogSvg" viewBox="0 0 120 120" width="96" height="96" style="flex-shrink:0">
-            <circle cx="60" cy="60" r="56" fill="var(--surface)" stroke="var(--primary)" stroke-width="3.5"/>
-            <circle cx="60" cy="60" r="49" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 10.8"/>
-            <text x="60" y="21" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text)">12</text>
-            <text x="102" y="63" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text)">3</text>
-            <text x="60" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text)">6</text>
-            <text x="18" y="63" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text)">9</text>
-            <line id="clkHourHand" x1="60" y1="60" x2="60" y2="33" stroke="var(--text)" stroke-width="3.6" stroke-linecap="round"/>
-            <line id="clkMinHand" x1="60" y1="60" x2="60" y2="23" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
-            <line id="clkSecHand" x1="60" y1="66" x2="60" y2="18" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round"/>
-            <circle cx="60" cy="60" r="3.5" fill="var(--primary)"/>
-          </svg>
+          <svg id="dailyAnalogSvg" viewBox="0 0 120 120" width="108" height="108" style="flex-shrink:0">
+  <circle cx="60" cy="60" r="56.5" fill="var(--surface)" stroke="var(--primary)" stroke-width="3.2"/>
+  <line x1="86.0" y1="15.0" x2="87.4" y2="12.5" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="105.0" y1="34.0" x2="107.5" y2="32.6" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="110.5" y1="60.0" x2="114.8" y2="60.0" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="105.0" y1="86.0" x2="107.5" y2="87.4" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="86.0" y1="105.0" x2="87.4" y2="107.5" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="60.0" y1="110.5" x2="60.0" y2="114.8" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="34.0" y1="105.0" x2="32.6" y2="107.5" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="15.0" y1="86.0" x2="12.5" y2="87.4" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="9.5" y1="60.0" x2="5.2" y2="60.0" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="15.0" y1="34.0" x2="12.5" y2="32.6" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="34.0" y1="15.0" x2="32.6" y2="12.5" stroke="var(--border)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="60.0" y1="9.5" x2="60.0" y2="5.2" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="80.8" y="26.8" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">1</text>
+  <text x="95.9" y="42.0" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">2</text>
+  <text x="101.5" y="63.6" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--primary)">3</text>
+  <text x="95.9" y="83.5" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">4</text>
+  <text x="80.8" y="98.6" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">5</text>
+  <text x="60.0" y="105.1" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--primary)">6</text>
+  <text x="39.3" y="98.6" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">7</text>
+  <text x="24.1" y="83.5" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">8</text>
+  <text x="18.5" y="63.6" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--primary)">9</text>
+  <text x="24.1" y="42.0" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">10</text>
+  <text x="39.2" y="26.8" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)">11</text>
+  <text x="60.0" y="22.1" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--primary)">12</text>
+  <line id="clkHourHand" x1="60" y1="60" x2="60" y2="34" stroke="var(--text)" stroke-width="3.6" stroke-linecap="round"/>
+  <line id="clkMinHand" x1="60" y1="60" x2="60" y2="23" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+  <line id="clkSecHand" x1="60" y1="67" x2="60" y2="18" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="60" cy="60" r="3.6" fill="var(--primary)"/>
+</svg>
           <div style="text-align:center;flex:1">
             <div id="dailyDigitalTime" class="dc-digital-time" dir="ltr">00:00:00</div>
             <div id="dailyDigitalDate" style="font-size:11.5px;color:var(--muted);margin-top:3px;font-weight:700"></div>
@@ -3498,6 +3833,7 @@
       <div class="daily-card" data-dcard="agenda" draggable="true">
         <div class="dc-top" style="margin-bottom:6px">
           <strong style="cursor:grab" title="اسحب لترتيب البطاقات">⋮⋮ 🗓️ أجندة المواعيد والمهام</strong>
+          <button type="button" class="btn btn-success btn-sm dc-mini-btn" onclick="exportDailyAgendaExcelV39()" title="تصدير الأجندة لإكسيل">📥 Excel</button>
           <input type="date" id="dailyAgendaDateInp" style="width:132px;padding:2px 5px;font-size:11.5px" onchange="syncMiniCalFromInput();renderDailyAgendaList()">
         </div>
         <div class="dc-cal-hdr">
@@ -3626,6 +3962,7 @@ async function triggerPwaInstall() {
   }
   let _AES_KEY = null;
   let _MEM_PW = '';
+  let _BG_AUTH_PROMISE = null;
   async function deriveAesKey(pw) {
     if (!pw || !window.crypto || !crypto.subtle) return null;
     try {
@@ -3761,9 +4098,31 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '38', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '42', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
+        const savedH = localStorage.getItem(PW_HASH_KEY);
+        const curH = await shaLocal(pw);
+
+        if (savedH && curH === savedH) {
+          _MEM_PW = String(pw || '');
+          _AES_KEY = await deriveAesKey(pw);
+          if (navigator.onLine && getConn().url && getConn().key) {
+            _BG_AUTH_PROMISE = remotePost({ action: 'auth', password: pw }).then(upg => {
+              if (upg && upg.ok && upg.token) {
+                if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(upg.token);
+                return upg.token;
+              } else if (upg && upg.ok === false) {
+                try { localStorage.removeItem(PW_HASH_KEY); } catch (er) {}
+                if (typeof lockAppNow === 'function') lockAppNow();
+                if (typeof toast === 'function') toast('🔒 تم تغيير كلمة المرور على السيرفر — يرجى الدخول بكلمة المرور الجديدة', true);
+              }
+              return null;
+            }).catch(() => null);
+          }
+          return doneOk({ ok: true, token: 'OFFLINE_LOCAL_SESSION', fastUnlock: true });
+        }
+
         const aesPromise = deriveAesKey(pw);
         if (navigator.onLine && getConn().url && getConn().key) {
           try {
@@ -3771,7 +4130,7 @@ async function triggerPwaInstall() {
             if (res && res.ok) {
               _MEM_PW = String(pw || '');
               _AES_KEY = await aesPromise;
-              localStorage.setItem(PW_HASH_KEY, await shaLocal(pw));
+              localStorage.setItem(PW_HASH_KEY, curH);
             }
             return doneOk(res);
           } catch (e) {
@@ -3780,21 +4139,15 @@ async function triggerPwaInstall() {
             }
           }
         }
-        const savedH = localStorage.getItem(PW_HASH_KEY);
         if (!savedH) {
           return doneErr(new Error('أول دخول يتطلب اتصالاً بالإنترنت وإعداد ربط Google Sheets لمرة واحدة فقط.'));
-        }
-        const curH = await shaLocal(pw);
-        if (curH === savedH) {
-          _MEM_PW = String(pw || '');
-          _AES_KEY = await aesPromise;
-          return doneOk({ ok: true, token: 'OFFLINE_LOCAL_SESSION', offline: true });
         }
         doneOk({ ok: false });
       },
       logoutSession: async tok => {
         _MEM_PW = '';
         _AES_KEY = null;
+        _BG_AUTH_PROMISE = null;
         if (navigator.onLine && tok && tok !== 'OFFLINE_LOCAL_SESSION') {
           try { await remotePost({ action: 'logout', token: tok }); } catch (e) {}
         }
@@ -3806,10 +4159,17 @@ async function triggerPwaInstall() {
         let activeTok = token;
         if (navigator.onLine && activeTok === 'OFFLINE_LOCAL_SESSION' && _MEM_PW && getConn().url && getConn().key) {
           try {
-            const upg = await remotePost({ action: 'auth', password: _MEM_PW });
-            if (upg && upg.ok && upg.token) {
-              activeTok = upg.token;
-              if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(activeTok);
+            if (_BG_AUTH_PROMISE) {
+              const bgTok = await _BG_AUTH_PROMISE;
+              _BG_AUTH_PROMISE = null;
+              if (bgTok) activeTok = bgTok;
+            }
+            if (activeTok === 'OFFLINE_LOCAL_SESSION') {
+              const upg = await remotePost({ action: 'auth', password: _MEM_PW });
+              if (upg && upg.ok && upg.token) {
+                activeTok = upg.token;
+                if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(activeTok);
+              }
             }
           } catch (e) {}
         }
@@ -3853,7 +4213,7 @@ async function triggerPwaInstall() {
 // ============================================================================
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v38', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v42 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -3910,7 +4270,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v38', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v42 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -5133,8 +5493,10 @@ function populateSettingsUI() {
   document.getElementById('aiKeyBadge').innerHTML = ai.hasKey ? `<span class="badge badge-ok">✅ Saved (${esc(ai.masked)})</span>` : `<span class="badge badge-warn">⚠️ No Key Saved</span>`;
 
   const ySel = document.getElementById('budYearSel');
-  const yrs = Array.from(new Set(['2027','2026','2025'].concat(STATE.meta.budgetYears || []))).sort().reverse();
-  ySel.innerHTML = yrs.map(y => `<option value="${y}" ${y==='2027'?'selected':''}>${y}</option>`).join('');
+  const _cy = new Date().getFullYear();
+  const _defBudY = String(_cy + 1);
+  const yrs = Array.from(new Set([String(_cy + 1), String(_cy), String(_cy - 1)].concat(STATE.meta.budgetYears || []))).sort().reverse();
+  ySel.innerHTML = yrs.map(y => `<option value="${y}" ${y===_defBudY?'selected':''}>${y}</option>`).join('');
   renderCoaTree();
   renderBudgetMatrixEditor();
 }
@@ -10525,25 +10887,33 @@ renderActiveReport = function() {
 // ============================================================================
 
 const OPTIONAL_MODULES_META = [
-  { key:'alloc',     name:'⚖️ مطابقة الأرصدة (Allocation)', sheets:[] },
-  { key:'cash',      name:'💵 جرد الكاش والخزنة',           sheets:['CashCount','CashCountLog'] },
-  { key:'banks',     name:'🏦 البنوك والكروت الائتمانية',    sheets:['NBE_Bank','CIB_Bank','QNB_Bank','NBE_CC','CIB_CC','AutoJV_Rules'] },
-  { key:'loans',     name:'💳 القروض والأقساط الشخصية',     sheets:['CIB_Loan','QNB_Loan','Installement'] },
-  { key:'plan',      name:'📅 خطة توزيع المرتب',            sheets:['Plan'] },
-  { key:'reminders', name:'🔔 التذكيرات والمواعيد',         sheets:['Remember'] },
-  { key:'car',       name:'🚗 صيانة السيارة والبنزين',      sheets:['Queen_Repair'] },
-  { key:'assets',    name:'💻 الأصول التقنية',              sheets:['Tech_Assets'] },
-  { key:'execdash',  name:'🏛️ الداشبورد الاحترافي المنفصل', sheets:[] },
-  { key:'reports',   name:'📑 التقارير المالية (27)',       sheets:[] },
-  { key:'insights',  name:'🧠 الذكاء والمؤشرات (21)',       sheets:[] },
-  { key:'miniexcel', name:'📐 مصمم Mini-Excel A4',          sheets:['MiniExcelTemplates'] },
-  { key:'slicers',   name:'🎛️ لوحة Slicers التفاعلية',      sheets:[] },
-  { key:'builder',   name:'🧩 منشئ التقارير الذكي',         sheets:['CustomReports'] },
-  { key:'charts',    name:'📊 الرسوم البيانية المرنة',      sheets:[] },
-  { key:'ai',        name:'🤖 المستشار المالي الذكي',       sheets:[] },
-  { key:'attach',    name:'📎 المرفقات والأرشيف الذكي',     sheets:['Attachments'] },
-  { key:'backuphub', name:'💾 مركز النسخ والمزامنة',        sheets:[] },
-  { key:'maint',     name:'🛡️ صيانة قاعدة البيانات',        sheets:[] }
+  { key:'alloc',          name:'⚖️ مطابقة الأرصدة (Allocation)',         sheets:[] },
+  { key:'cash',           name:'💵 جرد الكاش والخزنة',                   sheets:['CashCount','CashCountLog'] },
+  { key:'notes',          name:'🗒️ دفاتر الملاحظات اللاصقة',             sheets:['StickyNotes'] },
+  { key:'dailyhub',       name:'📅 يومي والأجندة الشاملة',               sheets:['DailyWisdom','DailyAgenda'] },
+  { key:'banks',          name:'🏦 البنوك والكروت الائتمانية',            sheets:['NBE_Bank','CIB_Bank','QNB_Bank','NBE_CC','CIB_CC','AutoJV_Rules'] },
+  { key:'loans',          name:'💳 القروض والأقساط الشخصية',             sheets:['CIB_Loan','QNB_Loan','Installement'] },
+  { key:'plan',           name:'📅 خطة توزيع المرتب',                    sheets:['Plan'] },
+  { key:'reminders',      name:'🔔 التذكيرات والمواعيد',                 sheets:['Remember'] },
+  { key:'lifetools',      name:'🎯 أدوات مالية وحياتية',                 sheets:['SavingsGoals','ShoppingList','Gam3yat','RecurringBills','DocExpiries'] },
+  { key:'car',            name:'🚗 صيانة السيارة والبنزين',              sheets:['Queen_Repair'] },
+  { key:'assets',         name:'💻 الأصول التقنية',                      sheets:['Tech_Assets'] },
+  { key:'reports',        name:'⭐ تقارير Excel والسنوات (6)',            sheets:[] },
+  { key:'rep_budget',     name:'⚖️ تقارير الموازنة والمقارنات (7)',      sheets:[] },
+  { key:'rep_accounts',   name:'📊 تقارير الحسابات والفرعي (8)',         sheets:[] },
+  { key:'rep_audit',      name:'💳 تقارير I.O.U والقروض والمراجع (6)',   sheets:[] },
+  { key:'rep_statements', name:'🏛️ تقارير القوائم المالية والسيولة (7)', sheets:[] },
+  { key:'insights',       name:'🧠 تقارير المؤشرات والادخار (7)',        sheets:[] },
+  { key:'rep_patterns',   name:'🔍 تقارير الأنماط والتسرب والسيارة (8)', sheets:[] },
+  { key:'execdash',       name:'🏛️ الداشبورد الاحترافي المنفصل',         sheets:[] },
+  { key:'miniexcel',      name:'📐 مصمم Mini-Excel A4',                  sheets:['MiniExcelTemplates'] },
+  { key:'slicers',        name:'🎛️ لوحة Slicers التفاعلية',              sheets:[] },
+  { key:'builder',        name:'🧩 منشئ التقارير الذكي',                 sheets:['CustomReports'] },
+  { key:'charts',         name:'📊 الرسوم البيانية المرنة',              sheets:[] },
+  { key:'ai',             name:'🤖 المستشار المالي الذكي',               sheets:[] },
+  { key:'attach',         name:'📎 المرفقات والأرشيف الذكي',             sheets:['Attachments'] },
+  { key:'backuphub',      name:'💾 مركز النسخ والمزامنة',                sheets:[] },
+  { key:'maint',          name:'🛡️ صيانة قاعدة البيانات',                sheets:[] }
 ];
 
 function getDisabledFeaturesClient() {
@@ -11604,7 +11974,7 @@ startProgressiveFlashBoot = function() {
 // --- 5. FIX #6 & #4: MULTI-KARAT GOLD (24K / 21K / 18K) + FIXED SMART INSIGHTS FILTERS + UNIVERSAL PERIOD BANNER ---
 function getGoldConfigV15() {
   const s = (STATE.meta && STATE.meta.settings) || {};
-  let hold = { k24: 30, k21: 42.44, k18: 0 };
+  let hold = { k24: 0, k21: 0, k18: 0 };
   try {
     const p = JSON.parse(s.GoldHoldingsJSON || 'null');
     if (p) hold = { k24: Number(p.k24) || 0, k21: Number(p.k21) || 0, k18: Number(p.k18) || 0 };
@@ -13268,7 +13638,7 @@ renderActiveReport = function() {
       if (!tagMap[tg]) tagMap[tg] = { exp: 0, inc: 0, cnt: 0 };
       if (r[1] === 'Expenses') { tagMap[tg].exp += r[8]; grandExp += r[8]; }
       else { tagMap[tg].inc += Math.abs(r[8]); grandInc += Math.abs(r[8]); }
-      tagMap[tg].cnt++; grandCnt++;
+      const _rc = Number(r[9]) || 1; tagMap[tg].cnt += _rc; grandCnt += _rc;
     });
     const list = Object.keys(tagMap).sort((a, b) => (tagMap[b].exp + tagMap[b].inc) - (tagMap[a].exp + tagMap[a].inc));
     head.innerHTML = `<tr><th>الوسم (Tag)</th><th>إجمالي الدخل</th><th>إجمالي المصروف</th><th>الصافي</th><th>% من المصروف</th></tr>`;
@@ -15156,7 +15526,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v38') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v42') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -19010,7 +19380,7 @@ async function parseReceiptImageUI() {
       const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f);
     });
     const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = dataUrl; });
-    const maxDim = 1500;
+    const maxDim = 1800;
     let w = img.width, hh = img.height;
     if (w > maxDim || hh > maxDim) {
       if (w >= hh) { hh = Math.round(hh * maxDim / w); w = maxDim; }
@@ -19018,7 +19388,7 @@ async function parseReceiptImageUI() {
     }
     const cvs = document.createElement('canvas'); cvs.width = w; cvs.height = hh;
     cvs.getContext('2d').drawImage(img, 0, 0, w, hh);
-    const outDataUrl = cvs.toDataURL('image/jpeg', 0.84);
+    const outDataUrl = cvs.toDataURL('image/jpeg', 0.88);
     const b64 = outDataUrl.split(',')[1];
     hideLoader();
     runGAS('parseMediaToJournalLines', [{ base64Data: b64, mimeType: 'image/jpeg', kind: 'receipt', groupSimilar, defaultDate: document.getElementById('entryDefaultDate')?.value }], res => {
@@ -20141,7 +20511,7 @@ parseReceiptImageUI = async function() {
       const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f);
     });
     const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = dataUrl; });
-    const maxDim = 1500;
+    const maxDim = 1800;
     let w = img.width, hh = img.height;
     if (w > maxDim || hh > maxDim) {
       if (w >= hh) { hh = Math.round(hh * maxDim / w); w = maxDim; }
@@ -20149,7 +20519,7 @@ parseReceiptImageUI = async function() {
     }
     const cvs = document.createElement('canvas'); cvs.width = w; cvs.height = hh;
     cvs.getContext('2d').drawImage(img, 0, 0, w, hh);
-    const outDataUrl = cvs.toDataURL('image/jpeg', 0.84);
+    const outDataUrl = cvs.toDataURL('image/jpeg', 0.88);
     const b64 = outDataUrl.split(',')[1];
     hideLoader();
     await processCapturedMediaV28({
@@ -23154,6 +23524,2395 @@ applyBootPayload = function(res) {
   refreshAndroidBioUI();
   setTimeout(attachColumnResizers, 150);
 };
+
+
+// ============================================================================
+// WINGET EXPENSES v39 — POLISHED LIVE EDITION ENGINE
+// ============================================================================
+
+if (typeof I18N !== 'undefined') {
+  if (I18N.ar) { I18N.ar.nav_dailyhub = 'يومي والأجندة'; I18N.ar.title_dailyhub = 'يومي والأجندة الشاملة'; }
+  if (I18N.en) { I18N.en.nav_dailyhub = 'Daily & Agenda'; I18N.en.title_dailyhub = 'Daily Companion & Full Agenda'; }
+}
+
+const _v38TickClocks = tickDailyClocksV36;
+tickDailyClocksV36 = function() {
+  _v38TickClocks();
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  const hDeg = ((h % 12) + m / 60) * 30;
+  const mDeg = (m + s / 60) * 6;
+  const sDeg = s * 6;
+  const hh = document.getElementById('dhClkHourHand');
+  const mh = document.getElementById('dhClkMinHand');
+  const sh = document.getElementById('dhClkSecHand');
+  if (hh) hh.setAttribute('transform', `rotate(${hDeg} 60 60)`);
+  if (mh) mh.setAttribute('transform', `rotate(${mDeg} 60 60)`);
+  if (sh) sh.setAttribute('transform', `rotate(${sDeg} 60 60)`);
+
+  const hr12 = h % 12 || 12;
+  const ampm = h >= 12 ? (STATE.lang === 'en' ? 'PM' : 'م') : (STATE.lang === 'en' ? 'AM' : 'ص');
+  const dig = document.getElementById('dhDigitalTime');
+  if (dig) dig.textContent = `${String(hr12).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const per = document.getElementById('dhClockPeriodLbl');
+  if (per) per.textContent = ampm === 'ص' ? '☀️ صباحاً' : (ampm === 'م' ? '🌙 مساءً' : ampm);
+  const daysAr = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const fullD = `${daysAr[now.getDay()]}، ${now.getDate()} ${AR_MONTHS_FULL_V26[now.getMonth()]} ${now.getFullYear()}`;
+  const dd = document.getElementById('dhDigitalDate');
+  if (dd) dd.textContent = fullD;
+};
+
+const _v38RenderWisdom = renderDailyWisdomCards;
+renderDailyWisdomCards = function() {
+  _v38RenderWisdom();
+  const vt = document.getElementById('dailyVerseText')?.textContent || '';
+  const vr = document.getElementById('dailyVerseRef')?.textContent || '';
+  const wt = document.getElementById('dailyWisdomText')?.textContent || '';
+  const wr = document.getElementById('dailyWisdomRef')?.textContent || '';
+  const dvt = document.getElementById('dhVerseText'), dvr = document.getElementById('dhVerseRef');
+  const dwt = document.getElementById('dhWisdomText'), dwr = document.getElementById('dhWisdomRef');
+  if (dvt) dvt.textContent = vt;
+  if (dvr) dvr.textContent = vr;
+  if (dwt) dwt.textContent = wt;
+  if (dwr) dwr.textContent = wr;
+};
+
+function syncDhCalFromInput() {
+  const v = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const parts = v.split('-');
+  if (parts.length === 3) {
+    STATE._dailyCalYear = Number(parts[0]);
+    STATE._dailyCalMonth = Number(parts[1]) - 1;
+  }
+  const sideInp = document.getElementById('dailyAgendaDateInp');
+  if (sideInp) sideInp.value = v;
+}
+
+function selectDailyHubDay(isoDate) {
+  const inp = document.getElementById('dhDateInp');
+  if (inp) inp.value = isoDate;
+  const sideInp = document.getElementById('dailyAgendaDateInp');
+  if (sideInp) sideInp.value = isoDate;
+  renderDailyHubTab();
+  renderDailyMiniCal();
+  renderDailyAgendaList();
+}
+
+function promptSaveDailyHubAgendaUI() {
+  const title = (document.getElementById('dhAgTitleInp')?.value || '').trim();
+  const date = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const timeFrom = (document.getElementById('dhAgFromInp')?.value || '').trim();
+  const timeTo = (document.getElementById('dhAgToInp')?.value || '').trim();
+  const notes = (document.getElementById('dhAgNoteInp')?.value || '').trim();
+  const editId = (document.getElementById('dhAgEditId')?.value || '').trim();
+  if (!title) return toast('اكتب عنوان الموعد أو المهمة أولاً', true);
+
+  if (editId) {
+    return runGAS('saveDailyAgendaItem', [{ id: editId, date, title, timeFrom, timeTo, notes, alsoAddReminder: false }], res => {
+      if (res && res.data) { STATE.dailyData = res.data; saveDailyCacheV36(res.data); }
+      cancelDailyHubEdit();
+      renderDailyHubTab();
+      renderDailyMiniCal();
+      renderDailyAgendaList();
+      toast('✅ تم تحديث الموعد');
+    }, false);
+  }
+
+  window.__WG_PENDING_AG__ = { date, title, timeFrom, timeTo, notes, fromHub: true };
+  const timeTxt = timeFrom ? ` (${timeFrom}${timeTo ? ' ← ' + timeTo : ''})` : '';
+  openModal(`
+    <div class="card-hdr"><h3>🗓️ أين تريد حفظ هذا الموعد؟</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="alert-item alert-info" style="margin-bottom:12px">
+      <strong>${esc(title)}</strong>${esc(timeTxt)} — بتاريخ <strong>${fmtDateUI(date)}</strong>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button type="button" class="btn btn-primary" style="justify-content:center;padding:10px" onclick="confirmDailyAgendaDest(true)">🔔 حفظ في التذكيرات + الأجندة (ليظهر في رادار التنبيهات)</button>
+      <button type="button" class="btn btn-success" style="justify-content:center;padding:10px" onclick="confirmDailyAgendaDest(false)">📓 حفظ في الأجندة المنفصلة فقط (مهام يومية شخصية)</button>
+    </div>
+  `);
+}
+
+function editDailyHubItemUI(itemId) {
+  const it = ((STATE.dailyData && STATE.dailyData.agenda) || []).find(x => x.id === itemId);
+  if (!it) return;
+  document.getElementById('dhAgEditId').value = it.id;
+  document.getElementById('dhDateInp').value = it.date || new Date().toISOString().slice(0, 10);
+  document.getElementById('dhAgTitleInp').value = it.title || '';
+  document.getElementById('dhAgFromInp').value = it.timeFrom || '';
+  document.getElementById('dhAgToInp').value = it.timeTo || '';
+  document.getElementById('dhAgNoteInp').value = it.notes || '';
+  document.getElementById('dhAgSaveBtn').textContent = '💾 حفظ التعديل';
+  document.getElementById('dhAgCancelEditBtn').style.display = 'inline-flex';
+  document.getElementById('dhAgTitleInp').focus();
+}
+
+function cancelDailyHubEdit() {
+  ['dhAgEditId','dhAgTitleInp','dhAgFromInp','dhAgToInp','dhAgNoteInp'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  const sb = document.getElementById('dhAgSaveBtn'); if (sb) sb.textContent = '➕ حفظ الموعد';
+  const cb = document.getElementById('dhAgCancelEditBtn'); if (cb) cb.style.display = 'none';
+}
+
+function exportDailyAgendaExcelV39() {
+  const items = (STATE.dailyData && STATE.dailyData.agenda) || [];
+  if (!items.length) return toast('الأجندة فارغة حالياً', true);
+  const tmp = document.createElement('table');
+  tmp.id = '__tmpDailyAgExcel';
+  tmp.style.display = 'none';
+  tmp.innerHTML = `<thead><tr><th>التاريخ</th><th>من</th><th>إلى</th><th>الموعد / المهمة</th><th>ملاحظات</th><th>مربوط بالتذكيرات</th><th>الحالة</th></tr></thead>
+    <tbody>${items.map(x => `<tr><td>${fmtDateUI(x.date)}</td><td>${esc(x.timeFrom||'—')}</td><td>${esc(x.timeTo||'—')}</td><td>${esc(x.title)}</td><td>${esc(x.notes||'')}</td><td>${x.linkedReminder?'نعم':'منفصلة'}</td><td>${x.done?'مكتمل':'قيد الانتظار'}</td></tr>`).join('')}</tbody>`;
+  document.body.appendChild(tmp);
+  exportTableStyled('__tmpDailyAgExcel', 'Winget_Daily_Agenda');
+  setTimeout(() => tmp.remove(), 300);
+}
+
+function renderDailyHubTab() {
+  ensureDailyClockRunning();
+  if (!STATE.dailyData || !(STATE.dailyData.wisdom || []).length) {
+    STATE.dailyData = loadDailyCachedStarter();
+  }
+  renderDailyWisdomCards();
+
+  const dInp = document.getElementById('dhDateInp');
+  if (dInp && !dInp.value) dInp.value = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const selDate = dInp ? dInp.value : new Date().toISOString().slice(0, 10);
+
+  const grid = document.getElementById('dhMiniCalGrid');
+  const titleEl = document.getElementById('dhMiniCalTitle');
+  if (grid && titleEl) {
+    const yr = STATE._dailyCalYear, mo = STATE._dailyCalMonth;
+    titleEl.textContent = `${AR_MONTHS_FULL_V26[mo]} ${yr}`;
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const busyDates = new Set();
+    ((STATE.dailyData && STATE.dailyData.agenda) || []).forEach(a => { if (a.date) busyDates.add(a.date); });
+    (STATE.reminders || []).forEach(r => { if (r.status === 'Active' && r.dueDate) busyDates.add(String(r.dueDate).slice(0, 10)); });
+    const dows = ['أح','إث','ثل','أر','خم','جم','سب'];
+    let html = dows.map(d => `<div class="dc-cal-dow">${d}</div>`).join('');
+    const firstDow = new Date(yr, mo, 1).getDay();
+    const daysInMo = new Date(yr, mo + 1, 0).getDate();
+    for (let i = 0; i < firstDow; i++) html += '<div></div>';
+    for (let d = 1; d <= daysInMo; d++) {
+      const iso = `${yr}-${String(mo + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const cls = (iso === selDate ? ' is-sel' : '') + (iso === todayIso ? ' is-today' : '');
+      const dot = busyDates.has(iso) ? '<span class="dc-cal-dot"></span>' : '';
+      html += `<div class="dc-cal-day${cls}" onclick="selectDailyHubDay('${iso}')">${d}${dot}</div>`;
+    }
+    grid.innerHTML = html;
+  }
+
+  const scope = document.getElementById('dhViewScopeSel')?.value || 'day';
+  const all = (STATE.dailyData && STATE.dailyData.agenda) || [];
+  let rows = all;
+  if (scope === 'day') rows = all.filter(x => x.date === selDate);
+  else if (scope === 'month') rows = all.filter(x => String(x.date || '').startsWith(selDate.slice(0, 7)));
+
+  const dayRems = scope === 'day'
+    ? (STATE.reminders || []).filter(r => r.status === 'Active' && String(r.dueDate || '').slice(0, 10) === selDate)
+    : [];
+
+  const ttl = document.getElementById('dhTableTitle');
+  if (ttl) ttl.textContent = scope === 'day'
+    ? `📋 جدول مواعيد ومهام يوم ${fmtDateUI(selDate)} (${rows.length + dayRems.length})`
+    : (scope === 'month' ? `📋 كل مواعيد شهر ${fmtPeriodUI(selDate.slice(0, 7))} (${rows.length})` : `📋 كل مواعيد الأجندة (${rows.length})`);
+
+  const body = document.getElementById('dailyHubBody');
+  const foot = document.getElementById('dailyHubFoot');
+  if (body) {
+    let trs = dayRems.map(r => `<tr style="background:var(--warning-soft)">
+      <td style="text-align:center">🔔</td>
+      <td>${fmtDateUI(r.dueDate)}</td>
+      <td>—</td>
+      <td><strong>${esc(r.description)}</strong></td>
+      <td>${esc(r.category || 'تذكير')}</td>
+      <td><span class="badge badge-warn">التذكيرات</span></td>
+      <td class="no-print"><button type="button" class="btn btn-sm" onclick="openTab('reminders')">فتح</button></td>
+    </tr>`).join('');
+
+    trs += rows.map(x => `<tr style="${x.done ? 'opacity:.6;text-decoration:line-through' : ''}">
+      <td style="text-align:center"><input type="checkbox" ${x.done ? 'checked' : ''} onchange="toggleDailyAgDoneUI('${jsEsc(x.id)}', this.checked)"></td>
+      <td>${fmtDateUI(x.date)}</td>
+      <td>${x.timeFrom ? `<span class="ag-time-pill">🕒 ${esc(x.timeFrom)}${x.timeTo ? ' → ' + esc(x.timeTo) : ''}</span>` : '—'}</td>
+      <td><strong>${esc(x.title)}</strong></td>
+      <td>${esc(x.notes || '—')}</td>
+      <td>${x.linkedReminder ? '<span class="badge badge-info">🔔 + أجندة</span>' : '<span class="badge badge-ok">📓 أجندة</span>'}</td>
+      <td class="btn-group no-print">
+        <button type="button" class="btn btn-sm" onclick="editDailyHubItemUI('${jsEsc(x.id)}')" title="تعديل">✏️</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="deleteDailyAgUI('${jsEsc(x.id)}')" title="حذف">🗑️</button>
+      </td>
+    </tr>`).join('');
+
+    body.innerHTML = trs || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px">لا توجد مواعيد في هذا النطاق — أضف موعداً من اليمين</td></tr>';
+  }
+  if (foot) {
+    const doneCnt = rows.filter(x => x.done).length;
+    foot.innerHTML = `<tr><td colspan="7">إجمالي المواعيد: ${rows.length} (مكتمل: ${doneCnt} • متبقي: ${rows.length - doneCnt})</td></tr>`;
+  }
+  applySmartCellStyling();
+}
+
+executeSaveDailyAgendaV36 = function(payload) {
+  runGAS('saveDailyAgendaItem', [payload], res => {
+    if (res && res.data) { STATE.dailyData = res.data; saveDailyCacheV36(res.data); }
+    cancelDailyAgendaEdit();
+    cancelDailyHubEdit();
+    renderDailyMiniCal();
+    renderDailyAgendaList();
+    if (STATE.currentTab === 'dailyhub') renderDailyHubTab();
+    if (payload.alsoAddReminder) STATE.loadedTabs.reminders = false;
+    toast(payload.id ? '✅ تم تحديث الموعد' : (payload.alsoAddReminder ? '🔔 تم الحفظ في الأجندة + التذكيرات!' : '📓 تم الحفظ في الأجندة المنفصلة!'));
+  }, false);
+};
+toggleDailyAgDoneUI = function(id, done) {
+  runGAS('toggleDailyAgendaDone', [id, !!done], res => {
+    if (res && res.data) { STATE.dailyData = res.data; saveDailyCacheV36(res.data); }
+    renderDailyMiniCal();
+    renderDailyAgendaList();
+    if (STATE.currentTab === 'dailyhub') renderDailyHubTab();
+  }, false);
+};
+deleteDailyAgUI = function(id) {
+  runGAS('deleteDailyAgendaItem', [id], res => {
+    if (res && res.data) { STATE.dailyData = res.data; saveDailyCacheV36(res.data); }
+    renderDailyMiniCal();
+    renderDailyAgendaList();
+    if (STATE.currentTab === 'dailyhub') renderDailyHubTab();
+  }, false);
+};
+
+const _v38OpenTabDaily = openTab;
+openTab = function(tab) {
+  _v38OpenTabDaily(tab);
+  if (tab === 'dailyhub') {
+    renderDailyHubTab();
+    if (STATE.unlocked) {
+      runGAS('getDailyCompanionData', [], d => {
+        if (d && d.wisdom) { STATE.dailyData = d; STATE._dailyLoaded = true; saveDailyCacheV36(d); renderDailyHubTab(); }
+      }, false);
+    }
+  }
+};
+
+// --- I.O.U & LOAN: ACTIVE-FIRST STRICT SORT + CLEAN ZERO-ROWS TOGGLE PILL ---
+STATE._iouShowZero = false;
+
+function toggleIouZeroRowsV39() {
+  STATE._iouShowZero = !STATE._iouShowZero;
+  renderIouLoanReportV37();
+  applySmartCellStyling();
+}
+
+renderIouLoanReportV37 = function() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const coaNames = (STATE.meta?.coa || []).map(c => c.name);
+  const autoPick = (patterns, fallback) => {
+    for (let i = 0; i < patterns.length; i++) {
+      const hit = coaNames.find(n => patterns[i].test(n));
+      if (hit) return hit;
+    }
+    return fallback;
+  };
+  if (!STATE._iouMainAcc) STATE._iouMainAcc = autoPick([/^i\.?o\.?u$/i, /iou/i, /سلف/i], coaNames[0] || 'I.O.U');
+  if (!STATE._loanMainAcc) STATE._loanMainAcc = autoPick([/^loans?$/i, /personal.*loan/i, /قرض|قروض/i], coaNames[1] || 'Loan');
+  const showZero = !!STATE._iouShowZero;
+
+  const collectSubs = (mainAcc) => {
+    const map = {};
+    (STATE.meta?.subCats || []).forEach(sc => { if (sc.main === mainAcc && sc.sub) map[sc.sub] = 0; });
+    (STATE.summary || []).forEach(r => {
+      if (r[3] === mainAcc) {
+        const sub = r[4] || '(عام)';
+        map[sub] = (map[sub] || 0) + (Number(r[8]) || 0);
+      }
+    });
+    const allList = Object.keys(map).map(sub => {
+      const bal = Math.round(map[sub] * 100) / 100;
+      return { sub, bal: Math.abs(bal) < 0.005 ? 0 : bal };
+    });
+    const activeRows = allList.filter(x => Math.abs(x.bal) >= 0.005).sort((a, b) => Math.abs(b.bal) - Math.abs(a.bal));
+    const zeroRows = allList.filter(x => Math.abs(x.bal) < 0.005).sort((a, b) => a.sub.localeCompare(b.sub));
+    const list = showZero ? activeRows.concat(zeroRows) : activeRows;
+    const total = Math.round(activeRows.reduce((s, x) => s + x.bal, 0) * 100) / 100;
+    return { list, total, activeCnt: activeRows.length, zeroCnt: zeroRows.length };
+  };
+
+  const d1 = collectSubs(STATE._iouMainAcc);
+  const d2 = collectSubs(STATE._loanMainAcc);
+  const totZeros = d1.zeroCnt + d2.zeroCnt;
+
+  const accOpts = (sel) => coaNames.map(n => `<option value="${esc(n)}" ${n===sel?'selected':''}>${esc(n)}</option>`).join('');
+  if (extra) {
+    extra.innerHTML = `
+      <label style="font-size:11.5px;font-weight:800">الجدول 1:</label>
+      <select data-no-search="1" style="width:125px" onchange="STATE._iouMainAcc=this.value;renderIouLoanReportV37();applySmartCellStyling()">${accOpts(STATE._iouMainAcc)}</select>
+      <label style="font-size:11.5px;font-weight:800">الجدول 2:</label>
+      <select data-no-search="1" style="width:125px" onchange="STATE._loanMainAcc=this.value;renderIouLoanReportV37();applySmartCellStyling()">${accOpts(STATE._loanMainAcc)}</select>
+      <button type="button" class="btn btn-sm ${showZero ? 'btn-warn' : 'btn-primary'}" onclick="toggleIouZeroRowsV39()" title="تبديل عرض أو إخفاء الحسابات المصفرّة">
+        ${showZero ? `🙈 إخفاء المصفرين (${totZeros})` : `👁️ إظهار المصفرين (${totZeros})`}
+      </button>`;
+  }
+
+  if (banner) banner.textContent = `💳 تحليل ${STATE._iouMainAcc} (${fmt(d1.total)}) و ${STATE._loanMainAcc} (${fmt(d2.total)}) — رصيد تراكمي حتى اليوم`;
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), 'رصيد تراكمي — جميع السنوات');
+
+  const renderBox = (title, mainAcc, data, tblId) => `
+    <div class="iou-loan-box">
+      <div class="iou-loan-hdr">
+        <span>${esc(title)} <small style="opacity:.88;font-weight:700">(${data.activeCnt} نشط${showZero ? ' + ' + data.zeroCnt + ' مصفّر' : ''})</small></span>
+        <div class="btn-group no-print" style="gap:4px">
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);font-size:11px;padding:2px 7px" onclick="toggleIouZeroRowsV39()">${showZero ? '🙈 المصفرين' : `👁️ المصفرين (${data.zeroCnt})`}</button>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)" onclick="exportTableStyled('${tblId}','${jsEsc(title)}_Analysis')">📥 Excel</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="border:none;border-radius:0;max-height:58vh">
+        <table id="${tblId}">
+          <thead><tr><th>الاسم / الحساب الفرعي</th><th style="width:140px">الرصيد</th><th style="width:70px" data-nosort="1" class="no-print">مطابقة</th></tr></thead>
+          <tbody>${data.list.map(x => {
+            const activeCls = Math.abs(x.bal) >= 0.005 ? ' iou-active-cell' : '';
+            return `<tr>
+              <td><strong>${esc(x.sub)}</strong></td>
+              <td class="num${activeCls}">${fmt(x.bal)}</td>
+              <td class="no-print" style="text-align:center"><button type="button" class="btn btn-sm" onclick="jumpToAllocForSub('${jsEsc(mainAcc)}','${jsEsc(x.sub)}')" title="فتح شاشة المطابقة لهذا الشخص">⚖️</button></td>
+            </tr>`;
+          }).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:14px">✅ لا توجد أرصدة مفتوحة حالياً</td></tr>'}</tbody>
+          <tfoot><tr><td><strong>Total (${esc(title)})</strong></td><td class="num"><strong>${fmt(data.total)}</strong></td><td class="no-print"></td></tr></tfoot>
+        </table>
+      </div>
+    </div>`;
+
+  if (rich) {
+    rich.innerHTML = `<div class="iou-loan-grid">
+      ${renderBox(STATE._iouMainAcc, STATE._iouMainAcc, d1, 'iouSplitTbl1')}
+      ${renderBox(STATE._loanMainAcc, STATE._loanMainAcc, d2, 'iouSplitTbl2')}
+    </div>`;
+  }
+
+  head.innerHTML = `<tr><th>المجموعة</th><th>الحساب الفرعي (الشخص / الجهة)</th><th>الحالة</th><th>الرصيد التراكمي</th></tr>`;
+  const combined = d1.list.map(x => Object.assign({ grp: STATE._iouMainAcc }, x)).concat(d2.list.map(x => Object.assign({ grp: STATE._loanMainAcc }, x)));
+  body.innerHTML = combined.map(x => `<tr>
+    <td><strong>${esc(x.grp)}</strong></td>
+    <td>${esc(x.sub)}</td>
+    <td>${Math.abs(x.bal)>=0.005?'<span class="badge badge-warn">مفتوح</span>':'<span class="badge badge-ok">مصفّر</span>'}</td>
+    <td class="num${Math.abs(x.bal)>=0.005?' iou-active-cell':''}">${fmt(x.bal)}</td>
+  </tr>`).join('');
+  foot.innerHTML = `<tr><td colspan="3">الإجمالي الموحّد (${esc(STATE._iouMainAcc)} + ${esc(STATE._loanMainAcc)})</td><td class="num">${fmt(d1.total + d2.total)}</td></tr>`;
+};
+
+// --- INTERACTIVE CHART HIGHLIGHT ON CLICK (NEVER DISAPPEARS ON CLICK/DBLCLICK!) ---
+STATE._chartFocusIdx = -1;
+STATE._chartMetaItems = [];
+
+function hexToRgbaV39(hex, alpha) {
+  const c = String(hex || '#1d4ed8').replace('#', '');
+  if (c.length !== 6) return hex;
+  const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function applyChartHighlightV39(idx) {
+  const ch = STATE.chartInstance;
+  if (!ch) return;
+  const ds = ch.data && ch.data.datasets && ch.data.datasets[0];
+  const labels = (ch.data && ch.data.labels) || [];
+  if (!ds || !labels.length) return;
+
+  STATE._chartFocusIdx = (STATE._chartFocusIdx === idx) ? -1 : idx;
+  const fi = STATE._chartFocusIdx;
+  const isLine = ch.config.type === 'line';
+
+  if (!isLine) {
+    ds.backgroundColor = labels.map((_, i) => {
+      const base = PALETTE[i % PALETTE.length];
+      return (fi < 0 || fi === i) ? base : hexToRgbaV39(base, 0.22);
+    });
+    ds.borderColor = labels.map((_, i) => (fi === i ? '#0f172a' : '#ffffff'));
+    ds.borderWidth = labels.map((_, i) => (fi === i ? 3 : 1.5));
+    if (ch.config.type === 'doughnut' || ch.config.type === 'pie') {
+      ds.offset = labels.map((_, i) => (fi === i ? 24 : 0));
+    }
+  }
+  ch.update();
+
+  const rows = Array.from(document.querySelectorAll('#chartDataBody tr'));
+  rows.forEach((tr, ri) => tr.classList.toggle('chart-row-hi', fi >= 0 && ri === fi));
+  if (fi >= 0 && rows[fi]) {
+    try { rows[fi].scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+  }
+
+  const bar = document.getElementById('chartHighlightBar');
+  if (bar) {
+    if (fi >= 0 && STATE._chartMetaItems[fi]) {
+      const it = STATE._chartMetaItems[fi];
+      bar.style.display = 'flex';
+      bar.innerHTML = `<span>🎯 تم تمييز البند: <strong>${esc(it.k)}</strong> — الإجمالي: <strong>${fmt(it.amt)}</strong> (${it.pct}%) • ${it.cnt} حركة</span>
+        <button type="button" class="btn btn-sm" onclick="applyChartHighlightV39(-1)">✕ إظهار الكل بنفس الوضوح</button>`;
+    } else {
+      bar.style.display = 'none';
+      bar.innerHTML = '';
+    }
+  }
+}
+
+renderChartsTab = function() {
+  const tp = document.getElementById('chType').value, accT = document.getElementById('chAccType').value;
+  const f = document.getElementById('chFrom').value, to = document.getElementById('chTo').value, catF = document.getElementById('chCat').value;
+  const agg = {}, trend = {}; let grand = 0;
+  (STATE.summary || []).forEach(r => {
+    if (accT !== 'ALL' && r[1] !== accT) return;
+    if (f && r[0] < f) return;
+    if (to && r[0] > to) return;
+    if (catF && r[3] !== catF) return;
+    const v = r[1] === 'Income' ? Math.abs(r[8]) : r[8];
+    const k = catF ? r[4] : r[3];
+    if (!agg[k]) agg[k] = { k, amt: 0, cnt: 0 };
+    agg[k].amt += v; agg[k].cnt += r[9]; grand += v;
+    if (r[0]) trend[r[0]] = (trend[r[0]] || 0) + v;
+  });
+
+  const items = Object.values(agg).sort((a, b) => Math.abs(b.amt) - Math.abs(a.amt));
+  const absG = Math.abs(grand) || 1;
+  const topItems = items.slice(0, 60).map(x => Object.assign({}, x, { pct: Math.round((Math.abs(x.amt) / absG) * 1000) / 10 }));
+  STATE._chartMetaItems = topItems;
+  STATE._chartFocusIdx = -1;
+  const hiBar = document.getElementById('chartHighlightBar');
+  if (hiBar) hiBar.style.display = 'none';
+
+  document.getElementById('chartDataBody').innerHTML = topItems.map((x, ri) =>
+    `<tr onclick="applyChartHighlightV39(${ri})" title="اضغط لتمييز هذا البند على الرسم البياني">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PALETTE[ri % PALETTE.length]};margin-inline-end:6px;vertical-align:middle"></span><strong>${esc(x.k)}</strong></td>
+      <td class="num">${fmt(x.amt)}</td>
+      <td class="num">${x.cnt.toLocaleString()}</td>
+      <td>${x.pct}%</td>
+    </tr>`
+  ).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد بيانات مطابقة</td></tr>';
+
+  const cf = document.getElementById('chartDataFoot');
+  const totCnt = topItems.reduce((s, x) => s + x.cnt, 0);
+  if (cf) cf.innerHTML = `<tr><td>الإجمالي</td><td class="num">${fmt(grand)}</td><td class="num">${totCnt.toLocaleString()}</td><td>100%</td></tr>`;
+
+  const box = document.getElementById('mainChartBox');
+  if (box) { box.style.display = 'block'; box.style.visibility = 'visible'; }
+  const canvas = document.getElementById('mainAnalyticsChart');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  const isLine = tp === 'line';
+  const labels = isLine ? Object.keys(trend).sort().map(fmtPeriodUI) : topItems.slice(0, 12).map(x => x.k);
+  const values = isLine ? Object.keys(trend).sort().map(p => Math.round(Math.abs(trend[p]) * 100) / 100) : topItems.slice(0, 12).map(x => Math.round(Math.abs(x.amt) * 100) / 100);
+  const ctx = canvas.getContext('2d');
+  if (STATE.chartInstance) STATE.chartInstance.destroy();
+
+  STATE.chartInstance = new Chart(ctx, {
+    type: tp === 'hbar' ? 'bar' : tp,
+    data: {
+      labels,
+      datasets: [{
+        label: 'EGP',
+        data: values,
+        backgroundColor: isLine ? 'rgba(29,78,216,.15)' : labels.map((_, i) => PALETTE[i % PALETTE.length]),
+        borderColor: isLine ? '#1d4ed8' : '#fff',
+        borderWidth: 1.5,
+        fill: isLine,
+        tension: .3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: tp === 'hbar' ? 'y' : 'x',
+      onClick: (ev, els) => {
+        if (els && els.length && !isLine) applyChartHighlightV39(els[0].index);
+      },
+      plugins: {
+        datalabels: typeof getChartDatalabelsCfg === 'function' ? getChartDatalabelsCfg() : {},
+        legend: {
+          position: (tp === 'doughnut' || tp === 'pie') ? 'right' : 'top',
+          onClick: (ev, legendItem) => {
+            if (typeof legendItem.index === 'number' && !isLine) {
+              applyChartHighlightV39(legendItem.index);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  if (!canvas._v39DblBound) {
+    canvas._v39DblBound = true;
+    canvas.addEventListener('dblclick', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      applyChartHighlightV39(-1);
+    });
+  }
+  applySmartCellStyling();
+};
+
+// --- BULLETPROOF MOBILE + DESKTOP MOUSE-WHEEL SEARCHABLE COMBO-BOX (NO HOISTED NESTED FUNCS!) ---
+enhanceSelectToSearchable = function(sel) {
+  if (!sel || sel.tagName !== 'SELECT' || sel._scbEnhanced || sel.dataset.noSearch === '1') return;
+  sel._scbEnhanced = true;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'scb-wrap';
+  if (sel.style.width) wrap.style.width = sel.style.width;
+  sel.parentNode.insertBefore(wrap, sel);
+  wrap.appendChild(sel);
+  sel.classList.add('scb-native');
+
+  const inp = document.createElement('input');
+  inp.type = 'text';
+  inp.className = 'scb-input';
+  inp.autocomplete = 'off';
+  const clrBtn = document.createElement('button');
+  clrBtn.type = 'button';
+  clrBtn.className = 'scb-clear';
+  clrBtn.title = 'مسح وعرض كل القائمة';
+  clrBtn.textContent = '✕';
+  const arrow = document.createElement('span');
+  arrow.className = 'scb-arrow';
+  arrow.textContent = '▾';
+
+  wrap.appendChild(inp);
+  wrap.appendChild(clrBtn);
+  wrap.appendChild(arrow);
+
+  const menu = document.createElement('div');
+  menu.className = 'scb-menu';
+  document.body.appendChild(menu);
+
+  let hiIdx = -1;
+  let filteredOpts = [];
+  let userTyped = false;
+
+  const getSelTxt = () => {
+    const opt = sel.options[sel.selectedIndex];
+    return opt ? opt.text : '';
+  };
+  const syncFromSel = () => {
+    inp.value = getSelTxt();
+    userTyped = false;
+  };
+  sel._scbSync = syncFromSel;
+  syncFromSel();
+
+  const posMenu = () => {
+    const rect = inp.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const mW = Math.min(window.innerWidth - 16, Math.max(rect.width, 175));
+    menu.style.width = mW + 'px';
+    menu.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - mW - 8)) + 'px';
+    if (spaceBelow < 230 && rect.top > 230) {
+      menu.style.top = 'auto';
+      menu.style.bottom = (window.innerHeight - rect.top + 3) + 'px';
+    } else {
+      menu.style.bottom = 'auto';
+      menu.style.top = (rect.bottom + 3) + 'px';
+    }
+  };
+
+  const pickOpt = opt => {
+    if (!opt) return;
+    sel.value = opt.value;
+    inp.value = opt.text;
+    userTyped = false;
+    closeAllScbMenus();
+    wrap.classList.remove('scb-focused');
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  const drawMenu = filterTxt => {
+    const q = SCB_NORM(filterTxt);
+    const all = Array.from(sel.options);
+    filteredOpts = q ? all.filter(o => SCB_NORM(o.text).indexOf(q) > -1 || SCB_NORM(o.value).indexOf(q) > -1) : all;
+    hiIdx = filteredOpts.length ? 0 : -1;
+
+    if (!filteredOpts.length) {
+      menu.innerHTML = `<div class="scb-empty">${STATE.lang==='en'?'No match in list':'لا توجد نتيجة مطابقة في القائمة'}</div>`;
+    } else {
+      menu.innerHTML = filteredOpts.slice(0, 150).map((o, i) =>
+        `<div class="scb-opt ${o.value===sel.value?'sel':''} ${i===hiIdx?'hi':''}" data-idx="${i}">${esc(o.text)}</div>`
+      ).join('');
+      menu.querySelectorAll('.scb-opt').forEach(el => {
+        let downX = 0, downY = 0;
+        el.addEventListener('pointerdown', e => {
+          downX = e.clientX; downY = e.clientY;
+          if (e.pointerType === 'mouse') e.preventDefault();
+        });
+        el.addEventListener('pointerup', e => {
+          if (Math.abs(e.clientX - downX) < 12 && Math.abs(e.clientY - downY) < 12) {
+            e.preventDefault();
+            pickOpt(filteredOpts[Number(el.dataset.idx)]);
+          }
+        });
+      });
+    }
+    posMenu();
+    closeAllScbMenus();
+    menu.classList.add('open');
+    _ACTIVE_SCB_MENU = menu;
+  };
+
+  clrBtn.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); });
+  clrBtn.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    inp.value = '';
+    userTyped = false;
+    inp.focus();
+    drawMenu('');
+  });
+
+  arrow.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); });
+  arrow.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    if (menu.classList.contains('open')) { closeAllScbMenus(); syncFromSel(); }
+    else { drawMenu(''); }
+  });
+
+  inp.addEventListener('wheel', e => {
+    const opts = Array.from(sel.options);
+    if (opts.length < 2) return;
+    if (document.activeElement !== inp && !menu.classList.contains('open')) return;
+    e.preventDefault();
+    const step = e.deltaY > 0 ? 1 : -1;
+    const nextIdx = Math.max(0, Math.min(opts.length - 1, sel.selectedIndex + step));
+    if (nextIdx !== sel.selectedIndex) pickOpt(opts[nextIdx]);
+  }, { passive: false });
+
+  inp.addEventListener('focus', () => {
+    wrap.classList.add('scb-focused');
+    userTyped = false;
+    setTimeout(() => { try { inp.select(); } catch (e) {} }, 10);
+    drawMenu('');
+  });
+  inp.addEventListener('input', () => {
+    userTyped = true;
+    drawMenu(inp.value);
+  });
+  inp.addEventListener('keydown', e => {
+    if (!menu.classList.contains('open')) {
+      if (e.key === 'ArrowDown') { drawMenu(''); e.preventDefault(); }
+      return;
+    }
+    const items = menu.querySelectorAll('.scb-opt');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (items.length) { hiIdx = (hiIdx + 1) % items.length; items.forEach((x,i)=>x.classList.toggle('hi',i===hiIdx)); items[hiIdx].scrollIntoView({block:'nearest'}); }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (items.length) { hiIdx = (hiIdx - 1 + items.length) % items.length; items.forEach((x,i)=>x.classList.toggle('hi',i===hiIdx)); items[hiIdx].scrollIntoView({block:'nearest'}); }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (hiIdx >= 0 && filteredOpts[hiIdx]) pickOpt(filteredOpts[hiIdx]);
+    } else if (e.key === 'Escape') {
+      syncFromSel();
+      closeAllScbMenus();
+    }
+  });
+
+  inp.addEventListener('blur', () => {
+    setTimeout(() => {
+      wrap.classList.remove('scb-focused');
+      if (menu.matches(':hover')) return;
+      if (_ACTIVE_SCB_MENU === menu) closeAllScbMenus();
+      if (!userTyped) { syncFromSel(); return; }
+      const typed = SCB_NORM(inp.value);
+      const exact = Array.from(sel.options).find(o => SCB_NORM(o.text) === typed || SCB_NORM(o.value) === typed);
+      if (exact) {
+        if (sel.value !== exact.value) pickOpt(exact);
+        else inp.value = exact.text;
+      } else if (filteredOpts.length === 1 && typed.length > 0) {
+        pickOpt(filteredOpts[0]);
+      } else {
+        syncFromSel();
+      }
+      userTyped = false;
+    }, 220);
+  });
+
+  const mo = new MutationObserver(() => {
+    if (document.activeElement !== inp) syncFromSel();
+  });
+  mo.observe(sel, { childList: true, subtree: true, attributes: true });
+};
+
+// --- UPGRADED MINI CALCULATOR WITH TAPE HISTORY + EXCEL EXPORT ---
+STATE._calcTapeV39 = STATE._calcTapeV39 || [];
+openMiniCalcModal = function() {
+  openModal(`
+    <div class="card-hdr">
+      <h3>🧮 آلة حاسبة مالية سريعة</h3>
+      <div class="btn-group no-print">
+        <button type="button" class="btn btn-success btn-sm" onclick="exportCalcTapeExcelV39()" title="تصدير سجل العمليات لإكسيل">📥 Excel</button>
+        <button class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <div id="mcTapeBox" class="calc-tape-box" style="${STATE._calcTapeV39.length ? '' : 'display:none'}"></div>
+    <input type="text" id="mcDisp" placeholder="0" style="font-size:20px;font-weight:900;text-align:left;direction:ltr;margin-bottom:6px" onkeydown="if(event.key==='Enter')evalMiniCalcV39()">
+    <div class="calc-grid">
+      <button class="btn" onclick="mcAdd('7')">7</button><button class="btn" onclick="mcAdd('8')">8</button><button class="btn" onclick="mcAdd('9')">9</button><button class="btn btn-warn" onclick="mcAdd('/')">÷</button>
+      <button class="btn" onclick="mcAdd('4')">4</button><button class="btn" onclick="mcAdd('5')">5</button><button class="btn" onclick="mcAdd('6')">6</button><button class="btn btn-warn" onclick="mcAdd('*')">×</button>
+      <button class="btn" onclick="mcAdd('1')">1</button><button class="btn" onclick="mcAdd('2')">2</button><button class="btn" onclick="mcAdd('3')">3</button><button class="btn btn-warn" onclick="mcAdd('-')">−</button>
+      <button class="btn" onclick="mcAdd('0')">0</button><button class="btn" onclick="mcAdd('.')">.</button><button class="btn btn-danger" onclick="document.getElementById('mcDisp').value=''">C</button><button class="btn btn-warn" onclick="mcAdd('+')">+</button>
+    </div>
+    <div class="btn-group" style="margin-top:8px">
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="evalMiniCalcV39()">= احسب</button>
+      <button class="btn btn-success" onclick="navigator.clipboard?.writeText(document.getElementById('mcDisp').value);toast('📋 تم نسخ الناتج')">📋 نسخ الناتج</button>
+    </div>
+  `);
+  renderCalcTapeV39();
+  setTimeout(() => document.getElementById('mcDisp')?.focus(), 40);
+};
+function evalMiniCalcV39() {
+  const inp = document.getElementById('mcDisp');
+  if (!inp) return;
+  const expr = String(inp.value || '').trim();
+  if (!expr) return;
+  evalMiniCalc();
+  const resVal = String(inp.value || '').trim();
+  if (resVal && resVal !== expr) {
+    STATE._calcTapeV39.unshift({ expr, res: resVal, time: new Date().toLocaleTimeString('en-GB') });
+    STATE._calcTapeV39 = STATE._calcTapeV39.slice(0, 40);
+    renderCalcTapeV39();
+  }
+}
+function renderCalcTapeV39() {
+  const box = document.getElementById('mcTapeBox');
+  if (!box) return;
+  if (!STATE._calcTapeV39.length) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  box.innerHTML = STATE._calcTapeV39.map(x => `<div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed var(--border)" dir="ltr"><span>${esc(x.expr)} = <strong>${esc(x.res)}</strong></span><small style="color:var(--muted)">${x.time}</small></div>`).join('');
+}
+function exportCalcTapeExcelV39() {
+  if (!STATE._calcTapeV39.length) return toast('احسب عملية واحدة على الأقل لتصدير السجل', true);
+  const tmp = document.createElement('table');
+  tmp.id = '__tmpCalcTapeExcel';
+  tmp.style.display = 'none';
+  tmp.innerHTML = `<thead><tr><th>الوقت</th><th>العملية الحسابية</th><th>الناتج</th></tr></thead>
+    <tbody>${STATE._calcTapeV39.map(x => `<tr><td>${x.time}</td><td>${esc(x.expr)}</td><td class="num">${esc(x.res)}</td></tr>`).join('')}</tbody>`;
+  document.body.appendChild(tmp);
+  exportTableStyled('__tmpCalcTapeExcel', 'Winget_Calculator_History');
+  setTimeout(() => tmp.remove(), 300);
+}
+
+if (typeof WINGET_MASTER_DICT_V26 !== 'undefined') {
+  WINGET_MASTER_DICT_V26.push(
+    ['يومي والأجندة', 'Daily & Agenda'],
+    ['🗓️ التقويم الشهري', '🗓️ Monthly Calendar'],
+    ['📋 جدول مواعيد ومهام اليوم', '📋 Daily Schedule & Tasks'],
+    ['📌 القائمة الجانبية السريعة', '📌 Quick Side Drawer'],
+    ['➕ إضافة آية/حكمة للخزان', '➕ Add Verse/Wisdom']
+  );
+}
+
+
+// ============================================================================
+// WINGET EXPENSES v40 — 7-GROUP REPORTS ARCHITECTURE + 100% VERIFIED PERIOD HEADERS
+// ============================================================================
+
+const REP_SECTIONS_V40 = {
+  reports:        { ico: '⭐', ar: 'تقارير Excel والسنوات',        en: 'Excel & Multi-Year Reports' },
+  rep_budget:     { ico: '⚖️', ar: 'الموازنة والمقارنات والتقويم', en: 'Budget, Comparisons & Calendar' },
+  rep_accounts:   { ico: '📊', ar: 'الحسابات والفرعي والدخل',      en: 'Accounts, Sub-Accounts & Income' },
+  rep_audit:      { ico: '💳', ar: 'I.O.U والقروض والمراجع والفلاتر', en: 'I.O.U, Loans, Refs & Filters' },
+  rep_statements: { ico: '🏛️', ar: 'القوائم المالية والسيولة',     en: 'Financial Statements & Cashflow' },
+  insights:       { ico: '🧠', ar: 'المؤشرات والادخار والديون',    en: 'Health, Savings & Debt Insights' },
+  rep_patterns:   { ico: '🔍', ar: 'تحليل الأنماط والتسرب والسيارة', en: 'Spending Patterns, Leaks & Car' }
+};
+
+function isReportSectionTabV40(tab) {
+  return !!REP_SECTIONS_V40[tab];
+}
+
+if (typeof I18N !== 'undefined') {
+  if (I18N.ar) {
+    I18N.ar.grp_reports_hub = 'مركز التقارير (50)';
+    I18N.ar.grp_analytics_tools = 'التحليلات والأدوات';
+    I18N.ar.nav_rep_excel = 'Excel والسنوات (6)';
+    I18N.ar.nav_rep_budget = 'الموازنة والمقارنات (7)';
+    I18N.ar.nav_rep_accounts = 'الحسابات والفرعي (8)';
+    I18N.ar.nav_rep_audit = 'I.O.U والقروض والمراجع (6)';
+    I18N.ar.nav_rep_statements = 'القوائم والسيولة (7)';
+    I18N.ar.nav_rep_health = 'المؤشرات والادخار (7)';
+    I18N.ar.nav_rep_patterns = 'الأنماط والتسرب (9)';
+    Object.keys(REP_SECTIONS_V40).forEach(k => { I18N.ar['title_' + k] = REP_SECTIONS_V40[k].ar; });
+  }
+  if (I18N.en) {
+    I18N.en.grp_reports_hub = 'Reports Center (50)';
+    I18N.en.grp_analytics_tools = 'Analytics & Tools';
+    I18N.en.nav_rep_excel = 'Excel & Multi-Year (6)';
+    I18N.en.nav_rep_budget = 'Budget & Calendar (7)';
+    I18N.en.nav_rep_accounts = 'Accounts & Income (8)';
+    I18N.en.nav_rep_audit = 'I.O.U, Loans & Refs (6)';
+    I18N.en.nav_rep_statements = 'Statements & Cashflow (7)';
+    I18N.en.nav_rep_health = 'Health & Savings (7)';
+    I18N.en.nav_rep_patterns = 'Patterns & Leaks (9)';
+    Object.keys(REP_SECTIONS_V40).forEach(k => { I18N.en['title_' + k] = REP_SECTIONS_V40[k].en; });
+  }
+}
+
+function resolveReportPeriodInfoV40(rk) {
+  const isEn = STATE.lang === 'en';
+  const yr = document.getElementById('repYearSel')?.value || '2026';
+  const yFromRaw = document.getElementById('repYearFrom')?.value || '2016';
+  const yFrom = yFromRaw <= yr ? yFromRaw : yr;
+  const yTo = yFromRaw <= yr ? yr : yFromRaw;
+  const mo = document.getElementById('repMonthSel')?.value || STATE.activeMonth || (yr + '-12');
+
+  const allYrs = Array.from(new Set((STATE.summary || []).map(r => String(r[0] || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)))).sort();
+  const minY = allYrs[0] || '2016', maxY = allYrs[allYrs.length - 1] || yr;
+
+  const moHuman = (ym) => {
+    try { return formatHumanPeriodV26(ym).replace(/^عن\s*/, ''); } catch (e) { return ym; }
+  };
+
+  switch (rk) {
+    case 'setup_month':
+    case 'cal_view':
+    case 'weekly_summary':
+    case 'dow_spend':
+      return {
+        badge: isEn ? `Month: ${moHuman(mo)}` : `شهر ${moHuman(mo)}`,
+        sub: isEn ? `Period: ${moHuman(mo)}` : `عن شهر ${moHuman(mo)}`,
+        uses: rk === 'setup_month' ? ['month', 'group'] : ['month']
+      };
+
+    case 'mom_compare': {
+      const [yy, mm] = mo.split('-').map(Number);
+      const pd = new Date(yy, (mm || 1) - 2, 1);
+      const prevM = pd.getFullYear() + '-' + String(pd.getMonth() + 1).padStart(2, '0');
+      return {
+        badge: isEn ? `${moHuman(prevM)} vs ${moHuman(mo)}` : `مقارنة ${moHuman(prevM)} مقابل ${moHuman(mo)}`,
+        sub: isEn ? `MoM: ${prevM} vs ${mo}` : `مقارنة شهر بشهر: ${moHuman(prevM)} ⇄ ${moHuman(mo)}`,
+        uses: ['month']
+      };
+    }
+    case 'two_month_bud_cmp': {
+      const m1 = STATE._tmM1 || mo, m2 = STATE._tmM2 || mo;
+      return {
+        badge: isEn ? `${moHuman(m1)} vs ${moHuman(m2)}` : `مقارنة ${moHuman(m1)} مقابل ${moHuman(m2)}`,
+        sub: isEn ? `2-Month Budget & Actual: ${m1} vs ${m2}` : `مقارنة فعلي وموازنة: ${moHuman(m1)} ⇄ ${moHuman(m2)}`,
+        uses: []
+      };
+    }
+    case 'plan_vs_budget': {
+      const pm = STATE._pvbPlanMonth || 'خطة المرتب';
+      const bp = STATE._pvbBudPeriod || mo;
+      return {
+        badge: isEn ? `Plan (${pm}) vs Budget (${moHuman(bp)})` : `خطة (${pm}) مقابل موازنة (${moHuman(bp)})`,
+        sub: isEn ? `Plan vs Budget: ${pm} ⇄ ${bp}` : `مقارنة خطة ${pm} بموازنة ${moHuman(bp)}`,
+        uses: []
+      };
+    }
+
+    case 'needs_wants': {
+      const isM = STATE._nwdScope === 'month';
+      return {
+        badge: isM ? (isEn ? `Month: ${moHuman(mo)}` : `شهر ${moHuman(mo)}`) : (isEn ? `Year ${yr} (01–12)` : `سنة ${yr} (يناير – ديسمبر)`),
+        sub: isM ? (isEn ? `Period: ${moHuman(mo)}` : `عن شهر ${moHuman(mo)}`) : (isEn ? `Full Year ${yr}` : `عن سنة ${yr}`),
+        uses: isM ? ['month'] : ['year']
+      };
+    }
+    case 'fin_ratios': {
+      const isM = STATE._ratScope === 'month';
+      return {
+        badge: isM ? (isEn ? `Month: ${moHuman(mo)}` : `شهر ${moHuman(mo)}`) : (isEn ? `Year ${yr} (01–12)` : `سنة ${yr} (يناير – ديسمبر)`),
+        sub: isM ? (isEn ? `Period: ${moHuman(mo)}` : `عن شهر ${moHuman(mo)}`) : (isEn ? `Full Year ${yr}` : `عن سنة ${yr}`),
+        uses: isM ? ['month'] : ['year']
+      };
+    }
+
+    case 'coa_summary':
+    case 'sub_breakdown': {
+      const pref = rk === 'coa_summary' ? 'coa' : 'sub';
+      const pInfo = getV37PeriodRangeAndMatcher(pref);
+      return {
+        badge: pInfo.label,
+        sub: isEn ? `Selected Period: ${pInfo.label}` : `الفترة المختارة: ${pInfo.label}`,
+        uses: []
+      };
+    }
+    case 'setup_dbase': {
+      const useRng = !!STATE._myUseRange;
+      const lbl = useRng
+        ? (isEn ? `Years ${yFrom} – ${yTo}` : `من سنة ${yFrom} إلى ${yTo}`)
+        : (isEn ? `All Years (${minY}–${maxY})` : `جميع السنوات (${minY} – ${maxY})`);
+      return { badge: lbl, sub: lbl, uses: useRng ? ['range'] : [] };
+    }
+
+    case 'yoy_compare':
+    case 'inflation_yoy': {
+      const yrA = yFrom === yTo ? String(Number(yTo) - 1) : yFrom;
+      const yrB = yTo;
+      return {
+        badge: isEn ? `Year ${yrA} vs ${yrB}` : `مقارنة سنة ${yrA} مقابل ${yrB}`,
+        sub: isEn ? `YoY: ${yrA} vs ${yrB}` : `مقارنة سنوية: ${yrA} ⇄ ${yrB}`,
+        uses: ['range', 'group']
+      };
+    }
+    case 'personal_inflation': {
+      const prevY = String(Number(yr) - 1);
+      return {
+        badge: isEn ? `Year ${prevY} vs ${yr}` : `مقارنة سنة ${prevY} مقابل ${yr}`,
+        sub: isEn ? `Personal Inflation: ${prevY} → ${yr}` : `التضخم الشخصي: ${prevY} ← ${yr}`,
+        uses: ['year']
+      };
+    }
+
+    case 'trial_bal':
+    case 'tags_analysis':
+    case 'seasonal_heat':
+    case 'interest_giving':
+    case 'pay_methods':
+      return {
+        badge: isEn ? `Range: ${yFrom} – ${yTo}` : `من سنة ${yFrom} إلى ${yTo}`,
+        sub: isEn ? `Years ${yFrom} – ${yTo}` : `عن الفترة من ${yFrom} إلى ${yTo}`,
+        uses: rk === 'trial_bal' ? ['range', 'group'] : ['range']
+      };
+
+    case 'excel_analysis':
+    case 'excel_analysis_all':
+    case 'analysis_year':
+    case 'recurring_exp':
+    case 'income_sources':
+    case 'cash_flow_stmt':
+    case 'quarterly_pl':
+    case 'savings_tips':
+    case 'goal_planner':
+    case 'cash_vs_bank':
+    case 'spend_velocity':
+    case 'fire_calc':
+    case 'outlier_radar':
+    case 'leak_detector':
+      return {
+        badge: isEn ? `Year ${yr} (Jan – Dec)` : `سنة ${yr} (يناير – ديسمبر)`,
+        sub: isEn ? `Full Year ${yr}` : `عن سنة ${yr}`,
+        uses: rk === 'analysis_year' ? ['year', 'group'] : ['year']
+      };
+
+    case 'cashflow_forecast':
+      return {
+        badge: isEn ? 'Next 6 Months Forecast (from last 6M avg)' : 'توقّع 6 شهور قادمة (بناءً على آخر 6 شهور)',
+        sub: isEn ? '6-Month Liquidity Projection' : 'محاكاة السيولة للـ 6 شهور القادمة',
+        uses: []
+      };
+    case 'forecast_6m':
+      return {
+        badge: isEn ? 'Forecast: Jan 2027 – Jun 2027' : 'توقّع الفترة: يناير 2027 – يونيو 2027',
+        sub: isEn ? '6-Month Budget Forecast (2027)' : 'توقّع التدفق النقدي للـ 6 شهور القادمة',
+        uses: []
+      };
+
+    case 'adv_filter_report': {
+      const pf = (document.getElementById('afPerF')?.value || STATE._advFltState?.perF || '').trim();
+      const pt = (document.getElementById('afPerT')?.value || STATE._advFltState?.perT || '').trim();
+      const lbl = (pf || pt)
+        ? (isEn ? `Custom Filter: ${pf || '...'} → ${pt || '...'}` : `فلاتر مخصصة: ${pf || 'البداية'} ← ${pt || 'النهاية'}`)
+        : (isEn ? `All Database (${minY}–${maxY})` : `كامل قاعدة البيانات (${minY} – ${maxY})`);
+      return { badge: lbl, sub: lbl, uses: [] };
+    }
+
+    case 'iou_loan_split':
+    case 'refs_audit':
+    case 'banks_wallets':
+    case 'balance_sheet':
+    case 'aff_watchdog':
+    case 'gold_valuation':
+    case 'debt_payoff':
+    case 'data_quality':
+    case 'net_worth':
+    case 'yoy_growth':
+    case 'car_cost_km':
+    default:
+      return {
+        badge: isEn ? `Cumulative — All Years (${minY}–${maxY})` : `رصيد تراكمي — جميع السنوات (${minY}–${maxY})`,
+        sub: isEn ? `Cumulative (${minY} – ${maxY})` : `رصيد تراكمي — جميع السنوات (${minY} – ${maxY})`,
+        uses: []
+      };
+  }
+}
+
+function syncReportHeaderPeriodV40() {
+  const rk = STATE.activeReport;
+  if (!rk) return;
+  const info = resolveReportPeriodInfoV40(rk);
+  const activeBtn = Array.from(document.querySelectorAll('#repSubtabsBar .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${rk}'`));
+  const repName = activeBtn ? activeBtn.textContent.trim() : rk;
+  const secKey = activeBtn ? (activeBtn.dataset.rsec || 'reports') : 'reports';
+  const secMeta = REP_SECTIONS_V40[secKey] || REP_SECTIONS_V40.reports;
+
+  const ttlEl = document.getElementById('repCardMainTitle');
+  if (ttlEl) ttlEl.textContent = `${secMeta.ico} ${STATE.lang === 'en' ? secMeta.en : secMeta.ar} — ${repName}`;
+
+  const badgeEl = document.getElementById('repHeaderPeriodBadge');
+  if (badgeEl) badgeEl.textContent = `📅 الفترة: ${info.badge}`;
+
+  const repCard = document.querySelector('#sec-reports > .card');
+  if (repCard && typeof setCardPeriodSubtitle === 'function') {
+    setCardPeriodSubtitle(repCard, info.sub);
+  }
+
+  const uses = info.uses || [];
+  const toggleDim = (elId, active) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const box = el.closest('.scb-wrap') || el;
+    box.classList.toggle('rep-flt-dim', !active);
+  };
+  toggleDim('repMonthSel', uses.includes('month'));
+  toggleDim('repYearFrom', uses.includes('range'));
+  toggleDim('repYearSel', uses.includes('year') || uses.includes('range'));
+  toggleDim('repGroupSel', uses.includes('group'));
+}
+
+const _v39RenderActiveReport = renderActiveReport;
+renderActiveReport = function() {
+  const res = _v39RenderActiveReport();
+  syncReportHeaderPeriodV40();
+  return res;
+};
+
+['renderIouLoanReportV37', 'renderTwoMonthBudgetCmpV37', 'renderPlanVsBudgetReport', 'runAdvFilterReportV37'].forEach(fnName => {
+  if (typeof window[fnName] === 'function') {
+    const origFn = window[fnName];
+    window[fnName] = function() {
+      const out = origFn.apply(this, arguments);
+      syncReportHeaderPeriodV40();
+      return out;
+    };
+  }
+});
+
+const _v39OpenTab = openTab;
+openTab = function(tab) {
+  if (isReportSectionTabV40(tab)) {
+    STATE.currentTab = tab;
+    STATE.activeRepSection = tab;
+    STATE.repGroupMode = (tab === 'insights' || tab === 'rep_patterns') ? 'ins' : 'fin';
+    toggleMobileSidebar(false);
+    document.querySelectorAll('.tab-sec').forEach(s => s.style.display = 'none');
+    const repSec = document.getElementById('sec-reports');
+    if (repSec) repSec.style.display = 'block';
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    const meta = REP_SECTIONS_V40[tab];
+    const pt = document.getElementById('pageTitle');
+    if (pt && meta) pt.textContent = `${meta.ico} ${STATE.lang === 'en' ? meta.en : meta.ar}`;
+
+    const catBar = document.getElementById('repCatBar');
+    if (catBar) catBar.style.display = 'none';
+
+    const df = typeof getDisabledFeaturesClient === 'function' ? getDisabledFeaturesClient() : { reports: [] };
+    const disReps = new Set(df.reports || []);
+
+    let firstBtn = null, curActiveBtn = null;
+    document.querySelectorAll('#repSubtabsBar .subtab-btn').forEach(btn => {
+      const oc = btn.getAttribute('onclick') || '';
+      const m = oc.match(/selectReport\('([^']+)'/);
+      const rk = m ? m[1] : '';
+      const isOff = disReps.has(rk);
+      const show = (btn.dataset.rsec === tab) && !isOff;
+      btn.style.display = show ? 'inline-flex' : 'none';
+      if (show && !firstBtn) firstBtn = btn;
+      if (show && rk === STATE.activeReport) curActiveBtn = btn;
+    });
+
+    initReportsSelectors(false);
+    const targetBtn = curActiveBtn || firstBtn;
+    if (targetBtn) targetBtn.click();
+    return;
+  }
+  return _v39OpenTab(tab);
+};
+
+const _v39ApplyDisabled = applyDisabledFeaturesUI;
+applyDisabledFeaturesUI = function() {
+  _v39ApplyDisabled();
+  const df = getDisabledFeaturesClient();
+  const disReps = new Set(df.reports || []);
+  const disTabs = new Set(df.tabs || []);
+
+  const counts = {};
+  Object.keys(REP_SECTIONS_V40).forEach(k => counts[k] = 0);
+
+  document.querySelectorAll('#repSubtabsBar .subtab-btn').forEach(btn => {
+    const oc = btn.getAttribute('onclick') || '';
+    const m = oc.match(/selectReport\('([^']+)'/);
+    const rk = m ? m[1] : '';
+    const sec = btn.dataset.rsec || 'reports';
+    const isOff = disReps.has(rk);
+    if (!isOff && counts[sec] !== undefined) counts[sec]++;
+    if (isReportSectionTabV40(STATE.currentTab)) {
+      btn.style.display = (sec === STATE.currentTab && !isOff) ? 'inline-flex' : 'none';
+    }
+  });
+
+  Object.keys(REP_SECTIONS_V40).forEach(sec => {
+    const meta = REP_SECTIONS_V40[sec];
+    const btn = document.querySelector(`.sidebar-nav .nav-btn[data-tab="${sec}"]`);
+    if (!btn) return;
+    const lbl = btn.querySelector('.lbl');
+    if (lbl) {
+      const shortAr = {
+        reports: 'Excel والسنوات', rep_budget: 'الموازنة والمقارنات', rep_accounts: 'الحسابات والفرعي',
+        rep_audit: 'I.O.U والقروض والمراجع', rep_statements: 'القوائم والسيولة',
+        insights: 'المؤشرات والادخار', rep_patterns: 'الأنماط والتسرب'
+      }[sec] || meta.ar;
+      const shortEn = {
+        reports: 'Excel & Multi-Year', rep_budget: 'Budget & Calendar', rep_accounts: 'Accounts & Income',
+        rep_audit: 'I.O.U, Loans & Refs', rep_statements: 'Statements & Cashflow',
+        insights: 'Health & Savings', rep_patterns: 'Patterns & Leaks'
+      }[sec] || meta.en;
+      lbl.textContent = `${STATE.lang === 'en' ? shortEn : shortAr} (${counts[sec]})`;
+    }
+    btn.style.display = (disTabs.has(sec) || counts[sec] === 0) ? 'none' : 'flex';
+  });
+};
+
+runQuickJump = function(i) {
+  const item = STATE._qjFiltered && STATE._qjFiltered[i];
+  if (!item) return;
+  closeModal();
+  if (item.kind === 'tab') {
+    openTab(item.key);
+  } else {
+    const btn = Array.from(document.querySelectorAll('#repSubtabsBar .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${item.key}'`));
+    const secTab = (btn && btn.dataset.rsec) || (item.grp === 'ins' ? 'insights' : 'reports');
+    openTab(secTab);
+    setTimeout(() => { if (btn) btn.click(); }, 40);
+  }
+};
+
+
+// ============================================================================
+// WINGET EXPENSES v41 LTS — FINAL STABLE LONG-TERM SUPPORT RELEASE ENGINE
+//  1. Individual Report Favorite Stars (`☆`/`★`) on ALL 48 Reports ("فستوكة")
+//  2. Dynamic Liquidity & Debt Account Discovery (auto-includes newly added banks/cards!)
+//  3. Dynamic `forecast_6m` (ZERO hardcoded 2027/60000!) + Multi-Car `car_cost_km`
+//  4. Mandatory Zero-Leak State Reset Before Every Report Render
+//  5. Fixed `removeCurrentReportFromRoots` for the 7 Report Screens
+//  6. Cross-Device Sync of Column Widths & Column Order to Google Sheets
+//  7. Manual Mode Pending-Calculations Safety Banner Across Dashboard & Reports
+//  8. Mobile Quick-Entry FAB (`+`) + Inline Split Receipt Review Strip
+//  9. Scoped Fast Styling Pass (`applySmartCellStyling` Performance Boost)
+// ============================================================================
+
+// --- 1. DYNAMIC YEAR & DYNAMIC LIQUIDITY / DEBT ACCOUNTS DISCOVERY ---
+function getDynYearV41() {
+  const sel = document.getElementById('repYearSel')?.value;
+  if (sel && /^\d{4}$/.test(sel)) return sel;
+  if (STATE.activeMonth && /^\d{4}/.test(STATE.activeMonth)) return STATE.activeMonth.slice(0, 4);
+  return String(new Date().getFullYear());
+}
+
+function getDynamicLiquidityAccountsV41() {
+  const base = ['NBE Saving','CIB Saving','QNB Saving','Menthum','B.S Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','Uber Cash','Hasala','Pocket Money'];
+  const set = new Set(base);
+  (STATE.meta?.banksRegistry || []).forEach(b => {
+    if (b && b.dbCategory && !b.isCC) set.add(b.dbCategory);
+  });
+  (STATE.meta?.coa || []).forEach(c => {
+    if (!c || !c.name) return;
+    if ((c.type === 'Affliates' || c.type === 'Affiliates') && /saving|wallet|cash|menthum|fawry|instapay|bank(?!.*loan)|hasala/i.test(c.name) && !/credit|loan/i.test(c.name)) {
+      set.add(c.name);
+    }
+  });
+  return Array.from(set);
+}
+
+function getDynamicCreditCardAccountsV41() {
+  const set = new Set(['NBE Credit Card', 'CIB Credit Card']);
+  (STATE.meta?.banksRegistry || []).forEach(b => {
+    if (b && b.dbCategory && b.isCC) set.add(b.dbCategory);
+  });
+  (STATE.meta?.coa || []).forEach(c => {
+    if (c && c.name && (c.type === 'Affliates' || c.type === 'Affiliates') && /credit\s*card|visa|mastercard|_cc\b/i.test(c.name)) {
+      set.add(c.name);
+    }
+  });
+  return Array.from(set);
+}
+
+function getDynamicDebtAccountsV41() {
+  const set = new Set(['Loan', 'CIB Bank Loan', 'QNB Bank Loan', 'Family Current'].concat(getDynamicCreditCardAccountsV41()));
+  (STATE.meta?.coa || []).forEach(c => {
+    if (c && c.name && (c.type === 'Affliates' || c.type === 'Affiliates') && /loan|credit\s*card|debt|install/i.test(c.name)) {
+      set.add(c.name);
+    }
+  });
+  return Array.from(set);
+}
+
+// --- 2. INDIVIDUAL REPORT FAVORITE STARS (`☆` / `★`) ON ALL 48 REPORTS! ---
+function getReportBtnInfoV41(repKey) {
+  const btn = Array.from(document.querySelectorAll('#repSubtabsBar .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${repKey}'`));
+  if (!btn) return null;
+  const secKey = btn.dataset.rsec || 'reports';
+  const secMeta = (typeof REP_SECTIONS_V40 !== 'undefined' && REP_SECTIONS_V40[secKey]) || { ico: '📊', ar: 'التقارير', en: 'Reports' };
+  const cleanLabel = Array.from(btn.childNodes)
+    .filter(n => n.nodeType === 3 || (n.nodeType === 1 && !n.classList.contains('rep-fav-star')))
+    .map(n => n.textContent).join('').trim();
+  const disReps = new Set((typeof getDisabledFeaturesClient === 'function' ? getDisabledFeaturesClient().reports : []) || []);
+  return {
+    tab: 'rep:' + repKey,
+    isReport: true,
+    repKey: repKey,
+    secKey: secKey,
+    ico: secMeta.ico || '📊',
+    lbl: cleanLabel || repKey,
+    grpLbl: (STATE.lang === 'en' ? 'Report • ' + secMeta.en : 'تقرير • ' + secMeta.ar),
+    hidden: disReps.has(repKey)
+  };
+}
+
+function attachReportFavoriteStarsV41() {
+  document.querySelectorAll('#repSubtabsBar .subtab-btn').forEach(btn => {
+    if (btn.querySelector('.rep-fav-star')) return;
+    const m = (btn.getAttribute('onclick') || '').match(/selectReport\('([^']+)'/);
+    if (!m) return;
+    const rk = m[1];
+    const star = document.createElement('span');
+    star.className = 'rep-fav-star';
+    star.dataset.favRep = rk;
+    star.textContent = '☆';
+    star.title = STATE.lang === 'en' ? 'Pin this report to Favorites' : 'تثبيت هذا التقرير وحده في المفضلة';
+    star.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFavoriteTab('rep:' + rk);
+    });
+    btn.appendChild(star);
+  });
+}
+
+function openFavoriteItemV41(favKey) {
+  if (!favKey) return;
+  if (String(favKey).startsWith('rep:')) {
+    const rk = favKey.slice(4);
+    const btn = Array.from(document.querySelectorAll('#repSubtabsBar .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${rk}'`));
+    const secTab = (btn && btn.dataset.rsec) || 'reports';
+    openTab(secTab);
+    setTimeout(() => { if (btn) btn.click(); }, 35);
+  } else {
+    openTab(favKey);
+  }
+}
+
+// Upgrade `getSidebarNavMeta` so BOTH sidebar screens AND individual reports (`rep:<key>`) resolve cleanly!
+const _v40GetSidebarNavMeta = getSidebarNavMeta;
+getSidebarNavMeta = function(tabKey) {
+  if (String(tabKey || '').startsWith('rep:')) {
+    return getReportBtnInfoV41(String(tabKey).slice(4));
+  }
+  return _v40GetSidebarNavMeta(tabKey);
+};
+
+// Upgrade `renderSidebarFavorites` to light up BOTH sidebar stars AND all 48 individual report stars, and render both as draggable tiles in `⭐ المفضلة`!
+renderSidebarFavorites = function() {
+  attachSidebarStars();
+  attachReportFavoriteStarsV41();
+  const favSet = new Set(STATE.favorites || []);
+
+  // 1. Update sidebar screen stars
+  document.querySelectorAll('.sidebar-nav .nav-grp .nav-star').forEach(st => {
+    const isLit = favSet.has(st.dataset.favTab);
+    st.classList.toggle('lit', isLit);
+    st.textContent = isLit ? '★' : '☆';
+    st.title = isLit
+      ? (STATE.lang === 'en' ? 'Remove from Favorites' : 'إزالة من المفضلة')
+      : (STATE.lang === 'en' ? 'Add to Favorites' : 'إضافة إلى المفضلة');
+  });
+
+  // 2. Update individual 48 report stars ("فستوكة")
+  document.querySelectorAll('#repSubtabsBar .rep-fav-star').forEach(st => {
+    const isLit = favSet.has('rep:' + st.dataset.favRep);
+    st.classList.toggle('lit', isLit);
+    st.textContent = isLit ? '★' : '☆';
+    st.title = isLit
+      ? (STATE.lang === 'en' ? 'Remove report from Favorites' : 'إزالة التقرير من المفضلة')
+      : (STATE.lang === 'en' ? 'Pin this report to Favorites' : 'تثبيت هذا التقرير وحده في المفضلة');
+  });
+
+  const visibleFavs = (STATE.favorites || []).map(getSidebarNavMeta).filter(m => m && !m.hidden);
+  const cntEl = document.getElementById('favCntBadge');
+  if (cntEl) cntEl.textContent = String(visibleFavs.length);
+  const pillEl = document.getElementById('favScreenCountPill');
+  if (pillEl) {
+    pillEl.textContent = STATE.lang === 'en'
+      ? `⭐ Pinned Shortcuts (${visibleFavs.length})`
+      : `⭐ اختصاراتي المفضلة (${visibleFavs.length})`;
+  }
+
+  // 3. Render unified draggable tiles grid inside `sec-favorites`
+  const grid = document.getElementById('favCardsGrid');
+  if (!grid) return;
+  if (!visibleFavs.length) {
+    grid.innerHTML = `<div class="fav-empty-card">
+      <div style="font-size:38px;margin-bottom:8px">⭐</div>
+      <div style="font-size:15px;font-weight:800;color:var(--text);margin-bottom:5px">${STATE.lang==='en'?'No favorites pinned yet':'لم تقم بإضافة أي شاشات أو تقارير للمفضلة بعد'}</div>
+      <div style="font-size:12.5px">${STATE.lang==='en'?'Click the star (☆) next to any screen in the sidebar OR next to any individual report button to pin it here.':'اضغط على النجمة (☆) بجانب أي شاشة في القائمة الجانبية أو بجانب اسم أي تقرير منفرد داخل مركز التقارير لتظهر هنا فوراً.'}</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = '';
+  let _dragKeyV41 = null;
+  visibleFavs.forEach(item => {
+    const tile = document.createElement('div');
+    tile.className = 'fav-tile';
+    tile.dataset.tab = item.tab;
+    tile.setAttribute('draggable', 'true');
+    tile.innerHTML = `
+      <div class="fav-tile-top">
+        <span class="fav-tile-ico">${esc(item.ico)}</span>
+        <div class="fav-tile-ctrl">
+          <span class="fav-tile-grip" title="${STATE.lang==='en'?'Drag to reorder':'اسحب لتغيير الترتيب'}">⋮⋮</span>
+          <button type="button" class="fav-tile-del" title="${STATE.lang==='en'?'Remove from Favorites':'إزالة من المفضلة'}">✕</button>
+        </div>
+      </div>
+      <div class="fav-tile-name">${esc(item.lbl)}</div>
+      <div class="fav-tile-grp">${esc(item.grpLbl)}</div>
+      ${item.isReport ? `<span class="fav-tile-badge-rep">${STATE.lang==='en'?'Direct Report':'📊 تقرير مباشر'}</span>` : ''}
+      <div class="fav-tile-open">${item.isReport ? (STATE.lang==='en'?'Open Report →':'← فتح التقرير مباشرةً') : (STATE.lang==='en'?'Open Screen →':'← فتح الشاشة')}</div>
+    `;
+    tile.addEventListener('click', () => openFavoriteItemV41(item.tab));
+    tile.querySelector('.fav-tile-del').addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      toggleFavoriteTab(item.tab);
+    });
+    tile.addEventListener('dragstart', e => {
+      _dragKeyV41 = item.tab;
+      tile.classList.add('fav-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', item.tab); } catch (er) {}
+    });
+    tile.addEventListener('dragend', () => {
+      _dragKeyV41 = null;
+      grid.querySelectorAll('.fav-tile').forEach(el => el.classList.remove('fav-dragging', 'fav-drag-over'));
+    });
+    tile.addEventListener('dragover', e => {
+      if (!_dragKeyV41 || _dragKeyV41 === item.tab) return;
+      e.preventDefault();
+      grid.querySelectorAll('.fav-tile').forEach(el => el.classList.remove('fav-drag-over'));
+      tile.classList.add('fav-drag-over');
+    });
+    tile.addEventListener('dragleave', () => tile.classList.remove('fav-drag-over'));
+    tile.addEventListener('drop', e => {
+      e.preventDefault();
+      tile.classList.remove('fav-drag-over');
+      if (!_dragKeyV41 || _dragKeyV41 === item.tab) return;
+      const fromIdx = STATE.favorites.indexOf(_dragKeyV41);
+      const toIdx = STATE.favorites.indexOf(item.tab);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = STATE.favorites.splice(fromIdx, 1);
+      STATE.favorites.splice(toIdx, 0, moved);
+      persistFavorites();
+      renderSidebarFavorites();
+      toast(STATE.lang === 'en' ? '⭐ Favorites order saved' : '⭐ تم حفظ ترتيب المفضلة');
+    });
+    grid.appendChild(tile);
+  });
+};
+
+// --- 3. FIX `forecast_6m` (100% DYNAMIC, ZERO HARDCODED 2027/60000!) + MULTI-CAR `car_cost_km` + DYNAMIC `banks_wallets` ---
+function getNext6MonthsDynamicV41() {
+  const baseStr = STATE.activeMonth || new Date().toISOString().slice(0, 7);
+  const parts = baseStr.split('-').map(Number);
+  const baseY = parts[0] || new Date().getFullYear();
+  const baseM = parts[1] || (new Date().getMonth() + 1);
+  const out = [];
+  for (let i = 1; i <= 6; i++) {
+    const d = new Date(baseY, baseM - 1 + i, 1);
+    out.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
+  }
+  return out;
+}
+
+function renderDynamicForecast6mV41() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const months6 = getNext6MonthsDynamicV41();
+  // Calculate realistic default monthly income from trailing 6 months actual Income
+  const incByMo = {};
+  (STATE.summary || []).forEach(r => { if (r[0] && r[1] === 'Income') incByMo[r[0]] = (incByMo[r[0]] || 0) + Math.abs(Number(r[8]) || 0); });
+  const recentMs = Object.keys(incByMo).sort().slice(-6);
+  const calcAvgInc = recentMs.length ? Math.round(recentMs.reduce((s, m) => s + incByMo[m], 0) / recentMs.length) : 0;
+  const expInc = (STATE._f6mInc !== undefined && STATE._f6mInc !== null) ? Number(STATE._f6mInc) : calcAvgInc;
+
+  if (extra) {
+    extra.innerHTML = `<label style="font-size:11.5px;font-weight:800">الدخل الشهري المتوقع:</label>
+      <input type="number" step="500" value="${expInc}" style="width:115px" onchange="STATE._f6mInc=Number(this.value)||0;renderActiveReport()">
+      <button type="button" class="btn btn-sm" onclick="STATE._f6mInc=undefined;renderActiveReport()" title="إعادة حساب المتوسط الفعلي لآخر 6 شهور">↺ متوسط فعلي (${fmt(calcAvgInc)})</button>`;
+  }
+
+  const accBal = getAllTimeAccountBalances();
+  const liqAccs = getDynamicLiquidityAccountsV41();
+  let cum = Number(STATE.boot?.actualCash || 0);
+  liqAccs.forEach(a => { if ((accBal[a] || 0) > 0) cum += accBal[a]; });
+  const startLiq = Math.round(cum * 100) / 100;
+
+  if (banner) banner.textContent = `🔮 توقع التدفق النقدي للأشهر الستة القادمة (${months6[0]} ← ${months6[5]}) بناءً على موازنتك وسيولتك الحالية`;
+  if (rich) {
+    rich.innerHTML = `<div class="kpi-grid kpi-grid-slim">
+      <div class="kpi-card"><div class="kpi-lbl">السيولة الحالية الافتتاحية</div><div class="kpi-val">${fmt(startLiq)}</div><div class="kpi-sub">كاش + ${liqAccs.length} بنك ومحفظة</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">الدخل الشهري المفترض</div><div class="kpi-val">${fmt(expInc)}</div><div class="kpi-sub">متوسط آخر ${recentMs.length} شهور: ${fmt(calcAvgInc)}</div></div>
+    </div>`;
+  }
+
+  head.innerHTML = `<tr><th>الشهر</th><th>الدخل المتوقع</th><th>المصروف المخطط (BudgetMatrix)</th><th>صافي التدفق الشهري</th><th>الرصيد النقدي المتراكم</th></tr>`;
+  let tInc = 0, tExp = 0;
+  const expCoa = (STATE.meta?.coa || []).filter(c => c.type === 'Expenses');
+  body.innerHTML = months6.map(pm => {
+    let mExp = 0;
+    expCoa.forEach(c => mExp += getBudgetForMonth(c.name, pm));
+    const net = Math.round((expInc - mExp) * 100) / 100;
+    cum = Math.round((cum + net) * 100) / 100;
+    tInc += expInc; tExp += mExp;
+    return `<tr><td><strong>${fmtPeriodUI(pm)}</strong></td><td class="num">${fmt(expInc)}</td><td class="num">${fmt(mExp)}</td><td class="num"><strong>${fmt(net)}</strong></td><td class="num"><strong>${fmt(cum)}</strong></td></tr>`;
+  }).join('');
+  foot.innerHTML = `<tr><td>إجمالي الـ 6 شهور</td><td class="num">${fmt(tInc)}</td><td class="num">${fmt(tExp)}</td><td class="num">${fmt(tInc - tExp)}</td><td class="num"><strong>${fmt(cum)}</strong></td></tr>`;
+}
+
+function renderMultiCarCostKmV41() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const cars = (STATE.meta?.cars && STATE.meta.cars.length) ? STATE.meta.cars : [{ name: 'السيارة الرئيسية', sheetName: 'Queen_Repair' }];
+  if (!STATE._repCarSh || !cars.some(x => x.sheetName === STATE._repCarSh)) STATE._repCarSh = cars[0].sheetName;
+  const curCar = cars.find(x => x.sheetName === STATE._repCarSh) || cars[0];
+
+  if (extra) {
+    extra.innerHTML = `<label style="font-size:11.5px;font-weight:800">السيارة:</label>
+      <select data-no-search="1" style="width:170px" onchange="STATE._repCarSh=this.value;renderActiveReport()">
+        ${cars.map(c => `<option value="${esc(c.sheetName)}" ${c.sheetName===curCar.sheetName?'selected':''}>🚗 ${esc(c.name || c.sheetName)}</option>`).join('')}
+      </select>`;
+  }
+  if (banner) banner.textContent = `🚗 تحليل تكلفة الكيلومتر ومصاريف السيارة (${curCar.name || curCar.sheetName})`;
+  head.innerHTML = `<tr><th>التصنيف</th><th>عدد الحركات</th><th>الإجمالي</th><th>% من تكلفة السيارة</th><th>التكلفة لكل 1 كم</th></tr>`;
+  body.innerHTML = `<tr><td colspan="5" style="text-align:center">⏳ جاري تحليل بيانات ${esc(curCar.name || curCar.sheetName)}...</td></tr>`;
+  foot.innerHTML = '';
+
+  runGAS('getCarRepairData', [curCar.sheetName], res => {
+    if (STATE.activeReport !== 'car_cost_km') return;
+    const rows = (res && res.rows) || [];
+    const kms = rows.map(r => Number(r.km) || 0).filter(k => k > 0).sort((a, b) => a - b);
+    const kmDriven = kms.length >= 2 ? (kms[kms.length - 1] - kms[0]) : 0;
+    const byCat = {}; let tot = 0;
+    rows.forEach(r => {
+      const k = r.category || 'صيانة';
+      if (!byCat[k]) byCat[k] = { cnt: 0, sum: 0 };
+      byCat[k].cnt++; byCat[k].sum += Math.abs(Number(r.amount) || 0); tot += Math.abs(Number(r.amount) || 0);
+    });
+    const perKm = kmDriven > 0 ? Math.round((tot / kmDriven) * 100) / 100 : 0;
+    const kmNote = kmDriven > 0
+      ? `<strong style="color:var(--primary)">${fmt(perKm)} ج / كم</strong>`
+      : `<span style="color:var(--warning)">أضف قراءتين لعداد الكيلومترات (KM) على الأقل في شاشة صيانة السيارة لحساب تكلفة الكيلومتر</span>`;
+    if (rich) rich.innerHTML = `<div class="ratio-card">🚗 <strong>السيارة:</strong> ${esc(curCar.name || curCar.sheetName)} • <strong>المسافة المسجلة:</strong> ${kmDriven.toLocaleString()} كم • <strong>الإجمالي:</strong> ${fmt(tot)} • <strong>التكلفة/كم:</strong> ${kmNote}</div>`;
+    const ks = Object.keys(byCat).sort((a, b) => byCat[b].sum - byCat[a].sum);
+    body.innerHTML = ks.map(k => {
+      const o = byCat[k];
+      const pct = tot > 0 ? Math.round((o.sum / tot) * 1000) / 10 : 0;
+      const pk = kmDriven > 0 ? Math.round((o.sum / kmDriven) * 100) / 100 : 0;
+      return `<tr><td><strong>${esc(k)}</strong></td><td class="num">${o.cnt}</td><td class="num">${fmt(o.sum)}</td><td>${pct}%</td><td class="num">${kmDriven > 0 ? fmt(pk) : '-'}</td></tr>`;
+    }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد حركات مسجلة لهذه السيارة بعد</td></tr>';
+    foot.innerHTML = `<tr><td>الإجمالي (${rows.length} حركة)</td><td class="num">${rows.length}</td><td class="num">${fmt(tot)}</td><td>100%</td><td class="num">${kmDriven > 0 ? fmt(perKm) : '-'}</td></tr>`;
+    applySmartCellStyling();
+  }, false);
+}
+
+function renderDynamicBanksWalletsV41() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const banner = document.getElementById('repPeriodBanner');
+  if (banner) banner.textContent = `🏦 ملخص أرصدة البنوك والمحافظ والكروت المجمّع (تراكمي — اكتشاف تلقائي لكل الحسابات)`;
+
+  const liqAccs = getDynamicLiquidityAccountsV41();
+  const ccAccs = getDynamicCreditCardAccountsV41();
+  const targets = Array.from(new Set(liqAccs.concat(ccAccs)));
+  const bal = getAllTimeAccountBalances();
+
+  let posTot = Number(STATE.boot?.actualCash || 0), negTot = 0;
+  const rows = [{ name: '💵 الكاش الفعلي (جرد الخزنة)', bal: Number(STATE.boot?.actualCash || 0), kind: 'نقدي فوري' }];
+  targets.forEach(tName => {
+    const b = Math.round((bal[tName] || 0) * 100) / 100;
+    if (b >= 0) posTot += b; else negTot += b;
+    const kind = /credit|visa|mastercard|_cc/i.test(tName) ? 'كارت ائتمان'
+      : (/menthum/i.test(tName) ? 'استثمار سيولة'
+      : (/saving|bank/i.test(tName) ? 'حساب بنكي' : 'محفظة / نقدية'));
+    rows.push({ name: tName, bal: b, kind });
+  });
+  head.innerHTML = `<tr><th>الحساب / المحفظة</th><th>التصنيف</th><th>الرصيد التراكمي</th></tr>`;
+  body.innerHTML = rows.map(r => `<tr><td><strong>${esc(r.name)}</strong></td><td><span class="badge badge-info">${esc(r.kind)}</span></td><td class="num rep-val" data-v="${r.bal}">${fmt(r.bal)}</td></tr>`).join('');
+  foot.innerHTML = `<tr><td>إجمالي السيولة الموجبة: ${fmt(posTot)} • التزامات الكروت: ${fmt(negTot)}</td><td>الصافي</td><td class="num"><strong>${fmt(posTot + negTot)}</strong></td></tr>`;
+}
+
+// Update `resolveReportPeriodInfoV40` for dynamic `forecast_6m` months!
+const _v40ResolvePeriod = resolveReportPeriodInfoV40;
+resolveReportPeriodInfoV40 = function(rk) {
+  if (rk === 'forecast_6m') {
+    const ms = getNext6MonthsDynamicV41();
+    const isEn = STATE.lang === 'en';
+    return {
+      badge: isEn ? `Forecast: ${ms[0]} → ${ms[5]}` : `توقّع 6 شهور: ${ms[0]} ← ${ms[5]}`,
+      sub: isEn ? `6-Month Dynamic Forecast (${ms[0]} – ${ms[5]})` : `توقّع التدفق النقدي الديناميكي (${ms[0]} – ${ms[5]})`,
+      uses: []
+    };
+  }
+  return _v40ResolvePeriod(rk);
+};
+
+// Mandatory Zero-Leak Reset + Clean Dispatch for Upgraded Reports (`forecast_6m`, `car_cost_km`, `banks_wallets`)
+const _v40RenderActiveRep = renderActiveReport;
+renderActiveReport = function() {
+  const rich = document.getElementById('repRichPanel');
+  const extra = document.getElementById('repExtraControls');
+  const foot = document.getElementById('repFoot');
+  if (rich) rich.innerHTML = '';
+  if (extra) extra.innerHTML = '';
+  if (foot) foot.innerHTML = '';
+
+  const rk = STATE.activeReport;
+  if (rk === 'forecast_6m') {
+    initReportsSelectors(false);
+    renderDynamicForecast6mV41();
+    syncReportHeaderPeriodV40();
+    applySmartCellStyling();
+    return;
+  }
+  if (rk === 'car_cost_km') {
+    initReportsSelectors(false);
+    renderMultiCarCostKmV41();
+    syncReportHeaderPeriodV40();
+    return;
+  }
+  if (rk === 'banks_wallets') {
+    initReportsSelectors(false);
+    renderDynamicBanksWalletsV41();
+    syncReportHeaderPeriodV40();
+    applySmartCellStyling();
+    return;
+  }
+  return _v40RenderActiveRep();
+};
+
+// --- 4. FIX `removeCurrentReportFromRoots` FOR THE 7 REPORT SCREENS! ---
+removeCurrentReportFromRoots = async function() {
+  const rk = STATE.activeReport;
+  if (!rk) return;
+  const info = getReportBtnInfoV41(rk);
+  const title = info ? info.lbl : rk;
+  if (!(await uiConfirm(`هل تريد إلغاء التقرير (${title}) من السيستم؟\n(يمكنك إعادته في أي وقت من الضبط ← إدارة الشاشات والتقارير)`, '🗑️ إلغاء التقرير', 'نعم، إلغاء التقرير'))) return;
+
+  runGAS('toggleSingleReportDisabled', [rk, true], res => {
+    if (STATE.meta) STATE.meta.disabledFeatures = res.disabledFeatures;
+    applyDisabledFeaturesUI();
+    renderSidebarFavorites();
+    toast(`🗑️ تم إلغاء التقرير (${title}) من السيستم`);
+    const nextBtn = Array.from(document.querySelectorAll('#repSubtabsBar .subtab-btn')).find(b =>
+      b.dataset.rsec === STATE.currentTab && b.dataset.disabledRep !== '1' && b.style.display !== 'none'
+    );
+    if (nextBtn) nextBtn.click();
+    else openTab('dash');
+  }, '🗑️ جاري تحديث التقارير...');
+};
+
+// --- 5. CROSS-DEVICE SYNC OF COLUMN WIDTHS & COLUMN ORDER TO GOOGLE SHEETS ---
+let _colSyncTimerV41 = null;
+function scheduleSyncColPrefsToSheetsV41() {
+  if (!STATE.unlocked || !_AUTH_VAULT.get()) return;
+  if (_colSyncTimerV41) clearTimeout(_colSyncTimerV41);
+  _colSyncTimerV41 = setTimeout(() => {
+    try {
+      const wJson = JSON.stringify(SAVED_COL_W_V18 || {});
+      const oJson = JSON.stringify(loadUniColOrders() || {});
+      if (wJson.length < 40000 && oJson.length < 40000) {
+        if (STATE.meta && STATE.meta.settings) {
+          STATE.meta.settings.ColWidthsJSON = wJson;
+          STATE.meta.settings.ColOrderJSON = oJson;
+        }
+        runGAS('saveGeneralSettings', [{ ColWidthsJSON: wJson, ColOrderJSON: oJson }], () => {}, false);
+      }
+    } catch (e) {}
+  }, 850);
+}
+
+const _v40SaveColW = saveTableColWidthsV38;
+saveTableColWidthsV38 = function(tbl, ths) {
+  _v40SaveColW(tbl, ths);
+  scheduleSyncColPrefsToSheetsV41();
+};
+
+const _v40SaveColO = saveUniColOrder;
+saveUniColOrder = function(tid, order) {
+  _v40SaveColO(tid, order);
+  scheduleSyncColPrefsToSheetsV41();
+};
+
+// --- 6. MANUAL MODE PENDING-CALCULATIONS SAFETY BANNER ---
+function updateManualPendingBannersV41() {
+  const n = Number(STATE.pendingCalcs || 0);
+  document.querySelectorAll('.manual-pending-banner[data-mpb="1"]').forEach(el => {
+    if (n > 0) {
+      el.style.display = 'flex';
+      el.innerHTML = `<span>☕ تنبيه الوضع اليدوي: يوجد <strong>${n}</strong> قيود/تعديلات جديدة لم تدخل في هذه الأرقام والتقارير بعد.</span>
+        <button type="button" class="btn btn-warn btn-sm" onclick="runCalculateNowUI()">🧮 احسب الآن لتحديث الأرقام</button>`;
+    } else {
+      el.style.display = 'none';
+      el.innerHTML = '';
+    }
+  });
+}
+
+const _v40UpdateCalcModeUI = updateCalcModeUI;
+updateCalcModeUI = function() {
+  _v40UpdateCalcModeUI();
+  updateManualPendingBannersV41();
+};
+
+// --- 7. INLINE SPLIT RECEIPT REVIEW STRIP INSIDE ENTRY SCREEN ---
+STATE._receiptSplitOpen = false;
+function toggleReceiptSplitReviewV41() {
+  STATE._receiptSplitOpen = !STATE._receiptSplitOpen;
+  showStagedMediaBar();
+}
+
+const _v40ShowStagedMedia = showStagedMediaBar;
+showStagedMediaBar = function() {
+  _v40ShowStagedMedia();
+  const bar = document.getElementById('entryStagedMediaBar');
+  const m = STATE._stagedMediaAtt;
+  if (!bar || !m || !String(m.mimeType || '').startsWith('image/')) return;
+  const dataUri = `data:${m.mimeType};base64,${m.base64Data || ''}`;
+  const actionsWrap = bar.querySelector('.staged-inline-preview');
+  if (actionsWrap && !actionsWrap.querySelector('.rcpt-split-btn')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary btn-sm rcpt-split-btn';
+    btn.textContent = STATE._receiptSplitOpen ? '🙈 إخفاء المعاينة' : '🔍 مراجعة بجانب القيد';
+    btn.onclick = toggleReceiptSplitReviewV41;
+    actionsWrap.insertBefore(btn, actionsWrap.lastElementChild);
+  }
+  bar.style.flexDirection = 'column';
+  bar.style.alignItems = 'stretch';
+  if (STATE._receiptSplitOpen) {
+    const strip = document.createElement('div');
+    strip.className = 'receipt-split-box';
+    strip.innerHTML = `<div style="font-size:11px;color:var(--muted);margin-bottom:4px">📸 معاينة الإيصال للمراجعة السريعة أثناء تعديل سطور القيد (اضغط على الصورة للتكبير الكامل)</div>
+      <img src="${dataUri}" onclick="previewStagedLocalMedia()" alt="Receipt Preview">`;
+    bar.appendChild(strip);
+  }
+};
+
+// --- 8. MOBILE QUICK-ENTRY FLOATING ACTION BUTTON (`+`) ---
+function toggleMobFab() {
+  const w = document.getElementById('mobFabWrap');
+  if (w) w.classList.toggle('open');
+}
+function closeMobFab() {
+  const w = document.getElementById('mobFabWrap');
+  if (w) w.classList.remove('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#mobFabWrap')) closeMobFab();
+});
+
+// --- 9. BOOT HYDRATION (COL WIDTHS/ORDER SYNC + REPORT STARS + MANUAL BANNER) ---
+const _v40ApplyBootV41 = applyBootPayload;
+applyBootPayload = function(res) {
+  _v40ApplyBootV41(res);
+  try {
+    const s = STATE.meta && STATE.meta.settings;
+    if (s && s.ColWidthsJSON && s.ColWidthsJSON !== '{}') {
+      const parsedW = JSON.parse(s.ColWidthsJSON);
+      if (parsedW && typeof parsedW === 'object') {
+        Object.assign(SAVED_COL_W_V18, parsedW);
+        try { localStorage.setItem(COL_W_V18_KEY, JSON.stringify(SAVED_COL_W_V18)); } catch (e) {}
+      }
+    }
+    if (s && s.ColOrderJSON && s.ColOrderJSON !== '{}') {
+      const parsedO = JSON.parse(s.ColOrderJSON);
+      if (parsedO && typeof parsedO === 'object') {
+        const merged = Object.assign({}, loadUniColOrders(), parsedO);
+        try { localStorage.setItem(UNI_COL_KEY, JSON.stringify(merged)); } catch (e) {}
+      }
+    }
+  } catch (e) {}
+  attachReportFavoriteStarsV41();
+  renderSidebarFavorites();
+  updateManualPendingBannersV41();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  attachReportFavoriteStarsV41();
+  renderSidebarFavorites();
+  updateManualPendingBannersV41();
+});
+
+
+// ============================================================================
+// WINGET EXPENSES v42 LTS — PURCHASE / PRICE / QUANTITY / MERCHANT TRACKER
+//  1. 3 Optional Lightweight Columns in Entry & Database (`Item`, `QtyUnit`, `Merchant`)
+//  2. Smart Bilingual Description Splitter (Client-Side Instant + Server Historical Preview)
+//  3. Report #49: `🛒 متتبع الأسعار والمشتريات` (`price_tracker`) — Answers "آخر مرة بكام ومن مين؟"
+//  4. Report #50: `🏪 تحليل المحلات والجهات` (`merchants_report`) — Ranked Vendors & Payees
+// ============================================================================
+
+STATE.showPurchaseCols = (localStorage.getItem('winget_show_purch_cols_v42') !== 'No');
+
+function updatePurchaseColsToggleUI() {
+  document.body.classList.toggle('hide-purchase-cols', !STATE.showPurchaseCols);
+  const btn = document.getElementById('togglePurchColsBtn');
+  if (btn) btn.textContent = STATE.showPurchaseCols ? '🛒 تفاصيل الصنف: ON' : '🛒 تفاصيل الصنف: OFF';
+}
+
+function togglePurchaseColsUI() {
+  STATE.showPurchaseCols = !STATE.showPurchaseCols;
+  try { localStorage.setItem('winget_show_purch_cols_v42', STATE.showPurchaseCols ? 'Yes' : 'No'); } catch (e) {}
+  updatePurchaseColsToggleUI();
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ ShowPurchaseCols: STATE.showPurchaseCols ? 'Yes' : 'No' }], () => {}, false);
+}
+
+// Client-side Smart Bilingual Description Splitter (Arabic Egyptian + English!)
+function normalizeArDigitsClientV42(s) {
+  return String(s || '').replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+}
+function normalizeUnitClientV42(u) {
+  const s = String(u || '').trim().toLowerCase();
+  if (!s) return '';
+  if (/^(?:kg|kgs|kilo|kilos|كيلو|كجم|كغ|كيلوجرام|كيلوغرام)$/.test(s)) return 'كيلو';
+  if (/^(?:g|gm|gms|gr|gram|grams|جم|جرام|غرام)$/.test(s)) return 'جرام';
+  if (/^(?:l|lt|ltr|liter|litre|liters|لتر|ليتر)$/.test(s)) return 'لتر';
+  if (/^(?:m|mtr|meter|metre|متر)$/.test(s)) return 'متر';
+  if (/^(?:pcs|pc|piece|pieces|unit|قطعة|قطعه|عدد|حبة|حبه|واحدة|واحده)$/.test(s)) return 'قطعة';
+  if (/^(?:box|pack|pkt|علبة|علبه|باكو|باكت|كيس|كرتونة|كرتونه)$/.test(s)) return 'علبة';
+  if (/^(?:bottle|btl|زجاجة|زجاجه|ازازة|ازازه)$/.test(s)) return 'زجاجة';
+  return s;
+}
+function parseQtyUnitClientV42(qtyStr) {
+  const s = normalizeArDigitsClientV42(qtyStr).trim();
+  if (!s) return { qty: 0, unit: '' };
+  const low = s.toLowerCase();
+  if (/^(?:ربع|1\/4)\s*(كيلو|كجم|لتر|متر)?/i.test(low)) return { qty: 0.25, unit: normalizeUnitClientV42((low.match(/^(?:ربع|1\/4)\s*(كيلو|كجم|لتر|متر)?/i) || [])[1] || 'كيلو') };
+  if (/^(?:نصف|نص|1\/2)\s*(كيلو|كجم|لتر|متر)?/i.test(low)) return { qty: 0.5, unit: normalizeUnitClientV42((low.match(/^(?:نصف|نص|1\/2)\s*(كيلو|كجم|لتر|متر)?/i) || [])[1] || 'كيلو') };
+  if (/^(?:تلت\s*تربع|ثلاثة\s*أرباع|3\/4)\s*(كيلو|كجم|لتر|متر)?/i.test(low)) return { qty: 0.75, unit: normalizeUnitClientV42((low.match(/^(?:تلت\s*تربع|ثلاثة\s*أرباع|3\/4)\s*(كيلو|كجم|لتر|متر)?/i) || [])[1] || 'كيلو') };
+  if (/^كيلو\s*و\s*(?:نصف|نص)/i.test(low)) return { qty: 1.5, unit: 'كيلو' };
+  if (/^كيلو\s*و\s*ربع/i.test(low)) return { qty: 1.25, unit: 'كيلو' };
+  if (/^كيلو$/i.test(low)) return { qty: 1, unit: 'كيلو' };
+  const m = s.match(/(\d+(?:\.\d+)?)\s*([^\d\s,;/]+)?/);
+  if (!m) return { qty: 0, unit: '' };
+  let q = Number(m[1]) || 0, u = normalizeUnitClientV42(m[2] || '');
+  if (u === 'جرام' && q >= 50) { q = Math.round((q / 1000) * 1000) / 1000; u = 'كيلو'; }
+  return { qty: q, unit: u };
+}
+function parsePurchaseDescClientV42(rawDesc) {
+  let work = normalizeArDigitsClientV42(rawDesc).trim();
+  if (!work) return { item: '', qtyUnit: '', merchant: '' };
+  let merchant = '', qtyUnit = '';
+
+  const sepM = work.match(/\s+[-–—|]\s+([^-–—|]{2,40})$/);
+  if (sepM) { merchant = sepM[1].trim(); work = work.slice(0, sepM.index).trim(); }
+  if (!merchant) {
+    const arM = work.match(/\s+(?:من|عند|لدى|لـ|إلى|الى)\s+([^\d,،()]{2,36})$/);
+    if (arM) { merchant = arM[1].trim(); work = work.slice(0, arM.index).trim(); }
+  }
+  if (!merchant) {
+    const enPay = work.match(/^pay\s+for\s+(.+?)\s+(?:purchases?|bill|consumption|fees?|rent|payment)$/i);
+    if (enPay) {
+      merchant = enPay[1].trim();
+      const tailW = work.match(/(purchases?|bill|consumption|fees?|rent|payment)$/i);
+      work = tailW ? tailW[1].trim() : work;
+    } else {
+      const enM = work.match(/\s+(?:from|at|for|to|by)\s+([A-Za-z0-9 &.'_-]{2,36})$/i);
+      if (enM) { merchant = enM[1].trim(); work = work.slice(0, enM.index).trim(); }
+    }
+  }
+
+  const qPats = [
+    /(?:^|\s)(كيلو\s*و\s*(?:نصف|نص|ربع))(?:\s|$)/i,
+    /(?:^|\s)((?:ربع|نصف|نص|ثلاثة\s*أرباع|تلت\s*تربع)\s*(?:كيلو|كجم|لتر|متر))(?:\s|$)/i,
+    /(?:^|\s)(\d+(?:\.\d+)?\s*(?:كيلو|كجم|كغ|كيلوجرام|جرام|جم|غرام|لتر|ليتر|متر|علبة|علبه|كيس|باكو|باكت|زجاجة|زجاجه|ازازة|قطعة|قطعه|حبة|عدد|كرتونة|kg|kgs|kilo|g|gm|gram|ltr|lt|liter|l|pcs|pc|box|pack|bottle|m))\b/i,
+    /(?:^|\s)(\d+(?:\.\d+)?)\s*[x×*]\s*(?:\d+(?:\.\d+)?)?/i
+  ];
+  for (let i = 0; i < qPats.length; i++) {
+    const qm = work.match(qPats[i]);
+    if (qm) {
+      const pq = parseQtyUnitClientV42(qm[1]);
+      if (pq.qty > 0) {
+        qtyUnit = pq.unit ? (pq.qty + ' ' + pq.unit) : String(pq.qty);
+        work = (work.slice(0, qm.index) + ' ' + work.slice(qm.index + qm[0].length)).replace(/\s+/g, ' ').trim();
+        break;
+      }
+    }
+  }
+  work = work.replace(/\s*(?:بـ|ب|سعر|@)\s*\d+(?:\.\d+)?\s*(?:ج|جنيه|egp)?\s*/gi, ' ');
+  work = work.replace(/^(?:شراء|جبت|دفع|سداد|فاتورة|buy|bought|pay\s+for)\s+/i, '');
+  work = work.replace(/[\s\-–—|,،/]+$/g, '').replace(/^[\s\-–—|,،/]+/g, '').replace(/\s+/g, ' ').trim();
+  return { item: work.slice(0, 80), qtyUnit: qtyUnit.slice(0, 30), merchant: merchant.slice(0, 60) };
+}
+
+function updateRowUnitPriceHintV42(tr) {
+  if (!tr) return;
+  const qInp = tr.querySelector('.e-qty');
+  if (!qInp) return;
+  const amt = Math.abs(Number(tr.querySelector('.e-amt')?.value) || 0);
+  const pq = parseQtyUnitClientV42(qInp.value);
+  if (amt > 0 && pq.qty > 0) {
+    const up = Math.round((amt / pq.qty) * 100) / 100;
+    qInp.title = `سعر الوحدة المحسوب: ${fmt(up)} ج / ${pq.unit || 'وحدة'}`;
+  } else {
+    qInp.title = 'الكمية والوحدة (مثلاً: 1.5 كيلو أو 2 علبة)';
+  }
+}
+
+function autoSplitEntryLinesFromDescV42() {
+  if (!STATE.showPurchaseCols) { STATE.showPurchaseCols = true; updatePurchaseColsToggleUI(); }
+  let filled = 0;
+  document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
+    const desc = (tr.querySelector('.e-desc')?.value || '').trim();
+    if (!desc) return;
+    const parsed = parsePurchaseDescClientV42(desc);
+    const iEl = tr.querySelector('.e-item'), qEl = tr.querySelector('.e-qty'), mEl = tr.querySelector('.e-merch');
+    if (iEl && !iEl.value.trim() && parsed.item) { iEl.value = parsed.item; filled++; }
+    if (qEl && !qEl.value.trim() && parsed.qtyUnit) { qEl.value = parsed.qtyUnit; filled++; }
+    if (mEl && !mEl.value.trim() && parsed.merchant) { mEl.value = parsed.merchant; filled++; }
+    updateRowUnitPriceHintV42(tr);
+  });
+  toast(filled > 0 ? `🪄 تم تفصيص ${filled} حقل تلقائياً من البيان!` : 'اكتب البيان أولاً (مثلاً: جبنة رومي 1.5 كيلو من الريف المصري) ثم اضغط تفصيص');
+}
+
+// --- 1. INTEGRATE 3 COLUMNS CLEANLY INTO ENTRY TABLE (`getActiveEntryColKeys`, `addEntryRow`, `submitJournalEntry`) ---
+const _v41GetEntryCols = getActiveEntryColKeys;
+getActiveEntryColKeys = function() {
+  const extra = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
+  const base = ['idx', 'period', 'date', 'cat', 'sub', 'desc', 'amt', 'cash', 'marker', 'analysis'];
+  extra.forEach((_, i) => base.push('extra_' + i));
+  base.push('item', 'qty', 'merch', 'tag', 'del');
+  return base;
+};
+
+const _v41AddEntryRow = addEntryRow;
+addEntryRow = function(prefill) {
+  _v41AddEntryRow(prefill);
+  const tbody = document.getElementById('entryLinesBody');
+  const tr = tbody && tbody.lastElementChild;
+  if (!tr) return;
+  const order = getSavedEntryColOrder();
+  const makeCell = (colkey, cls, f3, val, ph) => {
+    const td = document.createElement('td');
+    td.dataset.colkey = colkey;
+    td.className = 'pcol-cell';
+    td.innerHTML = `<input type="text" class="${cls}" data-f3="${f3}" value="${esc(val || '')}" placeholder="${ph}">`;
+    return td;
+  };
+  const pItem = (prefill && prefill.item) || '';
+  const pQty = (prefill && prefill.qtyUnit) || '';
+  const pMerch = (prefill && prefill.merchant) || '';
+  if ((pItem || pQty || pMerch) && !STATE.showPurchaseCols) {
+    STATE.showPurchaseCols = true;
+    updatePurchaseColsToggleUI();
+  }
+  const map = {};
+  Array.from(tr.children).forEach(td => { map[td.dataset.colkey] = td; });
+  if (!map.item) map.item = makeCell('item', 'e-item', 'entry_item', pItem, 'صنف (جبنة...)');
+  if (!map.qty) map.qty = makeCell('qty', 'e-qty', 'entry_qty', pQty, '1.5 كيلو');
+  if (!map.merch) map.merch = makeCell('merch', 'e-merch', 'entry_merch', pMerch, 'المحل / الجهة');
+  order.forEach(k => { if (map[k]) tr.appendChild(map[k]); });
+
+  const qInp = tr.querySelector('.e-qty'), aInp = tr.querySelector('.e-amt');
+  if (qInp) qInp.addEventListener('input', () => updateRowUnitPriceHintV42(tr));
+  if (aInp) aInp.addEventListener('input', () => updateRowUnitPriceHintV42(tr));
+  updateRowUnitPriceHintV42(tr);
+};
+
+// Upgrade `submitJournalEntry` cleanly to pass `item`, `qtyUnit`, `merchant` in every line!
+submitJournalEntry = function() {
+  const isBal = document.getElementById('balancedSwitch').checked;
+  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
+  const lines = [];
+  document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
+    const cat = tr.querySelector('.e-cat')?.value;
+    const amt = Number(tr.querySelector('.e-amt')?.value) || 0;
+    const rD = tr.querySelector('.e-date')?.value || defD;
+    if (cat && amt !== 0) {
+      const extraVals = extraCols.map((_, ei) => (tr.querySelector(`.e-extra-an[data-eidx="${ei}"]`)?.value || '').trim());
+      lines.push({
+        date: rD, period: tr.querySelector('.e-period')?.value || rD.slice(0, 7),
+        category: cat, subCategory: tr.querySelector('.e-sub')?.value || '',
+        description: tr.querySelector('.e-desc')?.value || '', analysis: tr.querySelector('.e-analysis')?.value || '',
+        amount: amt, cash: tr.querySelector('.e-cash')?.value || 'Yes',
+        marker: tr.querySelector('.e-marker')?.value || 'Not Allocated',
+        tag: tr.querySelector('.e-tag')?.value || '', extraAnalysis: extraVals,
+        item: (tr.querySelector('.e-item')?.value || '').trim(),
+        qtyUnit: (tr.querySelector('.e-qty')?.value || '').trim(),
+        merchant: (tr.querySelector('.e-merch')?.value || '').trim()
+      });
+    }
+  });
+  if (!lines.length) return toast('❌ أدخل سطراً واحداً على الأقل بحساب ومبلغ', true);
+  if (isBal) {
+    const sum = Math.round(lines.reduce((s, l) => s + l.amount, 0) * 100) / 100;
+    if (Math.abs(sum) > 0.01) return toast(`❌ القيد المتوازن غير متزن بفرق: ${fmt(sum)}`, true);
+  }
+  if (!navigator.onLine && !STATE.editingJV) { queueEntryOffline({ balanced: isBal, date: defD, lines }); return; }
+
+  const isMan = STATE.calcMode === 'Manual';
+  const wasEditing = !!STATE.editingJV;
+  const fn = wasEditing ? 'updateJV' : 'saveJournalEntry';
+  const payload = wasEditing
+    ? { jv: STATE.editingJV, balanced: isBal, date: defD, lines, manualMode: isMan }
+    : { balanced: isBal, date: defD, lines, manualMode: isMan };
+  const bankLinkCtx = STATE._pendingBankLink ? Object.assign({}, STATE._pendingBankLink) : null;
+  const hasAtt = !!(STATE._stagedMediaAtt || document.getElementById('eAttFile')?.files?.[0] || (document.getElementById('eAttUrl')?.value || '').trim());
+
+  runGAS(fn, [payload], async res => {
+    const savedJV = res.jv;
+    syncNextJvUI(res.nextJV || (savedJV + 1));
+
+    if (bankLinkCtx && bankLinkCtx.rows && bankLinkCtx.rows.length) {
+      STATE._pendingBankLink = null;
+      renderEntryBankLinkBar();
+      runGAS('markBankRowsPostedJV', [bankLinkCtx.sheetName, bankLinkCtx.rows.map(r => r.rowNum), savedJV], () => {
+        if (STATE.bankData && STATE.bankData.sheetName === bankLinkCtx.sheetName) loadBankTab(bankLinkCtx.sheetName);
+      }, false);
+    }
+
+    if (hasAtt) {
+      try {
+        const attPayload = await buildEntryAttachmentPayload(savedJV, defD, lines[0].description || lines[0].category);
+        STATE._stagedMediaAtt = null; showStagedMediaBar();
+        if (attPayload) {
+          runGAS('uploadAttachment', [attPayload], () => toast(`✅ تم ترحيل القيد #${savedJV} + حفظ المرفق تلقائياً!`), '📎 جاري حفظ المستند في Drive...');
+        }
+      } catch (e) { toast(`✅ تم حفظ القيد #${savedJV} (تعذر رفع المرفق: ${e.message})`, true); }
+    } else {
+      toast(wasEditing ? `✅ تم تحديث القيد #${savedJV} بنجاح!` : `✅ تم حفظ وترحيل القيد #${savedJV} بنجاح!`);
+    }
+
+    resetEntryForm();
+    clearEntryAttachmentInputs();
+    STATE.loadedTabs.db = false;
+    showEntryPostSaveBar(savedJV, lines);
+    if (res.deferredCalc) { STATE.pendingCalcs++; updateCalcModeUI(); }
+    else runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+  }, '💾 جاري حفظ القيد...');
+};
+
+// Upgrade Database Row Edit Modal to also show/edit Item, QtyUnit & Merchant!
+const _v41OpenEditDbRow = openEditDbRowModal;
+openEditDbRowModal = function(r) {
+  _v41OpenEditDbRow(r);
+  const descEl = document.getElementById('edDesc');
+  if (descEl && descEl.parentNode && !document.getElementById('edPurchItem')) {
+    const box = document.createElement('div');
+    box.className = 'grid-3';
+    box.style.cssText = 'margin-top:8px;padding:8px;background:var(--surface-2);border:1px dashed var(--border);border-radius:8px';
+    box.innerHTML = `
+      <div class="field"><label>🛒 الصنف (Item)</label><input type="text" id="edPurchItem" value="${esc(r.item || '')}" placeholder="مثلاً: جبنة رومي"></div>
+      <div class="field"><label>⚖️ الكمية/الوحدة (QtyUnit)</label><input type="text" id="edPurchQty" value="${esc(r.qtyUnit || '')}" placeholder="مثلاً: 1.5 كيلو"></div>
+      <div class="field"><label>🏪 المحل/الجهة (Merchant)</label><input type="text" id="edPurchMerch" value="${esc(r.merchant || '')}" placeholder="مثلاً: الريف المصري"></div>`;
+    descEl.parentNode.after(box);
+  }
+};
+
+const _v41SaveDbRowEditV61 = saveDbRowEditV61;
+saveDbRowEditV61 = function(rn, ser) {
+  const extraAnalysis = Array.from(document.querySelectorAll('.ed-extra-an')).map(x => x.value);
+  runGAS('updateDatabaseRow', [{
+    rowNum: rn, ser, date: document.getElementById('edDate').value, period: document.getElementById('edPeriod').value,
+    jv: document.getElementById('edJV').value, category: document.getElementById('edCat').value,
+    subCategory: document.getElementById('edSub').value, analysis: document.getElementById('edAnalysis').value,
+    amount: document.getElementById('edAmt').value, cash: document.getElementById('edCash').value,
+    marker: document.getElementById('edMarker').value, ref: document.getElementById('edRef').value,
+    allocationDate: document.getElementById('edAllocDate').value, tag: document.getElementById('edTag').value,
+    description: document.getElementById('edDesc').value, extraAnalysis: extraAnalysis,
+    item: (document.getElementById('edPurchItem')?.value || '').trim(),
+    qtyUnit: (document.getElementById('edPurchQty')?.value || '').trim(),
+    merchant: (document.getElementById('edPurchMerch')?.value || '').trim()
+  }], () => {
+    closeModal(); toast('✅ تم حفظ التعديل بنجاح');
+    if (STATE.currentTab === 'maint') runMaintQuery(); else loadDatabaseTab(STATE.dbPage);
+    runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+  }, t('syncing'));
+};
+
+// --- 2. REPORT #49: PRICE & ITEM TRACKER (`price_tracker`) + HISTORICAL SPLITTER ---
+STATE._ptQuery = '';
+STATE._ptMerchant = '';
+STATE._ptCat = '';
+STATE._ptDateFrom = '';
+STATE._ptDateTo = '';
+STATE._ptViewMode = 'history'; // 'history' | 'items'
+
+function runPriceTrackerSearchV42(customQuery, customMerch) {
+  if (typeof customQuery === 'string') STATE._ptQuery = customQuery;
+  if (typeof customMerch === 'string') STATE._ptMerchant = customMerch;
+  const qInp = document.getElementById('ptQueryInp');
+  const mInp = document.getElementById('ptMerchInp');
+  const cSel = document.getElementById('ptCatSel');
+  const dF = document.getElementById('ptDateF');
+  const dT = document.getElementById('ptDateT');
+  if (qInp && typeof customQuery !== 'string') STATE._ptQuery = qInp.value.trim();
+  if (mInp && typeof customMerch !== 'string') STATE._ptMerchant = mInp.value.trim();
+  if (cSel) STATE._ptCat = cSel.value;
+  if (dF) STATE._ptDateFrom = dF.value;
+  if (dT) STATE._ptDateTo = dT.value;
+  renderPriceTrackerReportV42(true);
+}
+
+function renderPriceTrackerReportV42(forceFetch) {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const expCats = (STATE.meta?.coa || []).filter(c => c.type === 'Expenses').map(c => c.name);
+  if (extra) {
+    extra.innerHTML = `
+      <select data-no-search="1" style="width:140px" onchange="STATE._ptViewMode=this.value;renderPriceTrackerReportV42(false)">
+        <option value="history" ${STATE._ptViewMode==='history'?'selected':''}>📋 سجل المشتريات</option>
+        <option value="items" ${STATE._ptViewMode==='items'?'selected':''}>🏷️ ملخص كل الأصناف</option>
+      </select>
+      <button type="button" class="btn btn-warn btn-sm" onclick="openHistoricalSplitModalV42()" title="تفصيص القيود القديمة وحفظها في الأعمدة الـ 3 (معاينة أولاً)">🪄 تفصيص القيود القديمة</button>`;
+  }
+
+  const searchBarHtml = `
+    <div class="pt-search-bar no-print">
+      <input type="text" id="ptQueryInp" value="${esc(STATE._ptQuery)}" placeholder="🔍 ابحث عن أي صنف (مثلاً: جبنة، لحمة، بنزين، لبن، أوبر)..." style="flex:1;min-width:210px" onkeydown="if(event.key==='Enter')runPriceTrackerSearchV42()">
+      <input type="text" id="ptMerchInp" value="${esc(STATE._ptMerchant)}" placeholder="🏪 المحل / الجهة..." style="width:145px" onkeydown="if(event.key==='Enter')runPriceTrackerSearchV42()">
+      <select id="ptCatSel" data-no-search="1" style="width:135px" onchange="runPriceTrackerSearchV42()">
+        <option value="">كل الحسابات</option>
+        ${expCats.map(n => `<option value="${esc(n)}" ${n===STATE._ptCat?'selected':''}>${esc(n)}</option>`).join('')}
+      </select>
+      <input type="date" id="ptDateF" value="${esc(STATE._ptDateFrom)}" style="width:130px" title="من تاريخ">
+      <input type="date" id="ptDateT" value="${esc(STATE._ptDateTo)}" style="width:130px" title="إلى تاريخ">
+      <button type="button" class="btn btn-primary btn-sm" onclick="runPriceTrackerSearchV42()">🔍 بحث وتحليل</button>
+      <button type="button" class="btn btn-sm" onclick="STATE._ptQuery='';STATE._ptMerchant='';STATE._ptCat='';STATE._ptDateFrom='';STATE._ptDateTo='';renderPriceTrackerReportV42(true)">↺ الكل</button>
+    </div>`;
+
+  const reqKey = JSON.stringify([STATE._ptQuery, STATE._ptMerchant, STATE._ptCat, STATE._ptDateFrom, STATE._ptDateTo]);
+  if (forceFetch || !STATE._ptCache || STATE._ptCache.key !== reqKey) {
+    if (rich) rich.innerHTML = searchBarHtml;
+    if (banner) banner.textContent = '🛒 جاري البحث وتحليل الأسعار والكميات والمحلات في قاعدة البيانات...';
+    head.innerHTML = '<tr><th>التاريخ</th><th>القيد</th><th>الصنف</th><th>الكمية/الوحدة</th><th>سعر الوحدة</th><th>الإجمالي</th><th>المحل/الجهة</th><th>البيان الأصلي</th></tr>';
+    body.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px">⏳ جاري تحليل المشتريات والأسعار...</td></tr>';
+    foot.innerHTML = '';
+    runGAS('getPurchasePriceTracker', [{
+      query: STATE._ptQuery, merchant: STATE._ptMerchant, category: STATE._ptCat,
+      dateFrom: STATE._ptDateFrom, dateTo: STATE._ptDateTo
+    }], res => {
+      STATE._ptCache = { key: reqKey, data: res || { rows: [], topItems: [], topMerchants: [], kpis: null } };
+      if (STATE.activeReport === 'price_tracker') renderPriceTrackerReportV42(false);
+    }, false);
+    return;
+  }
+
+  const res = STATE._ptCache.data;
+  const k = res.kpis;
+  const rows = res.rows || [];
+  const items = res.topItems || [];
+  const qTitle = STATE._ptQuery ? `«${STATE._ptQuery}»` : (STATE._ptMerchant ? `محل «${STATE._ptMerchant}»` : 'كل المشتريات');
+  if (banner) banner.textContent = `🛒 متتبع الأسعار والمشتريات — ${qTitle} (${(res.totalMatched || rows.length).toLocaleString()} حركة${!res.hasPurchaseCols ? ' • تحليل تلقائي حي من البيان' : ''})`;
+
+  let kpiHtml = '';
+  if (k) {
+    const chgTxt = k.priceChangePct !== null
+      ? `<span class="badge ${k.priceChangePct > 0 ? 'badge-err' : 'badge-ok'}">${k.priceChangePct > 0 ? '▲' : '▼'} ${Math.abs(k.priceChangePct)}% من أول شراء</span>`
+      : '';
+    kpiHtml = `<div class="kpi-grid kpi-grid-slim" style="margin-bottom:8px">
+      <div class="kpi-card" style="border-inline-start-color:var(--primary)">
+        <div class="kpi-lbl">⏱️ آخر مرة اشتريته</div>
+        <div class="kpi-val" style="font-size:15px">${k.lastUnitPrice > 0 ? `${fmt(k.lastUnitPrice)} ج / ${esc(k.lastUnit || 'وحدة')}` : fmt(k.lastAmt)}</div>
+        <div class="kpi-sub">📅 ${fmtDateUI(k.lastDate)} • 🏪 ${esc(k.lastMerchant)} • <a class="jv-jump-link" onclick="jumpToJvWithReturn(${k.lastJV},'متتبع الأسعار')">#${k.lastJV}</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">📦 إجمالي الكمية والإنفاق</div>
+        <div class="kpi-val" style="font-size:16px">${fmt(k.totalSpent)}</div>
+        <div class="kpi-sub">${k.qtySummary ? `الكمية: <strong>${esc(k.qtySummary)}</strong> • ` : ''}${k.count.toLocaleString()} عملية شراء</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">📊 أرخص vs أغلى سعر للوحدة</div>
+        <div class="kpi-val" style="font-size:14.5px">${k.minUp ? `${fmt(k.minUp.unitPrice)} ← ${fmt(k.maxUp.unitPrice)}` : '—'}</div>
+        <div class="kpi-sub">${k.minUp ? `أرخص: ${esc(k.minUp.merchant || fmtDateUI(k.minUp.date))} • متوسط: ${fmt(k.avgUnitPrice)} ${chgTxt}` : 'أضف الكمية (مثلاً: 1.5 كيلو) لحساب سعر الوحدة'}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">🔁 معدل الشراء والنطاق</div>
+        <div class="kpi-val" style="font-size:15px">${k.avgDaysBetween > 0 ? `كل ${k.avgDaysBetween} يوم` : `${k.count} مرة`}</div>
+        <div class="kpi-sub">${fmtDateUI(k.firstDate)} ← ${fmtDateUI(k.lastDate)}</div>
+      </div>
+    </div>`;
+  }
+
+  // Quick clickable chips for top items when search box is empty
+  let chipsHtml = '';
+  if (!STATE._ptQuery && items.length) {
+    chipsHtml = `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;align-items:center" class="no-print">
+      <span style="font-size:11.5px;font-weight:800;color:var(--muted)">أكثر الأصناف شراءً (اضغط للتحليل):</span>
+      ${items.slice(0, 12).map(it => `<span class="pt-chip" onclick="runPriceTrackerSearchV42('${jsEsc(it.item)}','')">${esc(it.item)} <small style="color:var(--muted)">(${it.count})</small></span>`).join('')}
+    </div>`;
+  }
+  if (rich) rich.innerHTML = searchBarHtml + kpiHtml + chipsHtml;
+
+  if (STATE._ptViewMode === 'items') {
+    head.innerHTML = '<tr><th>الصنف</th><th>عدد المرات</th><th>إجمالي الكمية</th><th>إجمالي الإنفاق</th><th>آخر تاريخ</th><th>آخر محل/جهة</th><th>آخر سعر وحدة</th><th>أرخص ← أغلى</th><th>المتوسط</th></tr>';
+    let sTot = 0, sCnt = 0;
+    body.innerHTML = items.map(it => {
+      sTot += it.totalSpent; sCnt += it.count;
+      return `<tr style="cursor:pointer" onclick="STATE._ptViewMode='history';runPriceTrackerSearchV42('${jsEsc(it.item)}','')">
+        <td><strong>${esc(it.item)}</strong> 🔍</td>
+        <td class="num">${it.count}</td>
+        <td class="num">${it.totalQty > 0 ? `${it.totalQty} ${esc(it.unit)}` : '—'}</td>
+        <td class="num"><strong>${fmt(it.totalSpent)}</strong></td>
+        <td>${fmtDateUI(it.lastDate)}</td>
+        <td>${esc(it.lastMerch || '—')}</td>
+        <td class="num">${it.lastUnitPrice > 0 ? `<span class="pt-up-badge">${fmt(it.lastUnitPrice)}</span>` : '—'}</td>
+        <td class="num">${it.minUnitPrice > 0 ? `${fmt(it.minUnitPrice)} ← ${fmt(it.maxUnitPrice)}` : '—'}</td>
+        <td class="num">${it.avgUnitPrice > 0 ? fmt(it.avgUnitPrice) : '—'}</td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:18px">لا توجد أصناف مطابقة</td></tr>';
+    foot.innerHTML = `<tr><td>الإجمالي (${items.length} صنف)</td><td class="num">${sCnt.toLocaleString()}</td><td></td><td class="num">${fmt(sTot)}</td><td colspan="5"></td></tr>`;
+  } else {
+    head.innerHTML = '<tr><th>التاريخ</th><th>القيد</th><th>الصنف</th><th>الكمية/الوحدة</th><th>سعر الوحدة</th><th>المبلغ</th><th>المحل / الجهة</th><th>الحساب</th><th>البيان الأصلي</th></tr>';
+    let sAmt = 0;
+    body.innerHTML = rows.map(r => {
+      sAmt += r.amount;
+      return `<tr>
+        <td>${fmtDateUI(r.date)}</td>
+        <td><a class="jv-jump-link" onclick="jumpToJvWithReturn(${r.jv},'متتبع الأسعار')">#${r.jv}</a></td>
+        <td><strong>${esc(r.item)}</strong>${r.fromDesc ? ' <small title="مستخرج تلقائياً من البيان" style="color:var(--muted)">🪄</small>' : ''}</td>
+        <td class="num">${esc(r.qtyUnit || '—')}</td>
+        <td class="num">${r.unitPrice > 0 ? `<span class="pt-up-badge">${fmt(r.unitPrice)} / ${esc(r.unit || 'و')}</span>` : '—'}</td>
+        <td class="num">${fmt(r.amount)}</td>
+        <td>${r.merchant ? `<a href="#" onclick="runPriceTrackerSearchV42('','${jsEsc(r.merchant)}');return false;" style="font-weight:700;color:var(--primary)">🏪 ${esc(r.merchant)}</a>` : '—'}</td>
+        <td>${esc(r.category)}</td>
+        <td style="font-size:11.5px;color:var(--muted)">${esc(r.description)}</td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:18px">لا توجد مشتريات مطابقة لبحثك</td></tr>';
+    foot.innerHTML = `<tr><td colspan="5">الإجمالي (${(res.totalMatched || rows.length).toLocaleString()} حركة — معروض ${rows.length})</td><td class="num">${fmt(sAmt)}</td><td colspan="3"></td></tr>`;
+  }
+  syncReportHeaderPeriodV40();
+  applySmartCellStyling();
+}
+
+// --- 3. REPORT #50: MERCHANTS & PAYEES ANALYSIS (`merchants_report`) ---
+function renderMerchantsReportV42(forceFetch) {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const yr = document.getElementById('repYearSel')?.value || '';
+  const scopeAll = !!STATE._merchAllTime;
+  const dF = scopeAll ? '' : (yr ? yr + '-01-01' : '');
+  const dT = scopeAll ? '' : (yr ? yr + '-12-31' : '');
+
+  if (extra) {
+    extra.innerHTML = `
+      <select data-no-search="1" style="width:165px" onchange="STATE._merchAllTime=(this.value==='all');renderMerchantsReportV42(true)">
+        <option value="yr" ${!scopeAll?'selected':''}>📆 سنة ${esc(yr)}</option>
+        <option value="all" ${scopeAll?'selected':''}>🌐 جميع السنوات (تراكمي)</option>
+      </select>
+      <button type="button" class="btn btn-warn btn-sm" onclick="openHistoricalSplitModalV42()">🪄 تفصيص القيود القديمة</button>`;
+  }
+
+  const reqKey = JSON.stringify(['MERCH', dF, dT]);
+  if (forceFetch || !STATE._merchCache || STATE._merchCache.key !== reqKey) {
+    if (banner) banner.textContent = '🏪 جاري تجميع المصروفات حسب المحلات والجهات...';
+    head.innerHTML = '<tr><th>#</th><th>المحل / البائع / الجهة</th><th>عدد الزيارات/الحركات</th><th>إجمالي الصرف</th><th>متوسط الفاتورة</th><th>آخر تاريخ</th><th>أبرز الأصناف</th></tr>';
+    body.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px">⏳ جاري تحليل المحلات والجهات...</td></tr>';
+    foot.innerHTML = '';
+    runGAS('getPurchasePriceTracker', [{ dateFrom: dF, dateTo: dT }], res => {
+      STATE._merchCache = { key: reqKey, data: res || { topMerchants: [] } };
+      if (STATE.activeReport === 'merchants_report') renderMerchantsReportV42(false);
+    }, false);
+    return;
+  }
+
+  const list = (STATE._merchCache.data && STATE._merchCache.data.topMerchants) || [];
+  let totSpent = 0, totCnt = 0;
+  list.forEach(m => { totSpent += m.totalSpent; totCnt += m.count; });
+  if (banner) banner.textContent = `🏪 تحليل المحلات والجهات (${scopeAll ? 'جميع السنوات' : 'سنة ' + yr}) — ${list.length} محل/جهة بإجمالي ${fmt(totSpent)}`;
+
+  if (rich && list.length) {
+    const top1 = list[0];
+    rich.innerHTML = `<div class="kpi-grid kpi-grid-slim" style="margin-bottom:8px">
+      <div class="kpi-card"><div class="kpi-lbl">🏪 عدد المحلات والجهات</div><div class="kpi-val">${list.length.toLocaleString()}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">🏆 الأكثر صرفاً لديه</div><div class="kpi-val" style="font-size:15px">${esc(top1.merchant)}</div><div class="kpi-sub">${fmt(top1.totalSpent)} (${top1.count} مرة)</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">💵 إجمالي الصرف المصنّف</div><div class="kpi-val">${fmt(totSpent)}</div><div class="kpi-sub">${totCnt.toLocaleString()} حركة</div></div>
+    </div>`;
+  }
+
+  head.innerHTML = '<tr><th>#</th><th>المحل / البائع / الجهة (اضغط لعرض مشترياته)</th><th>عدد الحركات</th><th>إجمالي الصرف</th><th>متوسط الفاتورة</th><th>آخر تاريخ</th><th>أبرز الأصناف</th></tr>';
+  body.innerHTML = list.map((m, i) => {
+    const avg = m.count > 0 ? Math.round((m.totalSpent / m.count) * 100) / 100 : 0;
+    return `<tr style="cursor:pointer" onclick="drillMerchantToTrackerV42('${jsEsc(m.merchant)}')">
+      <td>${i + 1}</td>
+      <td><strong>🏪 ${esc(m.merchant)}</strong> 🔍</td>
+      <td class="num">${m.count}</td>
+      <td class="num rep-val" data-v="${m.totalSpent}"><strong>${fmt(m.totalSpent)}</strong></td>
+      <td class="num">${fmt(avg)}</td>
+      <td>${fmtDateUI(m.lastDate)}</td>
+      <td style="font-size:11.5px;color:var(--muted)">${esc(m.topItems || '—')}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px">لم يتم استخراج محلات/جهات في هذه الفترة — جرّب «🌐 جميع السنوات» أو أضف «من اسم المحل» في البيان أو عمود المحل/الجهة</td></tr>';
+  foot.innerHTML = `<tr><td colspan="2">الإجمالي (${list.length} محل/جهة)</td><td class="num">${totCnt.toLocaleString()}</td><td class="num">${fmt(totSpent)}</td><td colspan="3"></td></tr>`;
+  syncReportHeaderPeriodV40();
+  applySmartCellStyling();
+}
+
+function drillMerchantToTrackerV42(merchantName) {
+  STATE._ptQuery = '';
+  STATE._ptMerchant = merchantName;
+  STATE._ptViewMode = 'history';
+  STATE._ptCache = null;
+  openFavoriteItemV41('rep:price_tracker');
+}
+
+// --- 4. PREVIEW-FIRST HISTORICAL DESCRIPTION SPLITTER MODAL (100% SAFE!) ---
+function openHistoricalSplitModalV42() {
+  const yr = getDynYearV41();
+  const expCats = (STATE.meta?.coa || []).filter(c => c.type === 'Expenses').map(c => c.name);
+  openModal(`
+    <div class="card-hdr">
+      <h3>🪄 تفصيص القيود القديمة تلقائياً (معاينة قبل الحفظ)</h3>
+      <button class="btn btn-sm" onclick="closeModal()">✕</button>
+    </div>
+    <div class="alert-item alert-info" style="margin-bottom:10px;font-size:12px">
+      🛡️ <strong>آمن 100%:</strong> هذه الأداة تقرأ نص <strong>البيان</strong> للقيود القديمة وتقترح تفصيصه في الـ 3 أعمدة الجديدة (<strong>الصنف | الكمية/الوحدة | المحل/الجهة</strong>) فقط — <strong>ولا تلمس البيان الأصلي أو المبلغ أو الحساب أبداً!</strong>
+    </div>
+    <div class="grid-3" style="margin-bottom:10px">
+      <div class="field"><label>السنة (اختياري)</label><input type="text" id="hsYearInp" value="${esc(yr)}" placeholder="مثلاً 2026 أو فارغ للكل"></div>
+      <div class="field"><label>الحساب (اختياري)</label><select id="hsCatSel" data-no-search="1"><option value="">— كل المصروفات —</option>${expCats.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>
+      <div class="field"><label>كلمة بحث (اختياري)</label><input type="text" id="hsKwInp" placeholder="مثلاً: جبنة أو لحمة..."></div>
+    </div>
+    <div class="btn-group" style="margin-bottom:10px">
+      <button type="button" class="btn btn-primary" onclick="runHistoricalSplitPreviewV42()">🔎 معاينة التفصيص الآن</button>
+      <button type="button" class="btn btn-success" id="hsApplyBtn" style="display:none" onclick="applyHistoricalSplitV42()">💾 حفظ المحدد في قاعدة البيانات</button>
+    </div>
+    <div id="hsPreviewBox" style="max-height:52vh;overflow:auto"></div>
+  `);
+}
+
+function runHistoricalSplitPreviewV42() {
+  const year = (document.getElementById('hsYearInp')?.value || '').trim();
+  const category = (document.getElementById('hsCatSel')?.value || '').trim();
+  const keyword = (document.getElementById('hsKwInp')?.value || '').trim();
+  const box = document.getElementById('hsPreviewBox');
+  if (box) box.innerHTML = '<div style="text-align:center;padding:18px">⏳ جاري تحليل القيود القديمة...</div>';
+  runGAS('previewHistoricalSplit', [{ year, category, keyword }], res => {
+    const rows = (res && res.rows) || [];
+    STATE._hsPreviewRows = rows;
+    const applyBtn = document.getElementById('hsApplyBtn');
+    if (applyBtn) applyBtn.style.display = rows.length ? 'inline-flex' : 'none';
+    if (!rows.length) {
+      if (box) box.innerHTML = '<div style="text-align:center;color:var(--success);padding:16px">✅ لا توجد قيود قديمة غير مفصّصة مطابقة لهذه الفلاتر!</div>';
+      return;
+    }
+    if (box) {
+      box.innerHTML = `
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">تم تجهيز <strong>${rows.length}</strong> حركة للمعاينة — يمكنك تعديل أي خانة أو إلغاء تحديد أي صف قبل الحفظ:</div>
+        <table style="font-size:11.5px">
+          <thead><tr>
+            <th style="width:26px"><input type="checkbox" checked onchange="document.querySelectorAll('.hs-chk').forEach(c=>c.checked=this.checked)"></th>
+            <th>التاريخ</th><th>البيان الأصلي</th><th>المبلغ</th><th>🛒 الصنف</th><th>⚖️ الكمية/الوحدة</th><th>🏪 المحل/الجهة</th>
+          </tr></thead>
+          <tbody>${rows.map((r, i) => `<tr>
+            <td><input type="checkbox" class="hs-chk" data-idx="${i}" checked></td>
+            <td>${fmtDateUI(r.date)}</td>
+            <td style="max-width:190px">${esc(r.description)}</td>
+            <td class="num">${fmt(r.amount)}</td>
+            <td><input type="text" class="hs-item" data-idx="${i}" value="${esc(r.item)}" style="min-width:110px;padding:3px 5px"></td>
+            <td><input type="text" class="hs-qty" data-idx="${i}" value="${esc(r.qtyUnit)}" style="min-width:85px;padding:3px 5px"></td>
+            <td><input type="text" class="hs-merch" data-idx="${i}" value="${esc(r.merchant)}" style="min-width:105px;padding:3px 5px"></td>
+          </tr>`).join('')}</tbody>
+        </table>`;
+    }
+  }, false);
+}
+
+function applyHistoricalSplitV42() {
+  const rows = STATE._hsPreviewRows || [];
+  const updates = [];
+  document.querySelectorAll('.hs-chk:checked').forEach(chk => {
+    const i = Number(chk.dataset.idx);
+    const r = rows[i];
+    if (!r) return;
+    const item = (document.querySelector(`.hs-item[data-idx="${i}"]`)?.value || '').trim();
+    const qtyUnit = (document.querySelector(`.hs-qty[data-idx="${i}"]`)?.value || '').trim();
+    const merchant = (document.querySelector(`.hs-merch[data-idx="${i}"]`)?.value || '').trim();
+    if (item || qtyUnit || merchant) {
+      updates.push({ rowNum: r.rowNum, ser: r.ser, item, qtyUnit, merchant });
+    }
+  });
+  if (!updates.length) return toast('حدد صفاً واحداً على الأقل للحفظ', true);
+  runGAS('applyHistoricalSplit', [updates], res => {
+    closeModal();
+    STATE._ptCache = null;
+    STATE._merchCache = null;
+    toast(`✅ تم حفظ تفصيص ${res.updated || updates.length} حركة في الأعمدة الـ 3 بنجاح!`);
+    if (STATE.activeReport === 'price_tracker') renderPriceTrackerReportV42(true);
+    else if (STATE.activeReport === 'merchants_report') renderMerchantsReportV42(true);
+  }, '💾 جاري حفظ التفصيص في قاعدة البيانات...');
+}
+
+// --- 5. WIRE NEW REPORTS INTO PERIOD RESOLVER & `renderActiveReport` ---
+const _v41ResolvePeriod = resolveReportPeriodInfoV40;
+resolveReportPeriodInfoV40 = function(rk) {
+  const isEn = STATE.lang === 'en';
+  if (rk === 'price_tracker') {
+    const lbl = (STATE._ptDateFrom || STATE._ptDateTo)
+      ? (isEn ? `Range: ${STATE._ptDateFrom || '...'} → ${STATE._ptDateTo || '...'}` : `من ${STATE._ptDateFrom || 'البداية'} إلى ${STATE._ptDateTo || 'اليوم'}`)
+      : (isEn ? 'All Years (Live & Saved Price History)' : 'جميع السنوات (سجل الأسعار والمشتريات)');
+    return { badge: lbl, sub: lbl, uses: [] };
+  }
+  if (rk === 'merchants_report') {
+    const yr = getDynYearV41();
+    const lbl = STATE._merchAllTime
+      ? (isEn ? 'All Years — Merchants & Payees' : 'جميع السنوات (تراكمي)')
+      : (isEn ? `Year ${yr} — Merchants & Payees` : `سنة ${yr} (يناير – ديسمبر)`);
+    return { badge: lbl, sub: lbl, uses: STATE._merchAllTime ? [] : ['year'] };
+  }
+  return _v41ResolvePeriod(rk);
+};
+
+const _v41RenderActiveRep = renderActiveReport;
+renderActiveReport = function() {
+  const rk = STATE.activeReport;
+  if (rk === 'price_tracker') {
+    const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), foot = document.getElementById('repFoot');
+    if (rich) rich.innerHTML = ''; if (extra) extra.innerHTML = ''; if (foot) foot.innerHTML = '';
+    initReportsSelectors(false);
+    renderPriceTrackerReportV42(false);
+    return;
+  }
+  if (rk === 'merchants_report') {
+    const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), foot = document.getElementById('repFoot');
+    if (rich) rich.innerHTML = ''; if (extra) extra.innerHTML = ''; if (foot) foot.innerHTML = '';
+    initReportsSelectors(false);
+    renderMerchantsReportV42(false);
+    return;
+  }
+  return _v41RenderActiveRep();
+};
+
+// Hydrate ShowPurchaseCols setting on boot + DOMContentLoaded
+const _v41ApplyBootV42 = applyBootPayload;
+applyBootPayload = function(res) {
+  _v41ApplyBootV42(res);
+  const s = STATE.meta && STATE.meta.settings;
+  if (s && s.ShowPurchaseCols === 'No') STATE.showPurchaseCols = false;
+  else if (s && s.ShowPurchaseCols === 'Yes') STATE.showPurchaseCols = true;
+  updatePurchaseColsToggleUI();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  updatePurchaseColsToggleUI();
+});
+
+if (typeof WINGET_MASTER_DICT_V26 !== 'undefined') {
+  WINGET_MASTER_DICT_V26.push(
+    ['🛒 متتبع الأسعار والمشتريات (الصنف والكمية)', '🛒 Price & Purchase Tracker (Item & Qty)'],
+    ['22. 🏪 تحليل المحلات والجهات (من مين / لمين)', '22. 🏪 Merchants & Payees Analysis'],
+    ['🛒 تفاصيل الصنف: ON', '🛒 Item/Qty/Merchant: ON'],
+    ['🛒 تفاصيل الصنف: OFF', '🛒 Item/Qty/Merchant: OFF'],
+    ['🪄 تفصيص البيان', '🪄 Auto-Split Desc']
+  );
+}
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

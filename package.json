@@ -1,6 +1,6 @@
 {
   "name": "winget-expenses-app",
-  "version": "44.0.0",
+  "version": "45.0.0",
   "private": true,
   "dependencies": {
     "@capacitor/core": "^6.1.0",

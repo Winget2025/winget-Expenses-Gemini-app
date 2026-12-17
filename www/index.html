@@ -1759,6 +1759,15 @@
     <div class="loader-prog-track"><div class="loader-prog-fill" id="loaderBarFill"></div></div>
   </div>
 </div>
+
+<div class="mob-fab-wrap no-print" id="mobFabWrap">
+  <div class="mob-fab-menu" id="mobFabMenu">
+    <button type="button" class="btn btn-primary" onclick="closeMobFab();openTab('entry');setTimeout(()=&gt;resetEntryForm(),60)">➕ قيد جديد</button>
+    <button type="button" class="btn btn-success" onclick="closeMobFab();openTab('entry');setTimeout(()=&gt;openVoiceToJvModal(),90)">🎙️ قيد بالصوت</button>
+    <button type="button" class="btn btn-warn" onclick="closeMobFab();openTab('entry');setTimeout(()=&gt;openReceiptToJvModal(),90)">📸 قيد من ريسيت</button>
+  </div>
+  <button type="button" class="mob-fab-btn" id="mobFabBtn" onclick="toggleMobFab()" title="إضافة قيد سريع">+</button>
+</div>
 <div class="toast" id="toast"></div>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
 <datalist id="analysisDatalist"></datalist>
@@ -1770,7 +1779,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v44 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v45 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -2159,7 +2168,7 @@
               <button type="button" class="card-fold-btn no-print" onclick="toggleFilterBox('allocFilterBox',this)" title="طي / إظهار الفلاتر">▾</button>
               <button class="btn btn-primary btn-sm" onclick="executeAllocationUI(false)">✅ <span data-i18n="btn_alloc_exec">مطابقة المحدد</span></button>
               <button class="btn btn-danger btn-sm" onclick="unallocateSelectedUI()">🔓 فك المطابقة</button>
-              <button class="btn btn-warn btn-sm" onclick="executeAllocationUI(true)">⚡ <span data-i18n="btn_alloc_settle">مطابقة + تسوية فرق Short&Over</span></button>
+              <button class="btn btn-warn btn-sm" onclick="executeAllocationUI(true)">⚡ <span data-i18n="btn_alloc_settle">مطابقة + تسوية فرق Short&amp;Over</span></button>
               <button class="btn btn-success btn-sm" onclick="exportTableStyled('allocTable','Account_Allocation')">📥 Excel</button>
             </div>
           </div>
@@ -3373,7 +3382,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v44 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v45 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -3533,9 +3542,9 @@
                 </div>
               </div>
               <p style="font-size:12px;color:var(--muted);margin:0 0 8px">أي شاشة إضافية أو تقرير تلغيه يختفي تماماً من السيستم ومن التحميل وكأنه لم يكن (والشاشات الأساسية المحمية: الرئيسية، القيود، قاعدة البيانات، الضبط لا تتأثر أبداً). كما يمكنك حذف الشيت التابع لأي شاشة إضافية نهائياً من Google Sheets (مع نسخة أمان تلقائية على Drive).</p>
-              <h4 style="margin:10px 0 4px;font-size:13px;color:var(--primary)">📂 الشاشات والشيتات الإضافية (20 شاشة)</h4>
+              <h4 style="margin:10px 0 4px;font-size:13px;color:var(--primary)">📂 الشاشات والشيتات الإضافية (27 شاشة)</h4>
               <div class="mod-grid" id="modTabsGrid"></div>
-              <h4 style="margin:14px 0 4px;font-size:13px;color:var(--primary)">📊 التقارير المالية والذكاء والمؤشرات (43 تقريراً)</h4>
+              <h4 style="margin:14px 0 4px;font-size:13px;color:var(--primary)">📊 التقارير المالية والذكاء والمؤشرات (50 تقريراً)</h4>
               <div class="mod-grid" id="modRepsGrid"></div>
             </div>
             <div class="card card-collapsed" id="card-mobile-sync-settings" style="margin:14px 0 10px;border:1.5px solid var(--primary);background:var(--surface)">
@@ -4150,7 +4159,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '44', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '45', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedH = localStorage.getItem(PW_HASH_KEY);
@@ -4273,7 +4282,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v44 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v45 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4313,7 +4322,7 @@ const I18N = {
     rem_hdr: 'التذكيرات والمواعيد', btn_new_rem: 'تذكير جديد', car_hdr: 'صيانة السيارة والبنزين', btn_new_car: 'تسجيل حركة',
     car_oil_box: 'فارق الكيلومترات — الزيت', car_fuel_box: 'فارق الكيلومترات — البنزين', car_prev_oil: 'السابق', car_curr_oil: 'الحالي',
     car_prev_fuel: 'السابق', car_curr_fuel: 'الأحدث', car_diff_km: 'الفارق', assets_hdr: 'الأصول التقنية', btn_new_asset: 'أصل جديد',
-    reports_hdr: 'مركز التقارير الاحترافي (48 تقريراً فورياً 0ms)', slicers_hdr: 'لوحة Slicers التفاعلية', builder_hdr: 'منشئ التقارير الذكي', btn_save_tpl: 'حفظ كقالب',
+    reports_hdr: 'مركز التقارير الاحترافي (50 تقريراً فورياً 0ms)', slicers_hdr: 'لوحة Slicers التفاعلية', builder_hdr: 'منشئ التقارير الذكي', btn_save_tpl: 'حفظ كقالب',
     charts_hdr: 'الرسوم البيانية المرنة', lbl_chart_type: 'النوع', lbl_acc_type: 'الحسابات', lbl_from_month: 'من', lbl_to_month: 'إلى', lbl_drill_cat: 'حساب محدد',
     ai_hdr: 'المستشار المالي الذكي', btn_new_chat: 'جديد', btn_send: 'إرسال', ai_btn1: 'تحليل الشهر', ai_btn2: 'خطة الادخار',
     ai_q1: 'حلل مصاريف الشهر ده مقارنة بالموازنة وقولي فين أكبر تسرب وإزاي أوفر 15%؟', ai_q2: 'قيّم نسبة الادخار وصافي الثروة بتاعتي واقترح خطة للشهر الجاي',
@@ -4330,7 +4339,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v44 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v45 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -15627,7 +15636,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v44') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v45') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -19353,7 +19362,6 @@ function exportAllNotesExcel() {
 
 STATE._stagedMediaAtt = null;
 let _vRecObj = null, _vRecChunks = [];
-let _vRecChunks = [];
 
 function showStagedMediaBar() {
   const bar = document.getElementById('entryStagedMediaBar');
@@ -24687,6 +24695,19 @@ renderActiveReport = function() {
 const _v39OpenTab = openTab;
 openTab = function(tab) {
   if (isReportSectionTabV40(tab)) {
+    const _disT = new Set((typeof getDisabledFeaturesClient === 'function' ? getDisabledFeaturesClient().tabs : []) || []);
+    if (_disT.has(tab)) {
+      toast('⚠️ هذه الشاشة ملغاة من الضبط — يمكنك إعادتها من الضبط ← إدارة الشاشات والتقارير', true);
+      return;
+    }
+    if (!STATE.fullHistoryLoaded && STATE._fullHistoryPromise) {
+      if (typeof PROG !== 'undefined' && PROG.startBlocking) PROG.startBlocking('📊 جاري إكمال مزامنة سجل السنوات للتقارير...', 65);
+      STATE._fullHistoryPromise.then(() => {
+        if (typeof PROG !== 'undefined' && PROG.finishBlocking) PROG.finishBlocking();
+        openTab(tab);
+      });
+      return;
+    }
     STATE.currentTab = tab;
     STATE.activeRepSection = tab;
     STATE.repGroupMode = (tab === 'insights' || tab === 'rep_patterns') ? 'ins' : 'fin';

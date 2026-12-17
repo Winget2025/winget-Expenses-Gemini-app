@@ -1770,7 +1770,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v43 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v44 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -3373,7 +3373,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v43 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v44 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -3553,8 +3553,9 @@
                 </div>
                 <div class="field"><label>3️⃣ تفعيل المزامنة المباشرة التلقائية (Auto-Sync Key)</label>
                   <div class="btn-group">
-                    <button class="btn btn-warn btn-sm" onclick="configureMobileSyncKeyUI(true)">🔑 تفعيل / توليد مفتاح</button>
-                    <button class="btn btn-sm" onclick="configureMobileSyncKeyUI(false)">🔒 إيقاف</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="configureMobileSyncKeyUI(true, false)" title="يعرض الرابط والمفتاح الحالي بدون إلغاء الأجهزة المربوطة">👁️ عرض الرابط والمفتاح الحالي</button>
+                    <button type="button" class="btn btn-warn btn-sm" onclick="configureMobileSyncKeyUI(true, true)" title="يولّد مفتاحاً جديداً ويلغي المفتاح القديم">🔄 توليد مفتاح جديد</button>
+                    <button type="button" class="btn btn-sm" onclick="configureMobileSyncKeyUI(false, false)">🔒 إيقاف</button>
                   </div>
                 </div>
               </div>
@@ -4011,6 +4012,7 @@ async function triggerPwaInstall() {
   }
   let _AES_KEY = null;
   let _MEM_PW = '';
+  let _LIVE_SERVER_TOK = '';
   let _BG_AUTH_PROMISE = null;
   async function deriveAesKey(pw) {
     if (!pw || !window.crypto || !crypto.subtle) return null;
@@ -4148,7 +4150,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '43', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '44', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedH = localStorage.getItem(PW_HASH_KEY);
@@ -4158,11 +4160,14 @@ async function triggerPwaInstall() {
           _MEM_PW = String(pw || '');
           _AES_KEY = await deriveAesKey(pw);
           if (navigator.onLine && getConn().url && getConn().key) {
+            _LIVE_SERVER_TOK = '';
             _BG_AUTH_PROMISE = remotePost({ action: 'auth', password: pw }).then(upg => {
               if (upg && upg.ok && upg.token) {
+                _LIVE_SERVER_TOK = upg.token;
                 if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(upg.token);
                 return upg.token;
               } else if (upg && upg.ok === false) {
+                _LIVE_SERVER_TOK = '';
                 try { localStorage.removeItem(PW_HASH_KEY); } catch (er) {}
                 if (typeof lockAppNow === 'function') lockAppNow();
                 if (typeof toast === 'function') toast('🔒 تم تغيير كلمة المرور على السيرفر — يرجى الدخول بكلمة المرور الجديدة', true);
@@ -4197,6 +4202,7 @@ async function triggerPwaInstall() {
       logoutSession: async tok => {
         _MEM_PW = '';
         _AES_KEY = null;
+        _LIVE_SERVER_TOK = '';
         _BG_AUTH_PROMISE = null;
         if (navigator.onLine && tok && tok !== 'OFFLINE_LOCAL_SESSION') {
           try { await remotePost({ action: 'logout', token: tok }); } catch (e) {}
@@ -4207,21 +4213,25 @@ async function triggerPwaInstall() {
         const cachePrefix = CACHEABLE_READS[fnName];
         const cacheKey = cachePrefix ? (cachePrefix + (args && args[0] && typeof args[0] === 'string' ? '_' + args[0] : '')) : null;
         let activeTok = token;
+        if (activeTok === 'OFFLINE_LOCAL_SESSION' && _LIVE_SERVER_TOK) {
+          activeTok = _LIVE_SERVER_TOK;
+        }
         if (navigator.onLine && activeTok === 'OFFLINE_LOCAL_SESSION' && _MEM_PW && getConn().url && getConn().key) {
           try {
-            if (_BG_AUTH_PROMISE) {
-              const bgTok = await _BG_AUTH_PROMISE;
-              _BG_AUTH_PROMISE = null;
-              if (bgTok) activeTok = bgTok;
+            if (!_BG_AUTH_PROMISE) {
+              _BG_AUTH_PROMISE = remotePost({ action: 'auth', password: _MEM_PW }).then(upg => {
+                if (upg && upg.ok && upg.token) {
+                  _LIVE_SERVER_TOK = upg.token;
+                  if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(upg.token);
+                  return upg.token;
+                }
+                return null;
+              }).catch(() => null);
             }
-            if (activeTok === 'OFFLINE_LOCAL_SESSION') {
-              const upg = await remotePost({ action: 'auth', password: _MEM_PW });
-              if (upg && upg.ok && upg.token) {
-                activeTok = upg.token;
-                if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(activeTok);
-              }
-            }
-          } catch (e) {}
+            const bgTok = await _BG_AUTH_PROMISE;
+            if (bgTok) activeTok = bgTok;
+            else _BG_AUTH_PROMISE = null;
+          } catch (e) { _BG_AUTH_PROMISE = null; }
         }
         if (navigator.onLine && activeTok && activeTok !== 'OFFLINE_LOCAL_SESSION' && getConn().url && getConn().key) {
           try {
@@ -4263,7 +4273,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v43 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v44 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4320,7 +4330,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v43 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v44 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -4427,6 +4437,7 @@ const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct
 function t(k) { return (I18N[STATE.lang] && I18N[STATE.lang][k]) || I18N.ar[k] || k; }
 function fmt(n) { const v = Number(n) || 0; if (Math.abs(v) < 0.005) return '-'; return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+function safeHref_(u) { const s = String(u || '').trim(); return /^https?:\/\//i.test(s) ? esc(s) : '#'; }
 function jsEsc(s) { return String(s || '').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/\r|\n/g,' '); }
 
 
@@ -5020,7 +5031,8 @@ async function deleteEditingJVUI() {
     toast(`🗑️ تم حذف القيد #${res.jv} (${res.deletedCount} سطر) وحفظه في DeletedLog`);
     resetEntryForm();
     STATE.loadedTabs.db = false;
-    runGAS('getAppBootPayload', [], b => applyBootPayload(b), false);
+    if (res && res.deferredCalc) { STATE.pendingCalcs++; updateCalcModeUI(); }
+    else runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
   }, t('syncing'));
 }
 async function reverseJVUI() {
@@ -5038,7 +5050,7 @@ function loadDatabaseTab(page) {
     STATE.dbData = res; renderDbTable(res, 'dbTableBody', false);
     document.getElementById('dbSummaryPill').textContent = `${res.totalMatched.toLocaleString()} | ${fmt(res.totalSum)}`;
     document.getElementById('dbPageInfo').textContent = `${res.page}`;
-    document.getElementById('dbTopNLegend').textContent = res.topConfig && res.topConfig.enabled ? `🎨 Top ${res.topConfig.count}` : '—';
+    const _dbTopLeg = document.getElementById('dbTopNLegend'); if (_dbTopLeg) _dbTopLeg.textContent = res.topConfig && res.topConfig.enabled ? `🎨 Top ${res.topConfig.count}` : '—';
   }, t('syncing'));
 }
 function clearDbFilters() { ['dbSearch','dbFilterCat','dbFromDate','dbToDate'].forEach(id => document.getElementById(id).value = ''); loadDatabaseTab(1); }
@@ -5487,7 +5499,7 @@ async function createDriveBackupUI() {
 }
 function loadBackupsList() {
   runGAS('listDriveBackups', [], list => {
-    document.getElementById('backupsBody').innerHTML = list.map(b => `<tr><td>${b.date}</td><td><strong>${esc(b.name)}</strong></td><td class="num">${b.sizeKB.toLocaleString()} KB</td><td><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">🔗 Open</a></td><td><button class="btn btn-sm btn-danger" onclick="restoreBackupUI('${jsEsc(b.id)}','${jsEsc(b.name)}')">♻️ Restore</button></td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center">No backups yet</td></tr>';
+    document.getElementById('backupsBody').innerHTML = list.map(b => `<tr><td>${b.date}</td><td><strong>${esc(b.name)}</strong></td><td class="num">${b.sizeKB.toLocaleString()} KB</td><td><a href="${safeHref_(b.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">🔗 Open</a></td><td><button class="btn btn-sm btn-danger" onclick="restoreBackupUI('${jsEsc(b.id)}','${jsEsc(b.name)}')">♻️ Restore</button></td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center">No backups yet</td></tr>';
   }, t('syncing'));
 }
 async function restoreBackupUI(id, name) {
@@ -7033,7 +7045,7 @@ loadBackupsList = function() {
   runGAS('listDriveBackups', [], list => {
     document.getElementById('backupsBody').innerHTML = list.map(b => `<tr>
       <td>${b.date}</td><td><strong>${esc(b.name)}</strong></td><td class="num">${b.sizeKB.toLocaleString()} KB</td>
-      <td><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">🔗 فتح</a></td>
+      <td><a href="${safeHref_(b.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">🔗 فتح</a></td>
       <td class="btn-group">
         <button class="btn btn-sm btn-warn" onclick="restoreBackupUI('${jsEsc(b.id)}','${jsEsc(b.name)}')">♻️ استرجاع</button>
         <button class="btn btn-sm btn-danger" onclick="deleteBackupUI('${jsEsc(b.id)}','${jsEsc(b.name)}')">🗑️ حذف</button>
@@ -9170,7 +9182,7 @@ function renderAttachTable() {
     <td><strong>${esc(r.refJV||'—')}</strong></td><td>${esc(r.party)}${r.notes?' — '+esc(r.notes):''}</td>
     <td>${esc(r.fileName)}</td><td>${r.mode==='Link'?'🔗 رابط (0 KB)':`☁️ ${r.sizeKB} KB`}</td>
     <td class="btn-group">
-      <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">👁️ فتح</a>
+      <a href="${safeHref_(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">👁️ فتح</a>
       <button class="btn btn-sm btn-danger" onclick="deleteAttachmentUI(${r.rowNum},'${jsEsc(r.fileId)}')">🗑️</button>
     </td>
   </tr>`).join('') || '<tr><td colspan="7" style="text-align:center">لا توجد مرفقات محفوظة حالياً</td></tr>';
@@ -9286,7 +9298,7 @@ function loadBackupHubData() {
     document.getElementById('hubBackupsBody').innerHTML = list.map(b => `<tr>
       <td>${b.date}</td><td><strong>${esc(b.name)}</strong></td><td class="num">${b.sizeKB.toLocaleString()} KB</td>
       <td class="btn-group">
-        <a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">🔗</a>
+        <a href="${safeHref_(b.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">🔗</a>
         <button class="btn btn-sm btn-warn" onclick="restoreBackupUI('${jsEsc(b.id)}','${jsEsc(b.name)}')">♻️</button>
         <button class="btn btn-sm btn-danger" onclick="deleteBackupUI('${jsEsc(b.id)}','${jsEsc(b.name)}')">🗑️</button>
       </td>
@@ -9865,7 +9877,7 @@ function loadEntryLinkedAttachments(jvNum) {
   if (!jvNum || !chips) return;
   runGAS('getAttachmentsByRef', ['#' + jvNum], list => {
     chips.innerHTML = (list && list.length)
-      ? `<span style="font-weight:700;color:var(--muted)">مرفقات القيد #${jvNum}:</span>` + list.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" class="badge badge-ok" style="text-decoration:none;padding:3px 9px">📎 ${esc(a.fileName)} (${a.mode==='Link'?'رابط':a.sizeKB+' KB'})</a>`).join('')
+      ? `<span style="font-weight:700;color:var(--muted)">مرفقات القيد #${jvNum}:</span>` + list.map(a => `<a href="${safeHref_(a.url)}" target="_blank" rel="noopener noreferrer" class="badge badge-ok" style="text-decoration:none;padding:3px 9px">📎 ${esc(a.fileName)} (${a.mode==='Link'?'رابط':a.sizeKB+' KB'})</a>`).join('')
       : `<span style="color:var(--muted)">لا توجد مرفقات مربوطة بالقيد #${jvNum} بعد — يمكنك رفع مرفق الآن.</span>`;
   }, false);
 }
@@ -10229,7 +10241,7 @@ function previewAttachmentModal(url, fileName, mode, fileId) {
     <div class="card-hdr">
       <h3>👁️ معاينة المرفق: ${esc(fileName || 'مستند')}</h3>
       <div class="btn-group">
-        <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">🔗 فتح في تبويب جديد</a>
+        <a href="${safeHref_(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">🔗 فتح في تبويب جديد</a>
         <button class="btn btn-sm" onclick="closeModal()">✕ إغلاق</button>
       </div>
     </div>
@@ -10256,7 +10268,7 @@ renderAttachTable = function() {
     <td>${esc(r.fileName)}</td><td>${r.mode==='Link'?'🔗 رابط (0 KB)':`☁️ ${r.sizeKB} KB`}</td>
     <td class="btn-group">
       <button class="btn btn-sm btn-primary" onclick="previewAttachmentModal('${jsEsc(r.url)}','${jsEsc(r.fileName)}','${jsEsc(r.mode)}','${jsEsc(r.fileId)}')">👁️ معاينة</button>
-      <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" title="فتح في تبويب جديد">🔗</a>
+      <a href="${safeHref_(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" title="فتح في تبويب جديد">🔗</a>
       <button class="btn btn-sm btn-danger" onclick="deleteAttachmentUI(${r.rowNum},'${jsEsc(r.fileId)}')">🗑️</button>
     </td>
   </tr>`).join('') || '<tr><td colspan="7" style="text-align:center">لا توجد مرفقات محفوظة حالياً</td></tr>';
@@ -13930,28 +13942,45 @@ async function importMobileQueueFileUI() {
     }, '🔄 جاري استيراد حركات الموبايل...');
   } catch (e) { toast('❌ ملف غير صالح: ' + e.message, true); }
 }
-async function configureMobileSyncKeyUI(enable) {
+async function configureMobileSyncKeyUI(enable, regenerate) {
+  const isRegen = !!regenerate;
+  if (enable && isRegen) {
+    const ok = await uiConfirm(
+      '⚠️ تنبيه: توليد مفتاح جديد سيلغي المفتاح القديم فوراً، وستحتاج لإدخال المفتاح الجديد في نسخة الويندوز والموبايل.\n(لو تريد فقط رؤية المفتاح الحالي دون تغييره اضغط «👁️ عرض الرابط والمفتاح الحالي».)\n\nهل تريد فعلاً توليد مفتاح جديد؟',
+      '🔄 تأكيد توليد مفتاح مزامنة جديد',
+      'نعم، ولّد مفتاحاً جديداً'
+    );
+    if (!ok) return;
+  }
   let pw = '';
   if (STATE.lockEnabled) {
     pw = await uiPrompt('أدخل كلمة المرور الحالية لإدارة مفتاح مزامنة الموبايل:', '', '🔐 تأكيد الهوية', true);
     if (pw === null) return;
   }
-  runGAS('setMobileSyncConfig', [enable, enable, pw], res => {
+  runGAS('setMobileSyncConfig', [enable, isRegen, pw], res => {
     const box = document.getElementById('mobSyncKeyBox');
     const bdg = document.getElementById('mobSyncStatusBdg');
     if (bdg) bdg.textContent = res.enabled ? '✅ مفعّل' : '🔒 متوقف';
     if (box) {
       if (res.enabled) {
         box.style.display = 'block';
-        box.innerHTML = `<div><strong>🔗 رابط السيرفر (Web App URL):</strong> <code style="word-break:break-all">${esc(res.webAppUrl)}</code></div>
-          <div style="margin-top:4px"><strong>🔑 مفتاح المزامنة السري (Sync Key):</strong> <code style="color:var(--danger);font-weight:800">${esc(res.syncKey)}</code></div>
-          <div style="margin-top:4px;color:var(--muted)">انسخ الرابط والمفتاح داخل إعدادات تطبيق <code>Winget_Mobile_Offline.html</code> ليعمل التزامن التلقائي فور عودة الإنترنت.</div>`;
+        box.innerHTML = `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <strong>🔗 رابط السيرفر (Web App URL):</strong>
+            <code id="mobUrlCodeV44" style="word-break:break-all">${esc(res.webAppUrl)}</code>
+            <button type="button" class="btn btn-sm" onclick="navigator.clipboard?.writeText(document.getElementById('mobUrlCodeV44').textContent);toast('📋 تم نسخ الرابط')">📋 نسخ الرابط</button>
+          </div>
+          <div style="margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <strong>🔑 مفتاح المزامنة السري (Sync Key):</strong>
+            <code id="mobKeyCodeV44" style="color:var(--danger);font-weight:800">${esc(res.syncKey)}</code>
+            <button type="button" class="btn btn-sm" onclick="navigator.clipboard?.writeText(document.getElementById('mobKeyCodeV44').textContent);toast('📋 تم نسخ المفتاح السري')">📋 نسخ المفتاح</button>
+          </div>
+          <div style="margin-top:5px;color:var(--muted)">استخدم هذا الرابط والمفتاح في تطبيق الأندرويد (APK) وتطبيق الويندوز (EXE/MSI) للمزامنة الآمنة.</div>`;
       } else {
         box.style.display = 'none';
       }
     }
-    toast(res.enabled ? '🔑 تم تفعيل وتوليد مفتاح المزامنة' : '🔒 تم إيقاف المزامنة المباشرة');
-  }, '⚙️ جاري التحديث...');
+    toast(res.enabled ? (isRegen ? '🔄 تم توليد مفتاح مزامنة جديد' : '👁️ تم عرض الرابط والمفتاح الحالي بأمان') : '🔒 تم إيقاف المزامنة المباشرة');
+  }, '⚙️ جاري التحقق...');
 }
 
 
@@ -14357,7 +14386,7 @@ async function factoryBlankResetUI() {
     openModal(`<div class="card-hdr"><h3>✅ تم مسح الشيتات والعودة لشيت واحد فارغ (Sheet1)</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
       <p style="font-size:13px">تم حذف <strong>${res.deletedCount}</strong> شيت بنجاح وإبقاء شيت واحد أبيض فقط.</p>
       <div class="alert-item alert-info"><div><strong>☁️ نسخة الأمان الكاملة قبل المسح:</strong><div class="kpi-sub">${esc(res.safetyBackupName)}</div></div>
-      <a href="${esc(res.safetyBackupUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 فتح النسخة على Drive</a></div>`);
+      <a href="${safeHref_(res.safetyBackupUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 فتح النسخة على Drive</a></div>`);
   }, '💣 جاري حفظ نسخة الأمان ومسح كل الشيتات...');
 }
 
@@ -15598,7 +15627,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v43') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v44') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -16236,7 +16265,7 @@ previewAttachmentModal = function(url, fileName, mode, fileId) {
         <button type="button" class="btn btn-sm" id="attZoomOut" style="display:none" onclick="zoomPreviewImg(-0.25)">➖</button>
         <button type="button" class="btn btn-sm" id="attZoomRst" style="display:none" onclick="zoomPreviewImg(0)">100%</button>
         <button type="button" class="btn btn-sm" id="attZoomIn" style="display:none" onclick="zoomPreviewImg(0.25)">➕</button>
-        <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">🔗 فتح في تبويب جديد</a>
+        <a href="${safeHref_(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">🔗 فتح في تبويب جديد</a>
         <button class="btn btn-sm" onclick="closeModal()">✕ إغلاق</button>
       </div>
     </div>
@@ -16252,7 +16281,7 @@ previewAttachmentModal = function(url, fileName, mode, fileId) {
     runGAS('getAttachmentPreviewData', [driveId], res => {
       if (!stage) return;
       if (!res || !res.ok || !res.dataUri) {
-        stage.innerHTML = `<div style="color:#fff;text-align:center;padding:24px"><div style="margin-bottom:10px">⚠️ ${esc((res && res.error) || 'تعذر المعاينة المباشرة')}</div><a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🔗 فتح الملف في تبويب جديد</a></div>`;
+        stage.innerHTML = `<div style="color:#fff;text-align:center;padding:24px"><div style="margin-bottom:10px">⚠️ ${esc((res && res.error) || 'تعذر المعاينة المباشرة')}</div><a href="${safeHref_(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🔗 فتح الملف في تبويب جديد</a></div>`;
         return;
       }
       const mime = String(res.mimeType || '').toLowerCase();
@@ -19324,6 +19353,7 @@ function exportAllNotesExcel() {
 
 STATE._stagedMediaAtt = null;
 let _vRecObj = null, _vRecChunks = [];
+let _vRecChunks = [];
 
 function showStagedMediaBar() {
   const bar = document.getElementById('entryStagedMediaBar');
@@ -26059,9 +26089,9 @@ async function publishToGitHubNowUI() {
         <div style="font-weight:900;color:var(--success);margin-bottom:4px">🎉 تم نشر الإصدار v${esc(res.version)} إلى GitHub بنجاح في Commit واحد!</div>
         <div style="margin-bottom:4px">الملفات المحدّثة: <code>${esc((res.filesUpdated || []).join(' • '))}</code></div>
         <div class="btn-group" style="margin-top:6px">
-          <a class="btn btn-sm btn-primary" href="${esc(res.actionsUrl)}" target="_blank" rel="noopener">⚙️ متابعة البناء (Actions)</a>
-          <a class="btn btn-sm btn-success" href="${esc(res.releasesUrl)}" target="_blank" rel="noopener">📦 صفحة التحميل (Releases)</a>
-          <a class="btn btn-sm" href="${esc(res.commitUrl)}" target="_blank" rel="noopener">🔗 عرض Commit</a>
+          <a class="btn btn-sm btn-primary" href="${safeHref_(res.actionsUrl)}" target="_blank" rel="noopener">⚙️ متابعة البناء (Actions)</a>
+          <a class="btn btn-sm btn-success" href="${safeHref_(res.releasesUrl)}" target="_blank" rel="noopener">📦 صفحة التحميل (Releases)</a>
+          <a class="btn btn-sm" href="${safeHref_(res.commitUrl)}" target="_blank" rel="noopener">🔗 عرض Commit</a>
         </div>
         <div style="font-size:11px;color:var(--muted);margin-top:5px">خلال ~3 دقائق ستكون نسخ الأندرويد والويندوز الجديدة جاهزة للتحميل والتحديث المباشر فوق القديم.</div>`;
     }
@@ -26123,22 +26153,44 @@ let _v43StyleTimer = null;
 applySmartCellStyling = function() {
   document.querySelectorAll('table:not(#entryLinesTable):not(#mxTable)').forEach(tbl => {
     if (tbl.offsetParent === null) return;
-    tbl.querySelectorAll('tbody td.num, tfoot td.num').forEach(td => {
-      const raw = (td.textContent || '').trim();
-      if (!raw) return;
-      if (raw === '-' || raw === '0' || raw === '0.00' || raw === '(0.00)') {
-        td.textContent = '-';
-        td.classList.add('num-zero');
-        td.classList.remove('num-neg', 'num-pos');
-      } else if (raw.startsWith('-') || raw.startsWith('(')) {
-        td.classList.add('num-neg');
-        td.classList.remove('num-pos', 'num-zero');
-      } else if (/\d/.test(raw)) {
-        td.classList.add('num-pos');
-        td.classList.remove('num-neg', 'num-zero');
+    tbl.querySelectorAll('tbody td, tfoot td').forEach(td => {
+      if (td.querySelector('button, input, select, .badge')) return;
+      const rawTxt = (td.textContent || '').trim();
+      if (!rawTxt) return;
+      if (td.classList.contains('num')) {
+        td.classList.add('cell-num');
+        if (rawTxt === '-' || rawTxt === '—') {
+          td.classList.add('num-zero');
+          td.classList.remove('num-pos', 'num-neg');
+          return;
+        }
+        const cleaned = rawTxt.replace(/[,%]/g, '').replace(/\s*(KM|كم|EGP|جنيه|KB|\/شهر|\/ يوم)$/i, '').trim();
+        const isParenNeg = /^\([\d.]+\)$/.test(cleaned);
+        const v = isParenNeg ? -Number(cleaned.slice(1, -1)) : Number(cleaned);
+        if (!isNaN(v) && cleaned !== '') {
+          td.style.color = '';
+          if (Math.abs(v) < 0.005) {
+            if (!td.querySelector('span, a')) td.textContent = '-';
+            td.classList.add('num-zero');
+            td.classList.remove('num-pos', 'num-neg');
+          } else if (v < 0) {
+            td.classList.add('num-neg');
+            td.classList.remove('num-pos', 'num-zero');
+          } else {
+            td.classList.add('num-pos');
+            td.classList.remove('num-neg', 'num-zero');
+          }
+        }
+      } else if (/^\d{2,4}[\-\/]\d{2}(?:[\-\/]\d{2,4})?$/.test(rawTxt) || /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{4}$/i.test(rawTxt)) {
+        td.classList.add('cell-date');
+      } else if (/[\u0600-\u06FF]/.test(rawTxt)) {
+        td.classList.add('cell-ar');
+      } else {
+        td.classList.add('cell-en');
       }
     });
   });
+
   if (_v43StyleTimer) clearTimeout(_v43StyleTimer);
   _v43StyleTimer = setTimeout(() => {
     _v43StyleTimer = null;
@@ -26149,14 +26201,25 @@ applySmartCellStyling = function() {
     if (typeof attachUniversalExcelButtons === 'function') attachUniversalExcelButtons();
     if (typeof attachPerTableHighlightButtons === 'function') attachPerTableHighlightButtons();
     if (typeof standardizeAllCardHeaders === 'function') standardizeAllCardHeaders();
-    if (typeof decorateHideableElements === 'function') decorateHideableElements();
+    if (typeof decorateHideableButtons === 'function') decorateHideableButtons();
+    if (window._freeLayoutMode && typeof bindFreeLayoutDragHandlers === 'function') bindFreeLayoutDragHandlers();
     if (!window._isResizingCol && typeof attachColumnResizers === 'function') attachColumnResizers();
     document.querySelectorAll('.kpi-card .kpi-val, .exec-hero .kpi-val, .exec-hero .eh-val').forEach(el => {
-      if (el.offsetParent === null) return;
-      const t = (el.textContent || '').trim();
-      if (t === '-' || t === '0.00') { el.style.color = 'var(--muted)'; }
-      else if (t.startsWith('-') || t.startsWith('(')) { el.style.color = '#dc2626'; }
-      else if (/^[\d,]+\.\d{2}$/.test(t)) { el.style.color = 'var(--text)'; }
+      if (el.offsetParent === null || el.querySelector('button, input, select, span')) return;
+      const raw = (el.textContent || '').trim();
+      if (!raw || /[a-zA-Z\u0600-\u06FF%\/|]/.test(raw)) return;
+      const cleaned = raw.replace(/,/g, '').trim();
+      const v = Number(cleaned);
+      if (!isNaN(v)) {
+        if (Math.abs(v) < 0.005) {
+          el.textContent = '-';
+          el.style.setProperty('color', 'var(--muted)', 'important');
+        } else if (v < 0) {
+          el.style.setProperty('color', '#dc2626', 'important');
+        } else {
+          el.style.setProperty('color', 'var(--text)', 'important');
+        }
+      }
     });
   }, 16);
 };

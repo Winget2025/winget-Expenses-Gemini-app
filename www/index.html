@@ -1727,6 +1727,71 @@
     }
     [data-theme="dark"] .pt-up-badge { background: rgba(59,130,246,.2); color: #93c5fd; border-color: rgba(96,165,250,.35); }
 
+  
+     
+    .switch { flex-shrink: 0 !important; min-width: 42px !important; width: 42px !important; }
+    .mod-item { gap: 8px; }
+    .mod-item > .mod-info { flex: 1 1 auto; min-width: 0; }
+    .mod-item > .mod-info strong { word-break: break-word; line-height: 1.38; }
+    .mod-item > .btn-group { flex-shrink: 0 !important; flex-wrap: nowrap !important; }
+
+    .uni-fav-star {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; min-width: 24px; border-radius: 7px;
+      border: 1px solid transparent; background: transparent;
+      font-size: 14.5px; line-height: 1; cursor: pointer;
+      color: var(--muted); opacity: 0.72; padding: 0; flex-shrink: 0;
+      transition: transform .14s, color .14s, opacity .14s, background .14s;
+    }
+    .uni-fav-star:hover {
+      transform: scale(1.18); color: #f59e0b; opacity: 1;
+      background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.35);
+    }
+    .uni-fav-star.lit {
+      color: #f59e0b !important; opacity: 1 !important;
+      text-shadow: 0 0 8px rgba(245, 158, 11, 0.65);
+    }
+    .subtab-btn .uni-fav-star { width: 19px; height: 19px; min-width: 19px; font-size: 13px; margin-inline-start: 2px; }
+    .subtab-btn.active .uni-fav-star { color: rgba(255,255,255,0.82); }
+    .subtab-btn.active .uni-fav-star.lit { color: #fde047 !important; text-shadow: 0 0 8px rgba(253, 224, 71, 0.85); }
+    .topbar-fav-btn { border: 1px solid var(--border); background: var(--surface-2); width: 28px; height: 28px; min-width: 28px; font-size: 16px; }
+    .card-part-fav-star { margin-inline-start: 5px; font-size: 14px; vertical-align: middle; }
+    .nb-fav-star { z-index: 4; }
+    .qj-row-wrap { display: flex; align-items: center; gap: 6px; width: 100%; }
+    .qj-row-wrap > .btn { flex: 1; min-width: 0; }
+
+    @keyframes favCardFlash {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.75); border-color: #f59e0b; }
+      50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.25); border-color: #d97706; }
+    }
+    .fav-card-flash { animation: favCardFlash 0.85s ease 3; }
+
+     
+    .print-only-hdr { display: none; }
+    @media print {
+      .uni-fav-star, .rep-fav-star, .nav-star, .row-dnd-hint, #repHeaderPeriodBadge { display: none !important; }
+      .print-only-hdr {
+        display: block !important;
+        text-align: center;
+        border-bottom: 2.5px solid #1e3a8a;
+        padding: 4px 0 8px;
+        margin-bottom: 10px;
+      }
+      .print-only-hdr .poh-title { font-size: 16pt; font-weight: 900; color: #0f172a; margin: 0 0 3px; }
+      .print-only-hdr .poh-period { font-size: 11.5pt; font-weight: 800; color: #1e3a8a; margin: 0 0 2px; }
+      .print-only-hdr .poh-meta { font-size: 8.5pt; color: #475569; }
+       
+      #sec-reports > .card > .card-hdr { display: none !important; }
+      #repPeriodBanner { display: none !important; }
+    }
+
+     
+    tbody tr.row-dnd-ready > td:first-child { cursor: grab; }
+    tbody tr.row-dnd-dragging { opacity: 0.42 !important; background: var(--primary-soft) !important; }
+    tbody tr.row-dnd-over-top td { border-top: 3px solid var(--primary) !important; }
+    tbody tr.row-dnd-over-bot td { border-bottom: 3px solid var(--primary) !important; }
+    .row-dnd-hint { font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 7px; border-radius: 99px; background: var(--surface); border: 1px dashed var(--border); }
+
   </style>
 </head>
 <body>
@@ -1779,7 +1844,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v45 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v46 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
     </div>
@@ -1870,6 +1935,7 @@
       <div class="topbar-left">
         <button class="mobile-menu-btn" onclick="toggleMobileSidebar(true)">☰</button>
         <h1 class="page-title" id="pageTitle">...</h1>
+        <button type="button" class="uni-fav-star topbar-fav-btn no-print" id="pageFavStarBtn" onclick="toggleCurrentContextFavoriteV46()" title="إضافة / إزالة الشاشة أو التقرير الحالي من المفضلة">☆</button>
         <span class="sync-pill" id="syncPill">🔄 <span data-i18n="syncing">جاري المزامنة...</span></span>
       </div>
       <div class="topbar-right">
@@ -1914,6 +1980,7 @@
     </div>
 
     <main class="content-wrap">
+      <div id="printReportHeaderV46" class="print-only-hdr"></div>
 
       
             
@@ -2065,6 +2132,7 @@
                 <button class="btn btn-sm" onclick="resetEntryForm()">🧹 <span data-i18n="btn_clear_form">تفريغ</span></button>
                 <button type="button" class="btn btn-sm" onmousedown="event.preventDefault()" onclick="openF3QuickPicker()" title="اختر من آخر 7 مدخلات للحقل الحالي (يعمل على الموبايل والكمبيوتر)">🕒 آخر 7 (F3)</button>
                 <button class="btn btn-sm" onclick="resetEntryColOrder()" title="إعادة الترتيب الافتراضي للأعمدة">↺ <span data-i18n="btn_reset_cols">ترتيب الأعمدة</span></button>
+                <span class="row-dnd-hint no-print" title="اسحب أي صف من خارج خانات الكتابة لإعادة ترتيب سطور القيد">⋮⋮ اسحب الصفوف للترتيب</span>
               </div>
               <div class="btn-group">
                 <button class="btn btn-sm" id="entryCancelBtnTop" style="display:none" onclick="cancelEditJV()">↩️ <span data-i18n="btn_cancel_edit">إلغاء التعديل</span></button>
@@ -2314,13 +2382,14 @@
           <div class="card-hdr">
             <h3>🏦 <span data-i18n="banks_hdr">البنوك والكروت الائتمانية والمطابقة</span></h3>
             <div class="btn-group no-print">
-              <select id="bankSheetSel" style="width:190px" onchange="loadBankTab(this.value)">
+              <select id="bankSheetSel" style="width:190px" onchange="loadBankTab(this.value);syncBankFavStarV46()">
                 <option value="NBE_Bank">NBE Saving Bank</option>
                 <option value="CIB_Bank">CIB Saving Bank</option>
                 <option value="QNB_Bank">QNB Saving Bank</option>
                 <option value="NBE_CC">NBE Credit Card</option>
                 <option value="CIB_CC">CIB Credit Card</option>
               </select>
+              <button type="button" class="uni-fav-star" id="bankFavStarBtn" onclick="toggleBankFavoriteV46()" title="تثبيت هذا البنك / الكارت في المفضلة">☆</button>
               <button class="btn btn-sm" onclick="openNewBankModal()">➕ بنك/كارت جديد</button>
               <button class="btn btn-sm" onclick="openManageBanksModal()">⚙️ إدارة البنوك</button>
               <button class="btn btn-sm btn-success" onclick="openBankImportModal()">📤 استيراد كشف CSV</button>
@@ -3267,6 +3336,7 @@
 
               <div class="card" style="margin:0;background:var(--surface-2)">
                 <h4 style="margin:0 0 9px">🔐 <span data-i18n="set_pw_hdr">قفل كلمة المرور (SHA-256)</span></h4>
+                <div id="defaultPwWarnBanner" class="alert-item alert-danger" style="display:none;font-size:12px;margin-bottom:8px">⚠️ <strong>تحذير أمني مهم:</strong> ما زلت تستخدم كلمة المرور الافتراضية! يُرجى تغييرها فوراً إلى كلمة مرور قوية وفريدة لحماية بياناتك المالية.</div>
                 <div class="switch-row" style="margin-bottom:10px;width:100%;justify-content:space-between">
                   <span style="font-weight:700;font-size:12.5px" data-i18n="s_pw_toggle">تفعيل قفل كلمة المرور عند الدخول</span>
                   <label class="switch"><input type="checkbox" id="sPwLockToggle" onchange="togglePasswordLockUI(this.checked)"><span class="slider"></span></label>
@@ -3382,7 +3452,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v45 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v46 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4159,7 +4229,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '45', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '46', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedH = localStorage.getItem(PW_HASH_KEY);
@@ -4282,7 +4352,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v45 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v46 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4339,7 +4409,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v45 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v46 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -4782,7 +4852,7 @@ function renderDashboardMonth(monthStr) {
   }
 
   let banksTot = 0;
-  ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','B.S Menthum','Uber Cash','Hasala','Pocket Money'].forEach(w => { if (accBal[w]) banksTot += accBal[w]; });
+  getDynamicLiquidityAccountsV41().forEach(w => { if (accBal[w]) banksTot += accBal[w]; });
   let assets = 0, liab = 0;
   STATE.meta.coa.forEach(c => { if (c.type === 'Affliates' || c.type === 'Affiliates') { const b = accBal[c.name] || 0; if (b >= 0) assets += b; else liab += Math.abs(b); } });
 
@@ -5229,7 +5299,7 @@ function selectLoanTab(idx) {
     <div class="kpi-card"><div class="kpi-lbl">Paid / Rem</div><div class="kpi-val">${l.paidCount} / ${l.remainingCount}</div></div>
     <div class="kpi-card"><div class="kpi-lbl">Remaining Bal</div><div class="kpi-val" style="color:var(--danger)">${fmt(l.remainingBalance)}</div><div class="kpi-sub">Int Paid: ${fmt(l.paidInterest)}</div></div>`;
   document.getElementById('loanSchedHead').innerHTML = `<tr><th>#</th><th>Date</th><th>Open</th><th>PMT</th><th>Principal</th><th>Interest</th><th>End</th><th>Paid</th></tr>`;
-  document.getElementById('loanSchedBody').innerHTML = l.schedule.map(s => `<tr style="${s.paid?'background:var(--success-soft)':''}"><td>${s.no}</td><td>${fmtDateUI(s.date)}</td><td class="num">${fmt(s.opening)}</td><td class="num">${fmt(s.payment)}</td><td class="num">${fmt(s.principal)}</td><td class="num">${fmt(s.interest)}</td><td class="num">${fmt(s.ending)}</td><td><input type="checkbox" ${s.paid?'checked':''} onchange="toggleLoanPaidUI('${esc(l.sheetName)}',${s.rowNum},this.checked)" style="width:16px;height:16px"></td></tr>`).join('');
+  document.getElementById('loanSchedBody').innerHTML = l.schedule.map(s => `<tr style="${s.paid?'background:var(--success-soft)':''}"><td>${s.no}</td><td>${fmtDateUI(s.date)}</td><td class="num">${fmt(s.opening)}</td><td class="num">${fmt(s.payment)}</td><td class="num">${fmt(s.principal)}</td><td class="num">${fmt(s.interest)}</td><td class="num">${fmt(s.ending)}</td><td><input type="checkbox" ${s.paid?'checked':''} onchange="toggleLoanPaidUI('${jsEsc(l.sheetName)}',${s.rowNum},this.checked)" style="width:16px;height:16px"></td></tr>`).join('');
 }
 function toggleLoanPaidUI(sh, rn, chk) { runGAS('toggleLoanPaid', [sh, rn, chk], () => loadLoansTab(), false); }
 function openNewLoanModal() {
@@ -5376,7 +5446,7 @@ function initSlicers() {
   const tps = ['Expenses','Income','Affliates','Memo'];
   const csh = ['Yes','No','NA'];
   const mk = (arr, set, elId) => {
-    document.getElementById(elId).innerHTML = arr.map(v => `<span class="slicer-pill ${set.has(v)?'active':''}" onclick="toggleSlicer('${elId}','${v}')">${v}</span>`).join('');
+    document.getElementById(elId).innerHTML = arr.map(v => `<span class="slicer-pill ${set.has(v)?'active':''}" onclick="toggleSlicer('${jsEsc(elId)}','${jsEsc(v)}')">${esc(v)}</span>`).join('');
   };
   mk(yrs, STATE.slState.years, 'slYears'); mk(tps, STATE.slState.types, 'slTypes'); mk(csh, STATE.slState.cash, 'slCash');
   renderSlicersTable();
@@ -6881,7 +6951,7 @@ renderActiveReport = function() {
     if (banner) banner.textContent = `📌 توقع التدفق النقدي للأشهر الستة القادمة (2027-01 ← 2027-06) بناءً على موازنة 2027`;
     const avgInc = 0;
     const months6 = (typeof getNext6MonthsDynamicV41 === 'function') ? getNext6MonthsDynamicV41() : [];
-    let cum = STATE.boot.actualCash + (STATE.summary.filter(r=>['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash'].includes(r[3])).reduce((s,r)=>s+r[8],0));
+    let cum = STATE.boot.actualCash + (STATE.summary.filter(r=>getDynamicLiquidityAccountsV41().includes(r[3])).reduce((s,r)=>s+r[8],0));
     head.innerHTML = `<tr><th>الشهر</th><th>الدخل المتوقع</th><th>المصروف المخطط (BudgetMatrix)</th><th>صافي التدفق الشهري</th><th>الرصيد النقدي المتراكم</th></tr>`;
     let tInc = 0, tExp = 0;
     body.innerHTML = months6.map(pm => {
@@ -7414,7 +7484,7 @@ renderActiveReport = function() {
     const mCount = Math.max(1, monthsHit.size);
     const avgMoExp = exp / mCount;
     let liquid = STATE.boot.actualCash;
-    ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','Pocket Money'].forEach(w => { if (accBal[w] > 0) liquid += accBal[w]; });
+    getDynamicLiquidityAccountsV41().forEach(w => { if (accBal[w] > 0) liquid += accBal[w]; });
     let assets = 0, liab = 0;
     STATE.meta.coa.forEach(c => { if (c.type==='Affliates') { const b = accBal[c.name]||0; if (b>=0) assets+=b; else liab+=Math.abs(b); } });
 
@@ -7713,7 +7783,7 @@ function renderExecDashboard() {
   });
 
   let liquid = STATE.boot.actualCash;
-  ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','Pocket Money'].forEach(w => { if (accBal[w] > 0) liquid += accBal[w]; });
+  getDynamicLiquidityAccountsV41().forEach(w => { if (accBal[w] > 0) liquid += accBal[w]; });
   let assets = 0, liab = 0;
   STATE.meta.coa.forEach(c => { if (c.type==='Affliates') { const b = accBal[c.name]||0; if (b>=0) assets+=b; else liab+=Math.abs(b); } });
   const netWorth = assets - liab;
@@ -7886,7 +7956,7 @@ renderActiveReport = function() {
   
   if (rep === 'banks_wallets') {
     if (banner) banner.textContent = `🏦 ملخص أرصدة البنوك والمحافظ والكروت المجمّع (تراكمي حتى اللحظة)`;
-    const targets = ['NBE Saving','CIB Saving','QNB Saving','Menthum','B.S Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','Uber Cash','Hasala','Pocket Money','NBE Credit Card','CIB Credit Card'];
+    const targets = getDynamicLiquidityAccountsV41();
     const bal = {}; STATE.summary.forEach(r => { bal[r[3]] = (bal[r[3]]||0) + r[8]; });
     let posTot = STATE.boot.actualCash, negTot = 0;
     const rows = [{ name: '💵 الكاش الفعلي (جرد الخزنة)', bal: STATE.boot.actualCash, kind: 'نقدي فوري' }];
@@ -9013,7 +9083,7 @@ function evalMxSource(src) {
       }
     }
   });
-  if (src === 'KPI:BANKS_WALLETS') return ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','B.S Menthum','Uber Cash','Hasala','Pocket Money'].reduce((s,k)=>s+(accAll[k]||0),0);
+  if (src === 'KPI:BANKS_WALLETS') return getDynamicLiquidityAccountsV41().reduce((s,k)=>s+(accAll[k]||0),0);
   if (src === 'KPI:CC_DEBT') return Math.abs((accAll['NBE Credit Card']||0) + (accAll['CIB Credit Card']||0));
   if (src === 'KPI:TOTAL_ASSETS' || src === 'KPI:TOTAL_LIAB' || src === 'KPI:NET_WORTH') {
     let a = 0, l = 0;
@@ -9674,7 +9744,7 @@ renderDashboardMonth = function(monthStr) {
       if (document.getElementById('dashMonthSel')._scbSync) document.getElementById('dashMonthSel')._scbSync();
     }
     let banksTot = 0, assets = 0, liab = 0;
-    ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','B.S Menthum','Uber Cash','Hasala','Pocket Money'].forEach(w => { if (accBal[w]) banksTot += accBal[w]; });
+    getDynamicLiquidityAccountsV41().forEach(w => { if (accBal[w]) banksTot += accBal[w]; });
     (STATE.meta.coa || []).forEach(c => { if (c.type === 'Affliates' || c.type === 'Affiliates') { const b = accBal[c.name] || 0; if (b >= 0) assets += b; else liab += Math.abs(b); } });
     const cards = document.querySelectorAll('#dashKpiGrid .kpi-card');
     if (cards[1]) cards[1].querySelector('.kpi-val').textContent = fmt(banksTot);
@@ -10688,9 +10758,7 @@ renderActiveReport = function() {
     const accBal = {};
     STATE.summary.forEach(r => { accBal[r[3]] = (accBal[r[3]] || 0) + r[8]; });
 
-    const liquidNames = (typeof getDynamicLiquidityAccountsV41 === 'function')
-      ? getDynamicLiquidityAccountsV41()
-      : ['NBE Saving','CIB Saving','QNB Saving','Menthum','B.S Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','Uber Cash','Hasala','Pocket Money'];
+    const liquidNames = getDynamicLiquidityAccountsV41();
     const fixedNames = ['Assets'];
 
     const rows = [];
@@ -11753,7 +11821,7 @@ renderExecDashboard = function() {
   });
 
   let liquid = STATE.boot.actualCash || 0;
-  ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','Pocket Money'].forEach(w => { if (accBal[w] > 0) liquid += accBal[w]; });
+  getDynamicLiquidityAccountsV41().forEach(w => { if (accBal[w] > 0) liquid += accBal[w]; });
   let assets = 0, liab = 0;
   STATE.meta.coa.forEach(c => { if (c.type==='Affliates' || c.type==='Affiliates') { const b = accBal[c.name]||0; if (b>=0) assets+=b; else liab+=Math.abs(b); } });
   const netWorth = assets - liab, ySurplus = yInc - yExp;
@@ -14965,7 +15033,7 @@ function getAllTimeAccountBalances() {
 function drillDashboardCard(cardIdx) {
   const activeM = STATE.activeMonth || '';
   const accBal = getAllTimeAccountBalances();
-  const wallets = ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','B.S Menthum','Uber Cash','Hasala','Pocket Money'];
+  const wallets = getDynamicLiquidityAccountsV41();
 
   
   if (cardIdx === 0) {
@@ -15636,7 +15704,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v45') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v46') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -20046,7 +20114,7 @@ renderActiveReport = function() {
     initReportsSelectors(false);
     if (extra) extra.innerHTML = '';
     const accBal = getAllTimeAccountBalances();
-    const wallets = ['NBE Saving','CIB Saving','QNB Saving','Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','Pocket Money'];
+    const wallets = getDynamicLiquidityAccountsV41();
     let curLiq = Number(STATE.boot?.actualCash || 0);
     wallets.forEach(w => { if ((accBal[w] || 0) > 0) curLiq += accBal[w]; });
 
@@ -26244,6 +26312,928 @@ applySmartCellStyling = function() {
     });
   }, 16);
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function getCleanBtnLabelV46(el) {
+  if (!el) return '';
+  return Array.from(el.childNodes)
+    .filter(n => n.nodeType === 3 || (n.nodeType === 1 && !n.classList.contains('rep-fav-star') && !n.classList.contains('uni-fav-star') && !n.classList.contains('nav-star') && !n.classList.contains('fav-nav-badge') && !n.classList.contains('badge')))
+    .map(n => n.textContent).join('')
+    .replace(/[☆★]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+getAllReportsCatalog = function() {
+  const list = [];
+  document.querySelectorAll('#repSubtabsBar .subtab-btn').forEach(btn => {
+    const oc = btn.getAttribute('onclick') || '';
+    const m = oc.match(/selectReport\('([^']+)'/);
+    if (m) {
+      list.push({
+        key: m[1],
+        grp: btn.dataset.rgrp || 'fin',
+        sec: btn.dataset.rsec || 'reports',
+        label: getCleanBtnLabelV46(btn)
+      });
+    }
+  });
+  return list;
+};
+
+
+function resolveTableTitleAndPeriodV46(tbl, fallbackFilename) {
+  const isEn = STATE.lang === 'en';
+  const tab = STATE.currentTab || 'dash';
+
+  
+  if ((tbl && tbl.closest('#sec-reports')) || (typeof isReportSectionTabV40 === 'function' && isReportSectionTabV40(tab))) {
+    const rk = STATE.activeReport || '';
+    const activeBtn = Array.from(document.querySelectorAll('#repSubtabsBar .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${rk}'`));
+    let repTitle = activeBtn ? getCleanBtnLabelV46(activeBtn) : (fallbackFilename || rk);
+    if (tbl && tbl.id === 'iouSplitTbl1') repTitle = `${STATE._iouMainAcc || 'I.O.U'} — ${repTitle}`;
+    else if (tbl && tbl.id === 'iouSplitTbl2') repTitle = `${STATE._loanMainAcc || 'Loan'} — ${repTitle}`;
+    const pInfo = (typeof resolveReportPeriodInfoV40 === 'function' && rk) ? resolveReportPeriodInfoV40(rk) : { badge: '' };
+    return {
+      title: repTitle,
+      period: pInfo.badge || (isEn ? 'All Years' : 'جميع السنوات')
+    };
+  }
+
+  
+  let title = '';
+  if (tbl) {
+    const card = tbl.closest('.card');
+    const hdr = card && card.querySelector(':scope > .card-hdr');
+    const hEl = hdr && hdr.querySelector('h3, h4');
+    if (hEl) title = getCleanBtnLabelV46(hEl);
+  }
+  if (!title) {
+    const pt = document.getElementById('pageTitle');
+    title = (pt && pt.textContent) ? pt.textContent.trim() : String(fallbackFilename || 'Winget Expenses');
+  }
+
+  let period = '';
+  const moHuman = ym => {
+    try { return formatHumanPeriodV26(ym).replace(/^(?:عن|For)\s*/i, ''); } catch (e) { return ym || ''; }
+  };
+
+  if (tab === 'dash') {
+    period = isEn ? `Month: ${moHuman(STATE.activeMonth)}` : `شهر ${moHuman(STATE.activeMonth)}`;
+  } else if (tab === 'execdash') {
+    const yr = document.getElementById('edYearSel')?.value || dynCurYear_();
+    const mo = document.getElementById('edMonthSel')?.value || STATE.activeMonth || '';
+    period = isEn ? `Year ${yr} • Budget ${moHuman(mo)}` : `سنة ${yr} • موازنة ${moHuman(mo)}`;
+  } else if (tab === 'plan') {
+    const pm = document.getElementById('planMonthSel')?.value || '';
+    period = pm ? (isEn ? `Plan: ${pm}` : `خطة ${pm}`) : (isEn ? 'Salary Plan' : 'خطة المرتب');
+  } else if (tab === 'banks') {
+    const sn = document.getElementById('bankSheetSel')?.value || '';
+    period = isEn ? `Bank Statement: ${getBankLabelV46(sn)} (Cumulative)` : `كشف ${getBankLabelV46(sn)} (تراكمي حتى اليوم)`;
+  } else if (tab === 'db') {
+    const f = document.getElementById('dbFromDate')?.value || '';
+    const t2 = document.getElementById('dbToDate')?.value || '';
+    period = (f || t2)
+      ? (isEn ? `From ${f || '...'} To ${t2 || '...'}` : `من ${f || 'البداية'} إلى ${t2 || 'اليوم'}`)
+      : (isEn ? 'All Database Transactions' : 'كامل قاعدة البيانات');
+  } else if (tab === 'charts') {
+    const f = document.getElementById('chFrom')?.value || '';
+    const t2 = document.getElementById('chTo')?.value || '';
+    period = (f || t2)
+      ? (isEn ? `From ${f || '...'} To ${t2 || '...'}` : `من ${f || 'البداية'} إلى ${t2 || 'اليوم'}`)
+      : (isEn ? 'All Years' : 'جميع السنوات');
+  } else if (tab === 'builder') {
+    const f = document.getElementById('bFrom')?.value || '';
+    const t2 = document.getElementById('bTo')?.value || '';
+    period = (f || t2)
+      ? (isEn ? `From ${f || '...'} To ${t2 || '...'}` : `من ${f || 'البداية'} إلى ${t2 || 'اليوم'}`)
+      : (isEn ? 'All Years' : 'جميع السنوات');
+  } else if (tab === 'slicers') {
+    const yrs = STATE.slState && STATE.slState.years && STATE.slState.years.size ? Array.from(STATE.slState.years).sort().join('، ') : '';
+    period = yrs ? (isEn ? `Years: ${yrs}` : `السنوات: ${yrs}`) : (isEn ? 'All Years' : 'جميع السنوات');
+  } else if (tab === 'dailyhub') {
+    const dd = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+    period = isEn ? `Date: ${fmtDateUI(dd)}` : `تاريخ ${fmtDateUI(dd)}`;
+  } else {
+    period = isEn ? `As of ${fmtDateUI(new Date().toISOString().slice(0, 10))}` : `حتى تاريخ ${fmtDateUI(new Date().toISOString().slice(0, 10))}`;
+  }
+  return { title, period };
+}
+
+
+const _v45SyncRepHdr = syncReportHeaderPeriodV40;
+syncReportHeaderPeriodV40 = function() {
+  _v45SyncRepHdr();
+  const rk = STATE.activeReport;
+  if (rk) {
+    const info = resolveReportPeriodInfoV40(rk);
+    const activeBtn = Array.from(document.querySelectorAll('#repSubtabsBar .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${rk}'`));
+    const cleanRepName = activeBtn ? getCleanBtnLabelV46(activeBtn) : rk;
+    const ttlEl = document.getElementById('repCardMainTitle');
+    if (ttlEl) ttlEl.textContent = cleanRepName;
+    const repCard = document.querySelector('#sec-reports > .card');
+    if (repCard && typeof setCardPeriodSubtitle === 'function') {
+      setCardPeriodSubtitle(repCard, `📅 الفترة: ${info.badge}`);
+    }
+  }
+  syncContextFavStarV46();
+};
+
+
+const _v45SmartPrint = smartPrintA4;
+smartPrintA4 = function() {
+  const activeTbl = getActiveVisibleTable();
+  const meta = resolveTableTitleAndPeriodV46(activeTbl, STATE.activeReport || STATE.currentTab);
+  const ph = document.getElementById('printReportHeaderV46');
+  if (ph) {
+    ph.innerHTML = `
+      <div class="poh-title">${esc(meta.title)}</div>
+      <div class="poh-period">📅 الفترة: ${esc(meta.period)}</div>
+      <div class="poh-meta">Winget Expenses • تاريخ الطباعة: ${fmtDateUI(new Date().toISOString().slice(0, 10))}</div>`;
+  }
+  return _v45SmartPrint();
+};
+
+
+exportTableStyled = function(tableId, filename) {
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return toast('لا يوجد جدول للتصدير', true);
+  const hidden = Array.from(tbl.querySelectorAll('tbody tr.pg-hidden'));
+  hidden.forEach(r => { r.style.display = ''; });
+
+  const clone = tbl.cloneNode(true);
+  const origRows = tbl.querySelectorAll('tr');
+  const cloneRows = clone.querySelectorAll('tr');
+  for (let i = 0; i < origRows.length && i < cloneRows.length; i++) {
+    if (origRows[i].style.backgroundColor) cloneRows[i].style.backgroundColor = origRows[i].style.backgroundColor;
+    if (origRows[i].style.fontWeight) cloneRows[i].style.fontWeight = origRows[i].style.fontWeight;
+  }
+  const origCells = tbl.querySelectorAll('th, td');
+  const cloneCells = clone.querySelectorAll('th, td');
+  for (let i = 0; i < origCells.length && i < cloneCells.length; i++) {
+    const oc = origCells[i], cc = cloneCells[i];
+    const cs = getComputedStyle(oc);
+    if (oc.style.backgroundColor) cc.style.backgroundColor = oc.style.backgroundColor;
+    else if (oc.classList.contains('xl-bud')) cc.style.backgroundColor = '#00b0f0';
+    else if (oc.classList.contains('xl-avg')) cc.style.backgroundColor = '#92d050';
+    else if (oc.classList.contains('xl-max')) cc.style.backgroundColor = '#ffff00';
+    else if (oc.classList.contains('xl-min')) { cc.style.backgroundColor = '#ff0000'; cc.style.color = '#ffffff'; }
+    if (oc.style.color) cc.style.color = oc.style.color;
+    else if (oc.classList.contains('num-neg')) cc.style.color = '#dc2626';
+    if (oc.style.outline) cc.style.border = oc.style.outline;
+    if (oc.style.textAlign) cc.style.textAlign = oc.style.textAlign;
+    if (Number(cs.fontWeight) >= 700 || cs.fontWeight === 'bold') cc.style.fontWeight = 'bold';
+  }
+  hidden.forEach(r => { r.style.display = 'none'; });
+
+  clone.querySelectorAll('.scb-menu, .scb-arrow, .scb-input, button, .col-resizer, .sort-ico, .fl-btn-del-badge, .uni-fav-star, .rep-fav-star, .nav-star, .row-dnd-hint').forEach(el => el.remove());
+  clone.querySelectorAll('select').forEach(s => {
+    const sp = document.createElement('span');
+    sp.textContent = (s.options && s.options[s.selectedIndex]) ? s.options[s.selectedIndex].text : (s.value || '');
+    const wrap = s.closest('.scb-wrap');
+    if (wrap) wrap.replaceWith(sp); else s.replaceWith(sp);
+  });
+  clone.querySelectorAll('input, textarea').forEach(i => {
+    const sp = document.createElement('span');
+    sp.textContent = i.type === 'checkbox' ? (i.checked ? '✓' : '—') : (i.value || '');
+    i.replaceWith(sp);
+  });
+  clone.querySelectorAll('th.no-print, td.no-print').forEach(el => el.remove());
+
+  const meta = resolveTableTitleAndPeriodV46(tbl, filename);
+  const colSpan = Math.max(1, clone.querySelectorAll('thead tr:first-child th').length || clone.querySelectorAll('tr:first-child td').length || 4);
+  const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
+  const safeName = String(meta.title || filename || 'Winget_Export').replace(/[^\w\u0600-\u06FF-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 64) || 'Winget_Export';
+  const expDate = fmtDateUI(new Date().toISOString().slice(0, 10));
+
+  const titleBannerTable = `
+    <table style="border-collapse:collapse;width:100%;margin-bottom:8px">
+      <tr><td colspan="${colSpan}" style="background:#eff6ff;color:#1e3a8a;font-size:15pt;font-weight:bold;text-align:center;padding:8px;border:1px solid #93c5fd">${esc(meta.title)}</td></tr>
+      <tr><td colspan="${colSpan}" style="background:#f8fafc;color:#0f172a;font-size:11pt;font-weight:bold;text-align:center;padding:6px;border:1px solid #cbd5e1">📅 الفترة: ${esc(meta.period)} &nbsp;|&nbsp; Winget Expenses • تاريخ التصدير: ${esc(expDate)}</td></tr>
+    </table>`;
+
+  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body>${titleBannerTable}${clone.outerHTML}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
+  a.download = `${safeName}_${new Date().toISOString().slice(0,10)}.xls`;
+  a.click();
+  toast(`📥 تم تصدير «${meta.title}» إلى Excel باسم التقرير والفترة بنجاح`);
+};
+
+
+function getBankLabelV46(sheetName) {
+  const reg = (STATE.meta && STATE.meta.banksList) || [];
+  const hit = reg.find(b => b.sheetName === sheetName);
+  if (hit) return hit.name || sheetName;
+  const opt = Array.from(document.querySelectorAll('#bankSheetSel option')).find(o => o.value === sheetName);
+  return opt ? opt.textContent.trim() : sheetName;
+}
+
+function getSubtabCleanLabelV46(selector, prefix, key) {
+  const btns = Array.from(document.querySelectorAll(selector));
+  for (let i = 0; i < btns.length; i++) {
+    const oc = btns[i].getAttribute('onclick') || '';
+    if (oc.includes(`'${key}'`) || btns[i].dataset.favKey === (prefix + key)) {
+      return getCleanBtnLabelV46(btns[i]);
+    }
+  }
+  return key;
+}
+
+function getCardStableFavKeyV46(card) {
+  if (!card) return '';
+  const sec = card.closest('.tab-sec');
+  if (!sec || !sec.id || sec.id === 'sec-favorites') return '';
+  if (sec.id === 'sec-reports' && card.parentElement === sec) return ''; 
+  const secKey = sec.id.replace(/^sec-/, '');
+  if (card.id) return `card:${secKey}:${card.id}`;
+  const allCards = Array.from(sec.querySelectorAll('.card'));
+  const idx = allCards.indexOf(card);
+  return idx >= 0 ? `card:${secKey}:idx_${idx}` : '';
+}
+
+function findCardByFavKeyV46(favKey) {
+  const parts = String(favKey || '').split(':');
+  if (parts.length < 3 || parts[0] !== 'card') return null;
+  const secKey = parts[1], cid = parts.slice(2).join(':');
+  const sec = document.getElementById('sec-' + secKey);
+  if (!sec) return null;
+  if (cid.startsWith('idx_')) {
+    const idx = Number(cid.slice(4));
+    return sec.querySelectorAll('.card')[idx] || null;
+  }
+  return document.getElementById(cid);
+}
+
+
+function resolveUniversalFavMetaV46(favKey) {
+  const fk = String(favKey || '');
+  const isEn = STATE.lang === 'en';
+  if (fk.startsWith('rep:')) {
+    const rk = fk.slice(4);
+    const info = getReportBtnInfoV41(rk);
+    if (!info) return null;
+    const isHiddenRep = !!info.hidden;
+    return Object.assign({}, info, {
+      lbl: info.lbl.replace(/[☆★]/g, '').trim(),
+      hidden: false, 
+      badge: isHiddenRep ? (isEn ? 'Hidden Report' : '📊 تقرير مخفي') : (isEn ? 'Direct Report' : '📊 تقرير مباشر')
+    });
+  }
+  if (fk.startsWith('card:')) {
+    const parts = fk.split(':');
+    const secKey = parts[1] || 'dash';
+    const card = findCardByFavKeyV46(fk);
+    const hEl = card && card.querySelector(':scope > .card-hdr h3, :scope > .card-hdr h4');
+    const secMeta = _v40GetSidebarNavMeta(secKey);
+    const lbl = hEl ? getCleanBtnLabelV46(hEl) : (parts[2] || fk);
+    return {
+      tab: fk,
+      ico: (secMeta && secMeta.ico) || '📌',
+      lbl: lbl,
+      grpLbl: (isEn ? 'Part of • ' : 'جزء من شاشة • ') + ((secMeta && secMeta.lbl) || secKey),
+      badge: isEn ? 'Screen Part' : '📌 جزء من شاشة',
+      hidden: false
+    };
+  }
+  if (fk.startsWith('setsub:')) {
+    const k = fk.slice(7);
+    const lbl = getSubtabCleanLabelV46('#sec-settings .subtab-btn', 'setsub:', k);
+    return { tab: fk, ico: '⚙️', lbl: lbl, grpLbl: isEn ? 'Settings Sub-Tab' : 'تبويب فرعي • الضبط', badge: isEn ? 'Settings' : '⚙️ تبويب ضبط', hidden: false };
+  }
+  if (fk.startsWith('maintsub:')) {
+    const k = fk.slice(9);
+    const lbl = getSubtabCleanLabelV46('#sec-maint .subtab-btn', 'maintsub:', k);
+    return { tab: fk, ico: '🛡️', lbl: lbl, grpLbl: isEn ? 'Maintenance Sub-Tab' : 'تبويب فرعي • الصيانة', badge: isEn ? 'Maintenance' : '🛡️ تبويب صيانة', hidden: false };
+  }
+  if (fk.startsWith('lifesub:')) {
+    const k = fk.slice(8);
+    const lbl = getSubtabCleanLabelV46('#lifeToolsSubtabs .subtab-btn', 'lifesub:', k);
+    return { tab: fk, ico: '🎯', lbl: lbl, grpLbl: isEn ? 'Life Tools Sub-Tab' : 'تبويب فرعي • أدوات حياتية', badge: isEn ? 'Life Tool' : '🎯 أداة حياتية', hidden: false };
+  }
+  if (fk.startsWith('bank:')) {
+    const sn = fk.slice(5);
+    return { tab: fk, ico: '🏦', lbl: getBankLabelV46(sn), grpLbl: isEn ? 'Bank / Card' : 'بنك / كارت ائتمان', badge: isEn ? 'Bank / Card' : '🏦 حساب بنكي', hidden: false };
+  }
+  if (fk.startsWith('loan:')) {
+    const lKey = fk.slice(5);
+    if (lKey === '__inst__') {
+      return { tab: fk, ico: '📆', lbl: isEn ? 'Personal Installments' : 'الأقساط الشخصية', grpLbl: isEn ? 'Loans & Installments' : 'القروض والأقساط', badge: isEn ? 'Installments' : '📆 أقساط', hidden: false };
+    }
+    const loans = (STATE.loansData && STATE.loansData.loans) || [];
+    const hit = loans.find(l => l.sheetName === lKey);
+    return { tab: fk, ico: '💳', lbl: (hit && hit.title) || lKey, grpLbl: isEn ? 'Loans & Installments' : 'القروض والأقساط', badge: isEn ? 'Loan' : '💳 قرض', hidden: false };
+  }
+  if (fk.startsWith('subledger:')) {
+    const id = fk.slice(10);
+    const ledgers = (STATE.subledgerData && STATE.subledgerData.ledgers) || [];
+    const hit = ledgers.find(l => l.id === id);
+    return { tab: fk, ico: '📓', lbl: (hit && hit.name) || (isEn ? 'Subledger' : 'دفتر مساعد'), grpLbl: isEn ? 'Side Subledger' : 'الدفتر المساعد', badge: isEn ? 'Subledger' : '📓 دفتر مساعد', hidden: false };
+  }
+  if (fk.startsWith('notebook:')) {
+    const id = fk.slice(9);
+    const books = (STATE.notesData && STATE.notesData.books) || [];
+    const hit = books.find(b => b.id === id);
+    return { tab: fk, ico: '🗒️', lbl: (hit && hit.name) || (isEn ? 'Notebook' : 'دفتر ملاحظات'), grpLbl: isEn ? 'Sticky Notes' : 'دفاتر الملاحظات', badge: isEn ? 'Notebook' : '🗒️ دفتر ملاحظات', hidden: false };
+  }
+  return _v40GetSidebarNavMeta(fk);
+}
+
+getSidebarNavMeta = function(tabKey) {
+  return resolveUniversalFavMetaV46(tabKey);
+};
+
+function openFavoriteItemV46(favKey) {
+  const fk = String(favKey || '');
+  if (!fk) return;
+  if (fk.startsWith('rep:')) {
+    const rk = fk.slice(4);
+    const btn = Array.from(document.querySelectorAll('#repSubtabsBar .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${rk}'`));
+    const secTab = (btn && btn.dataset.rsec) || 'reports';
+    openTab(secTab);
+    setTimeout(() => {
+      if (btn) {
+        
+        btn.style.display = 'inline-flex';
+        selectReport(rk, btn);
+      }
+    }, 55);
+  } else if (fk.startsWith('card:')) {
+    const parts = fk.split(':');
+    const secKey = parts[1];
+    openTab(secKey);
+    setTimeout(() => {
+      const card = findCardByFavKeyV46(fk);
+      if (card) {
+        
+        const setSub = card.closest('.set-sub');
+        if (setSub && setSub.id && setSub.id.startsWith('set-')) {
+          const sk = setSub.id.slice(4);
+          const sBtn = Array.from(document.querySelectorAll('#sec-settings .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${sk}'`));
+          if (sBtn) openSetSub(sk, sBtn);
+        }
+        const mSub = card.closest('.m-sub');
+        if (mSub && mSub.id && mSub.id.startsWith('msub-')) {
+          const mk = mSub.id.slice(5);
+          const mBtn = Array.from(document.querySelectorAll('#sec-maint .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${mk}'`));
+          if (mBtn) openMaintSub(mk, mBtn);
+        }
+        const ltSub = card.closest('.lt-sub');
+        if (ltSub && ltSub.id && ltSub.id.startsWith('lt-')) {
+          const lk = ltSub.id.slice(3);
+          const lBtn = Array.from(document.querySelectorAll('#lifeToolsSubtabs .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${lk}'`));
+          if (lBtn) openLifeSub(lk, lBtn);
+        }
+        if (card.classList.contains('card-collapsed')) card.classList.remove('card-collapsed');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('fav-card-flash');
+        void card.offsetWidth;
+        card.classList.add('fav-card-flash');
+        setTimeout(() => card.classList.remove('fav-card-flash'), 2700);
+      }
+    }, 80);
+  } else if (fk.startsWith('setsub:')) {
+    const k = fk.slice(7);
+    openTab('settings');
+    setTimeout(() => {
+      const btn = Array.from(document.querySelectorAll('#sec-settings .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${k}'`));
+      if (btn) openSetSub(k, btn);
+    }, 50);
+  } else if (fk.startsWith('maintsub:')) {
+    const k = fk.slice(9);
+    openTab('maint');
+    setTimeout(() => {
+      const btn = Array.from(document.querySelectorAll('#sec-maint .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${k}'`));
+      if (btn) openMaintSub(k, btn);
+    }, 60);
+  } else if (fk.startsWith('lifesub:')) {
+    const k = fk.slice(8);
+    openTab('lifetools');
+    setTimeout(() => {
+      const btn = Array.from(document.querySelectorAll('#lifeToolsSubtabs .subtab-btn')).find(b => (b.getAttribute('onclick') || '').includes(`'${k}'`));
+      if (btn) openLifeSub(k, btn);
+    }, 60);
+  } else if (fk.startsWith('bank:')) {
+    const sn = fk.slice(5);
+    openTab('banks');
+    setTimeout(() => {
+      const sel = document.getElementById('bankSheetSel');
+      if (sel) { sel.value = sn; if (sel._scbSync) sel._scbSync(); }
+      loadBankTab(sn);
+      syncBankFavStarV46();
+    }, 70);
+  } else if (fk.startsWith('loan:')) {
+    const lKey = fk.slice(5);
+    openTab('loans');
+    setTimeout(() => {
+      const tryPick = () => {
+        if (!STATE.loansData) { setTimeout(tryPick, 180); return; }
+        if (lKey === '__inst__') { selectLoanTab(-1); return; }
+        const idx = (STATE.loansData.loans || []).findIndex(l => l.sheetName === lKey);
+        if (idx >= 0) selectLoanTab(idx);
+      };
+      tryPick();
+    }, 80);
+  } else if (fk.startsWith('subledger:')) {
+    const id = fk.slice(10);
+    STATE.activeSubledgerId = id;
+    openTab('subledger');
+    setTimeout(() => {
+      STATE.activeSubledgerId = id;
+      if (typeof renderSubledgerUI === 'function') renderSubledgerUI();
+    }, 120);
+  } else if (fk.startsWith('notebook:')) {
+    const id = fk.slice(9);
+    openTab('notes');
+    setTimeout(() => {
+      const tryOpen = () => {
+        if (!STATE.notesData) { setTimeout(tryOpen, 180); return; }
+        if (typeof openNoteBookBoard === 'function') openNoteBookBoard(id);
+      };
+      tryOpen();
+    }, 100);
+  } else {
+    openTab(fk);
+  }
+}
+openFavoriteItemV41 = openFavoriteItemV46;
+
+function makeUniFavStarElV46(favKey, extraCls) {
+  const sp = document.createElement('span');
+  const isLit = (STATE.favorites || []).includes(favKey);
+  sp.className = 'uni-fav-star' + (extraCls ? ' ' + extraCls : '') + (isLit ? ' lit' : '');
+  sp.dataset.ufavKey = favKey;
+  sp.textContent = isLit ? '★' : '☆';
+  sp.title = isLit ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة';
+  sp.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFavoriteTab(favKey);
+  });
+  return sp;
+}
+
+function attachSubTabStarsV46() {
+  const groups = [
+    { sel: '#sec-settings .subtab-btn', rx: /openSetSub\('([^']+)'/, pref: 'setsub:' },
+    { sel: '#sec-maint .subtab-btn', rx: /openMaintSub\('([^']+)'/, pref: 'maintsub:' },
+    { sel: '#lifeToolsSubtabs .subtab-btn', rx: /openLifeSub\('([^']+)'/, pref: 'lifesub:' }
+  ];
+  groups.forEach(g => {
+    document.querySelectorAll(g.sel).forEach(btn => {
+      if (btn.querySelector('.uni-fav-star')) return;
+      const m = (btn.getAttribute('onclick') || '').match(g.rx);
+      if (!m) return;
+      const fk = g.pref + m[1];
+      btn.dataset.favKey = fk;
+      btn.style.display = 'inline-flex';
+      btn.style.alignItems = 'center';
+      btn.style.gap = '4px';
+      btn.appendChild(makeUniFavStarElV46(fk));
+    });
+  });
+}
+
+
+function attachCardFavoriteStarsV46() {
+  document.querySelectorAll('.tab-sec .card').forEach(card => {
+    const fk = getCardStableFavKeyV46(card);
+    if (!fk) return;
+    const hdr = card.querySelector(':scope > .card-hdr');
+    if (!hdr || hdr.querySelector('.card-part-fav-star')) return;
+    const hEl = hdr.querySelector('h3, h4');
+    if (!hEl) return;
+    hEl.appendChild(makeUniFavStarElV46(fk, 'card-part-fav-star no-print'));
+  });
+}
+
+function getCurrentContextFavKeyV46() {
+  const tab = STATE.currentTab || 'dash';
+  if (tab === 'favorites') return '';
+  if (typeof isReportSectionTabV40 === 'function' && isReportSectionTabV40(tab) && STATE.activeReport) {
+    return 'rep:' + STATE.activeReport;
+  }
+  if (tab === 'banks') {
+    const sn = document.getElementById('bankSheetSel')?.value;
+    if (sn) return 'bank:' + sn;
+  }
+  if (tab === 'loans' && STATE.loansData) {
+    if (STATE.activeLoanIdx === -1) return 'loan:__inst__';
+    const l = (STATE.loansData.loans || [])[STATE.activeLoanIdx];
+    if (l && l.sheetName) return 'loan:' + l.sheetName;
+  }
+  if (tab === 'subledger' && STATE.activeSubledgerId) {
+    return 'subledger:' + STATE.activeSubledgerId;
+  }
+  if (tab === 'notes' && STATE.activeNoteBookId) {
+    return 'notebook:' + STATE.activeNoteBookId;
+  }
+  return tab;
+}
+
+function toggleCurrentContextFavoriteV46() {
+  const fk = getCurrentContextFavKeyV46();
+  if (!fk) return;
+  toggleFavoriteTab(fk);
+}
+
+function toggleBankFavoriteV46() {
+  const sn = document.getElementById('bankSheetSel')?.value;
+  if (!sn) return;
+  toggleFavoriteTab('bank:' + sn);
+}
+
+function syncBankFavStarV46() {
+  const btn = document.getElementById('bankFavStarBtn');
+  if (!btn) return;
+  const sn = document.getElementById('bankSheetSel')?.value || '';
+  const isLit = !!sn && (STATE.favorites || []).includes('bank:' + sn);
+  btn.classList.toggle('lit', isLit);
+  btn.textContent = isLit ? '★' : '☆';
+  btn.title = isLit ? 'إزالة هذا البنك/الكارت من المفضلة' : 'تثبيت هذا البنك/الكارت في المفضلة';
+}
+
+function syncContextFavStarV46() {
+  const btn = document.getElementById('pageFavStarBtn');
+  if (!btn) return;
+  const fk = getCurrentContextFavKeyV46();
+  if (!fk) { btn.style.display = 'none'; return; }
+  btn.style.display = 'inline-flex';
+  const isLit = (STATE.favorites || []).includes(fk);
+  btn.classList.toggle('lit', isLit);
+  btn.textContent = isLit ? '★' : '☆';
+  btn.title = isLit ? 'إزالة العنصر الحالي من المفضلة' : 'تثبيت العنصر الحالي في المفضلة';
+}
+
+function syncAllUniversalFavStarsV46() {
+  const favSet = new Set(STATE.favorites || []);
+  document.querySelectorAll('.uni-fav-star[data-ufav-key]').forEach(st => {
+    const isLit = favSet.has(st.dataset.ufavKey);
+    st.classList.toggle('lit', isLit);
+    st.textContent = isLit ? '★' : '☆';
+    st.title = isLit ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة';
+  });
+  syncBankFavStarV46();
+  syncContextFavStarV46();
+}
+
+renderSidebarFavorites = function() {
+  attachSidebarStars();
+  attachReportFavoriteStarsV41();
+  attachSubTabStarsV46();
+  attachCardFavoriteStarsV46();
+  const favSet = new Set(STATE.favorites || []);
+
+  document.querySelectorAll('.sidebar-nav .nav-grp .nav-star').forEach(st => {
+    const isLit = favSet.has(st.dataset.favTab);
+    st.classList.toggle('lit', isLit);
+    st.textContent = isLit ? '★' : '☆';
+  });
+  document.querySelectorAll('#repSubtabsBar .rep-fav-star').forEach(st => {
+    const isLit = favSet.has('rep:' + st.dataset.favRep);
+    st.classList.toggle('lit', isLit);
+    st.textContent = isLit ? '★' : '☆';
+  });
+  syncAllUniversalFavStarsV46();
+
+  const visibleFavs = (STATE.favorites || []).map(resolveUniversalFavMetaV46).filter(m => m && !m.hidden);
+  const cntEl = document.getElementById('favCntBadge');
+  if (cntEl) cntEl.textContent = String(visibleFavs.length);
+  const pillEl = document.getElementById('favScreenCountPill');
+  if (pillEl) {
+    pillEl.textContent = STATE.lang === 'en'
+      ? `⭐ Pinned Shortcuts (${visibleFavs.length})`
+      : `⭐ اختصاراتي المفضلة (${visibleFavs.length})`;
+  }
+
+  const grid = document.getElementById('favCardsGrid');
+  if (!grid) return;
+  if (!visibleFavs.length) {
+    grid.innerHTML = `<div class="fav-empty-card">
+      <div style="font-size:38px;margin-bottom:8px">⭐</div>
+      <div style="font-size:15px;font-weight:800;color:var(--text);margin-bottom:5px">${STATE.lang==='en'?'No favorites pinned yet':'لم تقم بإضافة أي اختصارات للمفضلة بعد'}</div>
+      <div style="font-size:12.5px">${STATE.lang==='en'?'Click the star (☆) next to ANY screen, card/section, report (even hidden), sub-tab, bank, loan, subledger, notebook, or Quick-Jump row!':'اضغط على النجمة (☆) بجانب أي شاشة، أو أي جزء/بطاقة داخل شاشة، أو أي تقرير (حتى المخفي منها)، أو تبويب فرعي، أو بنك، أو قرض، أو دفتر!'}</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = '';
+  let _dragKeyV46 = null;
+  visibleFavs.forEach(item => {
+    const tile = document.createElement('div');
+    tile.className = 'fav-tile';
+    tile.dataset.tab = item.tab;
+    tile.setAttribute('draggable', 'true');
+    const badgeTxt = item.badge || (item.isReport ? '📊 تقرير مباشر' : '');
+    tile.innerHTML = `
+      <div class="fav-tile-top">
+        <span class="fav-tile-ico">${esc(item.ico)}</span>
+        <div class="fav-tile-ctrl">
+          <span class="fav-tile-grip" title="اسحب لتغيير الترتيب">⋮⋮</span>
+          <button type="button" class="fav-tile-del" title="إزالة من المفضلة">✕</button>
+        </div>
+      </div>
+      <div class="fav-tile-name">${esc(item.lbl)}</div>
+      <div class="fav-tile-grp">${esc(item.grpLbl || '')}</div>
+      ${badgeTxt ? `<span class="fav-tile-badge-rep">${esc(badgeTxt)}</span>` : ''}
+      <div class="fav-tile-open">${STATE.lang==='en'?'Open →':'← فتح مباشر'}</div>
+    `;
+    tile.addEventListener('click', () => openFavoriteItemV46(item.tab));
+    tile.querySelector('.fav-tile-del').addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      toggleFavoriteTab(item.tab);
+    });
+    tile.addEventListener('dragstart', e => {
+      _dragKeyV46 = item.tab;
+      tile.classList.add('fav-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', item.tab); } catch (er) {}
+    });
+    tile.addEventListener('dragend', () => {
+      _dragKeyV46 = null;
+      grid.querySelectorAll('.fav-tile').forEach(el => el.classList.remove('fav-dragging', 'fav-drag-over'));
+    });
+    tile.addEventListener('dragover', e => {
+      if (!_dragKeyV46 || _dragKeyV46 === item.tab) return;
+      e.preventDefault();
+      grid.querySelectorAll('.fav-tile').forEach(el => el.classList.remove('fav-drag-over'));
+      tile.classList.add('fav-drag-over');
+    });
+    tile.addEventListener('dragleave', () => tile.classList.remove('fav-drag-over'));
+    tile.addEventListener('drop', e => {
+      e.preventDefault();
+      tile.classList.remove('fav-drag-over');
+      if (!_dragKeyV46 || _dragKeyV46 === item.tab) return;
+      const fromIdx = STATE.favorites.indexOf(_dragKeyV46);
+      const toIdx = STATE.favorites.indexOf(item.tab);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = STATE.favorites.splice(fromIdx, 1);
+      STATE.favorites.splice(toIdx, 0, moved);
+      persistFavorites();
+      renderSidebarFavorites();
+      toast('⭐ تم حفظ ترتيب المفضلة');
+    });
+    grid.appendChild(tile);
+  });
+};
+
+
+renderModulesManager = function() {
+  const df = getDisabledFeaturesClient();
+  const disTabs = new Set(df.tabs);
+  const disReps = new Set(df.reports);
+  const favSet = new Set(STATE.favorites || []);
+  const q = (document.getElementById('modMgrSearch')?.value || '').toLowerCase().trim();
+
+  const tabsGrid = document.getElementById('modTabsGrid');
+  if (tabsGrid) {
+    tabsGrid.innerHTML = OPTIONAL_MODULES_META.filter(m => !q || (m.name + ' ' + m.key + ' ' + m.sheets.join(' ')).toLowerCase().includes(q)).map(m => {
+      const isOff = disTabs.has(m.key);
+      const hasSh = m.sheets.length > 0;
+      const isLit = favSet.has(m.key);
+      return `<div class="mod-item ${isOff ? 'mod-off' : ''}">
+        <div class="mod-info">
+          <strong>${esc(m.name)}</strong>
+          <span class="mod-sheets">${hasSh ? 'شيت: ' + esc(m.sheets.join(', ')) : 'شاشة تحليلية بدون شيت منفصل'}</span>
+        </div>
+        <div class="btn-group">
+          <span class="uni-fav-star ${isLit ? 'lit' : ''}" data-ufav-key="${esc(m.key)}" onclick="toggleFavoriteTab('${jsEsc(m.key)}')" title="${isLit ? 'إزالة من المفضلة' : 'تثبيت في المفضلة'}">${isLit ? '★' : '☆'}</span>
+          ${hasSh ? `<button class="btn btn-sm btn-root-del" title="حذف الشيت من جذوره" onclick="openRemoveModuleModal('${jsEsc(m.key)}')">💣</button>` : ''}
+          <label class="switch" title="${isOff ? 'إعادة تفعيل' : 'إلغاء من السيستم'}">
+            <input type="checkbox" ${!isOff ? 'checked' : ''} onchange="toggleModuleInSettingsUI('${jsEsc(m.key)}', !this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const repsGrid = document.getElementById('modRepsGrid');
+  if (repsGrid) {
+    const allReps = getAllReportsCatalog();
+    repsGrid.innerHTML = allReps.filter(r => !q || (r.label + ' ' + r.key).toLowerCase().includes(q)).map(r => {
+      const isOff = disReps.has(r.key);
+      const fk = 'rep:' + r.key;
+      const isLit = favSet.has(fk);
+      const secObj = (typeof REP_SECTIONS_V40 !== 'undefined' && REP_SECTIONS_V40[r.sec]) || null;
+      const secLbl = secObj ? (STATE.lang === 'en' ? secObj.en : secObj.ar) : (r.grp === 'fin' ? 'التقارير المالية' : 'الذكاء والمؤشرات');
+      return `<div class="mod-item ${isOff ? 'mod-off' : ''}">
+        <div class="mod-info">
+          <strong>${esc(r.label)}</strong>
+          <span class="mod-sheets">${esc(secLbl)}</span>
+        </div>
+        <div class="btn-group">
+          <span class="uni-fav-star ${isLit ? 'lit' : ''}" data-ufav-key="${esc(fk)}" onclick="toggleFavoriteTab('${jsEsc(fk)}')" title="${isLit ? 'إزالة التقرير من المفضلة' : 'تثبيت التقرير في المفضلة'}">${isLit ? '★' : '☆'}</span>
+          <label class="switch" title="${isOff ? 'إعادة تفعيل التقرير' : 'إلغاء التقرير'}">
+            <input type="checkbox" ${!isOff ? 'checked' : ''} onchange="toggleReportInSettingsUI('${jsEsc(r.key)}', !this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>`;
+    }).join('');
+  }
+};
+
+
+filterQuickJump = function() {
+  const q = SCB_NORM(document.getElementById('qjInp')?.value || '');
+  const matches = (STATE._qjItems || []).filter(x => !q || SCB_NORM(x.label + ' ' + x.key).includes(q)).slice(0, 35);
+  const favSet = new Set(STATE.favorites || []);
+  document.getElementById('qjList').innerHTML = matches.map((x, i) => {
+    const fk = x.kind === 'rep' ? ('rep:' + x.key) : x.key;
+    const isLit = favSet.has(fk);
+    return `<div class="qj-row-wrap">
+      <button type="button" class="btn" style="justify-content:space-between" onclick="runQuickJump(${i})">
+        <span>${esc(x.label)}</span><span class="badge badge-info">${x.kind==='tab'?'شاشة':'تقرير'}</span>
+      </button>
+      <span class="uni-fav-star ${isLit ? 'lit' : ''}" data-ufav-key="${esc(fk)}" onclick="event.stopPropagation();toggleFavoriteTab('${jsEsc(fk)}')" title="${isLit ? 'إزالة من المفضلة' : 'تثبيت في المفضلة'}">${isLit ? '★' : '☆'}</span>
+    </div>`;
+  }).join('') || '<div style="text-align:center;color:var(--muted);padding:12px">لا توجد نتيجة مطابقة</div>';
+  STATE._qjFiltered = matches;
+};
+
+
+const _v45RenderLoans = renderLoanSubtabs;
+renderLoanSubtabs = function() {
+  _v45RenderLoans();
+  const bar = document.getElementById('loanSubtabs');
+  if (!bar || !STATE.loansData) return;
+  const showArch = document.getElementById('showArchLoansChk')?.checked;
+  const visible = (STATE.loansData.loans || []).filter(l => l.status !== 'hidden' && (showArch || l.status !== 'archived'));
+  Array.from(bar.querySelectorAll('.subtab-btn')).forEach((b, idx) => {
+    if (b.querySelector('.uni-fav-star')) return;
+    const fk = (idx < visible.length) ? ('loan:' + visible[idx].sheetName) : 'loan:__inst__';
+    b.style.display = 'inline-flex'; b.style.alignItems = 'center'; b.style.gap = '4px';
+    b.appendChild(makeUniFavStarElV46(fk));
+  });
+  syncContextFavStarV46();
+};
+
+const _v45RenderSubledger = renderSubledgerUI;
+renderSubledgerUI = function() {
+  _v45RenderSubledger();
+  const bar = document.getElementById('subledgerTabsBar');
+  if (!bar) return;
+  const ledgers = (STATE.subledgerData && STATE.subledgerData.ledgers) || [];
+  Array.from(bar.querySelectorAll('.subtab-btn')).forEach((b, idx) => {
+    if (b.querySelector('.uni-fav-star') || !ledgers[idx]) return;
+    b.style.display = 'inline-flex'; b.style.alignItems = 'center'; b.style.gap = '4px';
+    b.appendChild(makeUniFavStarElV46('subledger:' + ledgers[idx].id));
+  });
+  syncContextFavStarV46();
+};
+
+const _v45RenderNotesHub = renderNotesHub;
+renderNotesHub = function() {
+  _v45RenderNotesHub();
+  const grid = document.getElementById('noteBooksGrid');
+  if (!grid) return;
+  const books = (STATE.notesData && STATE.notesData.books) || [];
+  Array.from(grid.querySelectorAll('.fav-tile')).forEach((tile, idx) => {
+    if (tile.querySelector('.nb-fav-star') || !books[idx]) return;
+    const ctrl = tile.querySelector('.fav-tile-ctrl') || tile.querySelector('.fav-tile-top');
+    if (ctrl) ctrl.appendChild(makeUniFavStarElV46('notebook:' + books[idx].id, 'nb-fav-star'));
+  });
+  syncContextFavStarV46();
+};
+
+const _v45OpenTabV46 = openTab;
+openTab = function(tab) {
+  const out = _v45OpenTabV46(tab);
+  setTimeout(() => { syncContextFavStarV46(); syncBankFavStarV46(); attachSubTabStarsV46(); attachCardFavoriteStarsV46(); }, 35);
+  return out;
+};
+
+
+let _uniDragRow = null;
+let _uniRowDndHintShown = false;
+
+function isRowDragBlockedTargetV46(el) {
+  return !!(el && el.closest('input, select, textarea, button, a, label, .scb-wrap, .col-resizer, .bk-pu-btn, .bk-indb-chk, .rep-fav-star, .uni-fav-star'));
+}
+function isRowReorderExcludedTableV46(tbl) {
+  return !tbl || tbl.id === 'mxTable';
+}
+function clearRowDragVisualsV46() {
+  document.querySelectorAll('tr.row-dnd-dragging, tr.row-dnd-over-top, tr.row-dnd-over-bot').forEach(r => {
+    r.classList.remove('row-dnd-dragging', 'row-dnd-over-top', 'row-dnd-over-bot');
+  });
+}
+
+function bindUniversalRowDragDropV46() {
+  if (window._uniRowDndBoundV46) return;
+  window._uniRowDndBoundV46 = true;
+
+  document.addEventListener('pointerdown', e => {
+    if (window._freeLayoutMode || window._isResizingCol) return;
+    const tr = e.target.closest('tbody tr');
+    if (!tr) return;
+    const tbl = tr.closest('table');
+    if (!tbl || isRowReorderExcludedTableV46(tbl)) return;
+    if (tr.classList.contains('pg-hidden') || tr.classList.contains('plan-custom-divider') || tr.classList.contains('rep-grp-hdr-row') || tr.classList.contains('plan-subtot-inc') || tr.classList.contains('plan-subtot-exp')) return;
+    if (tr.querySelector('td[colspan]') && tr.children.length === 1) return;
+    if (isRowDragBlockedTargetV46(e.target)) {
+      tr.removeAttribute('draggable');
+    } else {
+      tr.setAttribute('draggable', 'true');
+      tr.classList.add('row-dnd-ready');
+    }
+  }, true);
+
+  document.addEventListener('dragstart', e => {
+    if (window._freeLayoutMode || window._isResizingCol) return;
+    const tr = e.target && e.target.tagName === 'TR' ? e.target : null;
+    if (!tr || !tr.closest('tbody')) return;
+    const tbl = tr.closest('table');
+    if (!tbl || isRowReorderExcludedTableV46(tbl)) return;
+    _uniDragRow = tr;
+    tr.classList.add('row-dnd-dragging');
+    try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'row-dnd'); } catch (er) {}
+  });
+
+  document.addEventListener('dragover', e => {
+    if (!_uniDragRow) return;
+    const targetTr = e.target.closest('tbody tr');
+    if (!targetTr || targetTr === _uniDragRow || targetTr.parentElement !== _uniDragRow.parentElement) return;
+    e.preventDefault();
+    try { e.dataTransfer.dropEffect = 'move'; } catch (er) {}
+    const rect = targetTr.getBoundingClientRect();
+    const isTop = (e.clientY - rect.top) < (rect.height / 2);
+    document.querySelectorAll('tr.row-dnd-over-top, tr.row-dnd-over-bot').forEach(r => r.classList.remove('row-dnd-over-top', 'row-dnd-over-bot'));
+    targetTr.classList.add(isTop ? 'row-dnd-over-top' : 'row-dnd-over-bot');
+  });
+
+  document.addEventListener('drop', e => {
+    if (!_uniDragRow) return;
+    const targetTr = e.target.closest('tbody tr');
+    if (!targetTr || targetTr === _uniDragRow || targetTr.parentElement !== _uniDragRow.parentElement) {
+      clearRowDragVisualsV46(); _uniDragRow = null; return;
+    }
+    e.preventDefault();
+    const rect = targetTr.getBoundingClientRect();
+    const isTop = (e.clientY - rect.top) < (rect.height / 2);
+    const tbody = _uniDragRow.parentElement;
+    tbody.insertBefore(_uniDragRow, isTop ? targetTr : targetTr.nextSibling);
+    const tbl = tbody.closest('table');
+    clearRowDragVisualsV46();
+
+    if (tbl && tbl.id === 'entryLinesTable') {
+      tbody.querySelectorAll('tr .row-idx').forEach((td, i) => { td.textContent = String(i + 1); });
+      if (typeof updateEntryBalanceUI === 'function') updateEntryBalanceUI();
+      toast('🔀 تم إعادة ترتيب سطور القيد (ترتيب الصفوف فقط — أعمدة Database كما هي تماماً)');
+    } else if (!_uniRowDndHintShown) {
+      _uniRowDndHintShown = true;
+      toast('🔀 تم إعادة ترتيب الصفوف للعرض والطباعة والتصدير فقط — قاعدة البيانات لم تتأثر نهائياً');
+    }
+    _uniDragRow = null;
+  });
+
+  document.addEventListener('dragend', () => {
+    clearRowDragVisualsV46();
+    _uniDragRow = null;
+  });
+}
+
+
+function updateDefaultPwWarnBannerV46(isDefault) {
+  const el = document.getElementById('defaultPwWarnBanner');
+  if (el) el.style.display = isDefault ? 'block' : 'none';
+}
+
+const _v45BootForV46 = applyBootPayload;
+applyBootPayload = function(res) {
+  _v45BootForV46(res);
+  attachSubTabStarsV46();
+  attachCardFavoriteStarsV46();
+  renderSidebarFavorites();
+  bindUniversalRowDragDropV46();
+  runGAS('getAuthStatus', [], st => {
+    if (st && typeof st.usingDefaultPw === 'boolean') {
+      STATE.usingDefaultPw = st.usingDefaultPw;
+      updateDefaultPwWarnBannerV46(st.usingDefaultPw);
+    }
+  }, false);
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  attachSubTabStarsV46();
+  attachCardFavoriteStarsV46();
+  bindUniversalRowDragDropV46();
+  syncAllUniversalFavStarsV46();
+});
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

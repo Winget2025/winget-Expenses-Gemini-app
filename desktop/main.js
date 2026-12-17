@@ -38,8 +38,9 @@ function startLocalStaticServer(wwwDir) {
         const reqPath = (req.url || '/').split('?')[0];
         let rel = decodeURIComponent(reqPath === '/' ? '/index.html' : reqPath);
         rel = path.normalize(rel).replace(/^(\.\.[/\\])+/, '');
-        const filePath = path.join(wwwDir, rel);
-        if (!filePath.startsWith(wwwDir) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        const resolvedBase = path.resolve(wwwDir);
+        const filePath = path.resolve(resolvedBase, rel.replace(/^[/\\]+/, ''));
+        if (!(filePath === resolvedBase || filePath.startsWith(resolvedBase + path.sep)) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
           res.writeHead(404);
           return res.end('Not found');
         }
@@ -114,6 +115,13 @@ async function createMainWindow() {
       return { action: 'deny' };
     }
     return { action: 'allow' };
+  });
+
+  mainWin.webContents.on('will-navigate', (event, targetUrl) => {
+    if (!targetUrl.startsWith(`http://127.0.0.1:${started.port}/`)) {
+      event.preventDefault();
+      if (/^https?:\/\//i.test(targetUrl)) shell.openExternal(targetUrl);
+    }
   });
 
   mainWin.loadURL(appUrl);

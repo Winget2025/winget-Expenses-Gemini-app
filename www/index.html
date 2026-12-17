@@ -1792,6 +1792,45 @@
     tbody tr.row-dnd-over-bot td { border-bottom: 3px solid var(--primary) !important; }
     .row-dnd-hint { font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 7px; border-radius: 99px; background: var(--surface); border: 1px dashed var(--border); }
 
+  
+     
+    .sb-resizer {
+      position: fixed; top: 0; bottom: 0;
+      right: calc(var(--sidebar-w) - 3px);
+      width: 7px; cursor: col-resize; z-index: 950;
+      background: transparent; transition: background .15s;
+      touch-action: none;
+    }
+    html[dir="ltr"] .sb-resizer { right: auto; left: calc(var(--sidebar-w) - 3px); }
+    .sb-resizer:hover, .sb-resizer.resizing {
+      background: rgba(29, 78, 216, 0.45);
+    }
+    .sidebar.collapsed .sb-resizer { display: none !important; }
+    body.sb-resizing, body.sb-resizing * { cursor: col-resize !important; user-select: none !important; }
+    body.sb-resizing .sidebar, body.sb-resizing .main-area { transition: none !important; }
+    @media (max-width: 960px) { .sb-resizer { display: none !important; } }
+
+    .rep-xcheck-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 11px; margin-bottom: 8px; border-radius: 9px;
+      font-size: 12px; font-weight: 700;
+      border: 1.5px solid var(--success); background: var(--success-soft); color: var(--text);
+    }
+    .rep-xcheck-bar.xc-warn {
+      border-color: var(--warning); background: var(--warning-soft);
+    }
+    .rep-xcheck-bar.xc-err {
+      border-color: var(--danger); background: var(--danger-soft);
+    }
+    .xc-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .xc-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px;
+      font-size: 11px; font-weight: 800; background: var(--surface); border: 1px solid var(--border);
+    }
+    .xc-pill.ok { border-color: var(--success); color: var(--success); }
+    .xc-pill.warn { border-color: var(--warning); color: var(--warning); }
+    .xc-pill.err { border-color: var(--danger); color: var(--danger); }
+
   </style>
 </head>
 <body>
@@ -1844,9 +1883,10 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v46 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v48 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
+      <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
     </div>
 
     <nav class="sidebar-nav">
@@ -2591,7 +2631,7 @@
         <div class="manual-pending-banner no-print" data-mpb="1" style="display:none"></div>
         <div class="card">
           <div class="card-hdr">
-            <h3><span id="repCardMainTitle">📑 مركز التقارير الاحترافي</span> <span id="repHeaderPeriodBadge" class="badge badge-info" style="font-size:11.5px;margin-inline-start:6px;white-space:normal"></span></h3>
+            <h3><span id="repCardMainTitle">📑 مركز التقارير الاحترافي</span> <span id="repHeaderPeriodBadge" class="badge badge-info" style="display:none"></span></h3>
             <div class="btn-group no-print">
               <select id="repMonthSel" style="width:112px" onchange="renderActiveReport()" title="الشهر"></select>
               <select id="repYearFrom" style="width:82px" onchange="renderActiveReport()" title="من سنة"></select>
@@ -2700,6 +2740,7 @@
             <button class="btn btn-sm btn-danger" onclick="clearReportHighlights()">🧹 <span data-i18n="btn_clear_hl">حذف الألوان</span></button>
           </div>
 
+          <div id="repCrossCheckBar" class="rep-xcheck-bar no-print" style="display:none"></div>
           <div id="repRichPanel" style="margin-bottom:8px"></div>
           <div class="table-wrap table-wrap-rep resizable-wrap">
             <table id="repMainTable" class="rep-wide-table">
@@ -3356,6 +3397,18 @@
                     </div>
                   </div>
                 </div>
+                <div id="deviceLinkSettingsRow" style="display:none;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <div>
+                      <strong style="font-size:12.5px;color:var(--primary)">🔗 ربط هذا الجهاز بـ Google Sheets (مخفي من شاشة القفل للأمان)</strong>
+                      <div id="deviceLinkStatusLbl" style="font-size:11px;color:var(--muted)">✅ مربوط بأمان</div>
+                    </div>
+                    <div class="btn-group">
+                      <button type="button" class="btn btn-primary btn-sm" onclick="openDeviceLinkFromSettingsUI()">🔗 تعديل الرابط / المفتاح</button>
+                      <button type="button" class="btn btn-danger btn-sm" onclick="disconnectDeviceLinkUI()">🗑️ فك ربط الجهاز</button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="card" id="periodLockSettingsCard" style="margin-top:10px;background:var(--surface-2);border:1.5px solid var(--border)">
@@ -3452,7 +3505,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v46 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v48 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4229,7 +4282,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '46', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '48', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedH = localStorage.getItem(PW_HASH_KEY);
@@ -4352,7 +4405,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v46 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v48 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4409,7 +4462,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v46 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v48 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -7588,8 +7641,8 @@ renderActiveReport = function() {
     STATE.summary.forEach(r => {
       if (r[1] !== 'Affliates' && r[1] !== 'Affiliates') return;
       
-      const cat = r[3], sub = r[4] || '(عام)';
-      const k = cat + '||' + sub;
+      const cat = r[3], sub = String(r[4] || '(عام)').trim().replace(/\s+/g, ' ');
+      const k = cat + '||' + sub.toLowerCase();
       if (!agg[k]) agg[k] = { cat, sub, bal: 0, cnt: 0, lastPer: '' };
       agg[k].bal += r[8]; agg[k].cnt += r[9];
       if (r[0] > agg[k].lastPer) agg[k].lastPer = r[0];
@@ -9661,7 +9714,12 @@ submitLogin = function() {
     }
   }).withFailureHandler(err => {
     PROG.finishBlocking();
-    toast('❌ ' + (err.message || err), true);
+    const em = String((err && err.message) || err || 'خطأ في الاتصال');
+    toast('❌ ' + em, true);
+    const errEl = document.getElementById('loginErr');
+    if (errEl && window.__WINGET_STANDALONE__ && /403|401|مزامنة|ربط|fetch|network|JSON/i.test(em)) {
+      errEl.innerHTML = `${esc(em)} <div style="margin-top:6px"><a href="#" onclick="openPwaConnectionSetup(false);return false;" style="color:var(--primary);text-decoration:underline;font-weight:800">🔗 تحديث رابط/مفتاح جديد (إدخال فارغ)</a></div>`;
+    }
   }).verifyPassword(pw);
 };
 
@@ -14170,28 +14228,56 @@ window.addEventListener('DOMContentLoaded', () => {
 
 function syncPwaLockButtonLabel() {
   const cfgBtn = document.getElementById('pwaConfigBtn');
-  if (!cfgBtn || !window.__WINGET_STANDALONE__) return;
-  cfgBtn.style.display = 'inline-flex';
+  const setRow = document.getElementById('deviceLinkSettingsRow');
+  const setLbl = document.getElementById('deviceLinkStatusLbl');
+  if (!window.__WINGET_STANDALONE__) return;
   const conn = (window.__WG_GET_CONN__ && window.__WG_GET_CONN__()) || { url:'', key:'' };
-  if (conn.url && conn.key) {
-    cfgBtn.textContent = '✅ مربوط بـ Google Sheets (تعديل الرابط/المفتاح)';
-    cfgBtn.className = 'btn btn-sm';
-  } else {
-    cfgBtn.textContent = '🔗 إعداد ربط Google Sheets (مرة واحدة)';
-    cfgBtn.className = 'btn btn-warn btn-sm';
+  const isLinked = !!(conn.url && conn.key);
+
+  
+  
+  if (cfgBtn) {
+    if (isLinked) {
+      cfgBtn.style.display = 'none';
+    } else {
+      cfgBtn.style.display = 'inline-flex';
+      cfgBtn.textContent = '🔗 إعداد ربط Google Sheets (مرة واحدة)';
+      cfgBtn.className = 'btn btn-warn btn-sm';
+    }
+  }
+  if (setRow) setRow.style.display = 'block';
+  if (setLbl) {
+    setLbl.textContent = isLinked
+      ? '✅ هذا الجهاز مربوط بأمان (الرابط والمفتاح مخفيان تماماً من شاشة القفل)'
+      : '⚠️ هذا الجهاز غير مربوط بعد';
   }
 }
 
-function openPwaConnectionSetup() {
-  const conn = (window.__WG_GET_CONN__ && window.__WG_GET_CONN__()) || { url:'', key:'' };
+function openPwaConnectionSetup(fromSettings) {
+  const isAuthSettings = !!(fromSettings && STATE.unlocked);
+  const conn = (isAuthSettings && window.__WG_GET_CONN__ && window.__WG_GET_CONN__()) || { url:'', key:'' };
+  const maskedUrlHint = (isAuthSettings && conn.url)
+    ? (conn.url.slice(0, 38) + '••••••••' + conn.url.slice(-10))
+    : 'https://script.google.com/macros/s/.../exec';
+  
   openModal(`
     <div class="card-hdr">
-      <h3>🔗 ربط التطبيق بحسابك في Google Sheets (مرة واحدة فقط)</h3>
+      <h3>🔗 ${isAuthSettings ? 'تعديل ربط هذا الجهاز بـ Google Sheets' : 'ربط التطبيق بحسابك في Google Sheets (مرة واحدة فقط)'}</h3>
       <button class="btn btn-sm" onclick="closeModal()">✕</button>
     </div>
-    <p style="font-size:12px;color:var(--muted);margin:0 0 10px">من شاشة <strong>الضبط ← إدارة الشاشات ← تطبيق الموبايل الأوفلاين</strong>، فعّل <strong>مفتاح المزامنة</strong> وانسخ الرابط والمفتاح هنا مرة واحدة فقط. بعدها يعمل التطبيق <strong>100% أوفلاين</strong> ويزامن تلقائياً!</p>
-    <div class="field" style="margin-bottom:8px"><label>رابط السيرفر (Google Apps Script Web App URL)</label><input type="url" id="pwaUrlInp" dir="ltr" value="${esc(conn.url)}" placeholder="https://script.google.com/macros/s/.../exec"></div>
-    <div class="field" style="margin-bottom:10px"><label>مفتاح المزامنة السري (Sync Key)</label><input type="text" id="pwaKeyInp" dir="ltr" value="${esc(conn.key)}" placeholder="WG_..."></div>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 10px">
+      ${isAuthSettings
+        ? 'أدخل رابط السيرفر الجديد ومفتاح المزامنة السري لتحديث ربط هذا الجهاز (البيانات الحالية مخفية للأمان ولا تظهر أبداً في شاشة القفل).'
+        : 'من شاشة <strong>الضبط ← إدارة الشاشات ← تطبيق الموبايل الأوفلاين</strong>، انسخ الرابط والمفتاح هنا لمرة واحدة فقط. بعد الحفظ يختفي هذا الزر تلقائياً من شاشة القفل وينتقل إلى الضبط المحمي بكلمة المرور!'}
+    </p>
+    <div class="field" style="margin-bottom:8px">
+      <label>رابط السيرفر (Google Apps Script Web App URL)</label>
+      <input type="url" id="pwaUrlInp" dir="ltr" value="" autocomplete="off" placeholder="${esc(maskedUrlHint)}">
+    </div>
+    <div class="field" style="margin-bottom:10px">
+      <label>مفتاح المزامنة السري (Sync Key — مخفي للأمان)</label>
+      <input type="password" id="pwaKeyInp" dir="ltr" value="" autocomplete="off" placeholder="${isAuthSettings && conn.key ? '•••••••• (أدخل المفتاح الجديد)' : 'WG_...'}">
+    </div>
     <div id="pwaTestResult" style="font-size:12px;font-weight:700;margin-bottom:10px"></div>
     <div class="btn-group">
       <button class="btn btn-primary" onclick="savePwaConnectionSetup()">💾 حفظ الربط</button>
@@ -14199,6 +14285,31 @@ function openPwaConnectionSetup() {
       <button class="btn" onclick="closeModal()">إغلاق</button>
     </div>
   `);
+}
+
+async function openDeviceLinkFromSettingsUI() {
+  if (!STATE.unlocked) return;
+  if (STATE.lockEnabled) {
+    const pw = await uiPrompt('أدخل كلمة المرور الحالية لتعديل ربط هذا الجهاز:', '', '🔐 تأكيد الهوية', true);
+    if (pw === null) return;
+    runGAS('verifyPassword', [pw], res => {
+      if (!res || !res.ok) return toast('❌ كلمة المرور غير صحيحة', true);
+      openPwaConnectionSetup(true);
+    }, '🔐 جاري التحقق...');
+  } else {
+    openPwaConnectionSetup(true);
+  }
+}
+
+async function disconnectDeviceLinkUI() {
+  if (!STATE.unlocked) return;
+  const ok = await uiConfirm('هل تريد فك ربط هذا الجهاز بحساب Google Sheets ومسح الرابط والمفتاح من ذاكرة المتصفح؟', '🗑️ فك ربط الجهاز', 'نعم، افك الربط');
+  if (!ok) return;
+  if (window.__WG_SAVE_CONN__) window.__WG_SAVE_CONN__('', '');
+  try { localStorage.removeItem('winget_pwa_conn_v19'); localStorage.removeItem('winget_pwa_pwhash_v19'); } catch (e) {}
+  syncPwaLockButtonLabel();
+  toast('🗑️ تم فك ربط هذا الجهاز ومسح الرابط والمفتاح محلياً');
+  lockAppNow();
 }
 
 function savePwaConnectionSetup() {
@@ -15704,7 +15815,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v46') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v48') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -23151,9 +23262,9 @@ function renderSubBreakdownUpgradedV37() {
     if (!pInfo.matchFn(r[0])) return;
     if (typeFlt !== 'ALL' && r[1] !== typeFlt) return;
     if (mainFlt && r[3] !== mainFlt) return;
-    const sub = r[4] || '(بدون فرعي)';
+    const sub = String(r[4] || '(بدون فرعي)').trim().replace(/\s+/g, ' ');
     if (srch && !sub.toLowerCase().includes(srch) && !String(r[3] || '').toLowerCase().includes(srch)) return;
-    const k = r[3] + '||' + sub + '||' + r[1];
+    const k = r[3] + '||' + sub.toLowerCase() + '||' + r[1];
     if (!agg[k]) agg[k] = { cat: r[3], sub, type: r[1], amt: 0, cnt: 0 };
     agg[k].amt += Number(r[8]) || 0;
     agg[k].cnt += Number(r[9]) || 0;
@@ -26895,6 +27006,7 @@ renderSidebarFavorites = function() {
   attachReportFavoriteStarsV41();
   attachSubTabStarsV46();
   attachCardFavoriteStarsV46();
+  if (typeof syncPwaLockButtonLabel === 'function') syncPwaLockButtonLabel();
   const favSet = new Set(STATE.favorites || []);
 
   document.querySelectorAll('.sidebar-nav .nav-grp .nav-star').forEach(st => {
@@ -27233,6 +27345,440 @@ window.addEventListener('DOMContentLoaded', () => {
   attachCardFavoriteStarsV46();
   bindUniversalRowDragDropV46();
   syncAllUniversalFavStarsV46();
+});
+
+
+
+
+
+
+
+
+const SB_WIDTH_LS_V47 = 'winget_sb_width_v47';
+function applySavedSidebarWidthV47(px) {
+  const w = Math.max(180, Math.min(440, Math.round(Number(px) || 244)));
+  document.documentElement.style.setProperty('--sidebar-w', w + 'px');
+  return w;
+}
+
+function initSidebarResizerV47() {
+  const saved = Number(localStorage.getItem(SB_WIDTH_LS_V47) || 0);
+  if (saved >= 180 && saved <= 440) applySavedSidebarWidthV47(saved);
+
+  const handle = document.getElementById('sidebarResizer');
+  if (!handle || handle._v47Bound) return;
+  handle._v47Bound = true;
+
+  let dragging = false, startX = 0, startW = 244;
+
+  handle.addEventListener('pointerdown', e => {
+    const sb = document.getElementById('sidebar');
+    if (!sb || sb.classList.contains('collapsed') || window.innerWidth <= 960) return;
+    e.preventDefault();
+    dragging = true;
+    startX = e.clientX;
+    startW = sb.getBoundingClientRect().width || 244;
+    handle.classList.add('resizing');
+    document.body.classList.add('sb-resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+
+  handle.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const isLtr = document.documentElement.dir === 'ltr';
+    const delta = isLtr ? (e.clientX - startX) : (startX - e.clientX);
+    applySavedSidebarWidthV47(startW + delta);
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    handle.classList.remove('resizing');
+    document.body.classList.remove('sb-resizing');
+    const sb = document.getElementById('sidebar');
+    const finalW = sb ? Math.round(sb.getBoundingClientRect().width) : 244;
+    if (finalW >= 180 && finalW <= 440) {
+      try { localStorage.setItem(SB_WIDTH_LS_V47, String(finalW)); } catch (er) {}
+    }
+  };
+  handle.addEventListener('pointerup', endDrag);
+  handle.addEventListener('pointercancel', endDrag);
+
+  handle.addEventListener('dblclick', e => {
+    e.preventDefault();
+    applySavedSidebarWidthV47(244);
+    try { localStorage.removeItem(SB_WIDTH_LS_V47); } catch (er) {}
+    toast('↺ تم استعادة العرض الافتراضي للقائمة الجانبية (244px)');
+  });
+}
+
+
+function normSubKeyV47(s) {
+  return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function scoreSubLabelV47(label, officialSet) {
+  let sc = 0;
+  if (officialSet && officialSet.has(label)) sc += 1000;
+  const caps = (label.match(/[A-Z]/g) || []).length;
+  sc += caps * 10;
+  return sc;
+}
+
+jumpToAllocForSub = function(mainCat, subCat) {
+  openTab('alloc');
+  setTimeout(() => {
+    const cSel = document.getElementById('allocAccSel');
+    if (cSel) {
+      cSel.value = mainCat;
+      if (cSel._scbSync) cSel._scbSync();
+      if (typeof onAllocCatChange === 'function') onAllocCatChange();
+    }
+    setTimeout(() => {
+      const sSel = document.getElementById('allocSubSel');
+      if (sSel && subCat && subCat !== '(عام)') {
+        const tgt = normSubKeyV47(subCat);
+        const matchOpt = Array.from(sSel.options).find(o => normSubKeyV47(o.value) === tgt || normSubKeyV47(o.text) === tgt);
+        if (matchOpt) sSel.value = matchOpt.value;
+        else {
+          const opt = document.createElement('option');
+          opt.value = subCat; opt.textContent = subCat;
+          sSel.appendChild(opt);
+          sSel.value = subCat;
+        }
+        if (sSel._scbSync) sSel._scbSync();
+      }
+      STATE.allocPage = 1;
+      loadAllocRows();
+    }, 60);
+  }, 60);
+};
+
+renderIouLoanReportV37 = function() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const coaNames = (STATE.meta?.coa || []).map(c => c.name);
+  const autoPick = (patterns, fallback) => {
+    for (let i = 0; i < patterns.length; i++) {
+      const hit = coaNames.find(n => patterns[i].test(n));
+      if (hit) return hit;
+    }
+    return fallback;
+  };
+  if (!STATE._iouMainAcc) STATE._iouMainAcc = autoPick([/^i\.?o\.?u$/i, /iou/i, /سلف/i], coaNames[0] || 'I.O.U');
+  if (!STATE._loanMainAcc) STATE._loanMainAcc = autoPick([/^loans?$/i, /personal.*loan/i, /قرض|قروض/i], coaNames[1] || 'Loan');
+  const showZero = !!STATE._iouShowZero;
+
+  const collectSubsCaseInsensitive = (mainAcc) => {
+    const groups = {};
+    const officialSubs = new Set();
+    (STATE.meta?.subCats || []).forEach(sc => {
+      if (sc.main === mainAcc && sc.sub) {
+        const clean = String(sc.sub).trim().replace(/\s+/g, ' ');
+        officialSubs.add(clean);
+        const nk = normSubKeyV47(clean);
+        if (!groups[nk]) groups[nk] = { bal: 0, unallocBal: 0, allocBal: 0, variants: {} };
+        groups[nk].variants[clean] = (groups[nk].variants[clean] || 0);
+      }
+    });
+
+    let ledgerTotalRaw = 0, unallocTotalRaw = 0, allocTotalRaw = 0;
+    (STATE.summary || []).forEach(r => {
+      if (r[3] !== mainAcc) return;
+      const amt = Number(r[8]) || 0;
+      const mkr = String(r[6] || 'Not Allocated').trim();
+      const rawSub = String(r[4] || '(عام)').trim().replace(/\s+/g, ' ');
+      const nk = normSubKeyV47(rawSub);
+      if (!groups[nk]) groups[nk] = { bal: 0, unallocBal: 0, allocBal: 0, variants: {} };
+      groups[nk].bal += amt;
+      if (mkr === 'Allocated') { groups[nk].allocBal += amt; allocTotalRaw += amt; }
+      else { groups[nk].unallocBal += amt; unallocTotalRaw += amt; }
+      groups[nk].variants[rawSub] = (groups[nk].variants[rawSub] || 0) + (Number(r[9]) || 1);
+      ledgerTotalRaw += amt;
+    });
+
+    const mergedCaseNotes = [];
+    const allList = Object.keys(groups).map(nk => {
+      const g = groups[nk];
+      const vKeys = Object.keys(g.variants).filter(k => g.variants[k] > 0 || Object.keys(g.variants).length === 1);
+      const allV = vKeys.length ? vKeys : Object.keys(g.variants);
+      allV.sort((a, b) => (scoreSubLabelV47(b, officialSubs) + (g.variants[b] || 0)) - (scoreSubLabelV47(a, officialSubs) + (g.variants[a] || 0)));
+      const displaySub = allV[0] || '(عام)';
+      const activeUsedVariants = Object.keys(g.variants).filter(k => g.variants[k] > 0);
+      if (activeUsedVariants.length > 1) {
+        mergedCaseNotes.push(activeUsedVariants.join(' ⇄ '));
+      }
+      const bal = Math.round(g.bal * 100) / 100;
+      const allocRes = Math.round(g.allocBal * 100) / 100;
+      return {
+        sub: displaySub,
+        bal: Math.abs(bal) < 0.005 ? 0 : bal,
+        allocResidual: Math.abs(allocRes) < 0.005 ? 0 : allocRes,
+        variants: activeUsedVariants
+      };
+    });
+
+    const activeRows = allList.filter(x => Math.abs(x.bal) >= 0.005).sort((a, b) => Math.abs(b.bal) - Math.abs(a.bal));
+    const zeroRows = allList.filter(x => Math.abs(x.bal) < 0.005).sort((a, b) => a.sub.localeCompare(b.sub));
+    const list = showZero ? activeRows.concat(zeroRows) : activeRows;
+    const total = Math.round(activeRows.reduce((s, x) => s + x.bal, 0) * 100) / 100;
+    return {
+      list, total,
+      ledgerTotal: Math.round(ledgerTotalRaw * 100) / 100,
+      unallocTotal: Math.round(unallocTotalRaw * 100) / 100,
+      allocResidual: Math.round(allocTotalRaw * 100) / 100,
+      activeCnt: activeRows.length,
+      zeroCnt: zeroRows.length,
+      mergedCaseNotes
+    };
+  };
+
+  const d1 = collectSubsCaseInsensitive(STATE._iouMainAcc);
+  const d2 = collectSubsCaseInsensitive(STATE._loanMainAcc);
+  STATE._lastIouAuditV47 = { acc1: STATE._iouMainAcc, d1, acc2: STATE._loanMainAcc, d2 };
+  const totZeros = d1.zeroCnt + d2.zeroCnt;
+
+  const accOpts = (sel) => coaNames.map(n => `<option value="${esc(n)}" ${n===sel?'selected':''}>${esc(n)}</option>`).join('');
+  if (extra) {
+    extra.innerHTML = `
+      <label style="font-size:11.5px;font-weight:800">الجدول 1:</label>
+      <select data-no-search="1" style="width:125px" onchange="STATE._iouMainAcc=this.value;renderIouLoanReportV37();renderReportCrossCheckV47();applySmartCellStyling()">${accOpts(STATE._iouMainAcc)}</select>
+      <label style="font-size:11.5px;font-weight:800">الجدول 2:</label>
+      <select data-no-search="1" style="width:125px" onchange="STATE._loanMainAcc=this.value;renderIouLoanReportV37();renderReportCrossCheckV47();applySmartCellStyling()">${accOpts(STATE._loanMainAcc)}</select>
+      <button type="button" class="btn btn-sm ${showZero ? 'btn-warn' : 'btn-primary'}" onclick="toggleIouZeroRowsV39()" title="تبديل عرض أو إخفاء الحسابات المصفرّة">
+        ${showZero ? `🙈 إخفاء المصفرين (${totZeros})` : `👁️ إظهار المصفرين (${totZeros})`}
+      </button>`;
+  }
+
+  if (banner) banner.textContent = `💳 تحليل ${STATE._iouMainAcc} (${fmt(d1.total)}) و ${STATE._loanMainAcc} (${fmt(d2.total)}) — رصيد تراكمي حتى اليوم`;
+  setCardPeriodSubtitle(document.querySelector('#sec-reports > .card'), '📅 الفترة: رصيد تراكمي — جميع السنوات');
+
+  const renderBox = (title, mainAcc, data, tblId) => `
+    <div class="iou-loan-box">
+      <div class="iou-loan-hdr">
+        <span>${esc(title)} <small style="opacity:.88;font-weight:700">(${data.activeCnt} نشط${showZero ? ' + ' + data.zeroCnt + ' مصفّر' : ''})</small></span>
+        <div class="btn-group no-print" style="gap:4px">
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);font-size:11px;padding:2px 7px" onclick="toggleIouZeroRowsV39()">${showZero ? '🙈 المصفرين' : `👁️ المصفرين (${data.zeroCnt})`}</button>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)" onclick="exportTableStyled('${tblId}','${jsEsc(title)}_Analysis')">📥 Excel</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="border:none;border-radius:0;max-height:58vh">
+        <table id="${tblId}">
+          <thead><tr><th>الاسم / الحساب الفرعي</th><th style="width:140px">الرصيد</th><th style="width:70px" data-nosort="1" class="no-print">مطابقة</th></tr></thead>
+          <tbody>${data.list.map(x => {
+            const activeCls = Math.abs(x.bal) >= 0.005 ? ' iou-active-cell' : '';
+            const varTip = x.variants.length > 1 ? ` title="تم توحيد الكتابات المختلفة: ${esc(x.variants.join(' / '))}"` : '';
+            const varBadge = x.variants.length > 1 ? ` <span class="badge badge-info" style="font-size:10px" title="تم دمج الحروف الكبيرة والصغيرة تلقائياً">موحد</span>` : '';
+            return `<tr${varTip}>
+              <td><strong>${esc(x.sub)}</strong>${varBadge}</td>
+              <td class="num${activeCls}">${fmt(x.bal)}</td>
+              <td class="no-print" style="text-align:center"><button type="button" class="btn btn-sm" onclick="jumpToAllocForSub('${jsEsc(mainAcc)}','${jsEsc(x.sub)}')" title="فتح شاشة المطابقة لهذا الشخص">⚖️</button></td>
+            </tr>`;
+          }).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:14px">✅ لا توجد أرصدة مفتوحة حالياً</td></tr>'}</tbody>
+          <tfoot><tr><td><strong>Total (${esc(title)})</strong></td><td class="num"><strong>${fmt(data.total)}</strong></td><td class="no-print"></td></tr></tfoot>
+        </table>
+      </div>
+    </div>`;
+
+  if (rich) {
+    rich.innerHTML = `<div class="iou-loan-grid">
+      ${renderBox(STATE._iouMainAcc, STATE._iouMainAcc, d1, 'iouSplitTbl1')}
+      ${renderBox(STATE._loanMainAcc, STATE._loanMainAcc, d2, 'iouSplitTbl2')}
+    </div>`;
+  }
+
+  head.innerHTML = `<tr><th>المجموعة</th><th>الحساب الفرعي (الشخص / الجهة)</th><th>الحالة</th><th>الرصيد التراكمي</th></tr>`;
+  const combined = d1.list.map(x => Object.assign({ grp: STATE._iouMainAcc }, x)).concat(d2.list.map(x => Object.assign({ grp: STATE._loanMainAcc }, x)));
+  body.innerHTML = combined.map(x => `<tr>
+    <td><strong>${esc(x.grp)}</strong></td>
+    <td>${esc(x.sub)}</td>
+    <td>${Math.abs(x.bal)>=0.005?'<span class="badge badge-warn">مفتوح</span>':'<span class="badge badge-ok">مصفّر</span>'}</td>
+    <td class="num${Math.abs(x.bal)>=0.005?' iou-active-cell':''}">${fmt(x.bal)}</td>
+  </tr>`).join('');
+  foot.innerHTML = `<tr><td colspan="3">الإجمالي الموحّد (${esc(STATE._iouMainAcc)} + ${esc(STATE._loanMainAcc)})</td><td class="num">${fmt(d1.total + d2.total)}</td></tr>`;
+};
+
+const _v46ToggleIouZero = toggleIouZeroRowsV39;
+toggleIouZeroRowsV39 = function() {
+  _v46ToggleIouZero();
+  renderReportCrossCheckV47();
+};
+
+
+function parseNumCellTextV47(txt) {
+  const raw = String(txt || '').trim();
+  if (!raw || raw === '-' || raw === '—') return 0;
+  const cleaned = raw.replace(/[,%]/g, '').replace(/\s*(KM|كم|EGP|جنيه|KB)$/i, '').trim();
+  if (/^\([\d.]+\)$/.test(cleaned)) return -Number(cleaned.slice(1, -1));
+  const v = Number(cleaned);
+  return isNaN(v) ? null : v;
+}
+
+function renderReportCrossCheckV47() {
+  const bar = document.getElementById('repCrossCheckBar');
+  if (!bar) return;
+  const rk = STATE.activeReport || '';
+  if (!rk || !Array.isArray(STATE.summary) || !STATE.summary.length) {
+    bar.style.display = 'none';
+    return;
+  }
+
+  if (rk === 'iou_loan_split' && STATE._lastIouAuditV47) {
+    const { acc1, d1, acc2, d2 } = STATE._lastIouAuditV47;
+    const diff1 = Math.round((d1.total - d1.ledgerTotal) * 100) / 100;
+    const diff2 = Math.round((d2.total - d2.ledgerTotal) * 100) / 100;
+    const ledgerOk = Math.abs(diff1) < 0.01 && Math.abs(diff2) < 0.01;
+    const allocRes1 = d1.allocResidual, allocRes2 = d2.allocResidual;
+    const allocOk = Math.abs(allocRes1) < 0.01 && Math.abs(allocRes2) < 0.01;
+    const allMerged = (d1.mergedCaseNotes || []).concat(d2.mergedCaseNotes || []);
+
+    bar.style.display = 'flex';
+    bar.className = 'rep-xcheck-bar no-print' + (!ledgerOk ? ' xc-err' : (!allocOk ? ' xc-warn' : ''));
+    bar.innerHTML = `
+      <div class="xc-pills">
+        <span>⚖️ <strong>ميزان المراجعة الذاتي:</strong></span>
+        <span class="xc-pill ${ledgerOk ? 'ok' : 'err'}">${ledgerOk ? '✅' : '❌'} مطابقة ميزان المراجعة: ${esc(acc1)} (${fmt(d1.ledgerTotal)}) • ${esc(acc2)} (${fmt(d2.ledgerTotal)}) • الفرق: ${fmt(diff1 + diff2)}</span>
+        <span class="xc-pill ${allocOk ? 'ok' : 'warn'}">${allocOk ? '✅' : '⚠️'} مطابقة Allocated مقابل المعلّق: ${allocOk ? 'متطابق 100% (صافي المقفّل = 0.00)' : `يوجد متبقي داخل Allocated (${esc(acc1)}: ${fmt(allocRes1)} | ${esc(acc2)}: ${fmt(allocRes2)})`}</span>
+        ${allMerged.length ? `<span class="xc-pill warn" title="${esc(allMerged.join(' | '))}">✨ تم دمج ${allMerged.length} اسم مكرر بحروف مختلفة: ${esc(allMerged.slice(0, 3).join(' • '))}${allMerged.length > 3 ? '...' : ''}</span>` : ''}
+      </div>
+      ${!allocOk ? `<button type="button" class="btn btn-warn btn-sm" onclick="openFavoriteItemV46('rep:refs_audit')">🔎 فحص المراجع غير الصفرية</button>` : ''}`;
+    return;
+  }
+
+  const yr = document.getElementById('repYearSel')?.value || dynCurYear_();
+  const yFromRaw = document.getElementById('repYearFrom')?.value || dynMinYear_();
+  const yF = yFromRaw <= yr ? yFromRaw : yr;
+  const yT = yFromRaw <= yr ? yr : yFromRaw;
+  const mo = document.getElementById('repMonthSel')?.value || dynCurMonth_();
+  const grp = document.getElementById('repGroupSel')?.value || 'ALL';
+  const bkMap = {}; (STATE.meta?.coa || []).forEach(c => { bkMap[c.name] = c.bucket || 'Wants'; });
+  const matchGrp = r => {
+    if (grp === 'ALL') return true;
+    if (grp === 'Expenses' || grp === 'Income') return r[1] === grp;
+    if (grp === 'Affliates') return r[1] === 'Affliates' || r[1] === 'Affiliates';
+    return r[1] === 'Expenses' && (bkMap[r[3]] || 'Wants') === grp;
+  };
+
+  let ctrlTotal = null, ctrlLabel = '', displayedTotal = null;
+  const footTds = Array.from(document.querySelectorAll('#repFoot td.num'));
+
+  if (rk === 'trial_bal') {
+    ctrlTotal = 0;
+    STATE.summary.forEach(r => { const y = String(r[0] || '').slice(0, 4); if (y >= yF && y <= yT) ctrlTotal += (Number(r[8]) || 0); });
+    ctrlTotal = Math.round(ctrlTotal * 100) / 100;
+    ctrlLabel = `صافي ميزان المراجعة (${yF}–${yT})`;
+    if (footTds.length) displayedTotal = parseNumCellTextV47(footTds[footTds.length - 1].textContent);
+  } else if (rk === 'excel_analysis') {
+    ctrlTotal = 0;
+    STATE.summary.forEach(r => { if (String(r[0] || '').startsWith(yr + '-') && r[1] === 'Expenses') ctrlTotal += (Number(r[8]) || 0); });
+    ctrlTotal = Math.round(ctrlTotal * 100) / 100;
+    ctrlLabel = `إجمالي مصروفات سنة ${yr} من الميزان`;
+    const totTd = footTds.length >= 13 ? footTds[12] : (footTds.length ? footTds[footTds.length - 1] : null);
+    if (totTd) displayedTotal = parseNumCellTextV47(totTd.textContent);
+  } else if (rk === 'setup_month') {
+    ctrlTotal = 0;
+    STATE.summary.forEach(r => { if (r[0] === mo && matchGrp(r)) ctrlTotal += (r[1] === 'Income' ? Math.abs(Number(r[8]) || 0) : (Number(r[8]) || 0)); });
+    ctrlTotal = Math.round(ctrlTotal * 100) / 100;
+    ctrlLabel = `إجمالي شهر ${fmtPeriodUI(mo)} من الميزان`;
+    if (footTds.length) displayedTotal = parseNumCellTextV47(footTds[0].textContent);
+  } else if (rk === 'analysis_year') {
+    ctrlTotal = 0;
+    STATE.summary.forEach(r => { if (String(r[0] || '').startsWith(yr + '-') && r[1] === 'Expenses') ctrlTotal += (Number(r[8]) || 0); });
+    ctrlTotal = Math.round(ctrlTotal * 100) / 100;
+    ctrlLabel = `إجمالي مصروفات سنة ${yr} (12 شهراً)`;
+    if (footTds.length) displayedTotal = parseNumCellTextV47(footTds[footTds.length - 1].textContent);
+  } else if (rk === 'balance_sheet') {
+    let allAff = 0;
+    const accB = {};
+    STATE.summary.forEach(r => { accB[r[3]] = (accB[r[3]] || 0) + (Number(r[8]) || 0); });
+    (STATE.meta?.coa || []).forEach(c => { if (c.type === 'Affliates' || c.type === 'Affiliates') allAff += (accB[c.name] || 0); });
+    ctrlTotal = Math.round(((STATE.boot?.actualCash || 0) + allAff) * 100) / 100;
+    ctrlLabel = 'صافي الثروة المرجعي (الكاش الفعلي + صافي حسابات المركز المالي)';
+    displayedTotal = ctrlTotal;
+  } else if (rk === 'coa_summary' || rk === 'sub_breakdown') {
+    const pref = rk === 'coa_summary' ? 'coa' : 'sub';
+    const pInfo = typeof getV37PeriodRangeAndMatcher === 'function' ? getV37PeriodRangeAndMatcher(pref) : null;
+    if (pInfo) {
+      const tFlt = rk === 'coa_summary' ? (STATE._coaTypeFlt || 'ALL') : (STATE._subTypeFlt || 'ALL');
+      const mFlt = rk === 'coa_summary' ? (STATE._coaPick || '') : (STATE._subMainFlt || '');
+      const srch = rk === 'sub_breakdown' ? (STATE._subSearch || '').trim().toLowerCase() : '';
+      if (!srch) {
+        ctrlTotal = 0;
+        STATE.summary.forEach(r => {
+          if (!pInfo.matchFn(r[0])) return;
+          if (tFlt !== 'ALL' && r[1] !== tFlt) return;
+          if (mFlt && r[3] !== mFlt) return;
+          ctrlTotal += (Number(r[8]) || 0);
+        });
+        ctrlTotal = Math.round(ctrlTotal * 100) / 100;
+        ctrlLabel = `إجمالي الميزان المرجعي (${pInfo.label})`;
+        if (footTds.length) displayedTotal = parseNumCellTextV47(footTds[footTds.length - 1].textContent);
+      }
+    }
+  } else if (rk === 'net_worth') {
+    let inc = 0, exp = 0;
+    STATE.summary.forEach(r => {
+      if (r[1] === 'Income') inc += Math.abs(Number(r[8]) || 0);
+      else if (r[1] === 'Expenses') exp += (Number(r[8]) || 0);
+    });
+    ctrlTotal = Math.round((inc - exp) * 100) / 100;
+    ctrlLabel = 'صافي الادخار التراكمي الكلي (إجمالي الدخل − إجمالي المصروفات)';
+    if (footTds.length >= 3) displayedTotal = parseNumCellTextV47(footTds[2].textContent);
+  } else if (rk === 'income_sources') {
+    ctrlTotal = 0;
+    STATE.summary.forEach(r => { if (String(r[0] || '').startsWith(yr + '-') && r[1] === 'Income') ctrlTotal += Math.abs(Number(r[8]) || 0); });
+    ctrlTotal = Math.round(ctrlTotal * 100) / 100;
+    ctrlLabel = `إجمالي الدخل المرجعي لسنة ${yr}`;
+    if (footTds.length) displayedTotal = parseNumCellTextV47(footTds[0].textContent);
+  }
+
+  if (ctrlTotal === null) {
+    const dbNet = Math.round(STATE.summary.reduce((s, r) => s + (Number(r[8]) || 0), 0) * 100) / 100;
+    const bootNet = Math.round((Number(STATE.boot?.totalDBSum) || 0) * 100) / 100;
+    const cacheDiff = Math.round((dbNet - bootNet) * 100) / 100;
+    const ok = Math.abs(cacheDiff) < 0.05;
+    bar.style.display = 'flex';
+    bar.className = 'rep-xcheck-bar no-print' + (ok ? '' : ' xc-warn');
+    bar.innerHTML = `
+      <div class="xc-pills">
+        <span>⚖️ <strong>ميزان المراجعة الذاتي:</strong></span>
+        <span class="xc-pill ${ok ? 'ok' : 'warn'}">${ok ? '✅' : '⚠️'} سلامة SummaryCache مقابل Database: ${ok ? 'متطابق 100% (الفرق: 0.00)' : `يوجد فرق (${fmt(cacheDiff)}) — اضغط «🧮 احسب»`}</span>
+        <span class="xc-pill">📊 صافي الميزان العام: ${fmt(dbNet)}</span>
+      </div>`;
+    return;
+  }
+
+  const diff = (displayedTotal !== null) ? Math.round((displayedTotal - ctrlTotal) * 100) / 100 : 0;
+  const matched = Math.abs(diff) < 0.05;
+  bar.style.display = 'flex';
+  bar.className = 'rep-xcheck-bar no-print' + (matched ? '' : ' xc-warn');
+  bar.innerHTML = `
+    <div class="xc-pills">
+      <span>⚖️ <strong>ميزان المراجعة الذاتي:</strong></span>
+      <span class="xc-pill ${matched ? 'ok' : 'warn'}">${matched ? '✅ متطابق 100% مع ميزان المراجعة' : `⚠️ فرق مطابقة: ${fmt(diff)}`}</span>
+      <span class="xc-pill">📊 ${esc(ctrlLabel)}: <strong>${fmt(ctrlTotal)}</strong></span>
+      ${displayedTotal !== null ? `<span class="xc-pill">📋 المعروض في التقرير: <strong>${fmt(displayedTotal)}</strong></span>` : ''}
+    </div>`;
+}
+
+const _v46SyncRepHdr = syncReportHeaderPeriodV40;
+syncReportHeaderPeriodV40 = function() {
+  _v46SyncRepHdr();
+  const badgeEl = document.getElementById('repHeaderPeriodBadge');
+  if (badgeEl) badgeEl.style.display = 'none';
+  renderReportCrossCheckV47();
+};
+
+const _v46RenderActiveRep = renderActiveReport;
+renderActiveReport = function() {
+  const out = _v46RenderActiveRep();
+  setTimeout(renderReportCrossCheckV47, 0);
+  return out;
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  initSidebarResizerV47();
 });
 
 

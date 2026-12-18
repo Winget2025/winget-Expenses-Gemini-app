@@ -1967,7 +1967,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v52 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v53 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -3520,7 +3520,7 @@
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
                       <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
-                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v52 LTS</div>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v53 LTS</div>
                     </div>
                     <div class="btn-group">
                       <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
@@ -3663,7 +3663,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v52 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v53 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4388,15 +4388,31 @@ async function triggerPwaInstall() {
     return 'fnv_' + (h >>> 0).toString(16);
   }
 
+  let _LAST_REMOTE_AUTH_ERR = '';
   async function remotePost(payload) {
     const conn = getConn();
     if (!conn.url || !conn.key) throw new Error('لم يتم ربط التطبيق بشيت Google بعد — اضغط (إعداد ربط Google Sheets)');
-    const resp = await fetch(conn.url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.assign({ syncKey: conn.key }, payload))
-    });
-    const data = await resp.json();
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tmr = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
+    let resp;
+    try {
+      resp = await fetch(conn.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ syncKey: conn.key }, payload)),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+    } catch (netErr) {
+      if (tmr) clearTimeout(tmr);
+      if (netErr && netErr.name === 'AbortError') throw new Error('انتهت مهلة الاتصال بالسيرفر (25 ثانية) — جاري استخدام البيانات المحلية أو حاول مجدداً');
+      throw netErr;
+    }
+    if (tmr) clearTimeout(tmr);
+    const rawTxt = await resp.text();
+    let data = null;
+    try { data = JSON.parse(rawTxt); } catch (e) {
+      throw new Error('استجابة غير متوقعة من رابط Google Apps Script — تأكد أن الرابط ينتهي بـ /exec ومفتوح لـ Anyone');
+    }
     if (!data || !data.ok) {
       const msg = (data && data.error) || 'فشل الاتصال بالسيرفر';
       throw new Error(msg);
@@ -4440,7 +4456,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '52', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '53', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedH = localStorage.getItem(PW_HASH_KEY);
@@ -4451,6 +4467,7 @@ async function triggerPwaInstall() {
           _AES_KEY = await deriveAesKey(pw);
           if (navigator.onLine && getConn().url && getConn().key) {
             _LIVE_SERVER_TOK = '';
+            _LAST_REMOTE_AUTH_ERR = '';
             _BG_AUTH_PROMISE = remotePost({ action: 'auth', password: pw }).then(upg => {
               if (upg && upg.ok && upg.token) {
                 _LIVE_SERVER_TOK = upg.token;
@@ -4463,7 +4480,14 @@ async function triggerPwaInstall() {
                 if (typeof toast === 'function') toast('🔒 تم تغيير كلمة المرور على السيرفر — يرجى الدخول بكلمة المرور الجديدة', true);
               }
               return null;
-            }).catch(() => null);
+            }).catch(err => {
+              const em = String((err && err.message) || err || '');
+              _LAST_REMOTE_AUTH_ERR = em;
+              if (/مفتاح الربط|Sync Key|401|403/i.test(em)) {
+                if (typeof toast === 'function') toast('🔑 ' + em + ' — حدّث المفتاح من الضبط ← ربط هذا الجهاز', true);
+              }
+              return null;
+            });
           }
           return doneOk({ ok: true, token: 'OFFLINE_LOCAL_SESSION', fastUnlock: true });
         }
@@ -4550,6 +4574,9 @@ async function triggerPwaInstall() {
         }
         if (fnName === 'pingSession') return doneOk({ ok: true, offline: true });
         if (fnName === 'queryDatabase') return doneOk({ rows: [], totalMatched: 0, totalSum: 0, page: 1 });
+        if (_LAST_REMOTE_AUTH_ERR && /مفتاح الربط|Sync Key|401|403|مهلة|استجابة غير متوقعة/i.test(_LAST_REMOTE_AUTH_ERR)) {
+          return doneErr(new Error(_LAST_REMOTE_AUTH_ERR));
+        }
         doneErr(new Error('📴 أنت في الوضع الأوفلاين — تسجيل القيود والتقارير متاحان، أما هذه العملية فتحتاج اتصالاً بالإنترنت.'));
       }
     };
@@ -4563,7 +4590,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v52 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v53 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4620,7 +4647,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v52 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v53 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -15973,7 +16000,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v52') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v53') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -28978,7 +29005,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 52;
+const WINGET_LOCAL_APP_VER_V50 = 53;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -29424,6 +29451,11 @@ function refreshDevNotifStatusBadgeV52(lastCount) {
       }
       return;
     } catch (e) {}
+  }
+  if (!window.__WINGET_STANDALONE__) {
+    b.className = 'badge badge-info';
+    b.textContent = 'ℹ️ متاحة تلقائياً على تطبيق الموبايل APK والويندوز ورابط GitHub PWA';
+    return;
   }
   if (typeof Notification !== 'undefined') {
     if (Notification.permission === 'granted') {

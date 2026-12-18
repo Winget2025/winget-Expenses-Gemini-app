@@ -42,7 +42,7 @@ jobs:
           from PIL import Image
 
           with open('package.json', 'r', encoding='utf-8') as f:
-              pkg_ver = str(json.load(f).get('version', '43.0.0')).strip()
+              pkg_ver = str(json.load(f).get('version', '52.0.0')).strip()
           major_num = int(re.match(r'^(\d+)', pkg_ver).group(1)) if re.match(r'^(\d+)', pkg_ver) else 43
           has_ks = (os.environ.get('HAS_RELEASE_KEYSTORE', '').lower() == 'true')
 
@@ -105,15 +105,36 @@ jobs:
                   'android.permission.MODIFY_AUDIO_SETTINGS',
                   'android.permission.CAMERA',
                   'android.permission.USE_BIOMETRIC',
+                  'android.permission.POST_NOTIFICATIONS',
+                  'android.permission.RECEIVE_BOOT_COMPLETED',
+                  'android.permission.VIBRATE',
+                  'android.permission.WAKE_LOCK',
               ]
               add_tags = ''.join(
                   f'    <uses-permission android:name="{p}" />\n'
                   for p in perms if p not in mtxt
               )
+              if '<application' in mtxt and 'android:allowBackup' not in mtxt:
+                  mtxt = mtxt.replace('<application', '<application android:allowBackup="false"', 1)
+              elif 'android:allowBackup="true"' in mtxt:
+                  mtxt = mtxt.replace('android:allowBackup="true"', 'android:allowBackup="false"')
+              receivers_xml = (
+                  '        <receiver android:name=".WingetNotifReceiver" android:exported="false" />\n'
+                  '        <receiver android:name=".WingetBootReceiver" android:exported="false">\n'
+                  '            <intent-filter>\n'
+                  '                <action android:name="android.intent.action.BOOT_COMPLETED" />\n'
+                  '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n'
+                  '                <action android:name="android.intent.action.TIME_SET" />\n'
+                  '                <action android:name="android.intent.action.TIMEZONE_CHANGED" />\n'
+                  '            </intent-filter>\n'
+                  '        </receiver>\n'
+              )
+              if 'WingetNotifReceiver' not in mtxt and '</application>' in mtxt:
+                  mtxt = mtxt.replace('</application>', receivers_xml + '    </application>', 1)
               if add_tags and '</manifest>' in mtxt:
                   mtxt = mtxt.replace('</manifest>', add_tags + '</manifest>', 1)
-                  with open(manifest_path, 'w', encoding='utf-8') as f:
-                      f.write(mtxt)
+              with open(manifest_path, 'w', encoding='utf-8') as f:
+                  f.write(mtxt)
 
           gradle_path = 'android/app/build.gradle'
           if os.path.exists(gradle_path):
@@ -337,13 +358,533 @@ jobs:
           with open(os.path.join(pkg_dir, 'WingetBiometricBridge.java'), 'w', encoding='utf-8') as f:
               f.write('\n'.join(bridge_lines) + '\n')
 
+          ota_java = """package com.wingettech.expenses;
+
+          import android.content.Context;
+          import android.content.SharedPreferences;
+          import android.content.res.AssetManager;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebView;
+          import androidx.appcompat.app.AppCompatActivity;
+          import com.getcapacitor.Bridge;
+          import org.json.JSONObject;
+          import java.io.ByteArrayOutputStream;
+          import java.io.File;
+          import java.io.FileInputStream;
+          import java.io.FileOutputStream;
+          import java.io.InputStream;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import java.nio.charset.StandardCharsets;
+          import java.security.MessageDigest;
+
+          public class WingetOtaBridge {
+              private static final String PREF = "winget_ota_prefs_v50";
+              private static final String KEY_VER = "ota_ver";
+              private static final String KEY_PREV_VER = "ota_prev_ver";
+              private final AppCompatActivity activity;
+              private final Bridge bridge;
+              private final WebView webView;
+
+              public WingetOtaBridge(AppCompatActivity activity, Bridge bridge, WebView webView) {
+                  this.activity = activity;
+                  this.bridge = bridge;
+                  this.webView = webView;
+              }
+
+              public static File getOtaDir(Context ctx) {
+                  return new File(ctx.getFilesDir(), "winget_ota_live");
+              }
+
+              public static File getPrevHtml(Context ctx) {
+                  return new File(ctx.getFilesDir(), "winget_ota_prev.html");
+              }
+
+              public static int getActiveOtaVersion(Context ctx, int bundledVersionCode) {
+                  try {
+                      SharedPreferences sp = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+                      int v = sp.getInt(KEY_VER, 0);
+                      File idx = new File(getOtaDir(ctx), "index.html");
+                      if (v <= bundledVersionCode || !idx.exists() || idx.length() < 50000) {
+                          if (v > 0 && v <= bundledVersionCode) {
+                              sp.edit().remove(KEY_VER).remove(KEY_PREV_VER).apply();
+                              if (idx.exists()) idx.delete();
+                          }
+                          return 0;
+                      }
+                      return v;
+                  } catch (Exception e) { return 0; }
+              }
+
+              @JavascriptInterface
+              public String getStatus() {
+                  try {
+                      int v = getActiveOtaVersion(activity, BuildConfig.VERSION_CODE);
+                      JSONObject o = new JSONObject();
+                      o.put("platform", "android");
+                      o.put("bundledVersion", BuildConfig.VERSION_CODE);
+                      o.put("activeOtaVersion", v);
+                      o.put("hasBackup", getPrevHtml(activity).exists() || v > 0);
+                      return o.toString();
+                  } catch (Exception e) { return "{}"; }
+              }
+
+              @JavascriptInterface
+              public void applyUpdate(final String htmlUrl, final String expectedSha256, final int targetVer) {
+                  new Thread(() -> {
+                      try {
+                          if (htmlUrl == null || !htmlUrl.startsWith("https://raw.githubusercontent.com/")) {
+                              sendJsResult(false, 0, "مصدر التحديث غير مصرح به.");
+                              return;
+                          }
+                          if (expectedSha256 == null || !expectedSha256.matches("^[a-fA-F0-9]{64}$")) {
+                              sendJsResult(false, 0, "بصمة SHA-256 غير صالحة.");
+                              return;
+                          }
+                          HttpURLConnection conn = (HttpURLConnection) new URL(htmlUrl).openConnection();
+                          conn.setConnectTimeout(15000);
+                          conn.setReadTimeout(25000);
+                          conn.setInstanceFollowRedirects(true);
+                          conn.setRequestProperty("User-Agent", "WingetExpenses-Android-OTA/50");
+                          int code = conn.getResponseCode();
+                          if (code != 200) {
+                              sendJsResult(false, 0, "فشل التحميل (HTTP " + code + ")");
+                              return;
+                          }
+                          ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                          try (InputStream is = conn.getInputStream()) {
+                              byte[] buf = new byte[8192];
+                              int read;
+                              int total = 0;
+                              while ((read = is.read(buf)) != -1) {
+                                  total += read;
+                                  if (total > 15 * 1024 * 1024) {
+                                      sendJsResult(false, 0, "حجم ملف التحديث يتجاوز الحد الآمن.");
+                                      return;
+                                  }
+                                  baos.write(buf, 0, read);
+                              }
+                          }
+                          byte[] htmlBytes = baos.toByteArray();
+                          MessageDigest md = MessageDigest.getInstance("SHA-256");
+                          byte[] digest = md.digest(htmlBytes);
+                          StringBuilder sb = new StringBuilder();
+                          for (byte b : digest) sb.append(String.format("%02x", b & 0xff));
+                          if (!sb.toString().equalsIgnoreCase(expectedSha256)) {
+                              sendJsResult(false, 0, "فشل التحقق الأمني SHA-256 — تم إلغاء التحديث.");
+                              return;
+                          }
+                          String htmlStr = new String(htmlBytes, StandardCharsets.UTF_8);
+                          if (!htmlStr.contains("<title>Winget Expenses</title>") || !htmlStr.contains("</html>")) {
+                              sendJsResult(false, 0, "ملف التحديث غير مكتمل.");
+                              return;
+                          }
+
+                          File dir = getOtaDir(activity);
+                          if (!dir.exists()) dir.mkdirs();
+                          copyBundledStaticAssets(dir);
+
+                          File liveIdx = new File(dir, "index.html");
+                          if (liveIdx.exists()) copyFile(liveIdx, getPrevHtml(activity));
+
+                          File tmpIdx = new File(dir, "index.html.tmp");
+                          try (FileOutputStream fos = new FileOutputStream(tmpIdx)) {
+                              fos.write(htmlBytes);
+                          }
+                          if (liveIdx.exists()) liveIdx.delete();
+                          tmpIdx.renameTo(liveIdx);
+
+                          SharedPreferences sp = activity.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+                          int oldVer = sp.getInt(KEY_VER, 0);
+                          sp.edit().putInt(KEY_PREV_VER, oldVer).putInt(KEY_VER, targetVer).apply();
+
+                          activity.runOnUiThread(() -> {
+                              try {
+                                  bridge.setServerBasePath(dir.getAbsolutePath());
+                              } catch (Exception ignored) {}
+                              sendJsResult(true, targetVer, "");
+                          });
+                      } catch (Exception e) {
+                          sendJsResult(false, 0, e.getMessage() != null ? e.getMessage() : "OTA error");
+                      }
+                  }).start();
+              }
+
+              @JavascriptInterface
+              public String rollback() {
+                  try {
+                      File dir = getOtaDir(activity);
+                      File liveIdx = new File(dir, "index.html");
+                      File prev = getPrevHtml(activity);
+                      SharedPreferences sp = activity.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+                      int prevVer = sp.getInt(KEY_PREV_VER, 0);
+                      if (prev.exists() && prevVer > BuildConfig.VERSION_CODE) {
+                          copyFile(prev, liveIdx);
+                          prev.delete();
+                          sp.edit().putInt(KEY_VER, prevVer).remove(KEY_PREV_VER).apply();
+                          activity.runOnUiThread(() -> {
+                              try { bridge.setServerBasePath(dir.getAbsolutePath()); } catch (Exception ignored) {}
+                          });
+                      } else {
+                          if (liveIdx.exists()) liveIdx.delete();
+                          if (prev.exists()) prev.delete();
+                          sp.edit().remove(KEY_VER).remove(KEY_PREV_VER).apply();
+                          activity.runOnUiThread(() -> {
+                              try { bridge.setServerAssetPath("public"); } catch (Exception ignored) {}
+                          });
+                      }
+                      return "{\"ok\":true}";
+                  } catch (Exception e) {
+                      return "{\"ok\":false,\"error\":\"Rollback failed\"}";
+                  }
+              }
+
+              private void copyBundledStaticAssets(File dstDir) {
+                  String[] names = new String[]{"manifest.json", "icon-192.png", "icon-512.png"};
+                  AssetManager am = activity.getAssets();
+                  for (String name : names) {
+                      File outF = new File(dstDir, name);
+                      if (outF.exists() && outF.length() > 0) continue;
+                      try (InputStream is = am.open("public/" + name); FileOutputStream fos = new FileOutputStream(outF)) {
+                          byte[] buf = new byte[4096];
+                          int r;
+                          while ((r = is.read(buf)) != -1) fos.write(buf, 0, r);
+                      } catch (Exception ignored) {}
+                  }
+              }
+
+              private void copyFile(File src, File dst) throws Exception {
+                  try (InputStream is = new FileInputStream(src); FileOutputStream fos = new FileOutputStream(dst)) {
+                      byte[] buf = new byte[8192];
+                      int r;
+                      while ((r = is.read(buf)) != -1) fos.write(buf, 0, r);
+                  }
+              }
+
+              private void sendJsResult(boolean ok, int ver, String err) {
+                  try {
+                      JSONObject o = new JSONObject();
+                      o.put("ok", ok);
+                      o.put("version", ver);
+                      o.put("error", err != null ? err : "");
+                      final String js = "window.__WG_ON_OTA_RESULT__ && window.__WG_ON_OTA_RESULT__(" + JSONObject.quote(o.toString()) + ");";
+                      activity.runOnUiThread(() -> webView.evaluateJavascript(js, null));
+                  } catch (Exception ignored) {}
+              }
+          }
+          """
+          ota_lines = [line[10:] if line.startswith('          ') else line for line in ota_java.splitlines()]
+          with open(os.path.join(pkg_dir, 'WingetOtaBridge.java'), 'w', encoding='utf-8') as f:
+              f.write('\n'.join(ota_lines) + '\n')
+
+          notif_recv_java = """package com.wingettech.expenses;
+
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.os.Build;
+          import androidx.core.app.NotificationCompat;
+          import androidx.core.content.ContextCompat;
+
+          public class WingetNotifReceiver extends BroadcastReceiver {
+              public static final String CHANNEL_ID = "winget_reminders_v52";
+
+              @Override
+              public void onReceive(Context context, Intent intent) {
+                  if (context == null || intent == null) return;
+                  int id = intent.getIntExtra("notif_id", 1001);
+                  String title = intent.getStringExtra("notif_title");
+                  String body = intent.getStringExtra("notif_body");
+                  if (title == null || title.isEmpty()) title = "Winget Expenses";
+                  if (body == null) body = "";
+                  showNotificationNow(context, id, title, body);
+              }
+
+              public static void ensureChannel(Context ctx) {
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                      NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm != null && nm.getNotificationChannel(CHANNEL_ID) == null) {
+                          NotificationChannel ch = new NotificationChannel(
+                                  CHANNEL_ID,
+                                  "تذكيرات ومهام Winget Expenses",
+                                  NotificationManager.IMPORTANCE_HIGH
+                          );
+                          ch.setDescription("تنبيهات التذكيرات المالية ومواعيد الأجندة اليومية وانتهاء الوثائق");
+                          ch.enableVibration(true);
+                          ch.enableLights(true);
+                          nm.createNotificationChannel(ch);
+                      }
+                  }
+              }
+
+              public static void showNotificationNow(Context ctx, int id, String title, String body) {
+                  try {
+                      if (Build.VERSION.SDK_INT >= 33) {
+                          if (ContextCompat.checkSelfPermission(ctx, "android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                              return;
+                          }
+                      }
+                      ensureChannel(ctx);
+                      NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm == null) return;
+
+                      Intent tapIntent = new Intent(ctx, MainActivity.class);
+                      tapIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                      int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) piFlags |= PendingIntent.FLAG_IMMUTABLE;
+                      PendingIntent tapPi = PendingIntent.getActivity(ctx, id, tapIntent, piFlags);
+
+                      int iconRes = ctx.getApplicationInfo().icon;
+                      if (iconRes == 0) iconRes = android.R.drawable.ic_popup_reminder;
+
+                      NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL_ID)
+                              .setSmallIcon(iconRes)
+                              .setContentTitle(title)
+                              .setContentText(body)
+                              .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
+                              .setPriority(NotificationCompat.PRIORITY_HIGH)
+                              .setDefaults(NotificationCompat.DEFAULT_ALL)
+                              .setAutoCancel(true)
+                              .setContentIntent(tapPi);
+                      nm.notify(id, b.build());
+                  } catch (Exception ignored) {}
+              }
+          }
+          """
+          nr_lines = [line[10:] if line.startswith('          ') else line for line in notif_recv_java.splitlines()]
+          with open(os.path.join(pkg_dir, 'WingetNotifReceiver.java'), 'w', encoding='utf-8') as f:
+              f.write('\n'.join(nr_lines) + '\n')
+
+          boot_recv_java = """package com.wingettech.expenses;
+
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+
+          public class WingetBootReceiver extends BroadcastReceiver {
+              @Override
+              public void onReceive(Context context, Intent intent) {
+                  if (context == null) return;
+                  WingetNotifBridge.rescheduleSaved(context);
+              }
+          }
+          """
+          br_lines = [line[10:] if line.startswith('          ') else line for line in boot_recv_java.splitlines()]
+          with open(os.path.join(pkg_dir, 'WingetBootReceiver.java'), 'w', encoding='utf-8') as f:
+              f.write('\n'.join(br_lines) + '\n')
+
+          notif_bridge_java = """package com.wingettech.expenses;
+
+          import android.app.AlarmManager;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.content.pm.PackageManager;
+          import android.os.Build;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebView;
+          import androidx.appcompat.app.AppCompatActivity;
+          import androidx.core.app.ActivityCompat;
+          import androidx.core.content.ContextCompat;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          public class WingetNotifBridge {
+              private static final String PREF = "winget_notif_store_v52";
+              private static final String KEY_ITEMS = "scheduled_items_json";
+              public static final int REQ_CODE_NOTIF = 5201;
+              private final AppCompatActivity activity;
+              private final WebView webView;
+
+              public WingetNotifBridge(AppCompatActivity activity, WebView webView) {
+                  this.activity = activity;
+                  this.webView = webView;
+                  WingetNotifReceiver.ensureChannel(activity);
+              }
+
+              private static boolean isGranted(Context ctx) {
+                  try {
+                      if (Build.VERSION.SDK_INT >= 33) {
+                          if (ContextCompat.checkSelfPermission(ctx, "android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                              return false;
+                          }
+                      }
+                      NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                          return nm.areNotificationsEnabled();
+                      }
+                      return true;
+                  } catch (Exception e) { return false; }
+              }
+
+              @JavascriptInterface
+              public String getStatus() {
+                  try {
+                      SharedPreferences sp = activity.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+                      JSONArray arr = new JSONArray(sp.getString(KEY_ITEMS, "[]"));
+                      long now = System.currentTimeMillis();
+                      int active = 0;
+                      for (int i = 0; i < arr.length(); i++) {
+                          if (arr.getJSONObject(i).optLong("triggerAt", 0) > now) active++;
+                      }
+                      JSONObject o = new JSONObject();
+                      o.put("supported", true);
+                      o.put("granted", isGranted(activity));
+                      o.put("scheduledCount", active);
+                      return o.toString();
+                  } catch (Exception e) { return "{\"supported\":true,\"granted\":false,\"scheduledCount\":0}"; }
+              }
+
+              @JavascriptInterface
+              public void requestPermission() {
+                  activity.runOnUiThread(() -> {
+                      if (Build.VERSION.SDK_INT >= 33) {
+                          if (ContextCompat.checkSelfPermission(activity, "android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED) {
+                              dispatchPermResult(true);
+                          } else {
+                              ActivityCompat.requestPermissions(activity, new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_CODE_NOTIF);
+                          }
+                      } else {
+                          dispatchPermResult(isGranted(activity));
+                      }
+                  });
+              }
+
+              public void dispatchPermResult(boolean granted) {
+                  final String js = "window.__WG_ON_NOTIF_PERM__ && window.__WG_ON_NOTIF_PERM__(" + (granted ? "true" : "false") + ");";
+                  activity.runOnUiThread(() -> webView.evaluateJavascript(js, null));
+              }
+
+              @JavascriptInterface
+              public String syncSchedule(String jsonArrayStr) {
+                  try {
+                      cancelSavedAlarms(activity);
+                      JSONArray incoming = new JSONArray(jsonArrayStr != null ? jsonArrayStr : "[]");
+                      JSONArray clean = new JSONArray();
+                      long now = System.currentTimeMillis();
+                      int limit = Math.min(incoming.length(), 60);
+                      for (int i = 0; i < limit; i++) {
+                          JSONObject it = incoming.optJSONObject(i);
+                          if (it == null) continue;
+                          long ts = it.optLong("triggerAt", 0);
+                          if (ts <= now - 10000) continue;
+                          clean.put(it);
+                      }
+                      SharedPreferences sp = activity.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+                      sp.edit().putString(KEY_ITEMS, clean.toString()).apply();
+                      int count = scheduleArray(activity, clean);
+                      JSONObject res = new JSONObject();
+                      res.put("ok", true);
+                      res.put("scheduled", count);
+                      return res.toString();
+                  } catch (Exception e) {
+                      return "{\"ok\":false,\"scheduled\":0}";
+                  }
+              }
+
+              @JavascriptInterface
+              public String sendTestNotification(String title, String body) {
+                  WingetNotifReceiver.showNotificationNow(activity, 995201, title != null ? title : "Winget Expenses", body != null ? body : "");
+                  return "{\"ok\":true}";
+              }
+
+              @JavascriptInterface
+              public String clearAll() {
+                  cancelSavedAlarms(activity);
+                  activity.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit().putString(KEY_ITEMS, "[]").apply();
+                  return "{\"ok\":true}";
+              }
+
+              public static void rescheduleSaved(Context ctx) {
+                  try {
+                      SharedPreferences sp = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+                      JSONArray arr = new JSONArray(sp.getString(KEY_ITEMS, "[]"));
+                      scheduleArray(ctx, arr);
+                  } catch (Exception ignored) {}
+              }
+
+              private static void cancelSavedAlarms(Context ctx) {
+                  try {
+                      AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+                      if (am == null) return;
+                      SharedPreferences sp = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+                      JSONArray arr = new JSONArray(sp.getString(KEY_ITEMS, "[]"));
+                      int piFlags = PendingIntent.FLAG_NO_CREATE;
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) piFlags |= PendingIntent.FLAG_IMMUTABLE;
+                      for (int i = 0; i < arr.length(); i++) {
+                          JSONObject it = arr.optJSONObject(i);
+                          if (it == null) continue;
+                          int id = it.optInt("id", 0);
+                          if (id <= 0) continue;
+                          Intent intent = new Intent(ctx, WingetNotifReceiver.class);
+                          PendingIntent pi = PendingIntent.getBroadcast(ctx, id, intent, piFlags);
+                          if (pi != null) {
+                              am.cancel(pi);
+                              pi.cancel();
+                          }
+                      }
+                  } catch (Exception ignored) {}
+              }
+
+              private static int scheduleArray(Context ctx, JSONArray arr) {
+                  int count = 0;
+                  try {
+                      AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+                      if (am == null) return 0;
+                      long now = System.currentTimeMillis();
+                      int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) piFlags |= PendingIntent.FLAG_IMMUTABLE;
+                      for (int i = 0; i < arr.length(); i++) {
+                          JSONObject it = arr.optJSONObject(i);
+                          if (it == null) continue;
+                          int id = it.optInt("id", 1000 + i);
+                          long triggerAt = it.optLong("triggerAt", 0);
+                          if (triggerAt <= now - 10000) continue;
+                          if (triggerAt < now + 2000) triggerAt = now + 2000;
+                          Intent intent = new Intent(ctx, WingetNotifReceiver.class);
+                          intent.putExtra("notif_id", id);
+                          intent.putExtra("notif_title", it.optString("title", "Winget Expenses"));
+                          intent.putExtra("notif_body", it.optString("body", ""));
+                          PendingIntent pi = PendingIntent.getBroadcast(ctx, id, intent, piFlags);
+                          if (Build.VERSION.SDK_INT >= 31) {
+                              if (am.canScheduleExactAlarms()) {
+                                  am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi);
+                              } else {
+                                  am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi);
+                              }
+                          } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                              am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi);
+                          } else {
+                              am.set(AlarmManager.RTC_WAKEUP, triggerAt, pi);
+                          }
+                          count++;
+                      }
+                  } catch (Exception ignored) {}
+                  return count;
+              }
+          }
+          """
+          nb_lines = [line[10:] if line.startswith('          ') else line for line in notif_bridge_java.splitlines()]
+          with open(os.path.join(pkg_dir, 'WingetNotifBridge.java'), 'w', encoding='utf-8') as f:
+              f.write('\n'.join(nb_lines) + '\n')
+
           main_act_java = """package com.wingettech.expenses;
 
+          import android.content.pm.PackageManager;
           import android.os.Bundle;
           import android.webkit.WebView;
           import com.getcapacitor.BridgeActivity;
+          import java.io.File;
 
           public class MainActivity extends BridgeActivity {
+              private WingetNotifBridge notifBridge;
+
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
@@ -351,8 +892,24 @@ jobs:
                       if (this.bridge != null && this.bridge.getWebView() != null) {
                           WebView wv = this.bridge.getWebView();
                           wv.addJavascriptInterface(new WingetBiometricBridge(this, wv), "WingetAndroidBio");
+                          wv.addJavascriptInterface(new WingetOtaBridge(this, this.bridge, wv), "WingetAndroidOta");
+                          this.notifBridge = new WingetNotifBridge(this, wv);
+                          wv.addJavascriptInterface(this.notifBridge, "WingetAndroidNotif");
+                          if (WingetOtaBridge.getActiveOtaVersion(this, BuildConfig.VERSION_CODE) > 0) {
+                              File otaDir = WingetOtaBridge.getOtaDir(this);
+                              this.bridge.setServerBasePath(otaDir.getAbsolutePath());
+                          }
                       }
                   } catch (Exception ignored) {}
+              }
+
+              @Override
+              public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+                  super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+                  if (requestCode == WingetNotifBridge.REQ_CODE_NOTIF && this.notifBridge != null) {
+                      boolean granted = grantResults != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+                      this.notifBridge.dispatchPermResult(granted);
+                  }
               }
           }
           """
@@ -396,7 +953,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APP_VER=$(node -p "'v' + (require('./package.json').version || '43').split('.')[0]")
+          APP_VER=$(node -p "'v' + (require('./package.json').version || '52').split('.')[0]")
           APK_NAME="Winget_Expenses_${APP_VER}.apk"
           echo "APP_VER=$APP_VER" >> "$GITHUB_ENV"
           echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"

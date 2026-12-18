@@ -28,7 +28,7 @@ jobs:
       - name: Prepare Desktop Files & Generate Classic W .ico
         shell: pwsh
         run: |
-          $ver = (node -p "require('./package.json').version || '43.0.0'").Trim()
+          $ver = (node -p "require('./package.json').version || '52.0.0'").Trim()
           $shortVer = "v" + ($ver.Split('.')[0])
           "APP_VER=$shortVer" | Out-File -FilePath $env:GITHUB_ENV -Append
           "FULL_VER=$ver" | Out-File -FilePath $env:GITHUB_ENV -Append

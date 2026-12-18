@@ -42,7 +42,7 @@ jobs:
           from PIL import Image
 
           with open('package.json', 'r', encoding='utf-8') as f:
-              pkg_ver = str(json.load(f).get('version', '52.0.0')).strip()
+              pkg_ver = str(json.load(f).get('version', '53.0.0')).strip()
           major_num = int(re.match(r'^(\d+)', pkg_ver).group(1)) if re.match(r'^(\d+)', pkg_ver) else 43
           has_ks = (os.environ.get('HAS_RELEASE_KEYSTORE', '').lower() == 'true')
 
@@ -400,6 +400,15 @@ jobs:
                   return new File(ctx.getFilesDir(), "winget_ota_prev.html");
               }
 
+              public static int getBundledVersionCode(Context ctx) {
+                  try {
+                      if (android.os.Build.VERSION.SDK_INT >= 28) {
+                          return (int) ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).getLongVersionCode();
+                      }
+                      return ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionCode;
+                  } catch (Exception e) { return 53; }
+              }
+
               public static int getActiveOtaVersion(Context ctx, int bundledVersionCode) {
                   try {
                       SharedPreferences sp = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE);
@@ -419,10 +428,10 @@ jobs:
               @JavascriptInterface
               public String getStatus() {
                   try {
-                      int v = getActiveOtaVersion(activity, BuildConfig.VERSION_CODE);
+                      int v = getActiveOtaVersion(activity, getBundledVersionCode(activity));
                       JSONObject o = new JSONObject();
                       o.put("platform", "android");
-                      o.put("bundledVersion", BuildConfig.VERSION_CODE);
+                      o.put("bundledVersion", getBundledVersionCode(activity));
                       o.put("activeOtaVersion", v);
                       o.put("hasBackup", getPrevHtml(activity).exists() || v > 0);
                       return o.toString();
@@ -518,7 +527,7 @@ jobs:
                       File prev = getPrevHtml(activity);
                       SharedPreferences sp = activity.getSharedPreferences(PREF, Context.MODE_PRIVATE);
                       int prevVer = sp.getInt(KEY_PREV_VER, 0);
-                      if (prev.exists() && prevVer > BuildConfig.VERSION_CODE) {
+                      if (prev.exists() && prevVer > getBundledVersionCode(activity)) {
                           copyFile(prev, liveIdx);
                           prev.delete();
                           sp.edit().putInt(KEY_VER, prevVer).remove(KEY_PREV_VER).apply();
@@ -533,9 +542,9 @@ jobs:
                               try { bridge.setServerAssetPath("public"); } catch (Exception ignored) {}
                           });
                       }
-                      return "{\"ok\":true}";
+                      return "{\\"ok\\":true}";
                   } catch (Exception e) {
-                      return "{\"ok\":false,\"error\":\"Rollback failed\"}";
+                      return "{\\"ok\\":false,\\"error\\":\\"Rollback failed\\"}";
                   }
               }
 
@@ -738,7 +747,7 @@ jobs:
                       o.put("granted", isGranted(activity));
                       o.put("scheduledCount", active);
                       return o.toString();
-                  } catch (Exception e) { return "{\"supported\":true,\"granted\":false,\"scheduledCount\":0}"; }
+                  } catch (Exception e) { return "{\\"supported\\":true,\\"granted\\":false,\\"scheduledCount\\":0}"; }
               }
 
               @JavascriptInterface
@@ -784,21 +793,21 @@ jobs:
                       res.put("scheduled", count);
                       return res.toString();
                   } catch (Exception e) {
-                      return "{\"ok\":false,\"scheduled\":0}";
+                      return "{\\"ok\\":false,\\"scheduled\\":0}";
                   }
               }
 
               @JavascriptInterface
               public String sendTestNotification(String title, String body) {
                   WingetNotifReceiver.showNotificationNow(activity, 995201, title != null ? title : "Winget Expenses", body != null ? body : "");
-                  return "{\"ok\":true}";
+                  return "{\\"ok\\":true}";
               }
 
               @JavascriptInterface
               public String clearAll() {
                   cancelSavedAlarms(activity);
                   activity.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit().putString(KEY_ITEMS, "[]").apply();
-                  return "{\"ok\":true}";
+                  return "{\\"ok\\":true}";
               }
 
               public static void rescheduleSaved(Context ctx) {
@@ -895,7 +904,7 @@ jobs:
                           wv.addJavascriptInterface(new WingetOtaBridge(this, this.bridge, wv), "WingetAndroidOta");
                           this.notifBridge = new WingetNotifBridge(this, wv);
                           wv.addJavascriptInterface(this.notifBridge, "WingetAndroidNotif");
-                          if (WingetOtaBridge.getActiveOtaVersion(this, BuildConfig.VERSION_CODE) > 0) {
+                          if (WingetOtaBridge.getActiveOtaVersion(this, WingetOtaBridge.getBundledVersionCode(this)) > 0) {
                               File otaDir = WingetOtaBridge.getOtaDir(this);
                               this.bridge.setServerBasePath(otaDir.getAbsolutePath());
                           }
@@ -953,7 +962,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APP_VER=$(node -p "'v' + (require('./package.json').version || '52').split('.')[0]")
+          APP_VER=$(node -p "'v' + (require('./package.json').version || '53').split('.')[0]")
           APK_NAME="Winget_Expenses_${APP_VER}.apk"
           echo "APP_VER=$APP_VER" >> "$GITHUB_ENV"
           echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"

@@ -1901,6 +1901,20 @@
     .cmp-pill:hover { border-color: var(--primary); color: var(--primary); }
     .cmp-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+  
+     
+    .ota-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 9px 14px; margin-bottom: 10px; border-radius: 10px;
+      background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 55%, #ecfdf5 100%);
+      border: 1.5px solid #2563eb; color: #0f172a; font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.16);
+    }
+    [data-theme="dark"] .ota-banner {
+      background: linear-gradient(90deg, rgba(37,99,235,.28), rgba(16,185,129,.2));
+      color: #f1f5f9; border-color: #60a5fa;
+    }
+
   </style>
 </head>
 <body>
@@ -1953,7 +1967,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v49 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v52 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -2091,6 +2105,7 @@
 
     <main class="content-wrap">
       <div id="printReportHeaderV46" class="print-only-hdr"></div>
+      <div id="otaUpdateBannerV50" class="ota-banner no-print" style="display:none"></div>
 
       
             
@@ -3501,6 +3516,18 @@
                     </div>
                   </div>
                 </div>
+                <div id="otaSettingsRowV50" style="display:none;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <div>
+                      <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v52 LTS</div>
+                    </div>
+                    <div class="btn-group">
+                      <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
+                      <button type="button" class="btn btn-warn btn-sm" id="otaRollbackBtnV50" style="display:none" onclick="rollbackOtaUpdateV50()">↩️ الرجوع للنسخة السابقة</button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="card" id="periodLockSettingsCard" style="margin-top:10px;background:var(--surface-2);border:1.5px solid var(--border)">
@@ -3540,6 +3567,45 @@
                   <button class="btn btn-primary btn-sm" onclick="saveReminderPrefsUI()">💾 حفظ التنبيهات</button>
                   <button class="btn btn-sm" onclick="showStartupRemindersModal(true)">👁️ معاينة الآن</button>
                 </div>
+              </div>
+            </div>
+
+            <div class="card" id="deviceNotifSettingsCardV52" style="margin-top:10px;background:var(--surface-2);border:1.5px solid var(--primary)">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+                <h4 style="margin:0;color:var(--primary)">📲 إشعارات الموبايل والكمبيوتر (تذكيرات + مواعيد الأجندة + الوثائق)</h4>
+                <span class="badge badge-info" id="devNotifStatusBadgeV52">جاهز للتفعيل</span>
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin:0 0 9px">على <strong>تطبيق الأندرويد (APK)</strong> تُجدول الإشعارات داخل نظام الموبايل نفسه (<code>AlarmManager</code>) فتظهر على شاشة موبايلك في موعدها <strong>حتى لو التطبيق مغلق أو أعدت تشغيل الموبايل</strong>! وعلى الويندوز والويب تظهر كإشعارات نظام فورية.</p>
+              <div class="grid-4" style="align-items:end">
+                <div class="field"><label>حالة الإشعارات على هذا الجهاز</label>
+                  <select id="sDevNotifEnabledV52" data-no-search="1">
+                    <option value="Yes">مفعّلة (ON)</option>
+                    <option value="No">متوقفة (OFF)</option>
+                  </select>
+                </div>
+                <div class="field"><label>تنبيه مواعيد الأجندة قبل الموعد بـ</label>
+                  <select id="sDevNotifLeadV52" data-no-search="1">
+                    <option value="0">في الموعد بالضبط</option>
+                    <option value="10">قبل 10 دقائق</option>
+                    <option value="15" selected>قبل 15 دقيقة</option>
+                    <option value="30">قبل 30 دقيقة</option>
+                    <option value="60">قبل ساعة</option>
+                  </select>
+                </div>
+                <div class="field"><label>ساعة التذكير الصباحي (للتذكيرات اليومية)</label>
+                  <input type="time" id="sDevNotifHourV52" value="09:00">
+                </div>
+                <div class="field"><label>الخصوصية على شاشة القفل</label>
+                  <select id="sDevNotifHideAmtV52" data-no-search="1">
+                    <option value="Yes">إخفاء المبالغ المالية (موصى به)</option>
+                    <option value="No">إظهار المبلغ في الإشعار</option>
+                  </select>
+                </div>
+              </div>
+              <div class="btn-group" style="margin-top:9px">
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveAndEnableDeviceNotifsUI()">💾 حفظ وتفعيل الإشعارات</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="sendTestDeviceNotifUI()">🧪 إرسال إشعار تجريبي الآن</button>
+                <button type="button" class="btn btn-sm" onclick="syncDeviceNotificationsV52(true)">🔄 مزامنة جدول التنبيهات الآن</button>
               </div>
             </div>
 
@@ -3597,7 +3663,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v49 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v52 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4374,7 +4440,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '49', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '52', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedH = localStorage.getItem(PW_HASH_KEY);
@@ -4497,7 +4563,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v49 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v52 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4554,7 +4620,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v49 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v52 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -5293,7 +5359,7 @@ function renderDbTable(res, bodyId, isMaint) {
     else if (tc.enabled && incSet.has(r.ser)) st = `background:${tc.incColor};`;
     const acts = `<button class="btn btn-sm" onclick="openEditDbRowModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteDbRowUI(${r.rowNum},${r.ser})">🗑️</button>`;
     if (isMaint) return `<tr style="${st}"><td>${r.ser}</td><td>#${r.jv}</td><td>${fmtDateUI(r.date)}</td><td>${fmtPeriodUI(r.period)}</td><td>${r.code}</td><td>${esc(r.type)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.subCategory)}</td><td>${esc(r.description)}</td><td>${esc(r.analysis)}</td><td class="num">${fmt(r.amount)}</td><td>${esc(r.cash)}</td><td>${esc(r.marker)}</td><td>${esc(r.entryMode)}</td><td class="btn-group">${acts}</td></tr>`;
-    return `<tr style="${st}"><td><input type="checkbox" class="db-chk" value="${r.rowNum}"></td><td>${r.ser}</td><td><a href="#" onclick="document.getElementById('recallJvInput').value=${r.jv};openTab('entry');recallJVUI(false);return false;" style="font-weight:800;color:var(--primary)">#${r.jv}</a></td><td>${fmtDateUI(r.date)}</td><td>${fmtPeriodUI(r.period)}</td><td>${esc(r.type)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.subCategory)}</td><td>${esc(r.description)}</td><td>${esc(r.analysis)}</td><td class="num">${fmt(r.amount)}</td><td>${esc(r.cash)}</td><td><span class="badge ${r.marker==='Allocated'?'badge-ok':(r.marker==='Not Allocated'?'badge-warn':'badge-info')}">${esc(r.marker||'Not Allocated')}</span></td><td class="btn-group">${acts}</td></tr>`;
+    return `<tr style="${st}"><td><input type="checkbox" class="db-chk" value="${r.rowNum}" data-ser="${r.ser}"></td><td>${r.ser}</td><td><a href="#" onclick="document.getElementById('recallJvInput').value=${r.jv};openTab('entry');recallJVUI(false);return false;" style="font-weight:800;color:var(--primary)">#${r.jv}</a></td><td>${fmtDateUI(r.date)}</td><td>${fmtPeriodUI(r.period)}</td><td>${esc(r.type)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.subCategory)}</td><td>${esc(r.description)}</td><td>${esc(r.analysis)}</td><td class="num">${fmt(r.amount)}</td><td>${esc(r.cash)}</td><td><span class="badge ${r.marker==='Allocated'?'badge-ok':(r.marker==='Not Allocated'?'badge-warn':'badge-info')}">${esc(r.marker||'Not Allocated')}</span></td><td class="btn-group">${acts}</td></tr>`;
   }).join('') || `<tr><td colspan="${isMaint?15:14}" style="text-align:center">—</td></tr>`;
 }
 function openEditDbRowModal(r) {
@@ -15907,7 +15973,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v49') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v52') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -28904,6 +28970,731 @@ window.addEventListener('DOMContentLoaded', () => {
   const st = localStorage.getItem(CLOCK_STYLE_LS_V49) || 'classic';
   setClockStyleV49(st);
 });
+
+
+
+
+
+
+
+
+const WINGET_LOCAL_APP_VER_V50 = 52;
+const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
+
+function getOtaRepoCoordsV50() {
+  const gh = (STATE.meta && STATE.meta.githubStatus) || {};
+  return {
+    owner: String(gh.owner || 'Winget2025').trim() || 'Winget2025',
+    repo: String(gh.repo || 'winget-Expenses-Gemini-app').trim() || 'winget-Expenses-Gemini-app',
+    branch: String(gh.branch || 'main').trim() || 'main'
+  };
+}
+
+function getOtaPlatformV50() {
+  if (!window.__WINGET_STANDALONE__) return 'gas';
+  if (typeof window.WingetAndroidOta !== 'undefined' && typeof window.WingetAndroidOta.applyUpdate === 'function') return 'android';
+  if (/Electron/i.test(navigator.userAgent || '') && location.hostname === '127.0.0.1') return 'windows';
+  return 'pwa';
+}
+
+async function fetchOtaNativeStatusV50() {
+  const plat = getOtaPlatformV50();
+  if (plat === 'android') {
+    try { return JSON.parse(window.WingetAndroidOta.getStatus() || '{}'); } catch (e) { return { platform: 'android' }; }
+  }
+  if (plat === 'windows') {
+    try {
+      const r = await fetch('/__ota/status', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      if (r.ok) return await r.json();
+    } catch (e) {}
+  }
+  return { platform: plat, activeOtaVersion: 0, hasBackup: false };
+}
+
+async function refreshOtaSettingsRowV50() {
+  const row = document.getElementById('otaSettingsRowV50');
+  const lbl = document.getElementById('otaSettingsStatusLbl');
+  const rbBtn = document.getElementById('otaRollbackBtnV50');
+  const plat = getOtaPlatformV50();
+  if (!row) return;
+  if (plat === 'gas') { row.style.display = 'none'; return; }
+  row.style.display = 'block';
+  const st = await fetchOtaNativeStatusV50();
+  const platLabel = plat === 'android' ? 'أندرويد APK' : (plat === 'windows' ? 'ويندوز EXE/MSI' : 'ويب PWA');
+  if (lbl) {
+    lbl.textContent = `الإصدار المثبّت حالياً: v${WINGET_LOCAL_APP_VER_V50} LTS (${platLabel})${st && st.activeOtaVersion ? ' • محدّث هوائياً (OTA v' + st.activeOtaVersion + ')' : ' • النسخة المدمجة'}`;
+  }
+  if (rbBtn) rbBtn.style.display = (st && (st.hasBackup || st.activeOtaVersion > 0)) ? 'inline-flex' : 'none';
+}
+
+function renderOtaBannerV50(info) {
+  const box = document.getElementById('otaUpdateBannerV50');
+  if (!box) return;
+  if (!info) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  STATE._pendingOtaInfoV50 = info;
+  const kb = info.sizeBytes ? Math.round(info.sizeBytes / 1024) + ' KB' : '~1.7 MB';
+  box.style.display = 'flex';
+  box.innerHTML = `
+    <div>
+      ✨ <strong>يتوفر تحديث جديد للتطبيق: v${Number(info.version)} LTS</strong>
+      <span style="font-weight:600;color:var(--muted);font-size:11.5px;margin-inline-start:6px">(${esc(kb)} • تحميل سريع في ثانيتين بفحص أمان SHA-256 بدون إعادة تثبيت)</span>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-success btn-sm" id="otaApplyNowBtnV50" onclick="applyOtaUpdateNowV50()">⬇️ حدّث الآن</button>
+      <button type="button" class="btn btn-sm" onclick="dismissOtaUpdateV50(${Number(info.version)})">✕ خليك على النسخة الحالية</button>
+    </div>`;
+}
+
+function dismissOtaUpdateV50(ver) {
+  try { sessionStorage.setItem(OTA_DISMISSED_KEY_V50, String(ver || '')); } catch (e) {}
+  renderOtaBannerV50(null);
+  toast('👍 تمام — مستمر على نسختك الحالية (تقدر تحدّث في أي وقت من الضبط ← فحص التحديثات)');
+}
+
+async function checkOtaUpdateV50(manual) {
+  const plat = getOtaPlatformV50();
+  if (plat === 'gas') {
+    if (manual) toast('ℹ️ أنت تعمل مباشرةً على Google Apps Script (أحدث نسخة دائماً)');
+    return;
+  }
+  if (!navigator.onLine) {
+    if (manual) toast('📴 لا يوجد اتصال بالإنترنت حالياً لفحص التحديثات', true);
+    return;
+  }
+  try {
+    const { owner, repo, branch } = getOtaRepoCoordsV50();
+    const manifestUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/www/version.json?ts=${Date.now()}`;
+    const resp = await fetch(manifestUrl, { cache: 'no-store' });
+    if (!resp.ok) {
+      if (manual) toast('ℹ️ لا يوجد ملف version.json منشور بعد — انشر التحديث من Apps Script أولاً');
+      return;
+    }
+    const info = await resp.json();
+    const remoteVer = Number(info && info.version) || 0;
+    if (remoteVer > WINGET_LOCAL_APP_VER_V50) {
+      const dismissed = sessionStorage.getItem(OTA_DISMISSED_KEY_V50);
+      if (!manual && dismissed === String(remoteVer)) return;
+      info.htmlUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/www/index.html?v=${remoteVer}&ts=${Date.now()}`;
+      renderOtaBannerV50(info);
+      if (manual) toast(`✨ يوجد تحديث جديد v${remoteVer} متاح الآن بالأعلى!`);
+    } else {
+      renderOtaBannerV50(null);
+      if (manual) toast(`✅ تطبيقك محدّث بالفعل على أحدث إصدار (v${WINGET_LOCAL_APP_VER_V50} LTS)`);
+    }
+  } catch (e) {
+    if (manual) toast('⚠️ تعذر الوصول لـ GitHub لفحص التحديثات: ' + (e.message || e), true);
+  }
+}
+
+window.__WG_ON_OTA_RESULT__ = function(rawJson) {
+  try {
+    const res = typeof rawJson === 'string' ? JSON.parse(rawJson) : rawJson;
+    if (typeof hideLoader === 'function') hideLoader();
+    if (res && res.ok) {
+      toast(`✅ تم تثبيت التحديث v${res.version || ''} بنجاح (SHA-256 مطابق 100%) — جاري إعادة الفتح...`);
+      setTimeout(() => { window.location.reload(); }, 650);
+    } else {
+      const btn = document.getElementById('otaApplyNowBtnV50');
+      if (btn) { btn.disabled = false; btn.textContent = '⬇️ حدّث الآن'; }
+      toast('❌ تعذر تطبيق التحديث: ' + ((res && res.error) || 'خطأ غير معروف'), true);
+    }
+  } catch (e) {
+    if (typeof hideLoader === 'function') hideLoader();
+    toast('❌ خطأ في استجابة التحديث الهوائي', true);
+  }
+};
+
+async function applyOtaUpdateNowV50() {
+  const info = STATE._pendingOtaInfoV50;
+  if (!info || !info.htmlUrl || !info.sha256) return toast('بيانات التحديث غير مكتملة — أعد الفحص', true);
+  const plat = getOtaPlatformV50();
+  const btn = document.getElementById('otaApplyNowBtnV50');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري التحميل والتحقق...'; }
+
+  if (plat === 'windows') {
+    try {
+      const r = await fetch('/__ota/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ htmlUrl: info.htmlUrl, expectedSha256: info.sha256, version: Number(info.version) })
+      });
+      const res = await r.json();
+      window.__WG_ON_OTA_RESULT__(res);
+    } catch (e) {
+      window.__WG_ON_OTA_RESULT__({ ok: false, error: e.message || String(e) });
+    }
+  } else if (plat === 'android') {
+    try {
+      if (typeof showLoader === 'function') showLoader(`⬇️ جاري تحميل والتحقق من التحديث v${info.version} (SHA-256)...`);
+      window.WingetAndroidOta.applyUpdate(String(info.htmlUrl), String(info.sha256), Number(info.version));
+    } catch (e) {
+      window.__WG_ON_OTA_RESULT__({ ok: false, error: e.message || String(e) });
+    }
+  } else {
+    try {
+      if ('caches' in window) {
+        const ks = await caches.keys();
+        await Promise.all(ks.map(k => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.update().catch(() => {})));
+      }
+      toast('✅ تم تحديث نسخة الويب — جاري إعادة التحميل...');
+      setTimeout(() => window.location.reload(), 450);
+    } catch (e) {
+      window.location.reload();
+    }
+  }
+}
+
+async function rollbackOtaUpdateV50() {
+  const plat = getOtaPlatformV50();
+  if (plat !== 'windows' && plat !== 'android') return;
+  const ok = await uiConfirm(
+    'هل تريد الرجوع إلى النسخة السابقة (أو النسخة الأصلية المدمجة في التطبيق)؟\nلن تتأثر بياناتك أو إعداداتك نهائياً.',
+    '↩️ الرجوع للنسخة السابقة',
+    'نعم، ارجع الآن'
+  );
+  if (!ok) return;
+  if (plat === 'windows') {
+    try {
+      const r = await fetch('/__ota/rollback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      const res = await r.json();
+      if (res && res.ok) { toast('↩️ تم الرجوع بنجاح — جاري إعادة الفتح...'); setTimeout(() => window.location.reload(), 500); }
+      else toast('❌ ' + ((res && res.error) || 'تعذر الرجوع'), true);
+    } catch (e) { toast('❌ ' + e.message, true); }
+  } else if (plat === 'android') {
+    try {
+      const res = JSON.parse(window.WingetAndroidOta.rollback() || '{}');
+      if (res && res.ok) { toast('↩️ تم الرجوع بنجاح — جاري إعادة الفتح...'); setTimeout(() => window.location.reload(), 500); }
+      else toast('❌ ' + ((res && res.error) || 'تعذر الرجوع'), true);
+    } catch (e) { toast('❌ ' + e.message, true); }
+  }
+}
+
+const _v49BootForOtaV50 = applyBootPayload;
+applyBootPayload = function(res) {
+  _v49BootForOtaV50(res);
+  refreshOtaSettingsRowV50();
+  if (window.__WINGET_STANDALONE__ && !STATE._otaCheckedOnceV50) {
+    STATE._otaCheckedOnceV50 = true;
+    setTimeout(() => checkOtaUpdateV50(false), 3200);
+  }
+};
+
+
+
+
+
+STATE.lastDataRev = 0;
+STATE._lastLocalWriteTs = 0;
+STATE.editingJvStamp = '';
+STATE._editingDbLastEdit = '';
+
+const _v50RecallJv = recallJVUI;
+recallJVUI = function(isDuplicate) {
+  STATE.editingJvStamp = '';
+  const jv = document.getElementById('recallJvInput')?.value;
+  if (!jv) return toast('❌ أدخل رقم القيد JV', true);
+  if (!isDuplicate) {
+    runGAS('getJVLines', [jv, false], lines => {
+      if (Array.isArray(lines) && lines.length && lines[0]._jvStamp) {
+        STATE.editingJvStamp = lines[0]._jvStamp;
+      }
+    }, false);
+  }
+  return _v50RecallJv(isDuplicate);
+};
+
+const _v50ResetEntryForV51 = resetEntryForm;
+resetEntryForm = function() {
+  STATE.editingJvStamp = '';
+  return _v50ResetEntryForV51();
+};
+
+const _v50OpenEditDb = openEditDbRowModal;
+openEditDbRowModal = function(r) {
+  STATE._editingDbLastEdit = (r && r.lastEdit) || '';
+  return _v50OpenEditDb(r);
+};
+
+const _v50RunGas = runGAS;
+runGAS = function(fn, args, onOk, loaderMode) {
+  const safeArgs = Array.isArray(args) ? args.slice() : [];
+  if (fn === 'updateJV' && safeArgs[0] && typeof safeArgs[0] === 'object' && STATE.editingJvStamp && !safeArgs[0].expectedJvStamp) {
+    safeArgs[0] = Object.assign({}, safeArgs[0], { expectedJvStamp: STATE.editingJvStamp });
+  }
+  if (fn === 'updateDatabaseRow' && safeArgs[0] && typeof safeArgs[0] === 'object' && STATE._editingDbLastEdit && !safeArgs[0].expectedLastEdit) {
+    safeArgs[0] = Object.assign({}, safeArgs[0], { expectedLastEdit: STATE._editingDbLastEdit });
+  }
+  const isRead = /^(?:get|query|list|preview|ping|test|export|ask|compute|parse|discover|verify|logout)/.test(String(fn || '')) || fn === 'findUnmergedCandidateJVs';
+  const wrappedOk = res => {
+    if (!isRead) {
+      STATE._lastLocalWriteTs = Date.now();
+      STATE.lastDataRev = (Number(STATE.lastDataRev) || 0) + 1;
+    }
+    if (onOk) onOk(res);
+  };
+  return _v50RunGas(fn, safeArgs, wrappedOk, loaderMode);
+};
+
+mergeSelectedDbRows = async function() {
+  const chks = Array.from(document.querySelectorAll('.db-chk:checked'));
+  const rns = chks.map(c => Number(c.value)).filter(n => n >= 2);
+  const sers = chks.map(c => Number(c.dataset.ser) || 0);
+  if (rns.length < 2) return toast('اختر سطرين على الأقل للدمج', true);
+  if (!(await uiConfirm(`هل تريد دمج ${rns.length} سطور تحت رقم قيد JV واحد؟`, '🔗 دمج السطور'))) return;
+  runGAS('mergeRowsIntoJV', [rns, sers], res => {
+    toast(`🔗 تم دمج ${res.count} سطور في القيد #${res.jv}`);
+    if (res.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(res.nextJV);
+    loadDatabaseTab(STATE.dbPage);
+  }, t('syncing'));
+};
+
+splitSelectedDbRowsUI = async function() {
+  const chks = Array.from(document.querySelectorAll('.db-chk:checked'));
+  const rns = chks.map(c => Number(c.value)).filter(n => n >= 2);
+  const sers = chks.map(c => Number(c.dataset.ser) || 0);
+  if (!rns.length) return toast('حدّد سطراً واحداً على الأقل لفصله في قيد مستقل', true);
+  const ok = await uiConfirm(
+    `سيتم فصل ${rns.length} سطر/سطور محددة وإعطاؤها رقم قيد JV جديد ومستقل تماماً دون التأثير على باقي سطور القيد الأصلي.\n\nهل تريد المتابعة؟`,
+    '✂️ فصل القيود (Split JV)',
+    '✂️ نعم، افصل في قيد جديد'
+  );
+  if (!ok) return;
+  runGAS('splitRowsToNewJV', [rns, sers], res => {
+    toast(`✂️ تم فصل ${res.count} سطر بنجاح في القيد الجديد #${res.jv}`);
+    if (res.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(res.nextJV);
+    loadDatabaseTab(STATE.dbPage);
+  }, '✂️ جاري فصل السطور في قيد جديد...');
+};
+
+executeAllocationUI = function(settle) {
+  const rns = [], sers = [], cats = new Set();
+  let sum = 0;
+  document.querySelectorAll('.al-chk:checked').forEach(c => {
+    const r = STATE.allocRows[Number(c.dataset.idx)];
+    if (r) { rns.push(r.rowNum); sers.push(Number(r.ser) || 0); cats.add(r.category); sum += Number(r.amount) || 0; }
+  });
+  if (!rns.length) return toast('اختر حركة واحدة على الأقل للمطابقة', true);
+  if (cats.size > 1) return toast('⛔ ممنوع مطابقة حركات من حسابات رئيسية مختلفة!', true);
+  runGAS('executeAllocation', [{
+    rowNums: rns, expectedSers: sers,
+    category: document.getElementById('allocAccSel')?.value || Array.from(cats)[0],
+    diffAmount: Math.round(sum * 100) / 100,
+    settleDiff: !!settle
+  }], res => {
+    toast(`✅ تم التطابق ${res.ref} (${res.count} حركة)${res.settledJV ? ' + قيد تسوية #' + res.settledJV : ''}`);
+    if (res.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(res.nextJV);
+    loadAllocRows();
+  }, t('syncing'));
+};
+
+unallocateSelectedUI = async function() {
+  const rns = [], sers = [];
+  document.querySelectorAll('.al-chk:checked').forEach(c => {
+    const r = STATE.allocRows[Number(c.dataset.idx)];
+    if (r) { rns.push(r.rowNum); sers.push(Number(r.ser) || 0); }
+  });
+  if (!rns.length) return toast('اختر صفاً واحداً على الأقل', true);
+  if (!(await uiConfirm(`فك المطابقة ومسح المرجع وتاريخ المطابقة لـ ${rns.length} حركة؟`, '🔓 فك المطابقة'))) return;
+  runGAS('unallocateRows', [rns, sers], res => { toast(`🔓 تم فك مطابقة ${res.count} حركة`); loadAllocRows(); }, t('syncing'));
+};
+
+let _liveSyncTimerV51 = null;
+let _liveSyncInFlightV51 = false;
+
+function startLiveSyncHeartbeatV51() {
+  if (_liveSyncTimerV51) return;
+  _liveSyncTimerV51 = setInterval(() => {
+    if (!STATE.unlocked || !navigator.onLine || document.hidden || _liveSyncInFlightV51) return;
+    if (Date.now() - (STATE._lastLocalWriteTs || 0) < 5000) return;
+    const tok = _AUTH_VAULT.get();
+    if (!tok || tok === 'OFFLINE_LOCAL_SESSION') return;
+
+    _liveSyncInFlightV51 = true;
+    google.script.run.withSuccessHandler(revObj => {
+      _liveSyncInFlightV51 = false;
+      const srvRev = Number(revObj && revObj.rev) || 0;
+      if (!srvRev) return;
+      if (!STATE.lastDataRev) { STATE.lastDataRev = srvRev; return; }
+      if (srvRev > STATE.lastDataRev) {
+        STATE.lastDataRev = srvRev;
+        ['db','alloc','banks','loans','plan','reminders','cash','car','assets','subledger','notes','lifetools','attach'].forEach(k => { STATE.loadedTabs[k] = false; });
+        const modalOpen = document.getElementById('modalBg')?.classList.contains('open');
+        const typingEntry = STATE.currentTab === 'entry';
+        google.script.run.withSuccessHandler(bootRes => {
+          if (!bootRes || !bootRes.meta) return;
+          STATE.boot = bootRes;
+          STATE.meta = bootRes.meta;
+          if (Array.isArray(bootRes.summaryCompact) && bootRes.summaryCompact.length && (!STATE.fullHistoryLoaded || bootRes.summaryCompact.length >= STATE.summary.length)) {
+            STATE.summary = bootRes.summaryCompact;
+          }
+          if (bootRes.meta.settings && bootRes.meta.settings.NextJV && typeof syncNextJvUI === 'function') {
+            syncNextJvUI(Number(bootRes.meta.settings.NextJV));
+          }
+          if (!modalOpen && !typingEntry) {
+            if (STATE.currentTab === 'dash') renderDashboardMonth(STATE.activeMonth || '');
+            else if (typeof isReportSectionTabV40 === 'function' && isReportSectionTabV40(STATE.currentTab)) renderActiveReport();
+            else if (STATE.currentTab === 'execdash' && typeof renderExecDashboard === 'function') renderExecDashboard();
+            else if (STATE.currentTab === 'charts') renderChartsTab();
+            else if (STATE.currentTab === 'slicers' && typeof renderSlicers === 'function') renderSlicers();
+          }
+          toast('🔄 تم تحديث الأرقام تلقائياً (تعديل جديد من جهاز / مستخدم آخر)');
+        }).withFailureHandler(() => {}).secureInvoke(tok, 'getQuickDashboardBoot', [false]);
+      }
+    }).withFailureHandler(() => {
+      _liveSyncInFlightV51 = false;
+    }).secureInvoke(tok, 'getSyncRevision', []);
+  }, 25000);
+}
+
+const _v50BootForV51 = applyBootPayload;
+applyBootPayload = function(res) {
+  _v50BootForV51(res);
+  if (res && typeof res.dataRev === 'number' && res.dataRev > STATE.lastDataRev) {
+    STATE.lastDataRev = res.dataRev;
+  }
+  startLiveSyncHeartbeatV51();
+};
+
+
+
+
+
+
+
+
+const DEV_NOTIF_PREFS_LS_V52 = 'winget_dev_notif_prefs_v52';
+const DEV_NOTIF_FIRED_LS_V52 = 'winget_dev_notif_fired_v52';
+let _webNotifTimerV52 = null;
+
+function getDevNotifPrefsV52() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DEV_NOTIF_PREFS_LS_V52) || 'null');
+    if (raw && typeof raw === 'object') {
+      return {
+        enabled: raw.enabled !== false,
+        leadMin: Number(raw.leadMin ?? 15),
+        morningTime: /^\d{2}:\d{2}$/.test(raw.morningTime || '') ? raw.morningTime : '09:00',
+        hideAmt: raw.hideAmt !== false
+      };
+    }
+  } catch (e) {}
+  return { enabled: true, leadMin: 15, morningTime: '09:00', hideAmt: true };
+}
+
+function hydrateDevNotifSettingsUIV52() {
+  const p = getDevNotifPrefsV52();
+  const en = document.getElementById('sDevNotifEnabledV52');
+  const ld = document.getElementById('sDevNotifLeadV52');
+  const hr = document.getElementById('sDevNotifHourV52');
+  const ha = document.getElementById('sDevNotifHideAmtV52');
+  if (en) en.value = p.enabled ? 'Yes' : 'No';
+  if (ld) ld.value = String(p.leadMin);
+  if (hr) hr.value = p.morningTime;
+  if (ha) ha.value = p.hideAmt ? 'Yes' : 'No';
+  refreshDevNotifStatusBadgeV52();
+}
+
+function isAndroidNotifBridgeV52() {
+  return typeof window.WingetAndroidNotif !== 'undefined' && typeof window.WingetAndroidNotif.syncSchedule === 'function';
+}
+
+function refreshDevNotifStatusBadgeV52(lastCount) {
+  const b = document.getElementById('devNotifStatusBadgeV52');
+  if (!b) return;
+  const p = getDevNotifPrefsV52();
+  if (!p.enabled) {
+    b.className = 'badge badge-warn';
+    b.textContent = '🔕 متوقفة على هذا الجهاز';
+    return;
+  }
+  if (isAndroidNotifBridgeV52()) {
+    try {
+      const st = JSON.parse(window.WingetAndroidNotif.getStatus() || '{}');
+      if (st.granted) {
+        const cnt = (typeof lastCount === 'number') ? lastCount : (Number(st.scheduledCount) || 0);
+        b.className = 'badge badge-ok';
+        b.textContent = `✅ مفعّلة على الموبايل (${cnt} تنبيه مجدول)`;
+      } else {
+        b.className = 'badge badge-warn';
+        b.textContent = '⚠️ تحتاج صلاحية الإشعارات — اضغط حفظ وتفعيل';
+      }
+      return;
+    } catch (e) {}
+  }
+  if (typeof Notification !== 'undefined') {
+    if (Notification.permission === 'granted') {
+      const cnt = (typeof lastCount === 'number') ? lastCount : (STATE._scheduledNotifListV52?.length || 0);
+      b.className = 'badge badge-ok';
+      b.textContent = `✅ مفعّلة على الجهاز (${cnt} تنبيه قادم)`;
+    } else if (Notification.permission === 'denied') {
+      b.className = 'badge badge-err';
+      b.textContent = '🚫 محظورة من المتصفح — اسمح بها من إعدادات المتصفح';
+    } else {
+      b.className = 'badge badge-info';
+      b.textContent = '🔔 اضغط «حفظ وتفعيل» للسماح بالإشعارات';
+    }
+  } else {
+    b.className = 'badge';
+    b.textContent = 'ℹ️ متاحة على تطبيق الموبايل APK والويندوز';
+  }
+}
+
+function stableHashIntV52(str) {
+  let h = 5381;
+  const s = String(str || '');
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+  return (Math.abs(h) % 900000) + 10000;
+}
+
+function buildLocalTimestampV52(isoDate, hhmm, minusMin) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate || '')) return 0;
+  const dp = isoDate.split('-').map(Number);
+  const tp = /^\d{2}:\d{2}/.test(hhmm || '') ? hhmm.slice(0, 5).split(':').map(Number) : [9, 0];
+  const d = new Date(dp[0], dp[1] - 1, dp[2], tp[0] || 0, tp[1] || 0, 0, 0);
+  return d.getTime() - ((Number(minusMin) || 0) * 60000);
+}
+
+function collectUpcomingNotificationsV52() {
+  const prefs = getDevNotifPrefsV52();
+  const now = Date.now();
+  const maxHorizon = now + 30 * 86400000;
+  const out = [];
+  const seenKeys = new Set();
+
+  const pushAlert = (key, triggerAt, title, body) => {
+    if (!triggerAt || triggerAt < (now - 10000) || triggerAt > maxHorizon) return;
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+    out.push({ id: stableHashIntV52(key), key, triggerAt, title, body });
+  };
+
+  
+  const agendaSrc = (STATE.dailyData && Array.isArray(STATE.dailyData.agenda) && STATE.dailyData.agenda.length)
+    ? STATE.dailyData.agenda
+    : ((STATE.boot && Array.isArray(STATE.boot.upcomingAgenda)) ? STATE.boot.upcomingAgenda : []);
+  agendaSrc.forEach(a => {
+    if (!a || a.done || !a.date || !a.title) return;
+    if (a.timeFrom && /^\d{2}:\d{2}/.test(a.timeFrom)) {
+      const ts = buildLocalTimestampV52(a.date, a.timeFrom, prefs.leadMin);
+      const timeRange = a.timeTo ? `${a.timeFrom} ← ${a.timeTo}` : a.timeFrom;
+      const leadTxt = prefs.leadMin > 0 ? ` (بعد ${prefs.leadMin} دقيقة)` : ' (الآن)';
+      pushAlert(`AG_${a.id}_${a.date}_${a.timeFrom}`, ts, `🗓️ موعد${leadTxt}: ${a.title}`, `الوقت: ${timeRange} • Winget Expenses`);
+    } else {
+      const ts = buildLocalTimestampV52(a.date, prefs.morningTime, 0);
+      pushAlert(`AGD_${a.id}_${a.date}`, ts, `☑️ مهمة اليوم: ${a.title}`, `مجدولة في أجندة يوم ${fmtDateUI(a.date)} • Winget Expenses`);
+    }
+  });
+
+  
+  const remSrc = (Array.isArray(STATE.reminders) && STATE.reminders.length)
+    ? STATE.reminders.filter(r => String(r.status || '').toLowerCase() !== 'done' && String(r.status || '') !== 'مكتمل').map((r, i) => ({
+        id: 'R_' + (r.rowNum || i), due: String(r.dueDate || '').slice(0, 10),
+        title: r.description || r.category || 'تذكير', amount: Number(r.amount) || 0
+      }))
+    : ((STATE.boot && Array.isArray(STATE.boot.activeReminders)) ? STATE.boot.activeReminders.map(r => ({
+        id: 'B_' + r.idx, due: String(r.due || '').slice(0, 10),
+        title: r.title || 'تذكير', amount: Number(r.amount) || 0
+      })) : []);
+
+  remSrc.forEach(r => {
+    if (!r.due || !r.title) return;
+    const amtTxt = (!prefs.hideAmt && r.amount > 0) ? ` — المبلغ: ${fmt(r.amount)}` : '';
+    
+    const tsDue = buildLocalTimestampV52(r.due, prefs.morningTime, 0);
+    pushAlert(`REM_DUE_${r.id}_${r.due}`, tsDue, `🔔 تذكير اليوم: ${r.title}`, `موعد الاستحقاق: ${fmtDateUI(r.due)}${amtTxt}`);
+    
+    const tsPrev = buildLocalTimestampV52(r.due, '18:00', 1440);
+    pushAlert(`REM_PRE_${r.id}_${r.due}`, tsPrev, `⏰ تذكير غداً: ${r.title}`, `يستحق غداً (${fmtDateUI(r.due)})${amtTxt}`);
+  });
+
+  
+  const docsSrc = (STATE.lifeToolsData && Array.isArray(STATE.lifeToolsData.docs))
+    ? STATE.lifeToolsData.docs.map(d => ({ id: d.ID || d.id, title: d.Title || d.title, expiry: String(d.ExpiryDate || d.expiry || '').slice(0, 10) }))
+    : ((STATE.boot && Array.isArray(STATE.boot.upcomingDocs)) ? STATE.boot.upcomingDocs : []);
+  docsSrc.forEach(d => {
+    if (!d.expiry || !d.title) return;
+    const tsExp = buildLocalTimestampV52(d.expiry, prefs.morningTime, 0);
+    pushAlert(`DOC_EXP_${d.id}_${d.expiry}`, tsExp, `🛡️ تنتهي اليوم: ${d.title}`, `تاريخ انتهاء الوثيقة/الضمان: ${fmtDateUI(d.expiry)}`);
+    const tsWeek = buildLocalTimestampV52(d.expiry, prefs.morningTime, 7 * 1440);
+    pushAlert(`DOC_7D_${d.id}_${d.expiry}`, tsWeek, `🛡️ تنبيه وثيقة خلال أسبوع: ${d.title}`, `تنتهي بتاريخ ${fmtDateUI(d.expiry)}`);
+  });
+
+  out.sort((a, b) => a.triggerAt - b.triggerAt);
+  return out.slice(0, 60);
+}
+
+function syncDeviceNotificationsV52(showToast) {
+  const prefs = getDevNotifPrefsV52();
+  if (!prefs.enabled) {
+    STATE._scheduledNotifListV52 = [];
+    if (isAndroidNotifBridgeV52()) { try { window.WingetAndroidNotif.clearAll(); } catch (e) {} }
+    refreshDevNotifStatusBadgeV52(0);
+    if (showToast) toast('🔕 الإشعارات متوقفة حالياً — فعّلها من القائمة أولاً');
+    return;
+  }
+
+  const items = collectUpcomingNotificationsV52();
+  STATE._scheduledNotifListV52 = items;
+
+  if (isAndroidNotifBridgeV52()) {
+    try {
+      const payload = items.map(x => ({ id: x.id, triggerAt: x.triggerAt, title: x.title, body: x.body }));
+      const raw = window.WingetAndroidNotif.syncSchedule(JSON.stringify(payload));
+      const res = JSON.parse(raw || '{}');
+      const cnt = Number(res.scheduled) || 0;
+      refreshDevNotifStatusBadgeV52(cnt);
+      if (showToast) toast(`🔔 تمت جدولة ${cnt} تنبيه قادم على نظام الموبايل بنجاح (يعمل حتى والتطبيق مغلق!)`);
+      return;
+    } catch (e) {
+      if (showToast) toast('⚠️ تعذر مزامنة جدول الموبايل: ' + e.message, true);
+    }
+  }
+
+  startWebNotifTickerV52();
+  refreshDevNotifStatusBadgeV52(items.length);
+  if (showToast) toast(`🔔 تم تحديث جدول التنبيهات (${items.length} تنبيه قادم)`);
+}
+
+function startWebNotifTickerV52() {
+  if (_webNotifTimerV52 || isAndroidNotifBridgeV52() || typeof Notification === 'undefined') return;
+  _webNotifTimerV52 = setInterval(() => {
+    const prefs = getDevNotifPrefsV52();
+    if (!prefs.enabled || Notification.permission !== 'granted') return;
+    const list = STATE._scheduledNotifListV52 || [];
+    if (!list.length) return;
+    const now = Date.now();
+    let fired = {};
+    try { fired = JSON.parse(localStorage.getItem(DEV_NOTIF_FIRED_LS_V52) || '{}'); } catch (e) {}
+    let changed = false;
+    list.forEach(it => {
+      if (!fired[it.key] && it.triggerAt <= now && (now - it.triggerAt) < 15 * 60000) {
+        fired[it.key] = now;
+        changed = true;
+        try {
+          new Notification(it.title, { body: it.body, icon: './icon-192.png', tag: it.key });
+        } catch (e) {}
+      }
+    });
+    if (changed) {
+      
+      const cut = now - 7 * 86400000;
+      Object.keys(fired).forEach(k => { if (fired[k] < cut) delete fired[k]; });
+      try { localStorage.setItem(DEV_NOTIF_FIRED_LS_V52, JSON.stringify(fired)); } catch (e) {}
+    }
+  }, 45000);
+}
+
+window.__WG_ON_NOTIF_PERM__ = function(granted) {
+  if (granted) {
+    toast('✅ تم تفعيل صلاحية إشعارات الموبايل بنجاح!');
+    syncDeviceNotificationsV52(true);
+  } else {
+    toast('⚠️ لم يتم منح صلاحية الإشعارات — يمكنك تفعيلها لاحقاً من إعدادات التطبيق في الموبايل', true);
+    refreshDevNotifStatusBadgeV52();
+  }
+};
+
+async function saveAndEnableDeviceNotifsUI() {
+  const prefs = {
+    enabled: document.getElementById('sDevNotifEnabledV52')?.value !== 'No',
+    leadMin: Number(document.getElementById('sDevNotifLeadV52')?.value ?? 15),
+    morningTime: document.getElementById('sDevNotifHourV52')?.value || '09:00',
+    hideAmt: document.getElementById('sDevNotifHideAmtV52')?.value !== 'No'
+  };
+  try { localStorage.setItem(DEV_NOTIF_PREFS_LS_V52, JSON.stringify(prefs)); } catch (e) {}
+
+  if (!prefs.enabled) {
+    syncDeviceNotificationsV52(false);
+    toast('🔕 تم إيقاف إشعارات هذا الجهاز');
+    return;
+  }
+
+  if (isAndroidNotifBridgeV52()) {
+    try {
+      const st = JSON.parse(window.WingetAndroidNotif.getStatus() || '{}');
+      if (!st.granted) {
+        window.WingetAndroidNotif.requestPermission();
+        return;
+      }
+      syncDeviceNotificationsV52(true);
+      return;
+    } catch (e) {}
+  }
+
+  if (typeof Notification !== 'undefined') {
+    if (Notification.permission === 'default') {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') {
+        refreshDevNotifStatusBadgeV52();
+        return toast('⚠️ يجب السماح بالإشعارات لتظهر على جهازك', true);
+      }
+    } else if (Notification.permission === 'denied') {
+      refreshDevNotifStatusBadgeV52();
+      return toast('🚫 الإشعارات محظورة — افتح إعدادات المتصفح واسمح بها أولاً', true);
+    }
+    syncDeviceNotificationsV52(true);
+  } else {
+    toast('✅ تم حفظ الإعدادات — ستعمل تلقائياً على تطبيق الأندرويد APK والويندوز');
+    refreshDevNotifStatusBadgeV52();
+  }
+}
+
+async function sendTestDeviceNotifUI() {
+  const title = '🔔 Winget Expenses — إشعار تجريبي';
+  const body = 'ممتاز! إشعارات المهام والتذكيرات تعمل بنجاح على جهازك الآن.';
+  if (isAndroidNotifBridgeV52()) {
+    try {
+      const st = JSON.parse(window.WingetAndroidNotif.getStatus() || '{}');
+      if (!st.granted) {
+        window.WingetAndroidNotif.requestPermission();
+        return toast('📲 اسمح بصلاحية الإشعارات أولاً ثم اضغط تجربة');
+      }
+      window.WingetAndroidNotif.sendTestNotification(title, body);
+      toast('✅ تم إرسال إشعار تجريبي لشريط إشعارات الموبايل!');
+      return;
+    } catch (e) {
+      return toast('❌ تعذر إرسال الإشعار: ' + e.message, true);
+    }
+  }
+  if (typeof Notification !== 'undefined') {
+    if (Notification.permission === 'default') await Notification.requestPermission();
+    if (Notification.permission === 'granted') {
+      new Notification(title, { body, icon: './icon-192.png' });
+      return toast('✅ تم إرسال الإشعار التجريبي لنظام التشغيل!');
+    }
+    return toast('⚠️ اسمح بالإشعارات أولاً من المتصفح', true);
+  }
+  toast('ℹ️ اختبر هذا الزر من تطبيق الموبايل APK أو تطبيق الويندوز EXE أو متصفح Chrome/Edge');
+}
+
+
+const _v51BootForNotif = applyBootPayload;
+applyBootPayload = function(res) {
+  _v51BootForNotif(res);
+  hydrateDevNotifSettingsUIV52();
+  setTimeout(() => syncDeviceNotificationsV52(false), 1800);
+};
+
+const _v51RunGasForNotif = runGAS;
+runGAS = function(fn, args, onOk, loaderMode) {
+  const notifTriggerFns = {
+    saveReminder: 1, deleteReminder: 1, completeReminderAndRenew: 1,
+    saveDailyAgendaItem: 1, deleteDailyAgendaItem: 1, toggleDailyAgendaDone: 1,
+    copyDailyAgendaToDates: 1, saveLifeToolItem: 1, deleteLifeToolItem: 1,
+    getDailyCompanionData: 1, getRemindersData: 1, getLifeToolsData: 1
+  };
+  const wrapped = res => {
+    if (onOk) onOk(res);
+    if (notifTriggerFns[fn]) {
+      setTimeout(() => syncDeviceNotificationsV52(false), 350);
+    }
+  };
+  return _v51RunGasForNotif(fn, args, wrapped, loaderMode);
+};
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

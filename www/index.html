@@ -1831,6 +1831,76 @@
     .xc-pill.warn { border-color: var(--warning); color: var(--warning); }
     .xc-pill.err { border-color: var(--danger); color: var(--danger); }
 
+  
+     
+    .memo-mode-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 8px 13px; margin-bottom: 9px; border-radius: 10px;
+      background: linear-gradient(90deg, #fef3c7 0%, #fde68a 55%, #fffbeb 100%);
+      border: 2px solid #d97706; color: #78350f; font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 3px 12px rgba(217, 119, 6, 0.18);
+    }
+    [data-theme="dark"] .memo-mode-banner {
+      background: linear-gradient(90deg, rgba(180,83,9,.32), rgba(217,119,6,.18));
+      color: #fde68a; border-color: #f59e0b;
+    }
+    .card.memo-entry-mode {
+      border: 2px solid #d97706 !important;
+      background: linear-gradient(180deg, #fffbeb 0%, var(--surface) 180px) !important;
+      box-shadow: 0 6px 24px rgba(217, 119, 6, 0.16) !important;
+    }
+    [data-theme="dark"] .card.memo-entry-mode {
+      background: linear-gradient(180deg, rgba(180,83,9,.18) 0%, var(--surface) 180px) !important;
+    }
+    #entryMemoToggleBtn.memo-on {
+      background: #d97706 !important; color: #fff !important; border-color: #b45309 !important; font-weight: 900;
+    }
+
+    .clock-style-royal .dc-digital-time { color: #d97706 !important; }
+    .clock-style-digital_only svg#dhAnalogSvg,
+    .clock-style-digital_only svg#dailyAnalogSvg { display: none !important; }
+    .clock-style-digital_only .dc-digital-time {
+      font-size: 36px !important; padding: 10px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fde047 !important;
+      border: 2px solid #f59e0b; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      display: inline-block; letter-spacing: 2px;
+    }
+
+    .ag-chk-list, .sn-chk-list {
+      display: flex; flex-direction: column; gap: 4px; margin-top: 5px;
+    }
+    .ag-chk-item, .sn-chk-item {
+      display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer;
+      padding: 2px 5px; border-radius: 6px; transition: background .12s;
+    }
+    .ag-chk-item:hover, .sn-chk-item:hover { background: rgba(15, 23, 42, 0.06); }
+    .ag-chk-item input[type="checkbox"], .sn-chk-item input[type="checkbox"] {
+      width: 15px; height: 15px; flex-shrink: 0; accent-color: #16a34a; cursor: pointer;
+    }
+    .ag-chk-item.is-done span, .sn-chk-item.is-done span {
+      text-decoration: line-through; opacity: 0.58;
+    }
+    .sn-chk-add-row {
+      display: flex; gap: 4px; margin-top: 6px;
+    }
+    .sn-chk-add-row input {
+      padding: 3px 6px !important; font-size: 11.5px !important; min-height: 26px !important;
+      background: rgba(255,255,255,0.75) !important; color: #0f172a !important;
+    }
+
+    .cmp-pill-bar {
+      display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 9px; margin-bottom: 8px; align-items: center;
+    }
+    .cmp-pill {
+      padding: 3px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 800;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: .12s;
+    }
+    .cmp-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .cmp-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
   </style>
 </head>
 <body>
@@ -1883,7 +1953,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v48 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v49 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -1931,15 +2001,15 @@
 
       
       <div class="nav-grp" id="ng-reports">
-        <button class="nav-grp-hdr" onclick="toggleNavGroup('ng-reports')"><span data-i18n="grp_reports_hub">مركز التقارير (50)</span><span class="grp-chev">▾</span></button>
+        <button class="nav-grp-hdr" onclick="toggleNavGroup('ng-reports')"><span data-i18n="grp_reports_hub">مركز التقارير (52)</span><span class="grp-chev">▾</span></button>
         <div class="nav-grp-body">
           <button class="nav-btn" data-tab="reports" onclick="openTab('reports')"><span class="ico">⭐</span><span class="lbl" data-i18n="nav_rep_excel">Excel والسنوات (6)</span></button>
-          <button class="nav-btn" data-tab="rep_budget" onclick="openTab('rep_budget')"><span class="ico">⚖️</span><span class="lbl" data-i18n="nav_rep_budget">الموازنة والمقارنات (7)</span></button>
+          <button class="nav-btn" data-tab="rep_budget" onclick="openTab('rep_budget')"><span class="ico">⚖️</span><span class="lbl" data-i18n="nav_rep_budget">الموازنة والمقارنات (8)</span></button>
           <button class="nav-btn" data-tab="rep_accounts" onclick="openTab('rep_accounts')"><span class="ico">📊</span><span class="lbl" data-i18n="nav_rep_accounts">الحسابات والفرعي (8)</span></button>
           <button class="nav-btn" data-tab="rep_audit" onclick="openTab('rep_audit')"><span class="ico">💳</span><span class="lbl" data-i18n="nav_rep_audit">I.O.U والقروض والمراجع (6)</span></button>
           <button class="nav-btn" data-tab="rep_statements" onclick="openTab('rep_statements')"><span class="ico">🏛️</span><span class="lbl" data-i18n="nav_rep_statements">القوائم والسيولة (7)</span></button>
           <button class="nav-btn" data-tab="insights" onclick="openTab('insights')"><span class="ico">🧠</span><span class="lbl" data-i18n="nav_rep_health">المؤشرات والادخار (7)</span></button>
-          <button class="nav-btn" data-tab="rep_patterns" onclick="openTab('rep_patterns')"><span class="ico">🔍</span><span class="lbl" data-i18n="nav_rep_patterns">الأنماط والتسرب (9)</span></button>
+          <button class="nav-btn" data-tab="rep_patterns" onclick="openTab('rep_patterns')"><span class="ico">🔍</span><span class="lbl" data-i18n="nav_rep_patterns">الأنماط والتسرب (10)</span></button>
         </div>
       </div>
 
@@ -2114,6 +2184,7 @@
               <button class="btn btn-success btn-sm" onclick="exportEntryDraftExcel()">📥 Excel</button>
               <button type="button" class="btn btn-sm" id="togglePurchColsBtn" onclick="togglePurchaseColsUI()" title="إظهار أو إخفاء أعمدة الصنف والكمية والمحل (اختياري)">🛒 تفاصيل الصنف: ON</button>
               <button type="button" class="btn btn-sm" onclick="autoSplitEntryLinesFromDescV42()" title="تفصيص البيان تلقائياً إلى: الصنف &#43; الكمية/الوحدة &#43; المحل/الجهة">🪄 تفصيص البيان</button>
+              <button type="button" class="btn btn-sm" id="entryMemoToggleBtn" onclick="toggleEntryMemoModeUI()" title="تفعيل وضع قيد المذكرة التاريخية (Memo) — يقبل مبلغ 0 ولا يؤثر على الكاش">📜 وضع مذكرة (Memo)</button>
               <button class="btn btn-primary btn-sm" onclick="printJournalVoucher()" title="طباعة سند قيد يومية رسمي A4">🖨️ طباعة السند</button>
             </div>
           </div>
@@ -2121,9 +2192,14 @@
           
           <div class="lock-period-pill no-print" id="entryLockBanner"></div>
           <div class="anomaly-bar no-print" id="entryAnomalyBar"><span id="entryAnomalyTxt"></span><div class="btn-group"><button class="btn btn-sm btn-primary" id="entryAnomalyFixBtn">✅ تبديل</button><button class="btn btn-sm" onclick="dismissEntryAnomaly()">🙈 تجاهل، أنا قاصد</button></div></div>
+          <div class="memo-mode-banner no-print" id="entryMemoBanner" style="display:none">
+            <span>📜 <strong>MEMO — قيد إحصائي وتاريخي للذكرى</strong> • يقبل مبلغ 0 تلقائياً • <code>Cash = No</code> • لا يؤثر على الكاش أو المصروفات</span>
+            <button type="button" class="btn btn-sm" onclick="toggleEntryMemoModeUI(false)">✕ إنهاء وضع Memo</button>
+          </div>
           <div class="edit-banner no-print" id="entryEditBanner">
             <span id="entryEditBannerTxt">✏️ وضع تعديل القيد</span>
             <div class="btn-group">
+              <button type="button" class="btn btn-sm btn-warn" onclick="openSplitEditingJvModalUI()" title="فصل بعض سطور هذا القيد إلى رقم قيد JV جديد مستقل">✂️ فصل سطور لقيد جديد</button>
               <button class="btn btn-sm" onclick="cancelEditJV()">↩️ <span data-i18n="btn_cancel_edit">إلغاء التعديل</span></button>
               <button class="btn btn-sm btn-danger" onclick="deleteEditingJVUI()">🗑️ <span data-i18n="btn_del_jv_perm">حذف القيد نهائياً</span></button>
             </div>
@@ -2220,6 +2296,7 @@
               <button type="button" class="card-fold-btn no-print" onclick="toggleFilterBox('dbFilterBox',this)" title="طي / إظهار الفلاتر">▾</button>
               <button type="button" class="btn btn-sm" id="dbFindUnmergedBtn" onclick="openUnmergedJVsModal()" title="فحص وعرض أي حركات متوازنة على نفس التاريخ بأرقام JV مختلفة وتحتاج للدمج">🔎 قيود تحتاج دمج</button>
               <button class="btn btn-sm" id="dbMergeSelBtn" style="opacity:.65" onclick="mergeSelectedDbRows()" title="حدّد سطرين أو أكثر بأرقام JV مختلفة لدمجهم في قيد واحد">🔗 <span data-i18n="btn_merge_sel">دمج المحدد في قيد</span> <span id="dbMergeSelCnt">(0)</span></button>
+              <button type="button" class="btn btn-sm btn-warn" id="dbSplitSelBtn" onclick="splitSelectedDbRowsUI()" title="حدّد سطراً أو أكثر لفصله في رقم قيد JV جديد مستقل">✂️ فصل المحدد لقيد جديد</button>
               <button class="btn btn-success btn-sm" onclick="exportTableStyled('dbTable','Database_Export')">📥 Excel</button>
             </div>
           </div>
@@ -2686,6 +2763,7 @@
             <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('tags_analysis',this)">17. 🏷️ تحليل التحليل والوسوم</button>
             <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('weekly_summary',this)">18. 🗓️ ملخص الأسابيع (W1–W5)</button>
             <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('plan_vs_budget',this)">19. ⚖️ خطة المرتب مقابل الموازنة (Plan vs Budget)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('custom_periods_cmp',this)">20. ⚖️ مقارنة فترات مخصصة (سنوات/شهور)</button>
             <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('cashflow_forecast',this)">20. 🔮 توقّع السيولة (6 شهور قادمة)</button>
             <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('yoy_growth',this)">21. 🏆 مقارنة السنوات (YoY Growth)</button>
             <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('fin_ratios',this)">1. 📊 المؤشرات المالية الذكية</button>
@@ -2710,6 +2788,7 @@
             <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('car_cost_km',this)">20. 🚗 تكلفة الكيلومتر للسيارة</button>
             <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('leak_detector',this)">21. 🔍 كاشف المصاريف الخفية</button>
             <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('merchants_report',this)">22. 🏪 تحليل المحلات والجهات (من مين / لمين)</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('memo_timeline',this)">23. 📜 الخط الزمني للمذكرات والأحداث (Memo)</button>
           </div>
 
           
@@ -3020,6 +3099,7 @@
               <button class="btn btn-sm btn-primary" onclick="runAutoSubUI(false)">🧠 معاينة ملء الحسابات الفرعية تلقائياً</button>
               <button class="btn btn-sm btn-warn" onclick="runAutoSubUI(true)">⚡ تطبيق ملء الحسابات الفرعية على Database</button>
               <button class="btn btn-sm" onclick="runAutoJvGroupUI(false)">🔗 معاينة تجميع القيود (قواعدك الـ 10)</button>
+              <button type="button" class="btn btn-sm btn-success" onclick="openSubCatCaseCleanupModalUI()" title="اكتشاف وتوحيد الأسماء الفرعية المكررة بسبب الكابيتال/السمول مثل H Nageh و H nageh داخل Database">🧹 توحيد حروف الحسابات الفرعية (Database)</button>
             </div>
             <div id="maintFilterBox" style="background:var(--surface-2);padding:9px;border-radius:8px;border:1px solid var(--border);margin-bottom:9px" class="no-print filter-box">
               <div class="grid-4">
@@ -3118,6 +3198,7 @@
             <h3>📅 <span data-i18n="dailyhub_hdr">يومي — الساعة وآية اليوم وحكمة وأجندة المواعيد الشاملة</span></h3>
             <div class="btn-group no-print">
               <button type="button" class="btn btn-sm" onclick="openAddWisdomModal()">➕ إضافة آية/حكمة للخزان</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="seedMoreWisdomUI()" title="إضافة مكتبة الـ 120 آية وحكمة (60 آية &#43; 60 حكمة) بدون مسح إضافاتك">📚 تحميل الـ 120 آية وحكمة</button>
               <button type="button" class="btn btn-sm" onclick="toggleDailyDrawer()" title="فتح القائمة الجانبية السريعة">📌 القائمة الجانبية السريعة</button>
               <button type="button" class="btn btn-success btn-sm" onclick="exportDailyAgendaExcelV39()">📥 Excel</button>
             </div>
@@ -3126,7 +3207,16 @@
             <div class="card daily-clock-card" style="margin-bottom:0" data-dhcard="clock" draggable="true">
               <div class="card-hdr" style="margin-bottom:6px">
                 <h4 style="margin:0;cursor:grab">🕰️ الساعة والتاريخ الآن</h4>
-                <span id="dhClockPeriodLbl" class="badge badge-info"></span>
+                <div style="display:flex;align-items:center;gap:5px">
+                  <select id="dhClockStyleSel" data-no-search="1" style="width:118px;padding:2px 5px;font-size:11px" onchange="setClockStyleV49(this.value)" title="تغيير شكل الساعة">
+                    <option value="classic">🕰️ كلاسيكي</option>
+                    <option value="royal">👑 ملكي ذهبي</option>
+                    <option value="minimal">⚪ عصري بسيط</option>
+                    <option value="roman">🏛️ روماني</option>
+                    <option value="digital_only">🔢 رقمي كبير</option>
+                  </select>
+                  <span id="dhClockPeriodLbl" class="badge badge-info"></span>
+                </div>
               </div>
               <div class="dc-clock-wrap" style="justify-content:center">
                 <svg id="dhAnalogSvg" viewBox="0 0 120 120" width="118" height="118" style="flex-shrink:0">
@@ -3218,6 +3308,7 @@
                   <input type="time" id="dhAgToInp" style="padding:4px 6px;font-size:12px">
                 </div>
                 <input type="text" id="dhAgNoteInp" placeholder="تفاصيل وملاحظات إضافية (اختياري)..." style="font-size:12px">
+                <textarea id="dhAgChkInp" rows="3" placeholder="☑️ قائمة مهام فرعية / طلبات (اختياري — اكتب كل طلب في سطر منفصل)..." style="font-size:11.5px;resize:vertical"></textarea>
                 <div class="btn-group">
                   <button type="button" class="btn btn-primary btn-sm" id="dhAgSaveBtn" onclick="promptSaveDailyHubAgendaUI()">➕ حفظ الموعد</button>
                   <button type="button" class="btn btn-sm" id="dhAgCancelEditBtn" style="display:none" onclick="cancelDailyHubEdit()">إلغاء التعديل</button>
@@ -3229,6 +3320,7 @@
               <div class="card-hdr" style="margin-bottom:8px">
                 <h4 style="margin:0" id="dhTableTitle">📋 جدول مواعيد ومهام اليوم</h4>
                 <div class="btn-group no-print">
+                  <button type="button" class="btn btn-sm btn-warn" onclick="openRepeatDayAgendaModalV49()" title="نسخ وتكرار كل مهام اليوم المختار إلى أي يوم أو عدة أيام">🔁 تكرار مهام اليوم</button>
                   <select id="dhViewScopeSel" data-no-search="1" style="width:155px" onchange="renderDailyHubTab()">
                     <option value="day">📅 مواعيد اليوم المختار</option>
                     <option value="month">🗓️ كل مواعيد الشهر</option>
@@ -3505,7 +3597,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v48 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v49 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -3667,7 +3759,7 @@
               <p style="font-size:12px;color:var(--muted);margin:0 0 8px">أي شاشة إضافية أو تقرير تلغيه يختفي تماماً من السيستم ومن التحميل وكأنه لم يكن (والشاشات الأساسية المحمية: الرئيسية، القيود، قاعدة البيانات، الضبط لا تتأثر أبداً). كما يمكنك حذف الشيت التابع لأي شاشة إضافية نهائياً من Google Sheets (مع نسخة أمان تلقائية على Drive).</p>
               <h4 style="margin:10px 0 4px;font-size:13px;color:var(--primary)">📂 الشاشات والشيتات الإضافية (27 شاشة)</h4>
               <div class="mod-grid" id="modTabsGrid"></div>
-              <h4 style="margin:14px 0 4px;font-size:13px;color:var(--primary)">📊 التقارير المالية والذكاء والمؤشرات (50 تقريراً)</h4>
+              <h4 style="margin:14px 0 4px;font-size:13px;color:var(--primary)">📊 التقارير المالية والذكاء والمؤشرات (52 تقريراً)</h4>
               <div class="mod-grid" id="modRepsGrid"></div>
             </div>
             <div class="card card-collapsed" id="card-mobile-sync-settings" style="margin:14px 0 10px;border:1.5px solid var(--primary);background:var(--surface)">
@@ -4282,7 +4374,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '48', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '49', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedH = localStorage.getItem(PW_HASH_KEY);
@@ -4405,7 +4497,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v48 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v49 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4445,7 +4537,7 @@ const I18N = {
     rem_hdr: 'التذكيرات والمواعيد', btn_new_rem: 'تذكير جديد', car_hdr: 'صيانة السيارة والبنزين', btn_new_car: 'تسجيل حركة',
     car_oil_box: 'فارق الكيلومترات — الزيت', car_fuel_box: 'فارق الكيلومترات — البنزين', car_prev_oil: 'السابق', car_curr_oil: 'الحالي',
     car_prev_fuel: 'السابق', car_curr_fuel: 'الأحدث', car_diff_km: 'الفارق', assets_hdr: 'الأصول التقنية', btn_new_asset: 'أصل جديد',
-    reports_hdr: 'مركز التقارير الاحترافي (50 تقريراً فورياً 0ms)', slicers_hdr: 'لوحة Slicers التفاعلية', builder_hdr: 'منشئ التقارير الذكي', btn_save_tpl: 'حفظ كقالب',
+    reports_hdr: 'مركز التقارير الاحترافي (52 تقريراً فورياً 0ms)', slicers_hdr: 'لوحة Slicers التفاعلية', builder_hdr: 'منشئ التقارير الذكي', btn_save_tpl: 'حفظ كقالب',
     charts_hdr: 'الرسوم البيانية المرنة', lbl_chart_type: 'النوع', lbl_acc_type: 'الحسابات', lbl_from_month: 'من', lbl_to_month: 'إلى', lbl_drill_cat: 'حساب محدد',
     ai_hdr: 'المستشار المالي الذكي', btn_new_chat: 'جديد', btn_send: 'إرسال', ai_btn1: 'تحليل الشهر', ai_btn2: 'خطة الادخار',
     ai_q1: 'حلل مصاريف الشهر ده مقارنة بالموازنة وقولي فين أكبر تسرب وإزاي أوفر 15%؟', ai_q2: 'قيّم نسبة الادخار وصافي الثروة بتاعتي واقترح خطة للشهر الجاي',
@@ -4462,7 +4554,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v48 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v49 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -11118,12 +11210,12 @@ const OPTIONAL_MODULES_META = [
   { key:'car',            name:'🚗 صيانة السيارة والبنزين',              sheets:['Queen_Repair'] },
   { key:'assets',         name:'💻 الأصول التقنية',                      sheets:['Tech_Assets'] },
   { key:'reports',        name:'⭐ تقارير Excel والسنوات (6)',            sheets:[] },
-  { key:'rep_budget',     name:'⚖️ تقارير الموازنة والمقارنات (7)',      sheets:[] },
+  { key:'rep_budget',     name:'⚖️ تقارير الموازنة والمقارنات (8)',      sheets:[] },
   { key:'rep_accounts',   name:'📊 تقارير الحسابات والفرعي (8)',         sheets:[] },
   { key:'rep_audit',      name:'💳 تقارير I.O.U والقروض والمراجع (6)',   sheets:[] },
   { key:'rep_statements', name:'🏛️ تقارير القوائم المالية والسيولة (7)', sheets:[] },
   { key:'insights',       name:'🧠 تقارير المؤشرات والادخار (7)',        sheets:[] },
-  { key:'rep_patterns',   name:'🔍 تقارير الأنماط والتسرب والسيارة (9)', sheets:[] },
+  { key:'rep_patterns',   name:'🔍 تقارير الأنماط والتسرب والسيارة (10)', sheets:[] },
   { key:'execdash',       name:'🏛️ الداشبورد الاحترافي المنفصل',         sheets:[] },
   { key:'miniexcel',      name:'📐 مصمم Mini-Excel A4',                  sheets:['MiniExcelTemplates'] },
   { key:'slicers',        name:'🎛️ لوحة Slicers التفاعلية',              sheets:[] },
@@ -15815,7 +15907,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v48') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v49') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -24614,15 +24706,15 @@ function isReportSectionTabV40(tab) {
 
 if (typeof I18N !== 'undefined') {
   if (I18N.ar) {
-    I18N.ar.grp_reports_hub = 'مركز التقارير (50)';
+    I18N.ar.grp_reports_hub = 'مركز التقارير (52)';
     I18N.ar.grp_analytics_tools = 'التحليلات والأدوات';
     I18N.ar.nav_rep_excel = 'Excel والسنوات (6)';
-    I18N.ar.nav_rep_budget = 'الموازنة والمقارنات (7)';
+    I18N.ar.nav_rep_budget = 'الموازنة والمقارنات (8)';
     I18N.ar.nav_rep_accounts = 'الحسابات والفرعي (8)';
     I18N.ar.nav_rep_audit = 'I.O.U والقروض والمراجع (6)';
     I18N.ar.nav_rep_statements = 'القوائم والسيولة (7)';
     I18N.ar.nav_rep_health = 'المؤشرات والادخار (7)';
-    I18N.ar.nav_rep_patterns = 'الأنماط والتسرب (9)';
+    I18N.ar.nav_rep_patterns = 'الأنماط والتسرب (10)';
     Object.keys(REP_SECTIONS_V40).forEach(k => { I18N.ar['title_' + k] = REP_SECTIONS_V40[k].ar; });
   }
   if (I18N.en) {
@@ -27779,6 +27871,1038 @@ renderActiveReport = function() {
 
 window.addEventListener('DOMContentLoaded', () => {
   initSidebarResizerV47();
+});
+
+
+
+
+
+
+
+async function splitSelectedDbRowsUI() {
+  const rns = Array.from(document.querySelectorAll('.db-chk:checked')).map(c => Number(c.value)).filter(n => n >= 2);
+  if (!rns.length) return toast('حدّد سطراً واحداً على الأقل لفصله في قيد مستقل', true);
+  const ok = await uiConfirm(
+    `سيتم فصل ${rns.length} سطر/سطور محددة وإعطاؤها رقم قيد JV جديد ومستقل تماماً دون التأثير على باقي سطور القيد الأصلي.\n\nهل تريد المتابعة؟`,
+    '✂️ فصل القيود (Split JV)',
+    '✂️ نعم، افصل في قيد جديد'
+  );
+  if (!ok) return;
+  runGAS('splitRowsToNewJV', [rns], res => {
+    toast(`✂️ تم فصل ${res.count} سطر بنجاح في القيد الجديد #${res.jv}`);
+    if (res.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(res.nextJV);
+    loadDatabaseTab(STATE.dbPage);
+  }, '✂️ جاري فصل السطور في قيد جديد...');
+}
+
+function openSplitEditingJvModalUI() {
+  const jv = STATE.editingJV;
+  if (!jv) return toast('استدعِ قيداً للتعديل أولاً', true);
+  runGAS('getJVLines', [jv, false], lines => {
+    if (!lines || lines.length < 2) {
+      return toast('هذا القيد يحتوي على سطر واحد فقط ولا يحتاج للفصل', true);
+    }
+    STATE._splitEditLinesV49 = lines;
+    openModal(`
+      <div class="card-hdr">
+        <h3>✂️ فصل سطور من القيد #${jv} إلى قيد جديد مستقل</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 8px">اختر السطور التي تريد فصلها في قيد مستقل جديد (السطور غير المحددة ستبقى كما هي في القيد #${jv}):</p>
+      <div id="splitJvBalWarn" class="alert-item alert-info" style="font-size:12px;margin-bottom:8px">حدّد السطور المطلوب فصلها لمعاينة توازن القيدين...</div>
+      <div class="table-wrap" style="max-height:46vh;margin-bottom:10px">
+        <table>
+          <thead><tr><th style="width:36px">فصل</th><th>التاريخ</th><th>الحساب</th><th>الفرعي</th><th>البيان</th><th>المبلغ</th></tr></thead>
+          <tbody>${lines.map(l => `<tr>
+            <td style="text-align:center"><input type="checkbox" class="split-jv-chk" value="${l.rowNum}" data-amt="${Number(l.amount)||0}" onchange="recalcSplitJvPreviewV49()" style="width:16px;height:16px"></td>
+            <td>${fmtDateUI(l.date)}</td>
+            <td><strong>${esc(l.category)}</strong></td>
+            <td>${esc(l.subCategory)}</td>
+            <td>${esc(l.description)}</td>
+            <td class="num">${fmt(l.amount)}</td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-warn" onclick="confirmSplitEditingJvV49(${jv})">✂️ تنفيذ الفصل في قيد جديد</button>
+        <button type="button" class="btn" onclick="closeModal()">إلغاء</button>
+      </div>
+    `);
+  }, '🔍 جاري تحميل سطور القيد...');
+}
+
+function recalcSplitJvPreviewV49() {
+  const chks = Array.from(document.querySelectorAll('.split-jv-chk'));
+  let selCnt = 0, selSum = 0, remCnt = 0, remSum = 0;
+  chks.forEach(c => {
+    const a = Number(c.dataset.amt) || 0;
+    if (c.checked) { selCnt++; selSum += a; } else { remCnt++; remSum += a; }
+  });
+  selSum = Math.round(selSum * 100) / 100;
+  remSum = Math.round(remSum * 100) / 100;
+  const box = document.getElementById('splitJvBalWarn');
+  if (!box) return;
+  if (!selCnt) {
+    box.className = 'alert-item alert-info';
+    box.innerHTML = 'حدّد سطراً واحداً على الأقل للفصل.';
+    return;
+  }
+  const origBal = Math.abs(selSum + remSum) < 0.01;
+  const bothBal = Math.abs(selSum) < 0.01 && Math.abs(remSum) < 0.01;
+  box.className = 'alert-item ' + (bothBal ? 'alert-info' : (origBal ? 'alert-warning' : 'alert-info'));
+  box.innerHTML = `<div>
+    <strong>القيد الجديد المفصول:</strong> ${selCnt} سطر (الصافي: <strong>${fmt(selSum)}</strong>) &nbsp;|&nbsp;
+    <strong>المتبقي في القيد الأصلي:</strong> ${remCnt} سطر (الصافي: <strong>${fmt(remSum)}</strong>)
+    ${origBal && !bothBal ? '<div style="color:var(--warning);margin-top:3px">⚠️ تنبيه: القيد الأصلي كان متوازناً (صافي 0)، وفصل هذه السطور سيترك أحد القيدين غير متوازن (مسموح إذا كان ذلك مقصوداً).</div>' : ''}
+  </div>`;
+}
+
+function confirmSplitEditingJvV49(origJv) {
+  const chks = Array.from(document.querySelectorAll('.split-jv-chk'));
+  const rns = chks.filter(c => c.checked).map(c => Number(c.value));
+  if (!rns.length) return toast('اختر سطراً واحداً على الأقل', true);
+  if (rns.length === chks.length) return toast('لا يمكن فصل كل سطور القيد — اترك سطراً واحداً على الأقل في القيد الأصلي', true);
+  closeModal();
+  runGAS('splitRowsToNewJV', [rns], res => {
+    toast(`✂️ تم فصل ${res.count} سطر في القيد الجديد #${res.jv}!`);
+    if (res.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(res.nextJV);
+    STATE.loadedTabs.db = false;
+    document.getElementById('recallJvInput').value = origJv;
+    recallJVUI(false);
+  }, '✂️ جاري فصل السطور...');
+}
+
+
+STATE._memoModeForced = false;
+function getCoaTypeByNameV49(name) {
+  const hit = (STATE.meta?.coa || []).find(c => c.name === name);
+  return (hit && hit.type) || '';
+}
+
+function syncEntryMemoModeVisualV49() {
+  const rows = Array.from(document.querySelectorAll('#entryLinesBody tr'));
+  let hasMemoRow = false;
+  rows.forEach(tr => {
+    const cat = tr.querySelector('.e-cat')?.value || '';
+    if (cat && getCoaTypeByNameV49(cat) === 'Memo') {
+      hasMemoRow = true;
+      const cashSel = tr.querySelector('.e-cash');
+      if (cashSel && cashSel.value !== 'No') {
+        cashSel.value = 'No';
+        if (cashSel._scbSync) cashSel._scbSync();
+      }
+    }
+  });
+  const active = !!STATE._memoModeForced || hasMemoRow;
+  const card = document.querySelector('#sec-entry > .card');
+  const banner = document.getElementById('entryMemoBanner');
+  const btn = document.getElementById('entryMemoToggleBtn');
+  if (card) card.classList.toggle('memo-entry-mode', active);
+  if (banner) banner.style.display = active ? 'flex' : 'none';
+  if (btn) {
+    btn.classList.toggle('memo-on', active);
+    btn.textContent = active ? '📜 وضع MEMO: مفعّل ✓' : '📜 وضع مذكرة (Memo)';
+  }
+}
+
+function toggleEntryMemoModeUI(forceState) {
+  const next = typeof forceState === 'boolean' ? forceState : !STATE._memoModeForced;
+  STATE._memoModeForced = next;
+  if (next) {
+    const memoAcc = (STATE.meta?.coa || []).find(c => c.type === 'Memo');
+    if (memoAcc) {
+      const firstRow = document.querySelector('#entryLinesBody tr');
+      if (firstRow) {
+        const cSel = firstRow.querySelector('.e-cat');
+        if (cSel && !cSel.value) {
+          cSel.value = memoAcc.name;
+          if (cSel._scbSync) cSel._scbSync();
+          if (typeof onEntryCatChange === 'function') onEntryCatChange(cSel);
+        }
+        const cashSel = firstRow.querySelector('.e-cash');
+        if (cashSel) { cashSel.value = 'No'; if (cashSel._scbSync) cashSel._scbSync(); }
+      }
+    } else {
+      toast('ℹ️ لتسجيل قيد Memo: أضف حساباً نوعه (Memo) من الضبط ← الشجرة والفرعية ثم اختره هنا');
+    }
+  }
+  syncEntryMemoModeVisualV49();
+}
+
+const _v48OnEntryCat = onEntryCatChange;
+onEntryCatChange = function(catSel, preSub) {
+  _v48OnEntryCat(catSel, preSub);
+  syncEntryMemoModeVisualV49();
+};
+const _v48ResetEntryV49 = resetEntryForm;
+resetEntryForm = function() {
+  STATE._memoModeForced = false;
+  _v48ResetEntryV49();
+  syncEntryMemoModeVisualV49();
+};
+
+submitJournalEntry = function() {
+  const isBal = document.getElementById('balancedSwitch').checked;
+  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
+  const lines = [];
+  document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
+    const cat = tr.querySelector('.e-cat')?.value;
+    const amt = Number(tr.querySelector('.e-amt')?.value) || 0;
+    const rD = tr.querySelector('.e-date')?.value || defD;
+    const isMemoAcc = !!(cat && getCoaTypeByNameV49(cat) === 'Memo');
+    if (cat && (amt !== 0 || isMemoAcc)) {
+      const extraVals = extraCols.map((_, ei) => (tr.querySelector(`.e-extra-an[data-eidx="${ei}"]`)?.value || '').trim());
+      lines.push({
+        date: rD, period: tr.querySelector('.e-period')?.value || rD.slice(0, 7),
+        category: cat, subCategory: tr.querySelector('.e-sub')?.value || '',
+        description: tr.querySelector('.e-desc')?.value || '', analysis: tr.querySelector('.e-analysis')?.value || '',
+        amount: amt, cash: isMemoAcc ? 'No' : (tr.querySelector('.e-cash')?.value || 'Yes'),
+        marker: tr.querySelector('.e-marker')?.value || 'Not Allocated',
+        tag: tr.querySelector('.e-tag')?.value || (isMemoAcc ? 'Memo' : ''), extraAnalysis: extraVals,
+        item: (tr.querySelector('.e-item')?.value || '').trim(),
+        qtyUnit: (tr.querySelector('.e-qty')?.value || '').trim(),
+        merchant: (tr.querySelector('.e-merch')?.value || '').trim()
+      });
+    }
+  });
+  if (!lines.length) return toast('❌ أدخل سطراً واحداً على الأقل بحساب ومبلغ (أو حساب Memo بتاريخ وبيان)', true);
+  if (isBal) {
+    const sum = Math.round(lines.reduce((s, l) => s + l.amount, 0) * 100) / 100;
+    if (Math.abs(sum) > 0.01) return toast(`❌ القيد المتوازن غير متزن بفرق: ${fmt(sum)}`, true);
+  }
+  if (!navigator.onLine && !STATE.editingJV) { queueEntryOffline({ balanced: isBal, date: defD, lines }); return; }
+
+  const isMan = STATE.calcMode === 'Manual';
+  const wasEditing = !!STATE.editingJV;
+  const fn = wasEditing ? 'updateJV' : 'saveJournalEntry';
+  const payload = wasEditing
+    ? { jv: STATE.editingJV, balanced: isBal, date: defD, lines, manualMode: isMan }
+    : { balanced: isBal, date: defD, lines, manualMode: isMan };
+  const bankLinkCtx = STATE._pendingBankLink ? Object.assign({}, STATE._pendingBankLink) : null;
+  const hasAtt = !!(STATE._stagedMediaAtt || document.getElementById('eAttFile')?.files?.[0] || (document.getElementById('eAttUrl')?.value || '').trim());
+
+  runGAS(fn, [payload], async res => {
+    const savedJV = res.jv;
+    syncNextJvUI(res.nextJV || (savedJV + 1));
+
+    if (bankLinkCtx && bankLinkCtx.rows && bankLinkCtx.rows.length) {
+      STATE._pendingBankLink = null;
+      renderEntryBankLinkBar();
+      runGAS('markBankRowsPostedJV', [bankLinkCtx.sheetName, bankLinkCtx.rows.map(r => r.rowNum), savedJV], () => {
+        if (STATE.bankData && STATE.bankData.sheetName === bankLinkCtx.sheetName) loadBankTab(bankLinkCtx.sheetName);
+      }, false);
+    }
+
+    if (hasAtt) {
+      try {
+        const attPayload = await buildEntryAttachmentPayload(savedJV, defD, lines[0].description || lines[0].category);
+        STATE._stagedMediaAtt = null; showStagedMediaBar();
+        if (attPayload) {
+          runGAS('uploadAttachment', [attPayload], () => toast(`✅ تم ترحيل القيد #${savedJV} + حفظ المرفق تلقائياً!`), '📎 جاري حفظ المستند في Drive...');
+        }
+      } catch (e) { toast(`✅ تم حفظ القيد #${savedJV} (تعذر رفع المرفق: ${e.message})`, true); }
+    } else {
+      toast(wasEditing ? `✅ تم تحديث القيد #${savedJV} بنجاح!` : `✅ تم حفظ وترحيل القيد #${savedJV} بنجاح!`);
+    }
+
+    resetEntryForm();
+    clearEntryAttachmentInputs();
+    STATE.loadedTabs.db = false;
+    showEntryPostSaveBar(savedJV, lines);
+    if (res.deferredCalc) { STATE.pendingCalcs++; updateCalcModeUI(); }
+    else runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+  }, '💾 جاري حفظ القيد...');
+};
+
+
+STATE._cpcMode = 'years';
+STATE._cpcYears = [];
+STATE._cpcMonths = [];
+STATE._cpcMonthYrFlt = 'ALL';
+STATE._cpcGroup = 'Expenses';
+STATE._cpcMainCat = '';
+
+function toggleCpcPickV49(val) {
+  const arr = STATE._cpcMode === 'years' ? STATE._cpcYears : STATE._cpcMonths;
+  const idx = arr.indexOf(val);
+  if (idx >= 0) arr.splice(idx, 1);
+  else arr.push(val);
+  arr.sort();
+  renderCustomPeriodsCmpV49();
+  syncReportHeaderPeriodV40();
+  applySmartCellStyling();
+}
+
+function renderCustomPeriodsCmpV49() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+
+  const allYears = Array.from(new Set((STATE.summary || []).map(r => String(r[0] || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)))).sort();
+  const allMonths = Array.from(new Set((STATE.summary || []).map(r => String(r[0] || '')).filter(m => /^\d{4}-\d{2}$/.test(m)))).sort();
+
+  if (!STATE._cpcYears.length && allYears.length) STATE._cpcYears = allYears.slice(-Math.min(3, allYears.length));
+  if (!STATE._cpcMonths.length && allMonths.length) STATE._cpcMonths = allMonths.slice(-Math.min(3, allMonths.length));
+
+  const mode = STATE._cpcMode || 'years';
+  const grp = STATE._cpcGroup || 'Expenses';
+  const mainCat = STATE._cpcMainCat || '';
+  const coaOpts = '<option value="">— كل الحسابات الرئيسية —</option>' + (STATE.meta?.coa || []).map(c => `<option value="${esc(c.name)}" ${mainCat===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
+
+  if (extra) {
+    extra.innerHTML = `
+      <select data-no-search="1" style="width:128px" onchange="STATE._cpcMode=this.value;renderCustomPeriodsCmpV49();syncReportHeaderPeriodV40();applySmartCellStyling()">
+        <option value="years" ${mode==='years'?'selected':''}>📅 مقارنة سنوات</option>
+        <option value="months" ${mode==='months'?'selected':''}>🗓️ مقارنة شهور</option>
+      </select>
+      <select data-no-search="1" style="width:142px" onchange="STATE._cpcGroup=this.value;renderCustomPeriodsCmpV49();applySmartCellStyling()">
+        <option value="Expenses" ${grp==='Expenses'?'selected':''}>المصروفات فقط</option>
+        <option value="Income" ${grp==='Income'?'selected':''}>الإيرادات فقط</option>
+        <option value="Affliates" ${grp==='Affliates'?'selected':''}>الأصول والالتزامات</option>
+        <option value="Needs" ${grp==='Needs'?'selected':''}>أساسيات (Needs)</option>
+        <option value="Wants" ${grp==='Wants'?'selected':''}>متغيرات (Wants)</option>
+        <option value="Debt" ${grp==='Debt'?'selected':''}>فوائد وديون (Debt)</option>
+        <option value="Memo" ${grp==='Memo'?'selected':''}>مذكرة (Memo)</option>
+        <option value="ALL" ${grp==='ALL'?'selected':''}>الكل (ALL)</option>
+      </select>
+      <select style="width:165px" onchange="STATE._cpcMainCat=this.value;renderCustomPeriodsCmpV49();applySmartCellStyling()" title="اختر حساباً رئيسياً لمقارنة حساباته الفرعية">${coaOpts}</select>
+      <button type="button" class="btn btn-sm" onclick="if(STATE._cpcMode==='years'){STATE._cpcYears=[];}else{STATE._cpcMonths=[];}renderCustomPeriodsCmpV49();syncReportHeaderPeriodV40();">🧹 مسح الاختيار</button>`;
+  }
+
+  const chosen = (mode === 'years' ? STATE._cpcYears : STATE._cpcMonths).slice().sort();
+  if (rich) {
+    if (mode === 'years') {
+      rich.innerHTML = `<div class="cmp-pill-bar no-print">
+        <strong style="font-size:12px;color:var(--primary)">📅 اختر السنوات (حتى لو غير متتالية):</strong>
+        ${allYears.map(y => `<button type="button" class="cmp-pill ${chosen.includes(y)?'active':''}" onclick="toggleCpcPickV49('${y}')">${y}</button>`).join('')}
+      </div>`;
+    } else {
+      const mYr = STATE._cpcMonthYrFlt || 'ALL';
+      const showMonths = mYr === 'ALL' ? allMonths.slice(-36) : allMonths.filter(m => m.startsWith(mYr + '-'));
+      rich.innerHTML = `<div class="cmp-pill-bar no-print">
+        <strong style="font-size:12px;color:var(--primary)">🗓️ اختر الشهور (حتى لو غير متتالية):</strong>
+        <select data-no-search="1" style="width:108px;padding:2px 6px;font-size:11.5px" onchange="STATE._cpcMonthYrFlt=this.value;renderCustomPeriodsCmpV49()">
+          <option value="ALL" ${mYr==='ALL'?'selected':''}>آخر 36 شهراً</option>
+          ${allYears.slice().reverse().map(y => `<option value="${y}" ${mYr===y?'selected':''}>شهور ${y}</option>`).join('')}
+        </select>
+        ${showMonths.map(m => `<button type="button" class="cmp-pill ${chosen.includes(m)?'active':''}" onclick="toggleCpcPickV49('${m}')">${fmtPeriodUI(m)}</button>`).join('')}
+        ${chosen.length ? `<div style="width:100%;font-size:11px;color:var(--primary);margin-top:3px">✅ المختار (${chosen.length}): ${chosen.map(fmtPeriodUI).join(' • ')}</div>` : ''}
+      </div>`;
+    }
+  }
+
+  const periodLbl = chosen.length ? chosen.map(p => mode === 'months' ? fmtPeriodUI(p) : p).join(' ⇄ ') : 'اختر فترتين على الأقل';
+  if (banner) banner.textContent = `⚖️ مقارنة فترات مخصصة (${grp}${mainCat ? ' • تفصيل: ' + mainCat : ''}): ${periodLbl}`;
+
+  if (!chosen.length) {
+    head.innerHTML = '<tr><th>البند</th></tr>';
+    body.innerHTML = '<tr><td style="text-align:center;padding:18px;color:var(--muted)">اختر سنة/شهر واحد على الأقل من الشريط أعلاه لبدء المقارنة.</td></tr>';
+    foot.innerHTML = '';
+    return;
+  }
+
+  const bkMap = {};
+  (STATE.meta?.coa || []).forEach(c => { bkMap[c.name] = c.bucket || 'Wants'; });
+  const matchGrp = r => {
+    if (grp === 'ALL') return true;
+    if (grp === 'Expenses' || grp === 'Income' || grp === 'Memo') return r[1] === grp;
+    if (grp === 'Affliates') return r[1] === 'Affliates' || r[1] === 'Affiliates';
+    return r[1] === 'Expenses' && (bkMap[r[3]] || 'Wants') === grp;
+  };
+
+  const chosenSet = new Set(chosen);
+  const grid = {};
+  const colTots = {}; chosen.forEach(p => { colTots[p] = 0; });
+
+  (STATE.summary || []).forEach(r => {
+    const pKey = mode === 'years' ? String(r[0] || '').slice(0, 4) : String(r[0] || '');
+    if (!chosenSet.has(pKey)) return;
+    if (mainCat) {
+      if (r[3] !== mainCat) return;
+    } else if (!matchGrp(r)) return;
+    const rowLbl = mainCat ? String(r[4] || '(عام)').trim().replace(/\s+/g, ' ') : String(r[3] || '');
+    const rowKey = mainCat ? rowLbl.toLowerCase() : rowLbl;
+    const v = (grp === 'Income' || r[1] === 'Income') && grp !== 'ALL' ? Math.abs(Number(r[8]) || 0) : (Number(r[8]) || 0);
+    if (!grid[rowKey]) grid[rowKey] = { label: rowLbl, vals: {} };
+    grid[rowKey].vals[pKey] = (grid[rowKey].vals[pKey] || 0) + v;
+    colTots[pKey] = (colTots[pKey] || 0) + v;
+  });
+
+  const rows = Object.values(grid).map(item => {
+    const arr = chosen.map(p => Math.round((item.vals[p] || 0) * 100) / 100);
+    const tot = Math.round(arr.reduce((s, x) => s + x, 0) * 100) / 100;
+    const avg = Math.round((tot / arr.length) * 100) / 100;
+    const mx = Math.max.apply(null, arr);
+    const mn = Math.min.apply(null, arr);
+    const firstV = arr[0], lastV = arr[arr.length - 1];
+    const diff = Math.round((lastV - firstV) * 100) / 100;
+    const pct = Math.abs(firstV) > 0.005 ? Math.round(((lastV - firstV) / Math.abs(firstV)) * 1000) / 10 : null;
+    return { label: item.label, arr, tot, avg, mx, mn, diff, pct };
+  }).filter(x => x.arr.some(v => Math.abs(v) >= 0.005)).sort((a, b) => Math.abs(b.tot) - Math.abs(a.tot));
+
+  head.innerHTML = `<tr>
+    <th>${mainCat ? 'الحساب الفرعي' : 'الحساب الرئيسي'}</th>
+    ${chosen.map(p => `<th>${esc(mode === 'months' ? fmtPeriodUI(p) : p)}</th>`).join('')}
+    <th>الإجمالي</th><th>المتوسط</th><th class="xl-max">الأعلى</th><th class="xl-min">الأقل</th>
+    <th>الفرق (آخر−أول)</th><th>التغير %</th>
+  </tr>`;
+
+  body.innerHTML = rows.map(r => `<tr>
+    <td><strong>${esc(r.label)}</strong></td>
+    ${r.arr.map(v => `<td class="num rep-val" data-v="${v}">${fmt(v)}</td>`).join('')}
+    <td class="num"><strong>${fmt(r.tot)}</strong></td>
+    <td class="num">${fmt(r.avg)}</td>
+    <td class="num">${fmt(r.mx)}</td>
+    <td class="num">${fmt(r.mn)}</td>
+    <td class="num">${fmt(r.diff)}</td>
+    <td class="num">${r.pct !== null ? (r.pct > 0 ? '+' : '') + r.pct + '%' : '—'}</td>
+  </tr>`).join('') || `<tr><td colspan="${chosen.length + 7}" style="text-align:center;padding:16px;color:var(--muted)">لا توجد حركات مطابقة في الفترات المختارة</td></tr>`;
+
+  const fArr = chosen.map(p => Math.round((colTots[p] || 0) * 100) / 100);
+  const fTot = Math.round(fArr.reduce((s, x) => s + x, 0) * 100) / 100;
+  const fAvg = Math.round((fTot / fArr.length) * 100) / 100;
+  const fDiff = Math.round((fArr[fArr.length - 1] - fArr[0]) * 100) / 100;
+  const fPct = Math.abs(fArr[0]) > 0.005 ? Math.round((fDiff / Math.abs(fArr[0])) * 1000) / 10 : null;
+  foot.innerHTML = `<tr>
+    <td><strong>الإجمالي (${rows.length})</strong></td>
+    ${fArr.map(v => `<td class="num"><strong>${fmt(v)}</strong></td>`).join('')}
+    <td class="num"><strong>${fmt(fTot)}</strong></td>
+    <td class="num">${fmt(fAvg)}</td>
+    <td class="num">${fmt(Math.max.apply(null, fArr))}</td>
+    <td class="num">${fmt(Math.min.apply(null, fArr))}</td>
+    <td class="num">${fmt(fDiff)}</td>
+    <td class="num">${fPct !== null ? (fPct > 0 ? '+' : '') + fPct + '%' : '—'}</td>
+  </tr>`;
+}
+
+
+STATE._memoYrFlt = 'ALL';
+STATE._memoSrch = '';
+function renderMemoTimelineReportV49() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+  if (rich) rich.innerHTML = '';
+  const yrF = STATE._memoYrFlt || 'ALL';
+  const q = STATE._memoSrch || '';
+
+  if (banner) banner.textContent = `📜 الخط الزمني للمذكرات والأحداث التاريخية (Memo Timeline)${yrF !== 'ALL' ? ' — سنة ' + yrF : ' — جميع السنوات'}`;
+  head.innerHTML = `<tr><th>التاريخ</th><th>الفترة</th><th>القيد</th><th>الحساب</th><th>الفرعي</th><th>الحدث / الشرح (للذكرى)</th><th>رقم إحصائي</th><th>الوسم / التحليل</th><th>تاريخ التسجيل</th></tr>`;
+  body.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:18px">⏳ جاري تحميل سجل الذكريات والأحداث...</td></tr>';
+  foot.innerHTML = '';
+
+  runGAS('getMemoTimelineRows', [yrF, q], res => {
+    const yrs = (res && res.years) || [];
+    if (extra) {
+      extra.innerHTML = `
+        <select data-no-search="1" style="width:118px" onchange="STATE._memoYrFlt=this.value;renderMemoTimelineReportV49();syncReportHeaderPeriodV40()">
+          <option value="ALL" ${yrF==='ALL'?'selected':''}>كل السنوات</option>
+          ${yrs.map(y => `<option value="${y}" ${yrF===y?'selected':''}>سنة ${y}</option>`).join('')}
+        </select>
+        <input type="text" value="${esc(q)}" placeholder="🔍 ابحث في الذكريات..." style="width:185px" onchange="STATE._memoSrch=this.value;renderMemoTimelineReportV49()">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openTab('entry');setTimeout(()=>toggleEntryMemoModeUI(true),60)">➕ تسجيل مذكرة جديدة</button>`;
+    }
+    const rows = (res && res.rows) || [];
+    body.innerHTML = rows.map(r => `<tr>
+      <td><strong>${fmtDateUI(r.date)}</strong></td>
+      <td>${fmtPeriodUI(r.period)}</td>
+      <td><a href="#" class="jv-jump-link" onclick="jumpToJvWithReturn(${r.jv},'الخط الزمني للمذكرات');return false;">#${r.jv}</a></td>
+      <td><span class="badge badge-warn">📜 ${esc(r.category)}</span></td>
+      <td>${esc(r.subCategory || '—')}</td>
+      <td><strong>${esc(r.description || '—')}</strong></td>
+      <td class="num">${r.amount ? fmt(r.amount) : '—'}</td>
+      <td>${esc([r.analysis, r.tag].filter(Boolean).join(' • ') || '—')}</td>
+      <td style="font-size:11px;color:var(--muted)">${esc((r.entryDate || '').slice(0, 16))}</td>
+    </tr>`).join('') || '<tr><td colspan="9" style="text-align:center;padding:22px;color:var(--muted)">📜 لا توجد قيود مذكرة (Memo) مسجّلة بعد — اضغط <strong>➕ تسجيل مذكرة جديدة</strong> لتوثيق أول حدث تاريخي.</td></tr>';
+    foot.innerHTML = `<tr><td colspan="9">إجمالي قيود المذكرة والأحداث المعروضة: <strong>${rows.length}</strong> حدث تاريخي</td></tr>`;
+    applySmartCellStyling();
+  }, false);
+}
+
+const _v48ResolvePerV49 = resolveReportPeriodInfoV40;
+resolveReportPeriodInfoV40 = function(rk) {
+  if (rk === 'custom_periods_cmp') {
+    const mode = STATE._cpcMode || 'years';
+    const chosen = (mode === 'years' ? STATE._cpcYears : STATE._cpcMonths) || [];
+    const lbl = chosen.length ? chosen.map(p => mode === 'months' ? fmtPeriodUI(p) : p).join(' ⇄ ') : 'فترات مخصصة';
+    return { badge: lbl, sub: `مقارنة مخصصة: ${lbl}`, uses: [] };
+  }
+  if (rk === 'memo_timeline') {
+    const y = STATE._memoYrFlt || 'ALL';
+    const lbl = y !== 'ALL' ? `سنة ${y}` : 'جميع السنوات (أرشيف الذكريات)';
+    return { badge: lbl, sub: lbl, uses: [] };
+  }
+  return _v48ResolvePerV49(rk);
+};
+
+const _v48RenderActiveRepV49 = renderActiveReport;
+renderActiveReport = function() {
+  const rk = STATE.activeReport;
+  if (rk === 'custom_periods_cmp') {
+    initReportsSelectors(false);
+    renderCustomPeriodsCmpV49();
+    syncReportHeaderPeriodV40();
+    applySmartCellStyling();
+    return;
+  }
+  if (rk === 'memo_timeline') {
+    initReportsSelectors(false);
+    renderMemoTimelineReportV49();
+    syncReportHeaderPeriodV40();
+    return;
+  }
+  return _v48RenderActiveRepV49();
+};
+
+
+jumpToAllocForSub = function(mainCat, subCat) {
+  openTab('alloc');
+  setTimeout(() => {
+    ['allocFromDate','allocToDate','allocSearch','allocAmtF','allocAmtT'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = '';
+    });
+    const mSel = document.getElementById('allocMarkerSel');
+    if (mSel) { mSel.value = 'Not Allocated'; if (mSel._scbSync) mSel._scbSync(); }
+
+    const cSel = document.getElementById('allocAccSel');
+    if (cSel) {
+      cSel.value = mainCat;
+      if (cSel._scbSync) cSel._scbSync();
+      if (typeof onAllocCatChange === 'function') onAllocCatChange();
+    }
+    setTimeout(() => {
+      const sSel = document.getElementById('allocSubSel');
+      if (sSel && subCat && subCat !== '(عام)' && subCat !== mainCat) {
+        const tgt = normSubKeyV47(subCat);
+        const matchOpt = Array.from(sSel.options).find(o => normSubKeyV47(o.value) === tgt || normSubKeyV47(o.text) === tgt);
+        if (matchOpt) sSel.value = matchOpt.value;
+        else {
+          const opt = document.createElement('option');
+          opt.value = subCat; opt.textContent = subCat;
+          sSel.appendChild(opt);
+          sSel.value = subCat;
+        }
+        if (sSel._scbSync) sSel._scbSync();
+      } else if (sSel) {
+        sSel.value = '';
+        if (sSel._scbSync) sSel._scbSync();
+      }
+      STATE.allocPage = 1;
+      STATE._allocFallbackAllOnce = true;
+      loadAllocRows();
+    }, 65);
+  }, 65);
+};
+
+const _v48LoadAllocRows = loadAllocRows;
+loadAllocRows = function() {
+  const tryFallback = !!STATE._allocFallbackAllOnce;
+  STATE._allocFallbackAllOnce = false;
+  if (!tryFallback) return _v48LoadAllocRows();
+
+  const cat = document.getElementById('allocAccSel')?.value || '';
+  const sub = document.getElementById('allocSubSel')?.value || '';
+  runGAS('getUnallocatedForAccount', [{
+    category: cat, subCategory: sub, marker: 'Not Allocated', page: 1, pageSize: 500
+  }], res => {
+    const cnt = Array.isArray(res) ? res.length : (Number(res.totalMatched) || (res.rows ? res.rows.length : 0));
+    if (cnt === 0) {
+      const mSel = document.getElementById('allocMarkerSel');
+      if (mSel) { mSel.value = 'ALL'; if (mSel._scbSync) mSel._scbSync(); }
+      toast('ℹ️ لا توجد حركات معلّقة (Not Allocated) لهذا الشخص — تم عرض كل حركاته (شاملة المطابقة) تلقائياً');
+    }
+    _v48LoadAllocRows();
+  }, '🔍 جاري فحص حركات الحساب...');
+};
+
+
+function openSubCatCaseCleanupModalUI() {
+  runGAS('previewSubCategoryCaseCleanup', [], res => {
+    const groups = (res && res.groups) || [];
+    if (!groups.length) {
+      return toast('✅ ممتاز! لا توجد أي أسماء فرعية مكررة بسبب الكابيتال/السمول أو المسافات في قاعدة البيانات!');
+    }
+    STATE._subCasePreviewV49 = groups;
+    openModal(`
+      <div class="card-hdr">
+        <h3>🧹 توحيد حروف الحسابات الفرعية داخل قاعدة البيانات (${groups.length} اسم • ${res.totalRowsToFix} صف)</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 8px">سيأخذ السيستم <strong>نسخة أمان كاملة على Drive</strong> تلقائياً قبل تعديل أي حرف، ثم يوحّد الكتابات المختلفة داخل شيت <code>Database</code> و<code>SubCategories</code> ويعيد بناء <code>SummaryCache</code> فوراً:</p>
+      <div class="table-wrap" style="max-height:50vh;margin-bottom:10px">
+        <table>
+          <thead><tr><th style="width:34px"><input type="checkbox" checked onchange="document.querySelectorAll('.sc-clean-chk').forEach(c=>c.checked=this.checked)"></th><th>الحساب الرئيسي</th><th>الكتابات الموجودة حالياً</th><th>الاسم الموحّد الجديد (قابل للتعديل)</th><th>صفوف ستُصلَّح</th></tr></thead>
+          <tbody>${groups.map((g, idx) => `<tr>
+            <td style="text-align:center"><input type="checkbox" class="sc-clean-chk" value="${idx}" checked style="width:15px;height:15px"></td>
+            <td><strong>${esc(g.category)}</strong></td>
+            <td style="font-size:11.5px">${g.variants.map(v => `<span class="badge badge-info" style="margin:1px">${esc(v.raw)} (${v.count})</span>`).join(' ')}</td>
+            <td><input type="text" class="sc-clean-target" data-idx="${idx}" value="${esc(g.canonical)}" style="min-width:130px;font-weight:800"></td>
+            <td class="num"><strong>${g.rowsToFix}</strong></td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-success" onclick="applySubCatCaseCleanupUI()">✅ تطبيق التوحيد على Database (مع نسخة أمان Drive)</button>
+        <button type="button" class="btn" onclick="closeModal()">إلغاء</button>
+      </div>
+    `);
+  }, '🔍 جاري فحص قاعدة البيانات بحثاً عن اختلافات الحروف...');
+}
+
+function applySubCatCaseCleanupUI() {
+  const groups = STATE._subCasePreviewV49 || [];
+  const rules = [];
+  document.querySelectorAll('.sc-clean-chk:checked').forEach(chk => {
+    const idx = Number(chk.value);
+    const g = groups[idx];
+    const inp = document.querySelector(`.sc-clean-target[data-idx="${idx}"]`);
+    const canonical = (inp && inp.value || (g && g.canonical) || '').trim();
+    if (g && canonical) rules.push({ category: g.category, canonical });
+  });
+  if (!rules.length) return toast('حدّد اسماً واحداً على الأقل للتوحيد', true);
+  closeModal();
+  runGAS('applySubCategoryCaseCleanup', [rules], res => {
+    toast(`✅ تم توحيد ${res.updatedRows} صف في Database بنجاح! (نسخة الأمان: ${res.safetyBackupName})`);
+    STATE.loadedTabs.db = false;
+    runGAS('getAppBootPayload', [true], b => {
+      applyBootPayload(b);
+      if (typeof isReportSectionTabV40 === 'function' && isReportSectionTabV40(STATE.currentTab)) renderActiveReport();
+    }, false);
+  }, '🧹 جاري حفظ نسخة الأمان وتوحيد الأسماء في Database...');
+}
+
+const _v48CrossCheckV49 = renderReportCrossCheckV47;
+renderReportCrossCheckV47 = function() {
+  _v48CrossCheckV49();
+  const bar = document.getElementById('repCrossCheckBar');
+  if (bar && STATE.activeReport === 'iou_loan_split' && STATE._lastIouAuditV47) {
+    const { d1, d2 } = STATE._lastIouAuditV47;
+    const mergedCnt = (d1.mergedCaseNotes || []).length + (d2.mergedCaseNotes || []).length;
+    if (mergedCnt > 0 && !bar.querySelector('.xc-fix-db-btn')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-success btn-sm xc-fix-db-btn';
+      btn.textContent = '🧹 إصلاح الأسماء في Database';
+      btn.onclick = openSubCatCaseCleanupModalUI;
+      bar.appendChild(btn);
+    }
+  }
+};
+
+
+const CLOCK_STYLE_LS_V49 = 'winget_clock_style_v49';
+function buildClockSvgInnerV49(style, prefix) {
+  const hId = prefix + 'HourHand', mId = prefix + 'MinHand', sId = prefix + 'SecHand';
+  const isRoyal = style === 'royal';
+  const isMin = style === 'minimal';
+  const isRom = style === 'roman';
+  const bgFill = isRoyal ? '#0f172a' : 'var(--surface)';
+  const ringCol = isRoyal ? '#f59e0b' : (isRom ? '#78350f' : 'var(--primary)');
+  const numCol = isRoyal ? '#fde047' : (isRom ? '#78350f' : 'var(--primary)');
+  const subCol = isRoyal ? '#94a3b8' : 'var(--muted)';
+  const hrCol = isRoyal ? '#ffffff' : 'var(--text)';
+  const mnCol = isRoyal ? '#f59e0b' : 'var(--primary)';
+
+  let ticks = '';
+  const romMap = { 12: 'XII', 3: 'III', 6: 'VI', 9: 'IX' };
+  for (let i = 1; i <= 12; i++) {
+    const ang = (i * 30 - 90) * Math.PI / 180;
+    const isMaj = (i % 3 === 0);
+    const x1 = (60 + Math.cos(ang) * (isMaj ? 48 : 50)).toFixed(1);
+    const y1 = (60 + Math.sin(ang) * (isMaj ? 48 : 50)).toFixed(1);
+    const x2 = (60 + Math.cos(ang) * 54).toFixed(1);
+    const y2 = (60 + Math.sin(ang) * 54).toFixed(1);
+    if (isMin) {
+      ticks += `<circle cx="${(60 + Math.cos(ang) * 48).toFixed(1)}" cy="${(60 + Math.sin(ang) * 48).toFixed(1)}" r="${isMaj ? 2.6 : 1.3}" fill="${isMaj ? ringCol : subCol}"/>`;
+    } else {
+      ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMaj ? ringCol : subCol}" stroke-width="${isMaj ? 2.2 : 1.2}" stroke-linecap="round"/>`;
+      const tx = (60 + Math.cos(ang) * 39).toFixed(1);
+      const ty = (60 + Math.sin(ang) * 39 + 3.5).toFixed(1);
+      if (isRom) {
+        if (isMaj) ticks += `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="10.5" font-weight="900" font-family="Georgia,serif" fill="${numCol}">${romMap[i]}</text>`;
+      } else {
+        ticks += `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="${isMaj ? 11.5 : 8}" font-weight="${isMaj ? 900 : 700}" fill="${isMaj ? numCol : subCol}">${i}</text>`;
+      }
+    }
+  }
+  return `
+    <circle cx="60" cy="60" r="56.5" fill="${bgFill}" stroke="${ringCol}" stroke-width="${isRoyal ? 3.8 : 3.2}"/>
+    ${isRoyal ? '<circle cx="60" cy="60" r="51.5" fill="none" stroke="rgba(245,158,11,.35)" stroke-width="1"/>' : ''}
+    ${ticks}
+    <line id="${hId}" x1="60" y1="60" x2="60" y2="34" stroke="${hrCol}" stroke-width="3.6" stroke-linecap="round"/>
+    <line id="${mId}" x1="60" y1="60" x2="60" y2="23" stroke="${mnCol}" stroke-width="2.5" stroke-linecap="round"/>
+    <line id="${sId}" x1="60" y1="67" x2="60" y2="18" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="3.6" fill="${ringCol}"/>`;
+}
+
+function setClockStyleV49(style) {
+  const st = ['classic', 'royal', 'minimal', 'roman', 'digital_only'].includes(style) ? style : 'classic';
+  try { localStorage.setItem(CLOCK_STYLE_LS_V49, st); } catch (e) {}
+  const sel = document.getElementById('dhClockStyleSel');
+  if (sel) sel.value = st;
+  document.querySelectorAll('.daily-clock-card').forEach(card => {
+    card.classList.remove('clock-style-classic', 'clock-style-royal', 'clock-style-minimal', 'clock-style-roman', 'clock-style-digital_only');
+    card.classList.add('clock-style-' + st);
+  });
+  const dhSvg = document.getElementById('dhAnalogSvg');
+  if (dhSvg) dhSvg.innerHTML = buildClockSvgInnerV49(st, 'dhClk');
+  const drSvg = document.getElementById('dailyAnalogSvg');
+  if (drSvg) drSvg.innerHTML = buildClockSvgInnerV49(st, 'clk');
+  if (typeof tickDailyClocksV36 === 'function') tickDailyClocksV36();
+}
+
+function seedMoreWisdomUI() {
+  runGAS('seedMoreDailyWisdom', [], res => {
+    if (res && res.data) {
+      STATE.dailyData = res.data;
+      try { localStorage.setItem(DAILY_CACHE_LS_V36, JSON.stringify(res.data)); } catch (e) {}
+      renderDailyWisdomCards();
+    }
+    const tot = (STATE.dailyData?.wisdom || []).length;
+    toast(res.added > 0 ? `📚 تمت إضافة ${res.added} آية وحكمة جديدة (الإجمالي الآن: ${tot})!` : `✅ مكتبتك تحتوي بالفعل على كل الـ ${tot} آية وحكمة!`);
+  }, '📚 جاري تحميل مكتبة الـ 120 آية وحكمة...');
+}
+
+function parseChecklistLinesV49(rawText) {
+  return String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+    if (/^\[[xX✓✔]\]\s*/.test(line)) return { t: line.replace(/^\[[xX✓✔]\]\s*/, '').trim(), d: true };
+    if (/^\[\s*\]\s*/.test(line)) return { t: line.replace(/^\[\s*\]\s*/, '').trim(), d: false };
+    return { t: line, d: false };
+  }).filter(x => x.t);
+}
+
+promptSaveDailyHubAgendaUI = async function() {
+  const editId = (document.getElementById('dhAgEditId')?.value || '').trim();
+  const dt = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const title = (document.getElementById('dhAgTitleInp')?.value || '').trim();
+  const timeFrom = (document.getElementById('dhAgFromInp')?.value || '').trim();
+  const timeTo = (document.getElementById('dhAgToInp')?.value || '').trim();
+  const notes = (document.getElementById('dhAgNoteInp')?.value || '').trim();
+  const chkRaw = (document.getElementById('dhAgChkInp')?.value || '').trim();
+  const checklist = parseChecklistLinesV49(chkRaw);
+  if (!title) return toast('اكتب عنوان الموعد أو القائمة أولاً', true);
+
+  let alsoRem = false;
+  if (!editId) {
+    alsoRem = await uiConfirm(`هل تريد إضافة «${title}» في التذكيرات أيضاً؟`, '🗓️ حفظ المهمة / القائمة', 'نعم، هنا وفي التذكيرات');
+  }
+  runGAS('saveDailyAgendaItem', [{ id: editId, date: dt, title, timeFrom, timeTo, notes, checklist, alsoAddReminder: alsoRem }], res => {
+    if (res && res.data) {
+      STATE.dailyData = res.data;
+      try { localStorage.setItem(DAILY_CACHE_LS_V36, JSON.stringify(res.data)); } catch (e) {}
+    }
+    cancelDailyHubEdit();
+    renderDailyHubTab();
+    renderDailyAgendaList();
+    toast(editId ? '✅ تم تحديث المهمة والقائمة' : '✅ تم حفظ المهمة بنجاح');
+  }, false);
+};
+
+const _v48CancelDhEdit = cancelDailyHubEdit;
+cancelDailyHubEdit = function() {
+  _v48CancelDhEdit();
+  const cInp = document.getElementById('dhAgChkInp');
+  if (cInp) cInp.value = '';
+};
+
+function startEditDailyHubAgendaV49(itemId) {
+  const item = (STATE.dailyData?.agenda || []).find(x => x.id === itemId);
+  if (!item) return;
+  document.getElementById('dhAgEditId').value = item.id;
+  document.getElementById('dhDateInp').value = item.date;
+  document.getElementById('dhAgTitleInp').value = item.title;
+  document.getElementById('dhAgFromInp').value = item.timeFrom || '';
+  document.getElementById('dhAgToInp').value = item.timeTo || '';
+  document.getElementById('dhAgNoteInp').value = item.notes || '';
+  const cInp = document.getElementById('dhAgChkInp');
+  if (cInp) cInp.value = (item.checklist || []).map(x => `${x.d ? '[x]' : '[ ]'} ${x.t}`).join('\n');
+  const btn = document.getElementById('dhAgSaveBtn');
+  if (btn) btn.textContent = '💾 حفظ التعديل';
+  const cBtn = document.getElementById('dhAgCancelEditBtn');
+  if (cBtn) cBtn.style.display = 'inline-flex';
+  document.getElementById('dhAgTitleInp')?.focus();
+}
+
+function toggleAgendaChecklistSubV49(itemId, subIdx, checked) {
+  const item = (STATE.dailyData?.agenda || []).find(x => x.id === itemId);
+  if (!item || !Array.isArray(item.checklist) || !item.checklist[subIdx]) return;
+  item.checklist[subIdx].d = !!checked;
+  item.done = item.checklist.length > 0 && item.checklist.every(x => x.d);
+  renderDailyHubTab();
+  renderDailyAgendaList();
+  runGAS('saveDailyAgendaItem', [{
+    id: item.id, date: item.date, title: item.title, timeFrom: item.timeFrom || '',
+    timeTo: item.timeTo || '', notes: item.notes || '', done: item.done,
+    alsoAddReminder: !!item.linkedReminder, checklist: item.checklist
+  }], res => {
+    if (res && res.data) {
+      STATE.dailyData = res.data;
+      try { localStorage.setItem(DAILY_CACHE_LS_V36, JSON.stringify(res.data)); } catch (e) {}
+    }
+  }, false);
+}
+
+function openRepeatAgendaModalV49(itemIds, headerLabel) {
+  if (!itemIds || !itemIds.length) return toast('لا توجد مهام لتكرارها في هذا اليوم', true);
+  STATE._repeatAgIdsV49 = itemIds;
+  const baseDate = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const addDays = (iso, n) => {
+    const p = iso.split('-').map(Number);
+    const d = new Date(p[0], p[1] - 1, p[2] + n);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const d1 = addDays(baseDate, 1), d2 = addDays(baseDate, 2), d7 = addDays(baseDate, 7);
+  STATE._repeatAgDatesV49 = [d1];
+
+  openModal(`
+    <div class="card-hdr">
+      <h3>🔁 تكرار / نسخ: ${esc(headerLabel)} (${itemIds.length})</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 8px">اختر يوماً واحداً أو عدة أيام لتكرار المهام إليها (تُعاد خانات الصح فارغة وجاهزة لليوم الجديد):</p>
+    <div class="btn-group" style="margin-bottom:8px">
+      <button type="button" class="btn btn-sm" onclick="addRepeatDateChipV49('${d1}')">📅 غداً (${fmtDateUI(d1)})</button>
+      <button type="button" class="btn btn-sm" onclick="addRepeatDateChipV49('${d2}')">📅 بعد غد (${fmtDateUI(d2)})</button>
+      <button type="button" class="btn btn-sm" onclick="addRepeatDateChipV49('${d7}')">📅 الأسبوع القادم (${fmtDateUI(d7)})</button>
+      <button type="button" class="btn btn-sm btn-primary" onclick="addNext7RepeatDatesV49('${baseDate}')">🗓️ كل الـ 7 أيام القادمة</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center">
+      <input type="date" id="repAgDatePick" value="${d1}" style="max-width:170px">
+      <button type="button" class="btn btn-sm btn-primary" onclick="addRepeatDateChipV49(document.getElementById('repAgDatePick').value)">➕ إضافة هذا التاريخ</button>
+    </div>
+    <div id="repAgDatesBox" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;margin-bottom:10px"></div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-success" onclick="submitRepeatAgendaV49()">✅ تنفيذ التكرار الآن</button>
+      <button type="button" class="btn" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+  renderRepeatDateChipsV49();
+}
+
+function addNext7RepeatDatesV49(baseDate) {
+  const p = String(baseDate || new Date().toISOString().slice(0, 10)).split('-').map(Number);
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date(p[0], p[1] - 1, p[2] + i);
+    addRepeatDateChipV49(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+  }
+}
+
+function addRepeatDateChipV49(iso) {
+  if (!iso) return;
+  if (!STATE._repeatAgDatesV49) STATE._repeatAgDatesV49 = [];
+  if (!STATE._repeatAgDatesV49.includes(iso)) {
+    STATE._repeatAgDatesV49.push(iso);
+    STATE._repeatAgDatesV49.sort();
+  }
+  renderRepeatDateChipsV49();
+}
+function removeRepeatDateChipV49(iso) {
+  STATE._repeatAgDatesV49 = (STATE._repeatAgDatesV49 || []).filter(x => x !== iso);
+  renderRepeatDateChipsV49();
+}
+function renderRepeatDateChipsV49() {
+  const box = document.getElementById('repAgDatesBox');
+  if (!box) return;
+  const arr = STATE._repeatAgDatesV49 || [];
+  box.innerHTML = arr.map(d => `<span class="badge badge-info" style="padding:4px 9px;font-size:12px">📅 ${fmtDateUI(d)} <a href="#" onclick="removeRepeatDateChipV49('${d}');return false;" style="color:var(--danger);font-weight:900;margin-inline-start:4px;text-decoration:none">✕</a></span>`).join('') || '<span style="font-size:11.5px;color:var(--muted)">اختر تاريخاً واحداً على الأقل...</span>';
+}
+function submitRepeatAgendaV49() {
+  const ids = STATE._repeatAgIdsV49 || [];
+  const dates = STATE._repeatAgDatesV49 || [];
+  if (!ids.length || !dates.length) return toast('اختر تاريخاً واحداً على الأقل', true);
+  closeModal();
+  runGAS('copyDailyAgendaToDates', [ids, dates], res => {
+    if (res && res.data) {
+      STATE.dailyData = res.data;
+      try { localStorage.setItem(DAILY_CACHE_LS_V36, JSON.stringify(res.data)); } catch (e) {}
+    }
+    renderDailyHubTab();
+    renderDailyAgendaList();
+    toast(`🔁 تم تكرار ${res.copiedCount} مهمة إلى ${res.dates.length} يوم بنجاح!`);
+  }, '🔁 جاري تكرار المهام...');
+}
+function openRepeatDayAgendaModalV49() {
+  const selDate = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const ids = (STATE.dailyData?.agenda || []).filter(x => x.date === selDate).map(x => x.id);
+  openRepeatAgendaModalV49(ids, `كل مهام يوم ${fmtDateUI(selDate)}`);
+}
+
+const _v48RenderDailyHub = renderDailyHubTab;
+renderDailyHubTab = function() {
+  _v48RenderDailyHub();
+  const dInp = document.getElementById('dhDateInp');
+  const selDate = dInp ? dInp.value : new Date().toISOString().slice(0, 10);
+  const scope = document.getElementById('dhViewScopeSel')?.value || 'day';
+  const all = (STATE.dailyData && STATE.dailyData.agenda) || [];
+  let rows = all;
+  if (scope === 'day') rows = all.filter(x => x.date === selDate);
+  else if (scope === 'month') rows = all.filter(x => String(x.date || '').startsWith(selDate.slice(0, 7)));
+  const dayRems = scope === 'day' ? (STATE.reminders || []).filter(r => r.status === 'Active' && String(r.dueDate || '').slice(0, 10) === selDate) : [];
+
+  const body = document.getElementById('dailyHubBody');
+  if (!body) return;
+
+  let trs = dayRems.map(r => `<tr style="background:var(--warning-soft)">
+    <td style="text-align:center">🔔</td>
+    <td>${fmtDateUI(r.dueDate)}</td>
+    <td>—</td>
+    <td><strong>${esc(r.description)}</strong></td>
+    <td>${esc(r.category || 'تذكير')}</td>
+    <td><span class="badge badge-warn">التذكيرات</span></td>
+    <td class="no-print"><button type="button" class="btn btn-sm" onclick="openTab('reminders')">فتح</button></td>
+  </tr>`).join('');
+
+  trs += rows.map(x => {
+    const chk = Array.isArray(x.checklist) ? x.checklist : [];
+    const doneSub = chk.filter(i => i.d).length;
+    const chkHtml = chk.length
+      ? `<div style="margin-top:4px"><span class="badge ${doneSub===chk.length?'badge-ok':'badge-info'}" style="font-size:10px">☑️ ${doneSub}/${chk.length}</span></div>
+         <div class="ag-chk-list">${chk.map((it, si) => `<label class="ag-chk-item ${it.d?'is-done':''}"><input type="checkbox" ${it.d?'checked':''} onchange="toggleAgendaChecklistSubV49('${jsEsc(x.id)}',${si},this.checked)"><span>${esc(it.t)}</span></label>`).join('')}</div>`
+      : '';
+    return `<tr style="${x.done ? 'opacity:.68' : ''}">
+      <td style="text-align:center"><input type="checkbox" ${x.done ? 'checked' : ''} onchange="toggleDailyAgDoneUI('${jsEsc(x.id)}', this.checked)"></td>
+      <td>${fmtDateUI(x.date)}</td>
+      <td>${x.timeFrom ? `<span class="ag-time-pill">🕒 ${esc(x.timeFrom)}${x.timeTo ? ' → ' + esc(x.timeTo) : ''}</span>` : '—'}</td>
+      <td><strong style="${x.done?'text-decoration:line-through':''}">${esc(x.title)}</strong>${chkHtml}</td>
+      <td>${esc(x.notes || '—')}</td>
+      <td>${x.linkedReminder ? '<span class="badge badge-info">أجندة + تذكير</span>' : '<span class="badge">أجندة</span>'}</td>
+      <td class="no-print"><div class="btn-group" style="gap:3px;flex-wrap:nowrap">
+        <button type="button" class="btn btn-sm" title="تكرار هذه المهمة ليوم آخر" onclick="openRepeatAgendaModalV49(['${jsEsc(x.id)}'],'${jsEsc(x.title)}')">🔁</button>
+        <button type="button" class="btn btn-sm" title="تعديل" onclick="startEditDailyHubAgendaV49('${jsEsc(x.id)}')">✏️</button>
+        <button type="button" class="btn btn-sm btn-danger" title="حذف" onclick="deleteDailyAgUI('${jsEsc(x.id)}')">🗑️</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+
+  body.innerHTML = trs || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:16px">لا توجد مواعيد أو مهام في هذا النطاق — أضف مهمة أو قائمة طلبات من اليمين</td></tr>';
+};
+
+const _v48RenderDailyList = renderDailyAgendaList;
+renderDailyAgendaList = function() {
+  _v48RenderDailyList();
+  const box = document.getElementById('dailyAgendaList');
+  if (!box) return;
+  const d = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const items = (STATE.dailyData?.agenda || []).filter(x => x.date === d);
+  items.forEach(x => {
+    const el = box.querySelector(`.daily-ag-item[data-agid="${x.id}"]`);
+    if (!el || el.querySelector('.ag-chk-list')) return;
+    const chk = Array.isArray(x.checklist) ? x.checklist : [];
+    if (chk.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ag-chk-list';
+      wrap.style.width = '100%';
+      wrap.innerHTML = chk.map((it, si) => `<label class="ag-chk-item ${it.d?'is-done':''}"><input type="checkbox" ${it.d?'checked':''} onchange="toggleAgendaChecklistSubV49('${jsEsc(x.id)}',${si},this.checked)"><span>${esc(it.t)}</span></label>`).join('');
+      el.style.flexWrap = 'wrap';
+      el.appendChild(wrap);
+    }
+  });
+};
+
+
+openNewStickyNoteModal = function(existing) {
+  const n = existing || { id: '', title: '', body: '', color: '#fef08a', pinned: false, noteType: 'text' };
+  const isChk = n.noteType === 'checklist';
+  openModal(`
+    <div class="card-hdr"><h3>${n.id ? '✏️ تعديل النوتة' : '➕ نوتة لاصقة جديدة'}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="field" style="margin-bottom:8px"><label>العنوان</label><input type="text" id="snTitleInp" value="${esc(n.title)}" placeholder="مثلاً: طلبات البيت / أفكار مهمة..."></div>
+    <div class="field" style="margin-bottom:8px"><label>نوع الملاحظة</label>
+      <div class="btn-group">
+        <label class="sel-sheet-chk"><input type="radio" name="snType" value="text" ${!isChk?'checked':''} onchange="document.getElementById('snBodyLbl').textContent='نص الملاحظة'"> 📝 نص عادي</label>
+        <label class="sel-sheet-chk"><input type="radio" name="snType" value="checklist" ${isChk?'checked':''} onchange="document.getElementById('snBodyLbl').textContent='قائمة المهام (اكتب كل بند في سطر منفصل)'"> ☑️ قائمة مهام (Checklist)</label>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:8px"><label id="snBodyLbl">${isChk ? 'قائمة المهام (اكتب كل بند في سطر منفصل)' : 'نص الملاحظة'}</label><textarea id="snBodyInp" rows="6" placeholder="${isChk ? 'لبن\nجبنة\nعيش\nطماطم...' : 'اكتب ملاحظتك هنا...'}">${esc(n.body)}</textarea></div>
+    <div class="grid-2" style="margin-bottom:10px;align-items:center">
+      <div class="field"><label>لون الاستيكي نوت</label>
+        <div style="display:flex;gap:6px;margin-top:4px">${STICKY_COLORS_V27.map(c => `<label style="cursor:pointer"><input type="radio" name="snCol" value="${c.hex}" ${n.color===c.hex?'checked':''}><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:${c.hex};border:1.5px solid #475569;vertical-align:middle"></span></label>`).join('')}</div>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-weight:800;cursor:pointer;margin-top:14px">
+        <input type="checkbox" id="snPinChk" ${n.pinned?'checked':''} style="width:16px;height:16px"> 📌 تثبيت بدبوس في أعلى الدفتر
+      </label>
+    </div>
+    <div class="btn-group"><button type="button" class="btn btn-primary" onclick="submitStickyNote('${jsEsc(n.id)}')">💾 حفظ النوتة</button><button type="button" class="btn" onclick="closeModal()">إلغاء</button></div>
+  `);
+  setTimeout(() => document.getElementById('snTitleInp')?.focus(), 40);
+};
+
+submitStickyNote = function(existingId) {
+  const orig = existingId ? (STATE.notesData.notes || []).find(x => x.id === existingId) : null;
+  const noteType = document.querySelector('input[name="snType"]:checked')?.value || 'text';
+  let bodyTxt = (document.getElementById('snBodyInp')?.value || '').trim();
+  if (noteType === 'checklist' && bodyTxt) {
+    bodyTxt = parseChecklistLinesV49(bodyTxt).map(x => `${x.d ? '[x]' : '[ ]'} ${x.t}`).join('\n');
+  }
+  const payload = {
+    id: existingId || '',
+    bookId: STATE.activeNoteBookId,
+    title: (document.getElementById('snTitleInp')?.value || '').trim(),
+    body: bodyTxt,
+    color: document.querySelector('input[name="snCol"]:checked')?.value || '#fef08a',
+    pinned: !!document.getElementById('snPinChk')?.checked,
+    widthPx: orig ? orig.widthPx : 250,
+    heightPx: orig ? orig.heightPx : 230,
+    sortOrder: orig ? orig.sortOrder : 0,
+    noteType: noteType
+  };
+  if (!payload.title && !payload.body) return toast('اكتب عنواناً أو نصاً للنوتة', true);
+  closeModal();
+  runGAS('saveStickyNote', [payload], res => { STATE.notesData = res.data; renderActiveNotesBoard(); toast('✅ تم حفظ النوتة'); }, false);
+};
+
+function toggleStickyCheckItemV49(noteId, lineIdx, checked) {
+  const n = (STATE.notesData?.notes || []).find(x => x.id === noteId);
+  if (!n) return;
+  const items = parseChecklistLinesV49(n.body);
+  if (!items[lineIdx]) return;
+  items[lineIdx].d = !!checked;
+  n.body = items.map(x => `${x.d ? '[x]' : '[ ]'} ${x.t}`).join('\n');
+  renderActiveNotesBoard();
+  runGAS('saveStickyNote', [n], res => { if (res && res.data) STATE.notesData = res.data; }, false);
+}
+
+function addStickyCheckItemQuickV49(noteId) {
+  const inp = document.getElementById('snChkAdd_' + noteId);
+  const txt = (inp && inp.value || '').trim();
+  if (!txt) return;
+  const n = (STATE.notesData?.notes || []).find(x => x.id === noteId);
+  if (!n) return;
+  const items = parseChecklistLinesV49(n.body);
+  items.push({ t: txt, d: false });
+  n.body = items.map(x => `${x.d ? '[x]' : '[ ]'} ${x.t}`).join('\n');
+  n.noteType = 'checklist';
+  renderActiveNotesBoard();
+  runGAS('saveStickyNote', [n], res => { if (res && res.data) STATE.notesData = res.data; }, false);
+}
+
+const _v48RenderActiveNotes = renderActiveNotesBoard;
+renderActiveNotesBoard = function() {
+  _v48RenderActiveNotes();
+  const grid = document.getElementById('stickyNotesGrid');
+  if (!grid || !STATE.notesData) return;
+  (STATE.notesData.notes || []).forEach(n => {
+    if (n.noteType !== 'checklist') return;
+    const card = grid.querySelector(`.sticky-note[data-nid="${n.id}"]`);
+    if (!card) return;
+    const bodyEl = card.querySelector('.sn-body');
+    if (!bodyEl) return;
+    const items = parseChecklistLinesV49(n.body);
+    const doneCnt = items.filter(x => x.d).length;
+    bodyEl.style.whiteSpace = 'normal';
+    bodyEl.innerHTML = `
+      <div style="font-size:10.5px;font-weight:800;color:#15803d;margin-bottom:4px">☑️ المنجز: ${doneCnt} / ${items.length}</div>
+      <div class="sn-chk-list">
+        ${items.map((it, idx) => `<label class="sn-chk-item ${it.d?'is-done':''}"><input type="checkbox" ${it.d?'checked':''} onchange="toggleStickyCheckItemV49('${jsEsc(n.id)}',${idx},this.checked)"><span>${esc(it.t)}</span></label>`).join('')}
+      </div>
+      <div class="sn-chk-add-row no-print">
+        <input type="text" id="snChkAdd_${esc(n.id)}" placeholder="+ إضافة بند سريع..." onkeydown="if(event.key==='Enter')addStickyCheckItemQuickV49('${jsEsc(n.id)}')">
+        <button type="button" class="sn-btn" onclick="addStickyCheckItemQuickV49('${jsEsc(n.id)}')">➕</button>
+      </div>`;
+  });
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  const st = localStorage.getItem(CLOCK_STYLE_LS_V49) || 'classic';
+  setClockStyleV49(st);
 });
 
 

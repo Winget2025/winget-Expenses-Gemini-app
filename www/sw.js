@@ -1,4 +1,4 @@
-const CACHE_NAME = 'winget-expenses-v48';
+const CACHE_NAME = 'winget-expenses-v49';
 const ASSETS = [
   './',
   './index.html',

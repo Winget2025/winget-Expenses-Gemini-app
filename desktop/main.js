@@ -1,6 +1,8 @@
-// Winget Expenses Desktop Shell (Electron — 100% Online & Offline Secure Context)
+// Winget Expenses Desktop Shell v52 LTS (Electron — 100% Online/Offline + Optional SHA-256 OTA Live Update)
 const { app, BrowserWindow, Menu, shell, session } = require('electron');
 const http = require('http');
+const https = require('https');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -31,28 +33,181 @@ if (!gotLock) {
   });
 }
 
+function getBundledMajorVer() {
+  try {
+    const p = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
+    return Number(String(p.version || '52').split('.')[0]) || 52;
+  } catch (e) { return 50; }
+}
+
+function getOtaPaths() {
+  const root = path.join(app.getPath('userData'), 'winget_ota');
+  return {
+    root,
+    liveHtml: path.join(root, 'index.live.html'),
+    prevHtml: path.join(root, 'index.prev.html'),
+    metaFile: path.join(root, 'ota_meta.json')
+  };
+}
+
+function readOtaMeta() {
+  const p = getOtaPaths();
+  try {
+    if (!fs.existsSync(p.liveHtml) || !fs.existsSync(p.metaFile)) return { activeOtaVersion: 0, hasBackup: fs.existsSync(p.prevHtml) };
+    const m = JSON.parse(fs.readFileSync(p.metaFile, 'utf8'));
+    const bundledVer = getBundledMajorVer();
+    if (bundledVer >= (Number(m.version) || 0)) {
+      try { fs.unlinkSync(p.liveHtml); } catch (e) {}
+      try { fs.unlinkSync(p.metaFile); } catch (e) {}
+      return { activeOtaVersion: 0, hasBackup: false };
+    }
+    return { activeOtaVersion: Number(m.version) || 0, hasBackup: fs.existsSync(p.prevHtml) };
+  } catch (e) { return { activeOtaVersion: 0, hasBackup: false }; }
+}
+
+function downloadHttpsBuffer(urlStr, redirects) {
+  return new Promise((resolve, reject) => {
+    const hops = Number(redirects) || 0;
+    if (hops > 3) return reject(new Error('Too many redirects'));
+    if (!/^https:\/\/(?:raw\.githubusercontent\.com|objects\.githubusercontent\.com)\//i.test(urlStr)) {
+      return reject(new Error('403 Forbidden: مصدر التحديث غير مصرح به.'));
+    }
+    const req = https.get(urlStr, { headers: { 'User-Agent': 'WingetExpenses-Desktop-OTA/50' } }, res => {
+      if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
+        res.resume();
+        return downloadHttpsBuffer(res.headers.location, hops + 1).then(resolve, reject);
+      }
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error('HTTP ' + res.statusCode));
+      }
+      const chunks = [];
+      let total = 0;
+      res.on('data', chunk => {
+        total += chunk.length;
+        if (total > 15 * 1024 * 1024) {
+          req.destroy();
+          reject(new Error('حجم ملف التحديث يتجاوز الحد الآمن (15 MB).'));
+          return;
+        }
+        chunks.push(chunk);
+      });
+      res.on('end', () => resolve(Buffer.concat(chunks)));
+      res.on('error', reject);
+    });
+    req.setTimeout(25000, () => { req.destroy(); reject(new Error('انتهت مهلة تحميل التحديث.')); });
+    req.on('error', reject);
+  });
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', ch => {
+      raw += ch;
+      if (raw.length > 65536) { req.destroy(); reject(new Error('Payload too large')); }
+    });
+    req.on('end', () => {
+      try { resolve(JSON.parse(raw || '{}')); } catch (e) { reject(new Error('Invalid JSON')); }
+    });
+    req.on('error', reject);
+  });
+}
+
 function startLocalStaticServer(wwwDir) {
   return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
+    const server = http.createServer(async (req, res) => {
+      const sendJson = (code, obj) => {
+        res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify(obj));
+      };
+
       try {
         const reqPath = (req.url || '/').split('?')[0];
+
+        if (req.method === 'POST' && reqPath.startsWith('/__ota/')) {
+          const origin = String(req.headers.origin || '');
+          if (origin && !origin.startsWith('http://127.0.0.1:')) return sendJson(403, { ok: false, error: 'Forbidden origin' });
+          const ota = getOtaPaths();
+          fs.mkdirSync(ota.root, { recursive: true });
+
+          if (reqPath === '/__ota/status') {
+            const st = readOtaMeta();
+            return sendJson(200, { ok: true, platform: 'windows', activeOtaVersion: st.activeOtaVersion, hasBackup: st.hasBackup });
+          }
+
+          if (reqPath === '/__ota/apply') {
+            const body = await readJsonBody(req);
+            const htmlUrl = String(body.htmlUrl || '').trim();
+            const expectedSha = String(body.expectedSha256 || '').trim().toLowerCase();
+            const targetVer = Number(body.version) || 0;
+            if (!htmlUrl || !/^[a-f0-9]{64}$/.test(expectedSha) || targetVer <= 0) {
+              return sendJson(400, { ok: false, error: 'بيانات التحديث أو بصمة SHA-256 غير صالحة.' });
+            }
+            const buf = await downloadHttpsBuffer(htmlUrl, 0);
+            const actualSha = crypto.createHash('sha256').update(buf).digest('hex').toLowerCase();
+            if (actualSha !== expectedSha) {
+              return sendJson(400, { ok: false, error: '🛡️ فشل التحقق الأمني: بصمة SHA-256 غير متطابقة — تم إلغاء التحديث لحمايتك.' });
+            }
+            const htmlTxt = buf.toString('utf8');
+            if (!htmlTxt.includes('<title>Winget Expenses</title>') || !htmlTxt.includes('</html>')) {
+              return sendJson(400, { ok: false, error: 'ملف التحديث غير مكتمل أو تالف.' });
+            }
+            if (fs.existsSync(ota.liveHtml)) {
+              try { fs.copyFileSync(ota.liveHtml, ota.prevHtml); } catch (e) {}
+            }
+            const tmpFile = ota.liveHtml + '.tmp';
+            fs.writeFileSync(tmpFile, buf);
+            fs.renameSync(tmpFile, ota.liveHtml);
+            fs.writeFileSync(ota.metaFile, JSON.stringify({ version: targetVer, sha256: actualSha, updatedAt: new Date().toISOString() }, null, 2));
+            return sendJson(200, { ok: true, version: targetVer });
+          }
+
+          if (reqPath === '/__ota/rollback') {
+            if (fs.existsSync(ota.prevHtml)) {
+              fs.renameSync(ota.prevHtml, ota.liveHtml);
+              return sendJson(200, { ok: true, mode: 'previous_ota' });
+            }
+            if (fs.existsSync(ota.liveHtml)) fs.unlinkSync(ota.liveHtml);
+            if (fs.existsSync(ota.metaFile)) fs.unlinkSync(ota.metaFile);
+            return sendJson(200, { ok: true, mode: 'bundled_default' });
+          }
+
+          return sendJson(404, { ok: false, error: 'Unknown OTA route' });
+        }
+
         let rel = decodeURIComponent(reqPath === '/' ? '/index.html' : reqPath);
         rel = path.normalize(rel).replace(/^(\.\.[/\\])+/, '');
         const resolvedBase = path.resolve(wwwDir);
-        const filePath = path.resolve(resolvedBase, rel.replace(/^[/\\]+/, ''));
-        if (!(filePath === resolvedBase || filePath.startsWith(resolvedBase + path.sep)) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        let filePath = path.resolve(resolvedBase, rel.replace(/^[/\\]+/, ''));
+
+        if (rel === '/index.html' || rel === '\\index.html' || rel === 'index.html') {
+          const meta = readOtaMeta();
+          const ota = getOtaPaths();
+          if (meta.activeOtaVersion > 0 && fs.existsSync(ota.liveHtml)) {
+            filePath = ota.liveHtml;
+          }
+        } else if (!(filePath === resolvedBase || filePath.startsWith(resolvedBase + path.sep))) {
+          res.writeHead(404);
+          return res.end('Not found');
+        }
+
+        if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
           res.writeHead(404);
           return res.end('Not found');
         }
         const ext = path.extname(filePath).toLowerCase();
         res.writeHead(200, {
           'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-          'Cache-Control': 'no-cache'
+          'Cache-Control': 'no-cache',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'DENY',
+          'Referrer-Policy': 'no-referrer'
         });
         fs.createReadStream(filePath).pipe(res);
       } catch (err) {
         res.writeHead(500);
-        res.end('Internal Error');
+        res.end('Internal Error: ' + (err && err.message ? err.message : ''));
       }
     });
 

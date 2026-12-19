@@ -442,7 +442,9 @@ jobs:
               public void applyUpdate(final String htmlUrl, final String expectedSha256, final int targetVer) {
                   new Thread(() -> {
                       try {
-                          if (htmlUrl == null || !htmlUrl.matches("^https://raw\\.githubusercontent\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/www/index\\.html(\\?.*)?$")) {
+                          URL parsedOtaUrl = (htmlUrl != null && htmlUrl.startsWith("https://raw.githubusercontent.com/")) ? new URL(htmlUrl) : null;
+                          String otaPath = (parsedOtaUrl != null && parsedOtaUrl.getPath() != null) ? parsedOtaUrl.getPath() : "";
+                          if (parsedOtaUrl == null || !"raw.githubusercontent.com".equalsIgnoreCase(parsedOtaUrl.getHost()) || otaPath.contains("..") || !otaPath.endsWith("/www/index.html")) {
                               sendJsResult(false, 0, "مصدر التحديث غير مصرح به.");
                               return;
                           }

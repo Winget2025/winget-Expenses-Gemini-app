@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
       --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc; --border: #e2e8f0;
@@ -1967,7 +1967,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v53 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v55 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -2515,11 +2515,7 @@
             <h3>🏦 <span data-i18n="banks_hdr">البنوك والكروت الائتمانية والمطابقة</span></h3>
             <div class="btn-group no-print">
               <select id="bankSheetSel" style="width:190px" onchange="loadBankTab(this.value);syncBankFavStarV46()">
-                <option value="NBE_Bank">NBE Saving Bank</option>
-                <option value="CIB_Bank">CIB Saving Bank</option>
-                <option value="QNB_Bank">QNB Saving Bank</option>
-                <option value="NBE_CC">NBE Credit Card</option>
-                <option value="CIB_CC">CIB Credit Card</option>
+                <option value="">— جاري تحميل البنوك والكروت —</option>
               </select>
               <button type="button" class="uni-fav-star" id="bankFavStarBtn" onclick="toggleBankFavoriteV46()" title="تثبيت هذا البنك / الكارت في المفضلة">☆</button>
               <button class="btn btn-sm" onclick="openNewBankModal()">➕ بنك/كارت جديد</button>
@@ -3114,7 +3110,7 @@
               <button class="btn btn-sm btn-primary" onclick="runAutoSubUI(false)">🧠 معاينة ملء الحسابات الفرعية تلقائياً</button>
               <button class="btn btn-sm btn-warn" onclick="runAutoSubUI(true)">⚡ تطبيق ملء الحسابات الفرعية على Database</button>
               <button class="btn btn-sm" onclick="runAutoJvGroupUI(false)">🔗 معاينة تجميع القيود (قواعدك الـ 10)</button>
-              <button type="button" class="btn btn-sm btn-success" onclick="openSubCatCaseCleanupModalUI()" title="اكتشاف وتوحيد الأسماء الفرعية المكررة بسبب الكابيتال/السمول مثل H Nageh و H nageh داخل Database">🧹 توحيد حروف الحسابات الفرعية (Database)</button>
+              <button type="button" class="btn btn-sm btn-success" onclick="openSubCatCaseCleanupModalUI()" title="اكتشاف وتوحيد الأسماء الفرعية المكررة بسبب الكابيتال/السمول مثل اختلاف حروف الأسماء الإنجليزية داخل Database">🧹 توحيد حروف الحسابات الفرعية (Database)</button>
             </div>
             <div id="maintFilterBox" style="background:var(--surface-2);padding:9px;border-radius:8px;border:1px solid var(--border);margin-bottom:9px" class="no-print filter-box">
               <div class="grid-4">
@@ -3520,7 +3516,7 @@
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
                       <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
-                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v53 LTS</div>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v55 LTS</div>
                     </div>
                     <div class="btn-group">
                       <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
@@ -3663,7 +3659,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v53 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v55 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4287,8 +4283,22 @@ async function triggerPwaInstall() {
   function saveConn(url, key) {
     localStorage.setItem(CFG_KEY, JSON.stringify({ url: String(url||'').trim(), key: String(key||'').trim() }));
   }
-  window.__WG_GET_CONN__ = getConn;
-  window.__WG_SAVE_CONN__ = saveConn;
+  window.__WG_CONN_API__ = Object.freeze({
+    isLinked: () => { const x = getConn(); return !!(x.url && x.key); },
+    getMaskedUrl: () => {
+      const u = getConn().url || '';
+      return u ? (u.slice(0, 38) + '••••••••' + u.slice(-10)) : '';
+    },
+    save: (u, k) => saveConn(u, k),
+    clear: () => {
+      saveConn('', '');
+      try {
+        localStorage.removeItem(CFG_KEY);
+        localStorage.removeItem(PW_HASH_KEY);
+        localStorage.removeItem('winget_pwa_pwver_v54');
+      } catch (e) {}
+    }
+  });
 
   function idbOpen() {
     return new Promise((resolve, reject) => {
@@ -4304,19 +4314,63 @@ async function triggerPwaInstall() {
   let _MEM_PW = '';
   let _LIVE_SERVER_TOK = '';
   let _BG_AUTH_PROMISE = null;
+  let _LEGACY_AES_KEY = null;
+  const DEV_SALT_KEY_V54 = 'winget_dev_salt_v54';
+  const PW_VER_KEY_V54 = 'winget_pwa_pwver_v54';
+
+  function getOrCreateDeviceSaltBytes_() {
+    try {
+      const raw = localStorage.getItem(DEV_SALT_KEY_V54);
+      if (raw && /^[0-9a-f]{64}$/i.test(raw)) {
+        const out = new Uint8Array(32);
+        for (let i = 0; i < 32; i++) out[i] = parseInt(raw.slice(i * 2, i * 2 + 2), 16);
+        return out;
+      }
+      const rnd = crypto.getRandomValues(new Uint8Array(32));
+      const hex = Array.from(rnd).map(b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(DEV_SALT_KEY_V54, hex);
+      return rnd;
+    } catch (e) {
+      return new TextEncoder().encode('WINGET_AES256_FALLBACK_V54');
+    }
+  }
+
   async function deriveAesKey(pw) {
     if (!pw || !window.crypto || !crypto.subtle) return null;
     try {
       const enc = new TextEncoder();
       const baseKey = await crypto.subtle.importKey('raw', enc.encode(String(pw)), 'PBKDF2', false, ['deriveKey']);
-      return await crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt: enc.encode('WINGET_AES256_SALT_V23'), iterations: 25000, hash: 'SHA-256' },
+      const devSalt = getOrCreateDeviceSaltBytes_();
+      const strongKey = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: devSalt, iterations: 150000, hash: 'SHA-256' },
         baseKey,
         { name: 'AES-GCM', length: 256 },
         false,
         ['encrypt', 'decrypt']
       );
+      _LEGACY_AES_KEY = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: enc.encode('WINGET_AES256_SALT_V23'), iterations: 25000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      return strongKey;
     } catch (e) { return null; }
+  }
+
+  async function deriveOfflineVerifierV54(pw) {
+    if (!window.crypto || !crypto.subtle) return await shaLocal(pw);
+    try {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey('raw', enc.encode('WG_VER_V54|' + String(pw || '')), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: getOrCreateDeviceSaltBytes_(), iterations: 150000, hash: 'SHA-256' },
+        baseKey,
+        256
+      );
+      return 'v54$' + Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch (e) { return await shaLocal(pw); }
   }
   window.__WG_ENCRYPT_OBJ__ = async function(obj) {
     if (!_AES_KEY || !window.crypto || !crypto.subtle) return null;
@@ -4363,7 +4417,17 @@ async function triggerPwaInstall() {
       try {
         const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(raw.iv) }, _AES_KEY, new Uint8Array(raw.ct));
         return JSON.parse(new TextDecoder().decode(pt));
-      } catch (e) { return null; }
+      } catch (e) {
+        if (_LEGACY_AES_KEY) {
+          try {
+            const pt2 = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(raw.iv) }, _LEGACY_AES_KEY, new Uint8Array(raw.ct));
+            const obj = JSON.parse(new TextDecoder().decode(pt2));
+            idbSet(k, obj);
+            return obj;
+          } catch (e2) {}
+        }
+        return null;
+      }
     }
     return raw;
   }
@@ -4456,13 +4520,26 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '53', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '55', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
-        const savedH = localStorage.getItem(PW_HASH_KEY);
-        const curH = await shaLocal(pw);
+        const savedV54 = localStorage.getItem(PW_VER_KEY_V54);
+        const savedLegacy = localStorage.getItem(PW_HASH_KEY);
+        let localMatch = false;
+        let curV54 = '';
+        if (savedV54) {
+          curV54 = await deriveOfflineVerifierV54(pw);
+          localMatch = (curV54 === savedV54);
+        } else if (savedLegacy) {
+          const curLeg = await shaLocal(pw);
+          if (curLeg === savedLegacy) {
+            localMatch = true;
+            curV54 = await deriveOfflineVerifierV54(pw);
+            try { localStorage.setItem(PW_VER_KEY_V54, curV54); localStorage.removeItem(PW_HASH_KEY); } catch (e) {}
+          }
+        }
 
-        if (savedH && curH === savedH) {
+        if (localMatch) {
           _MEM_PW = String(pw || '');
           _AES_KEY = await deriveAesKey(pw);
           if (navigator.onLine && getConn().url && getConn().key) {
@@ -4475,7 +4552,7 @@ async function triggerPwaInstall() {
                 return upg.token;
               } else if (upg && upg.ok === false) {
                 _LIVE_SERVER_TOK = '';
-                try { localStorage.removeItem(PW_HASH_KEY); } catch (er) {}
+                try { localStorage.removeItem(PW_HASH_KEY); localStorage.removeItem(PW_VER_KEY_V54); } catch (er) {}
                 if (typeof lockAppNow === 'function') lockAppNow();
                 if (typeof toast === 'function') toast('🔒 تم تغيير كلمة المرور على السيرفر — يرجى الدخول بكلمة المرور الجديدة', true);
               }
@@ -4499,7 +4576,9 @@ async function triggerPwaInstall() {
             if (res && res.ok) {
               _MEM_PW = String(pw || '');
               _AES_KEY = await aesPromise;
-              localStorage.setItem(PW_HASH_KEY, curH);
+              const ver54 = curV54 || await deriveOfflineVerifierV54(pw);
+              localStorage.setItem(PW_VER_KEY_V54, ver54);
+              try { localStorage.removeItem(PW_HASH_KEY); } catch (er) {}
             }
             return doneOk(res);
           } catch (e) {
@@ -4508,7 +4587,7 @@ async function triggerPwaInstall() {
             }
           }
         }
-        if (!savedH) {
+        if (!savedV54 && !savedLegacy) {
           return doneErr(new Error('أول دخول يتطلب اتصالاً بالإنترنت وإعداد ربط Google Sheets لمرة واحدة فقط.'));
         }
         doneOk({ ok: false });
@@ -4516,6 +4595,7 @@ async function triggerPwaInstall() {
       logoutSession: async tok => {
         _MEM_PW = '';
         _AES_KEY = null;
+        _LEGACY_AES_KEY = null;
         _LIVE_SERVER_TOK = '';
         _BG_AUTH_PROMISE = null;
         if (navigator.onLine && tok && tok !== 'OFFLINE_LOCAL_SESSION') {
@@ -4590,7 +4670,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v53 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v55 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4647,7 +4727,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v53 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v55 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -5128,7 +5208,7 @@ function renderDashboardMonth(monthStr) {
   document.getElementById('topStatPill').textContent = `${STATE.boot.dbRowCount.toLocaleString()} • Net: ${fmt(STATE.boot.totalDBSum)} • ⚡${STATE.boot._ms}ms`;
   document.getElementById('dashKpiGrid').innerHTML = `
     <div class="kpi-card"><div class="kpi-lbl">💵 ${STATE.lang==='en'?'Actual Cash':'رصيد الكاش'}</div><div class="kpi-val">${fmt(STATE.boot.actualCash)}</div><div class="kpi-sub">Book: ${fmt(STATE.boot.expectedCash)}</div></div>
-    <div class="kpi-card"><div class="kpi-lbl">🏦 ${STATE.lang==='en'?'Banks & Wallets':'البنوك والمحافظ'}</div><div class="kpi-val" style="color:var(--success)">${fmt(banksTot)}</div><div class="kpi-sub">NBE / CIB / QNB / Menthum</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">🏦 ${STATE.lang==='en'?'Banks & Wallets':'البنوك والمحافظ'}</div><div class="kpi-val" style="color:var(--success)">${fmt(banksTot)}</div><div class="kpi-sub">${STATE.lang==='en'?'Active Banks & Wallets':'إجمالي البنوك والمحافظ النشطة'}</div></div>
     <div class="kpi-card"><div class="kpi-lbl">💰 ${STATE.lang==='en'?'Income':'الدخل'} (${fmtPeriodUI(activeM)})</div><div class="kpi-val" style="color:var(--success)">${fmt(mInc)}</div><div class="kpi-sub">Savings: ${savRate}%</div></div>
     <div class="kpi-card"><div class="kpi-lbl">💸 ${STATE.lang==='en'?'Expenses':'المصروفات'}</div><div class="kpi-val" style="color:var(--danger)">${fmt(mExp)}</div><div class="kpi-sub">Budget: ${fmt(totBud)}</div></div>
     <div class="kpi-card"><div class="kpi-lbl">🔥 ${STATE.lang==='en'?'Top Expense':'أعلى مصروف'}</div><div class="kpi-val" style="font-size:14.5px">${esc(topE.cat)}</div><div class="kpi-sub">${fmt(topE.act)}</div></div>
@@ -7140,7 +7220,7 @@ renderActiveReport = function() {
   if (STATE.activeReport === 'trial_bal') {
     if (banner) banner.textContent = `📌 Trial Balance (تراكمي من ${yFrom} إلى ${yTo} | عمود رصيد موحد + / -)`;
     const bal = {};
-    STATE.summary.forEach(r => { const yr = r[0].slice(0,4); if (yr >= yFrom && yr <= yTo) bal[r[3]] = (bal[r[3]] || 0) + r[8]; });
+    STATE.summary.forEach(r => { if (r[1] === 'Memo') return; const yr = r[0].slice(0,4); if (yr >= yFrom && yr <= yTo) bal[r[3]] = (bal[r[3]] || 0) + r[8]; });
     let netSum = 0;
     head.innerHTML = `<tr><th>Code</th><th>الحساب (Account)</th><th>النوع (Type)</th><th>الرصيد الصافي (+ مدين / - دائن)</th></tr>`;
     body.innerHTML = STATE.meta.coa.map(c => {
@@ -7186,7 +7266,7 @@ renderActiveReport = function() {
 
   
   if (STATE.activeReport === 'forecast_6m') {
-    if (banner) banner.textContent = `📌 توقع التدفق النقدي للأشهر الستة القادمة (2027-01 ← 2027-06) بناءً على موازنة 2027`;
+    if (banner) banner.textContent = `📌 توقع التدفق النقدي للأشهر الستة القادمة بناءً على الموازنة`;
     const avgInc = 0;
     const months6 = (typeof getNext6MonthsDynamicV41 === 'function') ? getNext6MonthsDynamicV41() : [];
     let cum = STATE.boot.actualCash + (STATE.summary.filter(r=>getDynamicLiquidityAccountsV41().includes(r[3])).reduce((s,r)=>s+r[8],0));
@@ -7770,13 +7850,13 @@ renderActiveReport = function() {
 
     const topWants = list.filter(x => x.bucket === 'Wants').slice(0, 4);
     const wantsSaveYr = topWants.reduce((s, x) => s + x.saveYr, 0);
-    rich.innerHTML = `<div class="ratio-card good" style="margin-bottom:8px"><strong>💡 نصيحة فورية:</strong> لو خفّضت أعلى 4 بنود متغيرة (<strong>${topWants.map(x=>x.cat).join('، ')}</strong>) بنسبة <strong>${cutPct}%</strong> فقط دون المساس بالأساسيات، ستوفر <strong>${fmt(wantsSaveYr/12)} جنيه شهرياً</strong> أي <strong>${fmt(wantsSaveYr)} جنيه سنوياً</strong> (كفيلة بتصفية كارت ائتمان NBE أو دين شخصي بالكامل!).</div>`;
+    rich.innerHTML = `<div class="ratio-card good" style="margin-bottom:8px"><strong>💡 نصيحة فورية:</strong> لو خفّضت أعلى 4 بنود متغيرة (<strong>${topWants.map(x=>x.cat).join('، ')}</strong>) بنسبة <strong>${cutPct}%</strong> فقط دون المساس بالأساسيات، ستوفر <strong>${fmt(wantsSaveYr/12)} جنيه شهرياً</strong> أي <strong>${fmt(wantsSaveYr)} جنيه سنوياً</strong> (كفيلة بتسريع سداد الالتزامات أو تعزيز صندوق الطوارئ!).</div>`;
 
     let totSaveMo = 0, totSaveYr = 0;
     head.innerHTML = `<tr><th>البند</th><th>التصنيف</th><th>متوسط الصرف الشهري (${yTo})</th><th>لو خفّضت ${cutPct}% توفر شهرياً</th><th>التوفير السنوي</th><th>التوصية</th></tr>`;
     body.innerHTML = list.map(x => {
       totSaveMo += x.saveMo; totSaveYr += x.saveYr;
-      const tip = x.bucket==='Wants' ? '🎯 هدف سهل ومثالي للتوفير السريع' : (x.bucket==='Debt' ? '🏦 ينخفض تلقائياً بانتهاء قرض CIB' : '📌 بند أساسي — وفّر بترشيد الاستهلاك فقط');
+      const tip = x.bucket==='Wants' ? '🎯 هدف سهل ومثالي للتوفير السريع' : (x.bucket==='Debt' ? '🏦 ينخفض تلقائياً بانتهاء أقساط القروض' : '📌 بند أساسي — وفّر بترشيد الاستهلاك فقط');
       return `<tr><td><strong>${esc(x.cat)}</strong></td><td><span class="badge ${x.bucket==='Wants'?'badge-warn':'badge-info'}">${x.bucket}</span></td><td class="num">${fmt(x.moAvg)}</td><td class="num">+${fmt(x.saveMo)}</td><td class="num"><strong>+${fmt(x.saveYr)}</strong></td><td style="font-size:12px">${tip}</td></tr>`;
     }).join('');
     foot.innerHTML = `<tr><td colspan="3">إجمالي التوفير المحتمل (${cutPct}%)</td><td class="num">${fmt(totSaveMo)}</td><td class="num">${fmt(totSaveYr)}</td><td></td></tr>`;
@@ -7832,7 +7912,8 @@ renderActiveReport = function() {
       agg[k].bal += r[8]; agg[k].cnt += r[9];
       if (r[0] > agg[k].lastPer) agg[k].lastPer = r[0];
     });
-    const openItems = Object.values(agg).filter(x => Math.abs(x.bal) >= 1 && !['Assets','QNB Bank Loan','CIB Bank Loan','NBE Saving','CIB Saving','QNB Saving','Menthum'].includes(x.cat))
+    const _exclOpenV55 = new Set(getDynamicLiquidityAccountsV41().concat(getDynamicDebtAccountsV41(), getDynamicInvestAccountsV43()));
+    const openItems = Object.values(agg).filter(x => Math.abs(x.bal) >= 1 && !_exclOpenV55.has(x.cat))
       .sort((a, b) => Math.abs(b.bal) - Math.abs(a.bal));
 
     rich.innerHTML = `<div class="ratio-card warn"><strong>🕵️ تم رصد ${openItems.length} رصيد مفتوح (عُهد / بوكيت موني / سلف / مستحقات / قروض شخصية / جمعيات) لم تُصفّر بعد:</strong> اضغط على زر <strong>⚖️ مطابقة</strong> بجانب أي بند لفتح شاشة المطابقة مباشرة لهذا الحساب الفرعي!</div>`;
@@ -8031,7 +8112,7 @@ function renderExecDashboard() {
 
   document.getElementById('execHeroGrid').innerHTML = `
     <div class="exec-hero"><div class="kpi-lbl">💎 صافي الثروة (Net Worth)</div><div class="kpi-val" style="color:var(--primary)">${fmt(netWorth)}</div><div class="kpi-sub">أصول ${fmt(assets)} − التزامات ${fmt(liab)}</div></div>
-    <div class="exec-hero ok"><div class="kpi-lbl">💵 السيولة الفورية (كاش+بنوك+منثم)</div><div class="kpi-val" style="color:var(--success)">${fmt(liquid)}</div><div class="kpi-sub">كاش الجرد: ${fmt(STATE.boot.actualCash)}</div></div>
+    <div class="exec-hero ok"><div class="kpi-lbl">💵 السيولة الفورية (كاش+بنوك+محافظ)</div><div class="kpi-val" style="color:var(--success)">${fmt(liquid)}</div><div class="kpi-sub">كاش الجرد: ${fmt(STATE.boot.actualCash)}</div></div>
     <div class="exec-hero ok"><div class="kpi-lbl">💰 إجمالي دخل ${yr}</div><div class="kpi-val" style="color:var(--success)">${fmt(yInc)}</div><div class="kpi-sub">متوسط شهري: ${fmt(yInc/12)}</div></div>
     <div class="exec-hero err"><div class="kpi-lbl">💸 إجمالي مصروفات ${yr}</div><div class="kpi-val" style="color:var(--danger)">${fmt(yExp)}</div><div class="kpi-sub">متوسط شهري: ${fmt(yExp/12)}</div></div>
     <div class="exec-hero ${savRate>=20?'ok':'warn'}"><div class="kpi-lbl">🏆 فائض ومعدل ادخار ${yr}</div><div class="kpi-val">${fmt(ySurplus)}</div><div class="kpi-sub">نسبة الادخار: ${savRate}%</div></div>
@@ -8201,7 +8282,7 @@ renderActiveReport = function() {
     targets.forEach(tName => {
       const b = Math.round((bal[tName]||0)*100)/100;
       if (b >= 0) posTot += b; else negTot += b;
-      const kind = tName.includes('Credit') ? 'كارت ائتمان' : (tName.includes('Menthum') ? 'استثمار سيولة' : (tName.includes('Saving') ? 'حساب بنكي' : 'محفظة/نقدية'));
+      const kind = /credit|visa|mastercard/i.test(tName) ? 'كارت ائتمان' : (/fund|invest|menthum|certificate/i.test(tName) ? 'استثمار سيولة' : (/saving|bank/i.test(tName) ? 'حساب بنكي' : 'محفظة/نقدية'));
       rows.push({ name: tName, bal: b, kind });
     });
     head.innerHTML = `<tr><th>الحساب / المحفظة</th><th>التصنيف</th><th>الرصيد الحالي</th><th>الحصة من السيولة %</th></tr>`;
@@ -8217,7 +8298,7 @@ renderActiveReport = function() {
     if (banner) banner.textContent = `📉 خطة تسريع سداد الديون (أولوية الكروت ثم الديون الشخصية ثم القروض)`;
     const dMap = {};
     STATE.summary.forEach(r => {
-      const _dpAccs = (typeof getDynamicDebtAccountsV41 === 'function') ? getDynamicDebtAccountsV41() : ['Loan','NBE Credit Card','CIB Credit Card','CIB Bank Loan','QNB Bank Loan','Family Current'];
+      const _dpAccs = getDynamicDebtAccountsV41();
       if (_dpAccs.includes(r[3])) {
         const k = r[3] === 'Loan' ? ('Loan → ' + (r[4]||'عام')) : r[3];
         dMap[k] = (dMap[k]||0) + r[8];
@@ -8225,8 +8306,8 @@ renderActiveReport = function() {
     });
     const debts = Object.keys(dMap).filter(k => dMap[k] < -50).map(k => {
       const amt = Math.abs(Math.round(dMap[k]*100)/100);
-      const prio = k.includes('Credit Card') || k.includes('NBE C.C') ? 1 : (k.startsWith('Loan') || k.includes('Family') ? 2 : (k.includes('CIB') ? 3 : 4));
-      const advice = prio===1 ? '🔴 أولوية قصوى (أعلى فائدة)' : (prio===2 ? '🟠 سداد سريع بدون فوائد' : (prio===3 ? '🟡 ينتهي طبيعياً في 06-2027' : '🟢 فائدة 8% منخفضة — لا تسدد مبكراً'));
+      const prio = /credit\s*card|c\.c|visa|mastercard/i.test(k) ? 1 : (/^loan|family/i.test(k) ? 2 : (/bank\s*loan/i.test(k) ? 3 : 4));
+      const advice = prio===1 ? '🔴 أولوية قصوى (أعلى فائدة)' : (prio===2 ? '🟠 سداد سريع بدون فوائد' : (prio===3 ? '🟡 قرض بنكي مجدول بأقساط منتظمة' : '🟢 التزام طويل الأجل — التزم بالجدول'));
       return { name: k, amt, prio, advice };
     }).sort((a,b) => a.prio - b.prio || a.amt - b.amt);
 
@@ -8234,7 +8315,7 @@ renderActiveReport = function() {
     head.innerHTML = `<tr><th>الأولوية</th><th>الدين / الالتزام</th><th>الرصيد المتبقي</th><th>شهور السداد (بـ ${fmt(extraMo)}/شهر)</th><th>التوصية المالية</th></tr>`;
     body.innerHTML = debts.map(d => {
       totDebt += d.amt;
-      const mos = d.prio === 4 ? 'مجدول (8%)' : (Math.ceil(d.amt / Math.max(1000, extraMo)) + ' شهر');
+      const mos = d.prio >= 3 ? 'مجدول' : (Math.ceil(d.amt / Math.max(1000, extraMo)) + ' شهر');
       if (d.prio < 4) cumMonths += Math.ceil(d.amt / Math.max(1000, extraMo));
       return `<tr><td><span class="badge ${d.prio===1?'badge-err':(d.prio===2?'badge-warn':'badge-ok')}">#${d.prio}</span></td><td><strong>${esc(d.name)}</strong></td><td class="num">${fmt(d.amt)}</td><td class="num">${mos}</td><td style="font-size:12px">${d.advice}</td></tr>`;
     }).join('');
@@ -9260,12 +9341,12 @@ const MX_BUILTIN_TEMPLATES = {
     rows: [
       { chk:true, kind:'header', label:'أولاً: الأرصدة النقدية والبنوك والاستثمار', source:'', formula:'', manualVal:0, notes:'' },
       { chk:true, kind:'live', label:'الكاش الفعلي (جرد الخزنة)', source:'KPI:ACTUAL_CASH', formula:'', manualVal:0, notes:'من جرد الخزنة' },
-      { chk:true, kind:'live', label:'إجمالي البنوك والمحافظ (الأهلي / CIB / QNB / منثم / فودافون)', source:'KPI:BANKS_WALLETS', formula:'', manualVal:0, notes:'أرصدة البنوك والمحافظ' },
+      { chk:true, kind:'live', label:'إجمالي البنوك والمحافظ والسيولة', source:'KPI:BANKS_WALLETS', formula:'', manualVal:0, notes:'أرصدة البنوك والمحافظ النشطة' },
       { chk:true, kind:'formula', label:'إجمالي السيولة المتاحة الفورية', source:'', formula:'=SUM(R2:R3)', manualVal:0, notes:'مجموع تلقائي' },
       { chk:true, kind:'header', label:'ثانياً: الالتزامات والقروض والديون القائمة', source:'', formula:'', manualVal:0, notes:'' },
-      { chk:true, kind:'live', label:'كروت الائتمان (NBE + CIB CC)', source:'KPI:CC_DEBT', formula:'', manualVal:0, notes:'التزامات الكروت' },
-      { chk:true, kind:'live', label:'الديون الشخصية والشغل (Loan)', source:'ACC_ABS:Loan', formula:'', manualVal:0, notes:'أرصدة السلف الشخصية' },
-      { chk:true, kind:'live', label:'قرض بنك CIB المتبقي', source:'ACC_ABS:CIB Bank Loan', formula:'', manualVal:0, notes:'ينتهي يونيو 2027' },
+      { chk:true, kind:'live', label:'إجمالي كروت الائتمان', source:'KPI:CC_DEBT', formula:'', manualVal:0, notes:'التزامات الكروت النشطة' },
+      { chk:true, kind:'live', label:'الديون والسلف الشخصية (Loan)', source:'ACC_ABS:Loan', formula:'', manualVal:0, notes:'أرصدة السلف الشخصية' },
+      { chk:true, kind:'live', label:'إجمالي الالتزامات والديون', source:'KPI:TOTAL_LIAB', formula:'', manualVal:0, notes:'كل القروض والالتزامات' },
       { chk:true, kind:'formula', label:'إجمالي الديون قصيرة ومتوسطة الأجل', source:'', formula:'=SUM(R6:R8)', manualVal:0, notes:'مجموع تلقائي' },
       { chk:true, kind:'formula', label:'صافي الفائض / (العجز) النقدي مقابل الديون قصيرة الأجل', source:'', formula:'=R4-R9', manualVal:0, notes:'المتاح - الالتزامات' }
     ]
@@ -9322,7 +9403,7 @@ function evalMxSource(src) {
     }
   });
   if (src === 'KPI:BANKS_WALLETS') return getDynamicLiquidityAccountsV41().reduce((s,k)=>s+(accAll[k]||0),0);
-  if (src === 'KPI:CC_DEBT') return Math.abs((accAll['NBE Credit Card']||0) + (accAll['CIB Credit Card']||0));
+  if (src === 'KPI:CC_DEBT') return Math.abs(getDynamicCreditCardAccountsV41().reduce((s, k) => s + (accAll[k] || 0), 0));
   if (src === 'KPI:TOTAL_ASSETS' || src === 'KPI:TOTAL_LIAB' || src === 'KPI:NET_WORTH') {
     let a = 0, l = 0;
     STATE.meta.coa.forEach(c => { if (c.type==='Affliates') { const b = accAll[c.name]||0; if (b>=0) a+=b; else l+=Math.abs(b); } });
@@ -11077,8 +11158,8 @@ renderActiveReport = function() {
     if (banner) banner.textContent = `💵 قائمة التدفقات النقدية (تشغيلي / استثماري / تمويلي) — سنة ${yTo}`;
     let opIn = 0, opOut = 0, invNet = 0, finNet = 0;
     const invItems = {}, finItems = {};
-    const invCats = (typeof getDynamicInvestAccountsV43 === 'function') ? getDynamicInvestAccountsV43() : ['Assets', 'Menthum', 'B.S Menthum'];
-    const finCats = (typeof getDynamicFinancingAccountsV43 === 'function') ? getDynamicFinancingAccountsV43() : ['QNB Bank Loan', 'CIB Bank Loan', 'Loan', 'NBE Credit Card', 'CIB Credit Card', 'Family Current'];
+    const invCats = getDynamicInvestAccountsV43();
+    const finCats = getDynamicFinancingAccountsV43();
 
     STATE.summary.forEach(r => {
       if (!r[0].startsWith(yTo + '-')) return;
@@ -11163,7 +11244,7 @@ renderActiveReport = function() {
   
   if (rep === 'fire_calc') {
     const yieldPct = Math.max(1, Number(STATE._fireYield || 18)); 
-    extra.innerHTML = `<span style="font-size:11.5px;font-weight:700">العائد السنوي المتوقع (منثم/شهادات %):</span><input type="number" value="${yieldPct}" min="1" max="50" step="0.5" style="width:72px" onchange="STATE._fireYield=Number(this.value)||18;renderActiveReport()">`;
+    extra.innerHTML = `<span style="font-size:11.5px;font-weight:700">العائد السنوي المتوقع (شهادات/صناديق %):</span><input type="number" value="${yieldPct}" min="1" max="50" step="0.5" style="width:72px" onchange="STATE._fireYield=Number(this.value)||18;renderActiveReport()">`;
     if (banner) banner.textContent = `🔥 مؤشر الحرية المالية وصندوق الطوارئ (FIRE) — مبني على صرف سنة ${yTo} وعائد ${yieldPct}%`;
 
     let yInc = 0, yExp = 0; const ms = new Set(), accBal = {};
@@ -11181,7 +11262,7 @@ renderActiveReport = function() {
     const moExp = annExp / 12;
 
     let liquid = STATE.boot.actualCash || 0;
-    (typeof getDynamicLiquidityAccountsV41 === 'function' ? getDynamicLiquidityAccountsV41() : ['NBE Saving','CIB Saving','QNB Saving','Menthum']).forEach(k => { if ((accBal[k] || 0) > 0) liquid += accBal[k]; });
+    getDynamicLiquidityAccountsV41().forEach(k => { if ((accBal[k] || 0) > 0) liquid += accBal[k]; });
     let assets = 0, liab = 0;
     STATE.meta.coa.forEach(c => { if (c.type==='Affliates') { const b = accBal[c.name]||0; if (b>=0) assets+=b; else liab+=Math.abs(b); } });
     const netWorth = Math.max(0, assets - liab);
@@ -11193,7 +11274,7 @@ renderActiveReport = function() {
     const yrsToFire = annSav > 0 ? Math.round(remLocal / annSav * 10) / 10 : 99;
 
     const rows = [
-      { title: '🛡️ صندوق طوارئ 3 شهور (الحد الأدنى)', target: moExp * 3, cur: liquid, note: 'يُحفظ في سيولة فورية (منثم / حساب توفير)' },
+      { title: '🛡️ صندوق طوارئ 3 شهور (الحد الأدنى)', target: moExp * 3, cur: liquid, note: 'يُحفظ في سيولة فورية (حساب توفير / صندوق نقدي)' },
       { title: '🛡️ صندوق طوارئ 6 شهور (الأمان الكامل)', target: moExp * 6, cur: liquid, note: 'المعيار المثالي لأمان الأسرة' },
       { title: '🛡️ صندوق طوارئ 12 شهراً (أمان فائق)', target: moExp * 12, cur: liquid, note: 'تغطية سنة كاملة بدون دخل' },
       { title: `🔥 رقم الحرية المالية المصري (عائد ${yieldPct}%)`, target: fireLocal, cur: netWorth, note: `رأس المال الذي يدر عائداً شهرياً يغطي ${fmt(moExp)} بالكامل` },
@@ -11257,29 +11338,28 @@ renderActiveReport = function() {
     if (banner) banner.textContent = `📋 ملخص الفوائد البنكية والعمولات والتأمينات والهدايا (${yFrom} – ${yTo})`;
     const yrs = Array.from(new Set(STATE.summary.map(r => r[0].slice(0,4)).filter(yr => yr && yr >= yFrom && yr <= yTo))).sort().reverse();
     const byYr = {};
-    yrs.forEach(yr => { byYr[yr] = { qnb:0, cib:0, fees:0, ins:0, lic:0, gifts:0, inc:0 }; });
+    yrs.forEach(yr => { byYr[yr] = { intr:0, fees:0, ins:0, lic:0, gifts:0, inc:0 }; });
 
     STATE.summary.forEach(r => {
       const yr = r[0].slice(0, 4);
-      if (!byYr[yr]) return;
+      if (!byYr[yr] || r[1] === 'Memo') return;
       if (r[1] === 'Income') byYr[yr].inc += Math.abs(r[8]);
-      else if (/qnb.*int(?:e?r)?est/i.test(r[3])) byYr[yr].qnb += r[8];
-      else if (/cib.*int(?:e?r)?est|loan.*int(?:e?r)?est|فوائد/i.test(r[3])) byYr[yr].cib += r[8];
+      else if (/int(?:e?r)?est|فوائد/i.test(r[3])) byYr[yr].intr += r[8];
       else if (/bank\s*charge|fee|عمول|مصاريف\s*بنك/i.test(r[3])) byYr[yr].fees += r[8];
       else if (/insurance|تأمين/i.test(r[3])) byYr[yr].ins += r[8];
       else if (/licen[cs]e|رخص|تجديد/i.test(r[3])) byYr[yr].lic += r[8];
       else if (/give\s*away|gift|charity|donation|هدايا|تبرع/i.test(r[3])) byYr[yr].gifts += r[8];
     });
 
-    let tQ=0, tC=0, tF=0, tI=0, tL=0, tG=0;
-    head.innerHTML = `<tr><th>السنة</th><th>فوائد QNB</th><th>فوائد CIB</th><th>عمولات بنكية</th><th>التأمين على الحياة</th><th>تجديد التراخيص</th><th>الهدايا</th><th>إجمالي هذه البنود</th></tr>`;
+    let tInt=0, tF=0, tI=0, tL=0, tG=0;
+    head.innerHTML = `<tr><th>السنة</th><th>فوائد القروض والبنوك</th><th>عمولات بنكية</th><th>التأمين</th><th>تجديد التراخيص</th><th>الهدايا والعطاء</th><th>إجمالي هذه البنود</th></tr>`;
     body.innerHTML = yrs.map(yr => {
       const o = byYr[yr];
-      const rowT = o.qnb + o.cib + o.fees + o.ins + o.lic + o.gifts;
-      tQ+=o.qnb; tC+=o.cib; tF+=o.fees; tI+=o.ins; tL+=o.lic; tG+=o.gifts;
-      return `<tr><td><strong>${yr}</strong></td><td class="num">${fmt(o.qnb)}</td><td class="num">${fmt(o.cib)}</td><td class="num">${fmt(o.fees)}</td><td class="num">${fmt(o.ins)}</td><td class="num">${fmt(o.lic)}</td><td class="num">${fmt(o.gifts)}</td><td class="num"><strong>${fmt(rowT)}</strong></td></tr>`;
+      const rowT = o.intr + o.fees + o.ins + o.lic + o.gifts;
+      tInt+=o.intr; tF+=o.fees; tI+=o.ins; tL+=o.lic; tG+=o.gifts;
+      return `<tr><td><strong>${yr}</strong></td><td class="num">${fmt(o.intr)}</td><td class="num">${fmt(o.fees)}</td><td class="num">${fmt(o.ins)}</td><td class="num">${fmt(o.lic)}</td><td class="num">${fmt(o.gifts)}</td><td class="num"><strong>${fmt(rowT)}</strong></td></tr>`;
     }).join('');
-    foot.innerHTML = `<tr><td>الإجمالي (${yFrom}–${yTo})</td><td class="num">${fmt(tQ)}</td><td class="num">${fmt(tC)}</td><td class="num">${fmt(tF)}</td><td class="num">${fmt(tI)}</td><td class="num">${fmt(tL)}</td><td class="num">${fmt(tG)}</td><td class="num">${fmt(tQ+tC+tF+tI+tL+tG)}</td></tr>`;
+    foot.innerHTML = `<tr><td>الإجمالي (${yFrom}–${yTo})</td><td class="num">${fmt(tInt)}</td><td class="num">${fmt(tF)}</td><td class="num">${fmt(tI)}</td><td class="num">${fmt(tL)}</td><td class="num">${fmt(tG)}</td><td class="num">${fmt(tInt+tF+tI+tL+tG)}</td></tr>`;
     applySmartCellStyling();
     return;
   }
@@ -11295,8 +11375,8 @@ const OPTIONAL_MODULES_META = [
   { key:'cash',           name:'💵 جرد الكاش والخزنة',                   sheets:['CashCount','CashCountLog'] },
   { key:'notes',          name:'🗒️ دفاتر الملاحظات اللاصقة',             sheets:['StickyNotes'] },
   { key:'dailyhub',       name:'📅 يومي والأجندة الشاملة',               sheets:['DailyWisdom','DailyAgenda'] },
-  { key:'banks',          name:'🏦 البنوك والكروت الائتمانية',            sheets:['NBE_Bank','CIB_Bank','QNB_Bank','NBE_CC','CIB_CC','AutoJV_Rules'] },
-  { key:'loans',          name:'💳 القروض والأقساط الشخصية',             sheets:['CIB_Loan','QNB_Loan','Installement'] },
+  { key:'banks',          name:'🏦 البنوك والكروت الائتمانية',            sheets:['BankLedgers','AutoJV_Rules'] },
+  { key:'loans',          name:'💳 القروض والأقساط الشخصية',             sheets:['LoanLedgers','Installement'] },
   { key:'plan',           name:'📅 خطة توزيع المرتب',                    sheets:['Plan'] },
   { key:'reminders',      name:'🔔 التذكيرات والمواعيد',                 sheets:['Remember'] },
   { key:'lifetools',      name:'🎯 أدوات مالية وحياتية',                 sheets:['SavingsGoals','ShoppingList','Gam3yat','RecurringBills','DocExpiries'] },
@@ -12075,7 +12155,7 @@ renderExecDashboard = function() {
 
   document.getElementById('execHeroGrid').innerHTML = `
     <div class="exec-hero"><div class="kpi-lbl">💎 ${isEn?'Net Worth':'صافي الثروة (Net Worth)'}</div><div class="kpi-val" style="color:var(--primary)">${fmt(netWorth)}</div><div class="kpi-sub">${isEn?'Assets':'أصول'} ${fmt(assets)} − ${isEn?'Liab':'التزامات'} ${fmt(liab)}</div></div>
-    <div class="exec-hero ok"><div class="kpi-lbl">💵 ${isEn?'Liquid Cash & Banks':'السيولة الفورية (كاش+بنوك+منثم)'}</div><div class="kpi-val" style="color:var(--success)">${fmt(liquid)}</div><div class="kpi-sub">${isEn?'Box Cash':'كاش الجرد'}: ${fmt(STATE.boot.actualCash)}</div></div>
+    <div class="exec-hero ok"><div class="kpi-lbl">💵 ${isEn?'Liquid Cash & Banks':'السيولة الفورية (كاش+بنوك+محافظ)'}</div><div class="kpi-val" style="color:var(--success)">${fmt(liquid)}</div><div class="kpi-sub">${isEn?'Box Cash':'كاش الجرد'}: ${fmt(STATE.boot.actualCash)}</div></div>
     <div class="exec-hero ok"><div class="kpi-lbl">💰 ${isEn?'Income':'إجمالي دخل'} ${yr}</div><div class="kpi-val" style="color:var(--success)">${fmt(yInc)}</div><div class="kpi-sub">${isEn?'Avg/mo':'متوسط شهري'}: ${fmt(yInc/12)}</div></div>
     <div class="exec-hero err"><div class="kpi-lbl">💸 ${isEn?'Expenses':'إجمالي مصروفات'} ${yr}</div><div class="kpi-val" style="color:var(--danger)">${fmt(yExp)}</div><div class="kpi-sub">${isEn?'Avg/mo':'متوسط شهري'}: ${fmt(yExp/12)}</div></div>
     <div class="exec-hero ${savRate>=20?'ok':'warn'}"><div class="kpi-lbl">🏆 ${isEn?'Surplus & Savings':'فائض ومعدل ادخار'} ${yr}</div><div class="kpi-val">${fmt(ySurplus)}</div><div class="kpi-sub">${isEn?'Savings Rate':'نسبة الادخار'}: ${savRate}%</div></div>
@@ -12529,7 +12609,7 @@ renderActiveReport = function() {
     if (isSingleMonth) prefix = `📅 الفترة: شهر ${fmtPeriodUI(m)}`;
     else if (isCumulative) prefix = `📅 الفترة: تراكمي (${fmtPeriodUI(minPer)} ← ${fmtPeriodUI(maxPer)})`;
     else if (isRange) prefix = `📅 الفترة: من ${yFrom} إلى ${yTo}`;
-    else if (rep === 'forecast_6m') prefix = `📅 الفترة: من 2027-01 إلى 2027-06`;
+    else if (rep === 'forecast_6m') prefix = `📅 الفترة: الأشهر الستة القادمة`;
     else if (rep === 'net_worth') prefix = `📅 الفترة: كل السنوات (${minPer.slice(0,4)} ← ${maxPer.slice(0,4)})`;
     else prefix = `📅 الفترة: سنة ${yTo} (من ${yTo}-01 إلى ${yTo}-12)`;
     if (!curTxt.startsWith('📅 الفترة:')) {
@@ -13559,6 +13639,7 @@ function ensureTableColgroup(tbl, ths) {
 attachColumnResizers = function() {
   if (window._isResizingCol) return;
   document.querySelectorAll('table').forEach(tbl => {
+    if (tbl.offsetParent === null) return;
     const ths = Array.from(tbl.querySelectorAll('thead th'));
     if (!ths.length) return;
     const tKey = getTableOrderKey(tbl) || tbl.id || '';
@@ -14107,7 +14188,7 @@ renderActiveReport = function() {
       '🏦 بنوك وتحويلات (Cash = No)': { exp: 0, inc: 0 }
     };
     const channelFlow = {};
-    const trackedChannels = (typeof getDynamicLiquidityAccountsV41 === 'function') ? Array.from(new Set(getDynamicLiquidityAccountsV41().concat(getDynamicCreditCardAccountsV41()))) : ['NBE Saving','CIB Saving','QNB Saving'];
+    const trackedChannels = Array.from(new Set(getDynamicLiquidityAccountsV41().concat(getDynamicCreditCardAccountsV41())));
     let totExp = 0, totInc = 0;
 
     STATE.summary.forEach(r => {
@@ -14163,11 +14244,60 @@ function filterCalDay(isoDate) {
 
 
 const OFFLINE_Q_KEY = 'winget_offline_queue_v18';
+const OFFLINE_Q_ENC_KEY_V54 = 'winget_offline_q_enc_v54';
+let _MEM_OFFLINE_Q_V54 = [];
+let _OFFLINE_Q_READY_V54 = false;
+
+async function hydrateEncryptedOfflineQueueV54() {
+  try {
+    const encRaw = localStorage.getItem(OFFLINE_Q_ENC_KEY_V54);
+    if (encRaw && window.__WG_DECRYPT_OBJ__) {
+      const dec = await window.__WG_DECRYPT_OBJ__(JSON.parse(encRaw));
+      if (Array.isArray(dec)) { _MEM_OFFLINE_Q_V54 = dec; _OFFLINE_Q_READY_V54 = true; updateOfflineQueuePill(); return; }
+    }
+    const legRaw = localStorage.getItem(OFFLINE_Q_KEY);
+    if (legRaw) {
+      const legArr = JSON.parse(legRaw);
+      if (Array.isArray(legArr)) {
+        _MEM_OFFLINE_Q_V54 = legArr;
+        _OFFLINE_Q_READY_V54 = true;
+        if (window.__WG_ENCRYPT_OBJ__) {
+          const enc = await window.__WG_ENCRYPT_OBJ__(legArr);
+          if (enc) {
+            localStorage.setItem(OFFLINE_Q_ENC_KEY_V54, JSON.stringify(enc));
+            localStorage.removeItem(OFFLINE_Q_KEY);
+          }
+        }
+        updateOfflineQueuePill();
+        return;
+      }
+    }
+    _OFFLINE_Q_READY_V54 = true;
+  } catch (e) { _OFFLINE_Q_READY_V54 = true; }
+}
+
 function getOfflineQueue() {
+  if (_OFFLINE_Q_READY_V54) return _MEM_OFFLINE_Q_V54.slice();
   try { const a = JSON.parse(localStorage.getItem(OFFLINE_Q_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
 }
+
 function saveOfflineQueue(arr) {
-  try { localStorage.setItem(OFFLINE_Q_KEY, JSON.stringify(arr || [])); } catch (e) {}
+  _MEM_OFFLINE_Q_V54 = Array.isArray(arr) ? arr.slice() : [];
+  _OFFLINE_Q_READY_V54 = true;
+  if (window.__WG_ENCRYPT_OBJ__) {
+    window.__WG_ENCRYPT_OBJ__(_MEM_OFFLINE_Q_V54).then(enc => {
+      try {
+        if (enc) {
+          localStorage.setItem(OFFLINE_Q_ENC_KEY_V54, JSON.stringify(enc));
+          localStorage.removeItem(OFFLINE_Q_KEY);
+        } else if (!STATE.lockEnabled) {
+          localStorage.setItem(OFFLINE_Q_KEY, JSON.stringify(_MEM_OFFLINE_Q_V54));
+        }
+      } catch (e) {}
+    }).catch(() => {});
+  } else {
+    try { localStorage.setItem(OFFLINE_Q_KEY, JSON.stringify(_MEM_OFFLINE_Q_V54)); } catch (e) {}
+  }
   updateOfflineQueuePill();
 }
 function updateOfflineQueuePill() {
@@ -14391,22 +14521,62 @@ window.addEventListener('DOMContentLoaded', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   }
+  const _IGNORED_MUT_IDS = new Set([
+    'dailyDigitalTime', 'dhDigitalTime', 'dailyClockPeriodLbl', 'dhClockPeriodLbl',
+    'dailyDigitalDate', 'dhDigitalDate', 'dailyAnalogSvg', 'dhAnalogSvg',
+    'loader', 'loaderTxt', 'loaderPct', 'loaderBarFill', 'topProgTrack', 'topProgFill',
+    'syncPill', 'toast', 'colResizeGuideV38', 'colResizeBadgeV38', 'topStatPill'
+  ]);
+  const isIgnoredMutationTargetV54 = node => {
+    let cur = node && node.nodeType === 1 ? node : (node && node.parentElement);
+    for (let depth = 0; cur && depth < 5; depth++, cur = cur.parentElement) {
+      if (cur.id && _IGNORED_MUT_IDS.has(cur.id)) return true;
+      if (cur.classList && (cur.classList.contains('scb-menu') || cur.classList.contains('toast') || cur.classList.contains('loader-overlay'))) return true;
+    }
+    return false;
+  };
+  let _inUnifiedPassV54 = false;
+  let unifiedObs = null;
   const runUnifiedDomPass = () => {
-    document.querySelectorAll('table').forEach(decorateTableSortIcons);
-    attachCardFoldButtons();
-    attachKpiFoldButtons();
-    attachUniversalFoldBars();
-    attachColumnResizers();
-    attachUniversalColumnDrag();
-    syncPaginatorWidths();
-    enhanceAllSelects();
-    applySmartCellStyling();
+    if (_inUnifiedPassV54 || window._isResizingCol) return;
+    _inUnifiedPassV54 = true;
+    if (unifiedObs) unifiedObs.disconnect();
+    try {
+      const activeSec = document.getElementById('sec-' + (typeof isReportSectionTabV40 === 'function' && isReportSectionTabV40(STATE.currentTab) ? 'reports' : (STATE.currentTab || 'dash')));
+      const roots = [];
+      if (activeSec && activeSec.style.display !== 'none') roots.push(activeSec);
+      const mb = document.getElementById('modalBg');
+      if (mb && mb.classList.contains('open')) roots.push(document.getElementById('modalBox'));
+      const dd = document.getElementById('dailyDrawerBg');
+      if (dd && dd.classList.contains('open')) roots.push(document.getElementById('dailyDrawer'));
+      roots.forEach(root => {
+        if (!root) return;
+        root.querySelectorAll('table').forEach(tbl => { if (tbl.offsetParent !== null) decorateTableSortIcons(tbl); });
+        root.querySelectorAll('select:not(.scb-native)').forEach(enhanceSelectToSearchable);
+      });
+      attachCardFoldButtons();
+      attachKpiFoldButtons();
+      attachUniversalFoldBars();
+      attachColumnResizers();
+      attachUniversalColumnDrag();
+      syncPaginatorWidths();
+      applySmartCellStyling();
+    } finally {
+      _inUnifiedPassV54 = false;
+      if (unifiedObs) unifiedObs.observe(document.body, { childList: true, subtree: true });
+    }
   };
   runUnifiedDomPass();
-  const unifiedObs = new MutationObserver(() => {
-    if (window._isResizingCol) return;
+  unifiedObs = new MutationObserver(records => {
+    if (_inUnifiedPassV54 || window._isResizingCol) return;
+    let relevant = false;
+    for (let i = 0; i < records.length; i++) {
+      const rec = records[i];
+      if (!isIgnoredMutationTargetV54(rec.target)) { relevant = true; break; }
+    }
+    if (!relevant) return;
     clearTimeout(window._v19ObsTimer);
-    window._v19ObsTimer = setTimeout(runUnifiedDomPass, 140);
+    window._v19ObsTimer = setTimeout(runUnifiedDomPass, 180);
   });
   unifiedObs.observe(document.body, { childList: true, subtree: true });
 });
@@ -14416,8 +14586,7 @@ function syncPwaLockButtonLabel() {
   const setRow = document.getElementById('deviceLinkSettingsRow');
   const setLbl = document.getElementById('deviceLinkStatusLbl');
   if (!window.__WINGET_STANDALONE__) return;
-  const conn = (window.__WG_GET_CONN__ && window.__WG_GET_CONN__()) || { url:'', key:'' };
-  const isLinked = !!(conn.url && conn.key);
+  const isLinked = !!(window.__WG_CONN_API__ && window.__WG_CONN_API__.isLinked());
 
   
   
@@ -14440,10 +14609,9 @@ function syncPwaLockButtonLabel() {
 
 function openPwaConnectionSetup(fromSettings) {
   const isAuthSettings = !!(fromSettings && STATE.unlocked);
-  const conn = (isAuthSettings && window.__WG_GET_CONN__ && window.__WG_GET_CONN__()) || { url:'', key:'' };
-  const maskedUrlHint = (isAuthSettings && conn.url)
-    ? (conn.url.slice(0, 38) + '••••••••' + conn.url.slice(-10))
-    : 'https://script.google.com/macros/s/.../exec';
+  const isAlreadyLinked = !!(window.__WG_CONN_API__ && window.__WG_CONN_API__.isLinked());
+  const maskedUrlHint = (isAuthSettings && window.__WG_CONN_API__ && window.__WG_CONN_API__.getMaskedUrl())
+    || 'https://script.google.com/macros/s/.../exec';
   
   openModal(`
     <div class="card-hdr">
@@ -14461,7 +14629,7 @@ function openPwaConnectionSetup(fromSettings) {
     </div>
     <div class="field" style="margin-bottom:10px">
       <label>مفتاح المزامنة السري (Sync Key — مخفي للأمان)</label>
-      <input type="password" id="pwaKeyInp" dir="ltr" value="" autocomplete="off" placeholder="${isAuthSettings && conn.key ? '•••••••• (أدخل المفتاح الجديد)' : 'WG_...'}">
+      <input type="password" id="pwaKeyInp" dir="ltr" value="" autocomplete="off" placeholder="${isAuthSettings && isAlreadyLinked ? '•••••••• (أدخل المفتاح الجديد)' : 'WG_...'}">
     </div>
     <div id="pwaTestResult" style="font-size:12px;font-weight:700;margin-bottom:10px"></div>
     <div class="btn-group">
@@ -14490,7 +14658,7 @@ async function disconnectDeviceLinkUI() {
   if (!STATE.unlocked) return;
   const ok = await uiConfirm('هل تريد فك ربط هذا الجهاز بحساب Google Sheets ومسح الرابط والمفتاح من ذاكرة المتصفح؟', '🗑️ فك ربط الجهاز', 'نعم، افك الربط');
   if (!ok) return;
-  if (window.__WG_SAVE_CONN__) window.__WG_SAVE_CONN__('', '');
+  if (window.__WG_CONN_API__) window.__WG_CONN_API__.clear();
   try { localStorage.removeItem('winget_pwa_conn_v19'); localStorage.removeItem('winget_pwa_pwhash_v19'); } catch (e) {}
   syncPwaLockButtonLabel();
   toast('🗑️ تم فك ربط هذا الجهاز ومسح الرابط والمفتاح محلياً');
@@ -14502,7 +14670,7 @@ function savePwaConnectionSetup() {
   const k = (document.getElementById('pwaKeyInp')?.value || '').trim();
   if (!/^https:\/\/script\.google\.com\//i.test(u)) return toast('⚠️ يجب أن يبدأ الرابط بـ https://script.google.com/', true);
   if (k.length < 12) return toast('⚠️ أدخل مفتاح المزامنة السري الصحيح (يبدأ بـ WG_)', true);
-  if (window.__WG_SAVE_CONN__) window.__WG_SAVE_CONN__(u, k);
+  if (window.__WG_CONN_API__) window.__WG_CONN_API__.save(u, k);
   syncPwaLockButtonLabel();
   closeModal();
   toast('✅ تم حفظ الربط بنجاح — اكتب كلمة المرور الآن لفتح التطبيق ومزامنة بياناتك!');
@@ -14527,7 +14695,7 @@ async function testPwaConnectionSetup() {
     let data = null;
     try { data = JSON.parse(txt); } catch (e) {}
     if (data && data.ok) {
-      if (window.__WG_SAVE_CONN__) window.__WG_SAVE_CONN__(u, k);
+      if (window.__WG_CONN_API__) window.__WG_CONN_API__.save(u, k);
       syncPwaLockButtonLabel();
       if (out) { out.style.color = 'var(--success)'; out.textContent = '✅ الاتصال ناجح 100% وتم حفظ الربط! أغلق هذه النافذة واكتب كلمة مرورك.'; }
     } else {
@@ -15360,7 +15528,7 @@ function drillDashboardCard(cardIdx) {
   
   if (cardIdx === 1) {
     let tot = 0;
-    const items = wallets.map(w => ({ name: w, bal: Math.round((accBal[w] || 0) * 100) / 100 })).filter(x => Math.abs(x.bal) >= 0.005 || x.name.includes('Saving') || x.name === 'Menthum').sort((a,b) => b.bal - a.bal);
+    const items = wallets.map(w => ({ name: w, bal: Math.round((accBal[w] || 0) * 100) / 100 })).filter(x => Math.abs(x.bal) >= 0.005 || /saving|bank/i.test(x.name)).sort((a,b) => b.bal - a.bal);
     items.forEach(x => { tot += x.bal; });
     return showDrilldownModal(
       'مصدر رصيد البنوك والمحافظ (تراكمي)',
@@ -15493,7 +15661,7 @@ function drillExecHeroCard(cardIdx) {
   if (cardIdx === 0 || cardIdx === 5) return drillDashboardCard(5);
   if (cardIdx === 1) {
     const accBal = getAllTimeAccountBalances();
-    const wallets = (typeof getDynamicLiquidityAccountsV41 === 'function') ? getDynamicLiquidityAccountsV41() : ['NBE Saving','CIB Saving','QNB Saving','Menthum'];
+    const wallets = getDynamicLiquidityAccountsV41();
     const rows = [['<td><strong>💵 كاش الجرد الفعلي (CashCount)</strong></td>', `<td class="num">${fmt(STATE.boot?.actualCash || 0)}</td>`, '<td>نقدي فوري</td>']];
     let tot = Number(STATE.boot?.actualCash || 0);
     wallets.forEach(w => {
@@ -15875,6 +16043,7 @@ function applyAllCustomAlignments() {
 
   
   document.querySelectorAll('table').forEach(tbl => {
+    if (tbl.offsetParent === null) return;
     const tKey = getTableOrderKey(tbl) || tbl.id || 'tbl';
     const tblAl = map[`tbl:${tKey}`];
     const ths = Array.from(tbl.querySelectorAll('thead th'));
@@ -16000,7 +16169,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v53') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v55') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -18415,7 +18584,7 @@ function standardizeHeaderElement(hdr) {
 }
 
 function standardizeAllCardHeaders() {
-  document.querySelectorAll('.tab-sec .card > .card-hdr, #modalBox .card-hdr').forEach(standardizeHeaderElement);
+  document.querySelectorAll('.tab-sec .card > .card-hdr, #modalBox .card-hdr').forEach(hdr => { if (hdr.offsetParent !== null) standardizeHeaderElement(hdr); });
 }
 
 
@@ -21979,6 +22148,11 @@ function saveDailyCacheV36(data) {
 }
 
 function tickDailyClocksV36() {
+  const _dhSec = document.getElementById('sec-dailyhub');
+  const _drBg = document.getElementById('dailyDrawerBg');
+  const _dhVis = !!(_dhSec && _dhSec.style.display !== 'none' && _dhSec.offsetParent !== null);
+  const _drVis = !!(_drBg && _drBg.classList.contains('open'));
+  if (!_dhVis && !_drVis) return;
   const now = new Date();
   const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
   const hDeg = ((h % 12) + m / 60) * 30;
@@ -24971,7 +25145,7 @@ function resolveReportPeriodInfoV40(rk) {
       };
     case 'forecast_6m':
       return {
-        badge: isEn ? 'Forecast: Jan 2027 – Jun 2027' : 'توقّع الفترة: يناير 2027 – يونيو 2027',
+        badge: isEn ? 'Next 6 Months Forecast' : 'توقّع الأشهر الستة القادمة',
         sub: isEn ? '6-Month Budget Forecast (2027)' : 'توقّع التدفق النقدي للـ 6 شهور القادمة',
         uses: []
       };
@@ -25192,14 +25366,13 @@ function getDynYearV41() {
 }
 
 function getDynamicLiquidityAccountsV41() {
-  const base = ['NBE Saving','CIB Saving','QNB Saving','Menthum','B.S Menthum','Vodafone Cash','Karkar Vodafone Cash','Fawry','Uber Cash','Hasala','Pocket Money'];
-  const set = new Set(base);
+  const set = new Set();
   (STATE.meta?.banksRegistry || []).forEach(b => {
     if (b && b.dbCategory && !b.isCC) set.add(b.dbCategory);
   });
   (STATE.meta?.coa || []).forEach(c => {
     if (!c || !c.name) return;
-    if ((c.type === 'Affliates' || c.type === 'Affiliates') && /saving|wallet|cash|menthum|fawry|instapay|bank(?!.*loan)|hasala/i.test(c.name) && !/credit|loan/i.test(c.name)) {
+    if ((c.type === 'Affliates' || c.type === 'Affiliates') && /saving|wallet|cash|menthum|fawry|instapay|bank(?!.*loan)|hasala|pocket|fund|محفظ|بنك|حصالة/i.test(c.name) && !/credit|loan/i.test(c.name)) {
       set.add(c.name);
     }
   });
@@ -25207,7 +25380,7 @@ function getDynamicLiquidityAccountsV41() {
 }
 
 function getDynamicCreditCardAccountsV41() {
-  const set = new Set(['NBE Credit Card', 'CIB Credit Card']);
+  const set = new Set();
   (STATE.meta?.banksRegistry || []).forEach(b => {
     if (b && b.dbCategory && b.isCC) set.add(b.dbCategory);
   });
@@ -25220,9 +25393,10 @@ function getDynamicCreditCardAccountsV41() {
 }
 
 function getDynamicDebtAccountsV41() {
-  const set = new Set(['Loan', 'CIB Bank Loan', 'QNB Bank Loan', 'Family Current'].concat(getDynamicCreditCardAccountsV41()));
+  const set = new Set(getDynamicCreditCardAccountsV41());
+  (STATE.meta?.loansRegistry || []).forEach(l => { if (l && l.dbCategory) set.add(l.dbCategory); });
   (STATE.meta?.coa || []).forEach(c => {
-    if (c && c.name && (c.type === 'Affliates' || c.type === 'Affiliates') && /loan|credit\s*card|debt|install/i.test(c.name)) {
+    if (c && c.name && (c.type === 'Affliates' || c.type === 'Affiliates') && /loan|credit\s*card|c\.c|debt|install|family|قرض|دين/i.test(c.name)) {
       set.add(c.name);
     }
   });
@@ -26515,7 +26689,7 @@ openSetSub = function(id, btn) {
 
 
 function getDynamicInvestAccountsV43() {
-  const set = new Set(['Assets', 'Menthum', 'B.S Menthum']);
+  const set = new Set();
   (STATE.meta?.coa || []).forEach(c => {
     if (c && c.name && (c.type === 'Affliates' || c.type === 'Affiliates') && /asset|menthum|gold|stock|fund|certificate|شهاد|استثمار|ذهب|أصل/i.test(c.name)) {
       set.add(c.name);
@@ -26767,33 +26941,25 @@ smartPrintA4 = function() {
 exportTableStyled = function(tableId, filename) {
   const tbl = document.getElementById(tableId);
   if (!tbl) return toast('لا يوجد جدول للتصدير', true);
-  const hidden = Array.from(tbl.querySelectorAll('tbody tr.pg-hidden'));
-  hidden.forEach(r => { r.style.display = ''; });
 
+  
   const clone = tbl.cloneNode(true);
-  const origRows = tbl.querySelectorAll('tr');
-  const cloneRows = clone.querySelectorAll('tr');
-  for (let i = 0; i < origRows.length && i < cloneRows.length; i++) {
-    if (origRows[i].style.backgroundColor) cloneRows[i].style.backgroundColor = origRows[i].style.backgroundColor;
-    if (origRows[i].style.fontWeight) cloneRows[i].style.fontWeight = origRows[i].style.fontWeight;
-  }
-  const origCells = tbl.querySelectorAll('th, td');
-  const cloneCells = clone.querySelectorAll('th, td');
-  for (let i = 0; i < origCells.length && i < cloneCells.length; i++) {
-    const oc = origCells[i], cc = cloneCells[i];
-    const cs = getComputedStyle(oc);
-    if (oc.style.backgroundColor) cc.style.backgroundColor = oc.style.backgroundColor;
-    else if (oc.classList.contains('xl-bud')) cc.style.backgroundColor = '#00b0f0';
-    else if (oc.classList.contains('xl-avg')) cc.style.backgroundColor = '#92d050';
-    else if (oc.classList.contains('xl-max')) cc.style.backgroundColor = '#ffff00';
-    else if (oc.classList.contains('xl-min')) { cc.style.backgroundColor = '#ff0000'; cc.style.color = '#ffffff'; }
-    if (oc.style.color) cc.style.color = oc.style.color;
-    else if (oc.classList.contains('num-neg')) cc.style.color = '#dc2626';
-    if (oc.style.outline) cc.style.border = oc.style.outline;
-    if (oc.style.textAlign) cc.style.textAlign = oc.style.textAlign;
-    if (Number(cs.fontWeight) >= 700 || cs.fontWeight === 'bold') cc.style.fontWeight = 'bold';
-  }
-  hidden.forEach(r => { r.style.display = 'none'; });
+  clone.querySelectorAll('tbody tr.pg-hidden').forEach(r => { r.classList.remove('pg-hidden'); r.style.display = ''; });
+  clone.querySelectorAll('th, td').forEach(cc => {
+    const cl = cc.classList;
+    if (!cc.style.backgroundColor) {
+      if (cl.contains('xl-bud')) cc.style.backgroundColor = '#00b0f0';
+      else if (cl.contains('xl-avg')) cc.style.backgroundColor = '#92d050';
+      else if (cl.contains('xl-max')) cc.style.backgroundColor = '#ffff00';
+      else if (cl.contains('xl-min')) { cc.style.backgroundColor = '#ff0000'; cc.style.color = '#ffffff'; }
+      else if (cl.contains('iou-active-cell')) cc.style.backgroundColor = '#dcfce7';
+    }
+    if (!cc.style.color && cl.contains('num-neg')) cc.style.color = '#dc2626';
+    if (cc.style.outline) cc.style.border = cc.style.outline;
+    if (cc.tagName === 'TH' || cc.closest('tfoot') || cc.querySelector('strong, b') || cl.contains('iou-active-cell')) {
+      cc.style.fontWeight = 'bold';
+    }
+  });
 
   clone.querySelectorAll('.scb-menu, .scb-arrow, .scb-input, button, .col-resizer, .sort-ico, .fl-btn-del-badge, .uni-fav-star, .rep-fav-star, .nav-star, .row-dnd-hint').forEach(el => el.remove());
   clone.querySelectorAll('select').forEach(s => {
@@ -27517,12 +27683,11 @@ applyBootPayload = function(res) {
   attachCardFavoriteStarsV46();
   renderSidebarFavorites();
   bindUniversalRowDragDropV46();
-  runGAS('getAuthStatus', [], st => {
-    if (st && typeof st.usingDefaultPw === 'boolean') {
-      STATE.usingDefaultPw = st.usingDefaultPw;
-      updateDefaultPwWarnBannerV46(st.usingDefaultPw);
-    }
-  }, false);
+  if (res && typeof res.usingDefaultPw === 'boolean') {
+    STATE.usingDefaultPw = res.usingDefaultPw;
+    updateDefaultPwWarnBannerV46(res.usingDefaultPw);
+  }
+  hydrateEncryptedOfflineQueueV54();
 };
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -27850,7 +28015,7 @@ function renderReportCrossCheckV47() {
 
   if (rk === 'trial_bal') {
     ctrlTotal = 0;
-    STATE.summary.forEach(r => { const y = String(r[0] || '').slice(0, 4); if (y >= yF && y <= yT) ctrlTotal += (Number(r[8]) || 0); });
+    STATE.summary.forEach(r => { if (r[1] === 'Memo') return; const y = String(r[0] || '').slice(0, 4); if (y >= yF && y <= yT) ctrlTotal += (Number(r[8]) || 0); });
     ctrlTotal = Math.round(ctrlTotal * 100) / 100;
     ctrlLabel = `صافي ميزان المراجعة (${yF}–${yT})`;
     if (footTds.length) displayedTotal = parseNumCellTextV47(footTds[footTds.length - 1].textContent);
@@ -27919,7 +28084,7 @@ function renderReportCrossCheckV47() {
   }
 
   if (ctrlTotal === null) {
-    const dbNet = Math.round(STATE.summary.reduce((s, r) => s + (Number(r[8]) || 0), 0) * 100) / 100;
+    const dbNet = Math.round(STATE.summary.reduce((s, r) => s + (r[1] === 'Memo' ? 0 : (Number(r[8]) || 0)), 0) * 100) / 100;
     const bootNet = Math.round((Number(STATE.boot?.totalDBSum) || 0) * 100) / 100;
     const cacheDiff = Math.round((dbNet - bootNet) * 100) / 100;
     const ok = Math.abs(cacheDiff) < 0.05;
@@ -29005,7 +29170,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 53;
+const WINGET_LOCAL_APP_VER_V50 = 55;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -29726,6 +29891,56 @@ runGAS = function(fn, args, onOk, loaderMode) {
     }
   };
   return _v51RunGasForNotif(fn, args, wrapped, loaderMode);
+};
+
+
+
+
+
+restoreBackupUI = async function(id, name) {
+  if (!(await uiConfirm(`استرجاع كامل البيانات من النسخة (${name})؟\nسيتم عمل نسخة أمان تلقائية أولاً قبل الاسترجاع.`, '⚠️ تأكيد أول (1/2)', 'نعم، متابعة'))) return;
+  if ((await uiPrompt('اكتب كلمة RESTORE للتأكيد النهائي:', '', '🚨 تأكيد ثانٍ نهائي (2/2)')) !== 'RESTORE') return toast('تم الإلغاء', true);
+  let pw = '';
+  if (STATE.lockEnabled) {
+    pw = await uiPrompt('أدخل كلمة المرور الحالية لتأكيد الاسترجاع:', '', '🔐 تأكيد الهوية', true);
+    if (pw === null) return;
+  }
+  runGAS('restoreFromDriveBackup', [id, pw], res => {
+    toast(`✅ تم استرجاع ${res.restoredSheets} شيت بنجاح! نسخة الأمان: ${res.safetyBackupName}`);
+    runGAS('getAppBootPayload', [true], b => applyBootPayload(b), false);
+  }, '♻️ جاري حفظ نسخة الأمان واسترجاع البيانات...');
+};
+
+deleteBackupUI = async function(id, name) {
+  if (!(await uiConfirm(`حذف النسخة الاحتياطية (${name}) نهائياً إلى سلة المحذوفات؟`, '🗑️ حذف نسخة احتياطية'))) return;
+  let pw = '';
+  if (STATE.lockEnabled) {
+    pw = await uiPrompt('أدخل كلمة المرور الحالية لتأكيد الحذف:', '', '🔐 تأكيد الهوية', true);
+    if (pw === null) return;
+  }
+  runGAS('deleteDriveBackup', [id, pw], () => { toast('🗑️ تم حذف النسخة الاحتياطية'); loadBackupsList(); }, t('syncing'));
+};
+
+saveAiConfigUI = async function() {
+  const prov = document.getElementById('sAiProvider') ? document.getElementById('sAiProvider').value : 'gemini';
+  let pw = '';
+  if (STATE.lockEnabled) {
+    pw = await uiPrompt('أدخل كلمة المرور الحالية لحفظ إعدادات ومفتاح الذكاء الاصطناعي:', '', '🔐 تأكيد الهوية', true);
+    if (pw === null) return;
+  }
+  runGAS('saveGeminiConfig', [document.getElementById('sAiKey').value, document.getElementById('sAiModel').value, prov, pw], res => {
+    STATE.meta.aiStatus = res.aiStatus;
+    document.getElementById('sAiKey').value = '';
+    populateSettingsUI();
+    toast('✅ تم حفظ إعدادات الذكاء الاصطناعي بأمان');
+  }, t('syncing'));
+};
+
+const _v53LockNowForV54 = lockAppNow;
+lockAppNow = function() {
+  _MEM_OFFLINE_Q_V54 = [];
+  _OFFLINE_Q_READY_V54 = false;
+  return _v53LockNowForV54();
 };
 
 

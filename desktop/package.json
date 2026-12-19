@@ -1,14 +1,14 @@
 {
   "name": "winget-expenses-desktop",
   "productName": "Winget Expenses",
-  "version": "53.0.0",
+  "version": "55.0.0",
   "description": "Winget Expenses Enterprise Personal Accounting (Online & Offline Desktop App)",
   "author": "Winget Tech",
   "main": "main.js",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win nsis msi --x64"
+    "build:win": "electron-builder --win portable nsis msi --x64"
   },
   "devDependencies": {
     "electron": "^32.2.0",
@@ -28,6 +28,12 @@
     "win": {
       "icon": "icon.ico",
       "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
         {
           "target": "nsis",
           "arch": [
@@ -56,6 +62,9 @@
       "artifactName": "Winget_Expenses_v${version}.msi",
       "warningsAsErrors": false,
       "perMachine": false
+    },
+    "portable": {
+      "artifactName": "Winget_Expenses_v${version}_Portable.exe"
     }
   }
 }

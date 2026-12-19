@@ -1,4 +1,4 @@
-// Winget Expenses Desktop Shell v52 LTS (Electron — 100% Online/Offline + Optional SHA-256 OTA Live Update)
+// Winget Expenses Desktop Shell v55 LTS (Electron — 100% Online/Offline + Optional SHA-256 OTA Live Update)
 const { app, BrowserWindow, Menu, shell, session } = require('electron');
 const http = require('http');
 const https = require('https');
@@ -21,6 +21,17 @@ const MIME_TYPES = {
 let mainWin = null;
 let localServer = null;
 
+// Portable USB / Folder Mode: If a `WingetData` folder sits next to the Portable EXE, store all encrypted data inside it!
+// Otherwise uses standard user %APPDATA% (works on restricted PCs with ZERO Admin rights!).
+if (process.env.PORTABLE_EXECUTABLE_DIR) {
+  try {
+    const portableDataDir = path.join(process.env.PORTABLE_EXECUTABLE_DIR, 'WingetData');
+    if (fs.existsSync(portableDataDir)) {
+      app.setPath('userData', portableDataDir);
+    }
+  } catch (e) {}
+}
+
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
@@ -36,7 +47,7 @@ if (!gotLock) {
 function getBundledMajorVer() {
   try {
     const p = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
-    return Number(String(p.version || '52').split('.')[0]) || 52;
+    return Number(String(p.version || '55').split('.')[0]) || 55;
   } catch (e) { return 50; }
 }
 
@@ -69,7 +80,7 @@ function downloadHttpsBuffer(urlStr, redirects) {
   return new Promise((resolve, reject) => {
     const hops = Number(redirects) || 0;
     if (hops > 3) return reject(new Error('Too many redirects'));
-    if (!/^https:\/\/(?:raw\.githubusercontent\.com|objects\.githubusercontent\.com)\//i.test(urlStr)) {
+    if (!/^https:\/\/raw\.githubusercontent\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/www\/index\.html(?:\?.*)?$/i.test(urlStr)) {
       return reject(new Error('403 Forbidden: مصدر التحديث غير مصرح به.'));
     }
     const req = https.get(urlStr, { headers: { 'User-Agent': 'WingetExpenses-Desktop-OTA/50' } }, res => {

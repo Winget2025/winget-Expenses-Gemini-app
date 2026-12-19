@@ -42,7 +42,7 @@ jobs:
           from PIL import Image
 
           with open('package.json', 'r', encoding='utf-8') as f:
-              pkg_ver = str(json.load(f).get('version', '53.0.0')).strip()
+              pkg_ver = str(json.load(f).get('version', '55.0.0')).strip()
           major_num = int(re.match(r'^(\d+)', pkg_ver).group(1)) if re.match(r'^(\d+)', pkg_ver) else 43
           has_ks = (os.environ.get('HAS_RELEASE_KEYSTORE', '').lower() == 'true')
 
@@ -406,7 +406,7 @@ jobs:
                           return (int) ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).getLongVersionCode();
                       }
                       return ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionCode;
-                  } catch (Exception e) { return 53; }
+                  } catch (Exception e) { return 55; }
               }
 
               public static int getActiveOtaVersion(Context ctx, int bundledVersionCode) {
@@ -442,7 +442,7 @@ jobs:
               public void applyUpdate(final String htmlUrl, final String expectedSha256, final int targetVer) {
                   new Thread(() -> {
                       try {
-                          if (htmlUrl == null || !htmlUrl.startsWith("https://raw.githubusercontent.com/")) {
+                          if (htmlUrl == null || !htmlUrl.matches("^https://raw\\.githubusercontent\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/www/index\\.html(\\?.*)?$")) {
                               sendJsResult(false, 0, "مصدر التحديث غير مصرح به.");
                               return;
                           }
@@ -962,7 +962,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APP_VER=$(node -p "'v' + (require('./package.json').version || '53').split('.')[0]")
+          APP_VER=$(node -p "'v' + (require('./package.json').version || '55').split('.')[0]")
           APK_NAME="Winget_Expenses_${APP_VER}.apk"
           echo "APP_VER=$APP_VER" >> "$GITHUB_ENV"
           echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"

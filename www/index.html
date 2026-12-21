@@ -1937,6 +1937,35 @@
     .set-srch-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
     .db-hit-hl { background: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 3px; font-weight: 800; }
 
+  
+     
+    .modal-box {
+      resize: both;
+      overflow: auto;
+      min-width: 340px;
+      min-height: 220px;
+      max-width: 97vw !important;
+      max-height: 94vh !important;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-box.modal-wide-v59 {
+      width: min(980px, 95vw);
+      height: min(680px, 86vh);
+    }
+    .modal-box.modal-max-v59 {
+      width: 96vw !important;
+      height: 92vh !important;
+      max-width: 96vw !important;
+      max-height: 92vh !important;
+    }
+    .gdb-res-wrap-v59 {
+      flex: 1 1 auto;
+      min-height: 240px;
+      max-height: none !important;
+      overflow: auto;
+    }
+
   </style>
 </head>
 <body>
@@ -1990,7 +2019,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v58 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v59 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -2461,7 +2490,6 @@
               <button class="btn btn-sm" onclick="renameActiveSubledgerUI()">✏️ تسمية الدفتر</button>
               <button class="btn btn-danger btn-sm" onclick="deleteActiveSubledgerUI()">🗑️ حذف الدفتر</button>
               <button class="btn btn-success btn-sm" onclick="exportTableStyled('subledgerTable','Winget_Subledger')">📥 Excel</button>
-              <button type="button" class="btn btn-sm" onclick="openReportOrganizerModalV58()" title="نقل أي تقرير لقسم آخر، إنشاء تصنيف/جروب تقارير جديد، أو استعادة الوضع الافتراضي">📦 نقل / تصنيفات</button>
               <button class="btn btn-sm" onclick="smartPrintA4()">🖨️ A4</button>
             </div>
           </div>
@@ -2759,6 +2787,7 @@
                 <option value="Wants">متغيرات (Wants)</option>
                 <option value="Debt">فوائد وديون (Debt)</option>
               </select>
+              <button type="button" class="btn btn-primary btn-sm" id="repOrganizerOpenBtnV59" onclick="openReportOrganizerModalV58()" title="نقل أي تقرير لشاشة أخرى، إنشاء تصنيف/جروب تقارير جديد، أو استعادة الوضع الافتراضي">📦 نقل / تصنيفات</button>
               <button class="btn btn-sm" onclick="smartPrintA4()">🖨️ A4</button>
               <button class="btn btn-success btn-sm" onclick="exportTableStyled('repMainTable','Winget_Report_' &#43; STATE.activeReport)">📥 <span data-i18n="btn_excel_colors">Excel بالألوان</span></button>
               <button class="btn btn-sm btn-root-del" onclick="removeCurrentReportFromRoots()" title="إلغاء هذا التقرير نهائياً من السيستم وكأنه لم يكن">🗑️ إلغاء هذا التقرير</button>
@@ -3594,7 +3623,7 @@
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
                       <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
-                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v58 LTS</div>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v59 LTS</div>
                     </div>
                     <div class="btn-group">
                       <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
@@ -3737,7 +3766,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v58 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v59 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -3893,6 +3922,7 @@
                 <div class="btn-group">
                   <input type="text" id="modMgrSearch" placeholder="🔍 ابحث عن شاشة أو تقرير..." oninput="renderModulesManager()" style="width:210px">
                   <button class="btn btn-success btn-sm" onclick="exportModulesStatusExcel()">📥 Excel</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="openReportOrganizerModalV58()">📦 نقل وترتيب التقارير / تصنيف جديد</button>
                   <button class="btn btn-warn btn-sm" onclick="restoreAllDisabledUI()">♻️ استعادة كل الملغي</button>
                 </div>
               </div>
@@ -3980,7 +4010,7 @@
   </div>
 </div>
 
-<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modalBox"></div></div>
+<div class="modal-bg" id="modalBg"><div class="modal-box" id="modalBox"></div></div>
 <div class="theme-pop no-print" id="themePop">
   <div style="font-size:11px;font-weight:800;color:var(--muted);padding:3px 8px 6px;border-bottom:1px solid var(--border);margin-bottom:4px">🎨 اختر ثيم النظام</div>
   <button class="theme-opt" data-th="light" onclick="setAppTheme('light')"><span class="theme-dot" style="background:#1d4ed8"></span>☀️ فاتح كلاسيكي (أزرق)</button>
@@ -4611,7 +4641,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '58', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '59', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedV54 = localStorage.getItem(PW_VER_KEY_V54);
@@ -4762,7 +4792,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v58 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v59 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4819,7 +4849,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v58 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v59 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -11570,10 +11600,7 @@ function applyDisabledFeaturesUI() {
   });
 
   
-  const repNavLbl = document.querySelector('.nav-btn[data-tab="reports"] .lbl');
-  if (repNavLbl) repNavLbl.textContent = STATE.lang === 'en' ? `Financial Reports (${finRem})` : `التقارير المالية (${finRem})`;
-  const insNavLbl = document.querySelector('.nav-btn[data-tab="insights"] .lbl');
-  if (insNavLbl) insNavLbl.textContent = STATE.lang === 'en' ? `Smart Insights (${insRem})` : `الذكاء والمؤشرات (${insRem})`;
+  if (typeof applyReportOrganizerToDomV58 === 'function') applyReportOrganizerToDomV58();
 
   
   document.querySelectorAll('.sidebar-nav .nav-btn[data-tab]').forEach(btn => {
@@ -16295,7 +16322,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v58') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v59') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -29296,7 +29323,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 58;
+const WINGET_LOCAL_APP_VER_V50 = 59;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -29657,7 +29684,7 @@ function startLiveSyncHeartbeatV51() {
             else if (typeof isReportSectionTabV40 === 'function' && isReportSectionTabV40(STATE.currentTab)) renderActiveReport();
             else if (STATE.currentTab === 'execdash' && typeof renderExecDashboard === 'function') renderExecDashboard();
             else if (STATE.currentTab === 'charts') renderChartsTab();
-            else if (STATE.currentTab === 'slicers' && typeof renderSlicers === 'function') renderSlicers();
+            else if (STATE.currentTab === 'slicers' && typeof initSlicers === 'function') initSlicers();
           }
           toast('🔄 تم تحديث الأرقام تلقائياً (تعديل جديد من جهاز / مستخدم آخر)');
         }).withFailureHandler(() => {}).secureInvoke(tok, 'getQuickDashboardBoot', [false]);
@@ -30285,7 +30312,7 @@ attachCardFavoriteStarsV46 = function() {
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'carFavStarBtnV58'; b.className = 'uni-fav-star no-print';
     b.title = 'تثبيت هذه السيارة في المفضلة'; b.textContent = '☆';
-    b.onclick = () => { const sn = document.getElementById('carSheetSel')?.value; if (sn) { toggleUniversalFavoriteV46('car:' + sn); syncExtraFavStarsV58(); } };
+    b.onclick = () => { const sn = document.getElementById('carSheetSel')?.value; if (sn) { toggleFavoriteTab('car:' + sn); syncExtraFavStarsV58(); } };
     carSel.insertAdjacentElement('afterend', b);
   }
   const slSel = document.getElementById('subledgerSel');
@@ -30293,25 +30320,25 @@ attachCardFavoriteStarsV46 = function() {
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'subledgerFavStarBtnV58'; b.className = 'uni-fav-star no-print';
     b.title = 'تثبيت هذا الدفتر المساعد في المفضلة'; b.textContent = '☆';
-    b.onclick = () => { const id = document.getElementById('subledgerSel')?.value; if (id) { toggleUniversalFavoriteV46('subledger:' + id); syncExtraFavStarsV58(); } };
+    b.onclick = () => { const id = document.getElementById('subledgerSel')?.value; if (id) { toggleFavoriteTab('subledger:' + id); syncExtraFavStarsV58(); } };
     slSel.insertAdjacentElement('afterend', b);
   }
   syncExtraFavStarsV58();
 };
 
 function syncExtraFavStarsV58() {
-  const favs = new Set(getAllFavKeysV46());
+  const favs = new Set(STATE.favorites || []);
   const carBtn = document.getElementById('carFavStarBtnV58');
   const carVal = document.getElementById('carSheetSel')?.value;
   if (carBtn && carVal) {
     const on = favs.has('car:' + carVal);
-    carBtn.textContent = on ? '★' : '☆'; carBtn.classList.toggle('is-fav', on);
+    carBtn.textContent = on ? '★' : '☆'; carBtn.classList.toggle('lit', on);
   }
   const slBtn = document.getElementById('subledgerFavStarBtnV58');
   const slVal = document.getElementById('subledgerSel')?.value;
   if (slBtn && slVal) {
     const on = favs.has('subledger:' + slVal);
-    slBtn.textContent = on ? '★' : '☆'; slBtn.classList.toggle('is-fav', on);
+    slBtn.textContent = on ? '★' : '☆'; slBtn.classList.toggle('lit', on);
   }
 }
 
@@ -30477,7 +30504,16 @@ function applyReportOrganizerToDomV58(cfg) {
       const t = btn.dataset.tab;
       const lbl = btn.querySelector('.lbl');
       if (lbl && DEFAULT_REP_SECTIONS_V58[t]) {
-        const baseTxt = lbl.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+        const shortNames = {
+          reports: STATE.lang === 'en' ? 'Excel & Multi-Year' : 'Excel والسنوات',
+          rep_budget: STATE.lang === 'en' ? 'Budget & Calendar' : 'الموازنة والمقارنات',
+          rep_accounts: STATE.lang === 'en' ? 'Accounts & Sub' : 'الحسابات والفرعي',
+          rep_audit: STATE.lang === 'en' ? 'I.O.U, Loans & Refs' : 'I.O.U والقروض والمراجع',
+          rep_statements: STATE.lang === 'en' ? 'Statements & Cash' : 'القوائم والسيولة',
+          insights: STATE.lang === 'en' ? 'Health & Savings' : 'المؤشرات والادخار',
+          rep_patterns: STATE.lang === 'en' ? 'Patterns & Leaks' : 'الأنماط والتسرب'
+        };
+        const baseTxt = shortNames[t] || lbl.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
         lbl.textContent = `${baseTxt} (${counts[t] || 0})`;
       }
     });
@@ -30804,7 +30840,7 @@ function openGlobalDbSearchModalV58(prefill) {
       <button type="button" class="btn btn-primary btn-sm" onclick="executeGlobalDbSearchV58()">🔎 بحث الآن</button>
     </div>
     <div id="gdbStatsBarV58" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;padding:7px 10px;background:var(--surface-2);border-radius:8px;border:1px solid var(--border)"></div>
-    <div class="table-wrap" style="max-height:50vh">
+    <div class="table-wrap gdb-res-wrap-v59">
       <table id="gdbResTableV58">
         <thead><tr><th>التاريخ</th><th>القيد</th><th>الحساب</th><th>الفرعي</th><th>البيان</th><th>المبلغ</th><th>نقدي</th><th>الحالة</th><th>التحليل</th></tr></thead>
         <tbody id="gdbResBodyV58"><tr><td colspan="9" style="text-align:center;color:var(--muted);padding:18px">اكتب كلمة واضغط <strong>Enter</strong> أو <strong>🔎 بحث الآن</strong></td></tr></tbody>
@@ -30884,6 +30920,63 @@ applyBootPayload = function(res) {
   applyReportOrganizerToDomV58();
   hydrateAutoLockUIV58();
   attachCardFavoriteStarsV46();
+};
+
+
+
+
+
+function toggleModalMaximizeV59(btnEl) {
+  const mb = document.getElementById('modalBox');
+  if (!mb) return;
+  const isMax = mb.classList.toggle('modal-max-v59');
+  if (isMax) {
+    mb.style.width = '';
+    mb.style.height = '';
+  }
+  if (btnEl) {
+    btnEl.textContent = isMax ? '🗗 تصغير' : '⛶ تكبير';
+    btnEl.title = isMax ? 'إرجاع النافذة لحجمها العادي' : 'تكبير النافذة لملء الشاشة';
+  }
+}
+
+const _v58OpenModalForV59 = openModal;
+openModal = function(htmlStr) {
+  const mb = document.getElementById('modalBox');
+  if (mb) {
+    mb.classList.remove('modal-max-v59', 'modal-wide-v59');
+    mb.style.width = '';
+    mb.style.height = '';
+  }
+  _v58OpenModalForV59(htmlStr);
+  if (!mb) return;
+  if (mb.querySelector('#gdbWordInpV58, #repOrgSrchInp')) {
+    mb.classList.add('modal-wide-v59');
+  }
+  const hdr = mb.querySelector('.card-hdr');
+  if (hdr && !hdr.querySelector('.modal-max-btn-v59')) {
+    let grp = hdr.querySelector(':scope > .btn-group');
+    if (!grp) {
+      grp = document.createElement('div');
+      grp.className = 'btn-group no-print';
+      hdr.appendChild(grp);
+    }
+    const maxBtn = document.createElement('button');
+    maxBtn.type = 'button';
+    maxBtn.className = 'btn btn-sm modal-max-btn-v59 no-print';
+    maxBtn.textContent = '⛶ تكبير';
+    maxBtn.title = 'تكبير / تصغير النافذة (ويمكنك أيضاً سحب الزاوية السفلية لتغيير الحجم بحرية)';
+    maxBtn.onclick = function() { toggleModalMaximizeV59(maxBtn); };
+    const closeBtn = Array.from(grp.children).find(b => (b.getAttribute('onclick') || '').includes('closeModal'));
+    if (closeBtn) grp.insertBefore(maxBtn, closeBtn);
+    else grp.appendChild(maxBtn);
+  }
+};
+
+const _v58SyncAllStars = syncAllUniversalFavStarsV46;
+syncAllUniversalFavStarsV46 = function() {
+  _v58SyncAllStars();
+  syncExtraFavStarsV58();
 };
 
 

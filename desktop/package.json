@@ -1,7 +1,7 @@
 {
   "name": "winget-expenses-desktop",
   "productName": "Winget Expenses",
-  "version": "55.0.0",
+  "version": "57.0.0",
   "description": "Winget Expenses Enterprise Personal Accounting (Online & Offline Desktop App)",
   "author": "Winget Tech",
   "main": "main.js",

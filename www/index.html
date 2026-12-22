@@ -1942,15 +1942,16 @@
     .modal-box {
       resize: both;
       overflow: auto;
+      width: min(680px, 94vw);
       min-width: 340px;
-      min-height: 220px;
+      min-height: 200px;
       max-width: 97vw !important;
       max-height: 94vh !important;
       display: flex;
       flex-direction: column;
     }
     .modal-box.modal-wide-v59 {
-      width: min(980px, 95vw);
+      width: min(980px, 94vw);
       height: min(680px, 86vh);
     }
     .modal-box.modal-max-v59 {
@@ -2116,7 +2117,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v61 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v62 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -3742,7 +3743,7 @@
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
                       <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
-                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v61 LTS</div>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v62 LTS</div>
                     </div>
                     <div class="btn-group">
                       <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
@@ -3894,7 +3895,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v61 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v62 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4921,7 +4922,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v61 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v62 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4978,7 +4979,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v61 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v62 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -7216,36 +7217,6 @@ function toggleFilterBox(boxId, btn) {
 }
 
 
-window.addEventListener('DOMContentLoaded', () => {
-  const SKEY = 'winget_tbl_dims_v6';
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) {}
-
-  function bindTableResize(wrap) {
-    if (wrap._rzBound) return;
-    const tbl = wrap.querySelector('table');
-    const id = (tbl && tbl.id) || wrap.id;
-    if (!id) return;
-    wrap._rzBound = true;
-    if (saved[id]) {
-      if (saved[id].w) wrap.style.width = saved[id].w + 'px';
-      if (saved[id].h) wrap.style.height = saved[id].h + 'px';
-    }
-    let timer = null;
-    if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => {
-        if (wrap.offsetWidth < 100 || wrap.offsetHeight < 80) return;
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          saved[id] = { w: Math.round(wrap.offsetWidth), h: Math.round(wrap.offsetHeight) };
-          try { localStorage.setItem(SKEY, JSON.stringify(saved)); } catch (e) {}
-        }, 300);
-      });
-      ro.observe(wrap);
-    }
-  }
-  document.querySelectorAll('.table-wrap').forEach(bindTableResize);
-});
 
 
 document.addEventListener('click', e => {
@@ -16453,7 +16424,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Enterprise Pro' : 'الإصدار الاحترافي';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v60') : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v' + (STATE.boot && STATE.boot.version ? STATE.boot.version : '62') + ' LTS') : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -17285,22 +17256,34 @@ window._freeLayoutMode = false;
 
 function loadCustomLayoutCfg() {
   let def = { hiddenBtns: [], cardOrder: {}, kpiOrder: {} };
+  const devProf = (window.innerWidth || 1200) <= 768 ? 'mobile' : 'desktop';
+  const devKey = LAYOUT_LS_KEY + '_' + devProf;
   try {
     const s = STATE.meta?.settings?.CustomLayoutJSON;
-    if (s && s !== '{}') { const p = JSON.parse(s); if (p && typeof p === 'object') return Object.assign(def, p); }
-    const ls = JSON.parse(localStorage.getItem(LAYOUT_LS_KEY) || '{}');
-    if (ls && typeof ls === 'object') return Object.assign(def, ls);
+    if (s && s !== '{}') {
+      const p = JSON.parse(s);
+      if (p && typeof p === 'object' && Array.isArray(p.hiddenBtns)) def.hiddenBtns = p.hiddenBtns;
+    }
+    const ls = JSON.parse(localStorage.getItem(devKey) || '{}');
+    if (ls && typeof ls === 'object') {
+      if (Array.isArray(ls.hiddenBtns) && ls.hiddenBtns.length) def.hiddenBtns = ls.hiddenBtns;
+      if (ls.cardOrder && typeof ls.cardOrder === 'object') def.cardOrder = ls.cardOrder;
+      if (ls.kpiOrder && typeof ls.kpiOrder === 'object') def.kpiOrder = ls.kpiOrder;
+    }
   } catch (e) {}
   return def;
 }
 STATE.customLayout = loadCustomLayoutCfg();
 
 function persistCustomLayoutCfg() {
-  const json = JSON.stringify(STATE.customLayout || { hiddenBtns: [], cardOrder: {}, kpiOrder: {} });
-  try { localStorage.setItem(LAYOUT_LS_KEY, json); } catch (e) {}
-  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.CustomLayoutJSON = json;
+  const cfg = STATE.customLayout || { hiddenBtns: [], cardOrder: {}, kpiOrder: {} };
+  const devProf = (window.innerWidth || 1200) <= 768 ? 'mobile' : 'desktop';
+  const devKey = LAYOUT_LS_KEY + '_' + devProf;
+  try { localStorage.setItem(devKey, JSON.stringify(cfg)); } catch (e) {}
+  const syncJson = JSON.stringify({ hiddenBtns: cfg.hiddenBtns || [] });
+  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.CustomLayoutJSON = syncJson;
   renderHiddenButtonsSettingsUI();
-  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ CustomLayoutJSON: json }], () => {}, false);
+  if (STATE.unlocked) runGAS('saveGeneralSettings', [{ CustomLayoutJSON: syncJson }], () => {}, false);
 }
 
 function getStableButtonKey(btn) {
@@ -33139,7 +33122,7 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"#,##0.00";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V61 LTS — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${kpiHtml}${tblHtml}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"#,##0.00";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V62 LTS — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${kpiHtml}${tblHtml}</body></html>`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
   a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`;
@@ -33457,6 +33440,312 @@ if (_v61PrevOpenTab) {
 window.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => { initUniversalCardDragDropV61(); attachReportFavStarsV61(); }, 180);
 });
+
+
+
+
+
+
+function getModalDimsKeyV62() {
+  return 'winget_modal_dims_v62_' + getDeviceProfileV61();
+}
+function getTableWrapDimsKeyV62() {
+  return 'winget_tbl_dims_v62_' + getDeviceProfileV61();
+}
+function getCardDimsKeyV62() {
+  return 'winget_card_dims_v62_' + getDeviceProfileV61();
+}
+
+function loadJsonLsV62(key) {
+  try { const v = JSON.parse(localStorage.getItem(key) || '{}'); return (v && typeof v === 'object') ? v : {}; } catch (e) { return {}; }
+}
+function saveJsonLsV62(key, obj) {
+  try { localStorage.setItem(key, JSON.stringify(obj || {})); } catch (e) {}
+}
+
+function resolveModalKeyV62(mb) {
+  if (!mb) return 'modal_generic';
+  if (mb.querySelector('#gdbWordInpV58')) return 'modal_global_db_search';
+  if (mb.querySelector('#qjInp')) return 'modal_quick_jump';
+  if (mb.querySelector('#drillDownTbl')) return 'modal_drilldown';
+  if (mb.querySelector('#edDate, #edCat')) return 'modal_edit_db_row';
+  if (mb.querySelector('#spfTargetMonthInp')) return 'modal_plan_forecast';
+  if (mb.querySelector('#repOrgSrchInp')) return 'modal_report_organizer';
+  if (mb.querySelector('#bulkRulesListV61')) return 'modal_bulk_rules';
+  if (mb.querySelector('#mcChecklistWrap, .mc-step-row')) return 'modal_monthly_closing';
+  const hTxt = (mb.querySelector('.card-hdr h3, .card-hdr h4, h3, h4')?.textContent || '').trim();
+  if (/تذكيراتك المستحقة|تذكير/.test(hTxt)) return 'modal_reminders_due';
+  if (/آلة حاسبة|حاسبة/.test(hTxt)) return 'modal_mini_calc';
+  if (/بصمة|key|ربط الجهاز/i.test(hTxt)) return 'modal_security_device';
+  if (/تفصيص|تقسيم/.test(hTxt)) return 'modal_split_tx';
+  if (/إلغاء من جذوره/.test(hTxt)) return 'modal_remove_module';
+  const clean = normArV61(hTxt).replace(/\d+/g, '').replace(/[^\u0600-\u06FFa-z\s]/g, '').trim().slice(0, 36).replace(/\s+/g, '_');
+  return 'modal_' + (clean || 'generic');
+}
+
+function clampModalSizeToViewportV62(w, h) {
+  const maxW = Math.max(340, Math.round((window.innerWidth || 1200) * 0.96));
+  const maxH = Math.max(220, Math.round((window.innerHeight || 800) * 0.92));
+  return {
+    w: w ? Math.max(340, Math.min(maxW, Math.round(w))) : 0,
+    h: h ? Math.max(200, Math.min(maxH, Math.round(h))) : 0
+  };
+}
+
+function saveCurrentModalDimsV62(isMaxFlag) {
+  const mb = document.getElementById('modalBox');
+  if (!mb || !mb.dataset.v62ModalKey) return;
+  const key = mb.dataset.v62ModalKey;
+  const all = loadJsonLsV62(getModalDimsKeyV62());
+  if (isMaxFlag === true || mb.classList.contains('modal-max-v59')) {
+    all[key] = Object.assign({}, all[key] || {}, { max: true });
+  } else {
+    const r = mb.getBoundingClientRect();
+    if (r.width >= 320 && r.height >= 160) {
+      all[key] = { w: Math.round(r.width), h: Math.round(r.height), max: false };
+    }
+  }
+  saveJsonLsV62(getModalDimsKeyV62(), all);
+}
+
+function resetCurrentModalSizeV62() {
+  const mb = document.getElementById('modalBox');
+  if (!mb) return;
+  const key = mb.dataset.v62ModalKey || '';
+  if (key) {
+    const all = loadJsonLsV62(getModalDimsKeyV62());
+    delete all[key];
+    saveJsonLsV62(getModalDimsKeyV62(), all);
+  }
+  mb.classList.remove('modal-max-v59');
+  mb.style.width = '';
+  mb.style.height = '';
+  const maxBtn = mb.querySelector('.modal-max-btn-v59');
+  if (maxBtn) { maxBtn.textContent = '⛶ تكبير'; }
+  toast('↺ تم استعادة الحجم الافتراضي لهذه النافذة فقط');
+}
+
+const _v61ToggleModalMax = toggleModalMaximizeV59;
+toggleModalMaximizeV59 = function(btnEl) {
+  _v61ToggleModalMax(btnEl);
+  const mb = document.getElementById('modalBox');
+  if (!mb) return;
+  const isMax = mb.classList.contains('modal-max-v59');
+  if (!isMax && mb.dataset.v62ModalKey) {
+    const saved = loadJsonLsV62(getModalDimsKeyV62())[mb.dataset.v62ModalKey];
+    if (saved && saved.w) {
+      const c = clampModalSizeToViewportV62(saved.w, saved.h);
+      if (c.w) mb.style.width = c.w + 'px';
+      if (c.h) mb.style.height = c.h + 'px';
+    }
+  }
+  saveCurrentModalDimsV62(isMax);
+};
+
+const _v61OpenModalForV62 = openModal;
+openModal = function(htmlStr) {
+  _v61OpenModalForV62(htmlStr);
+  const mb = document.getElementById('modalBox');
+  if (!mb) return;
+
+  const mKey = resolveModalKeyV62(mb);
+  mb.dataset.v62ModalKey = mKey;
+
+  const saved = loadJsonLsV62(getModalDimsKeyV62())[mKey];
+  if (saved) {
+    if (saved.max) {
+      mb.classList.add('modal-max-v59');
+      mb.style.width = '';
+      mb.style.height = '';
+      const maxBtn = mb.querySelector('.modal-max-btn-v59');
+      if (maxBtn) maxBtn.textContent = '🗗 تصغير';
+    } else if (saved.w || saved.h) {
+      const c = clampModalSizeToViewportV62(saved.w, saved.h);
+      if (c.w) mb.style.width = c.w + 'px';
+      if (c.h) mb.style.height = c.h + 'px';
+    }
+  }
+
+  const hdr = mb.querySelector('.card-hdr');
+  if (hdr && !hdr.querySelector('.modal-rst-btn-v62')) {
+    const grp = hdr.querySelector(':scope > .btn-group');
+    if (grp) {
+      const rstBtn = document.createElement('button');
+      rstBtn.type = 'button';
+      rstBtn.className = 'btn btn-sm modal-rst-btn-v62 no-print';
+      rstBtn.textContent = '↺';
+      rstBtn.title = 'استعادة الحجم الافتراضي لهذه النافذة فقط (بدون التأثير على باقي النوافذ أو الأجهزة)';
+      rstBtn.onclick = resetCurrentModalSizeV62;
+      const maxBtn = grp.querySelector('.modal-max-btn-v59');
+      if (maxBtn) grp.insertBefore(rstBtn, maxBtn);
+      else grp.insertBefore(rstBtn, grp.firstChild);
+    }
+  }
+
+  if (!mb._v62DragResizeBound) {
+    mb._v62DragResizeBound = true;
+    let startRect = null;
+    mb.addEventListener('pointerdown', () => {
+      if (mb.classList.contains('modal-max-v59')) { startRect = null; return; }
+      const r = mb.getBoundingClientRect();
+      startRect = { w: Math.round(r.width), h: Math.round(r.height) };
+    });
+    window.addEventListener('pointerup', () => {
+      if (!startRect || !mb.offsetParent || mb.classList.contains('modal-max-v59')) { startRect = null; return; }
+      const r = mb.getBoundingClientRect();
+      const nw = Math.round(r.width), nh = Math.round(r.height);
+      if (Math.abs(nw - startRect.w) >= 8 || Math.abs(nh - startRect.h) >= 8) {
+        saveCurrentModalDimsV62(false);
+      }
+      startRect = null;
+    });
+  }
+};
+
+const _v61AttachCardDim = typeof attachUniversalCardDimControls === 'function' ? attachUniversalCardDimControls : null;
+if (_v61AttachCardDim) {
+  attachUniversalCardDimControls = function() {
+    _v61AttachCardDim();
+    const savedMap = loadJsonLsV62(getCardDimsKeyV62());
+    document.querySelectorAll('.tab-sec .card > .card-hdr').forEach((hdr, idx) => {
+      const card = hdr.closest('.card');
+      if (!card || card.closest('.modal-box') || card.closest('.dialog-box')) return;
+      const secId = card.closest('.tab-sec')?.id || 'sec';
+      const cid = card.dataset.cardId || card.id || (secId + '_card_' + idx);
+      card.dataset.v62DimKey = cid;
+
+      const wBtn = hdr.querySelector('.card-w-btn');
+      const hBtn = hdr.querySelector('.card-h-btn');
+
+      const st = savedMap[cid];
+      if (st) {
+        if (wBtn && st.full) {
+          card.classList.add('card-expanded-full');
+          wBtn.textContent = '⤡';
+          wBtn.classList.add('active');
+        }
+        if (hBtn && st.tall) {
+          card.classList.add('card-tall-mode');
+          hBtn.classList.add('active');
+        }
+      }
+
+      if (wBtn && !wBtn._v62PersistBound) {
+        wBtn._v62PersistBound = true;
+        wBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            const m = loadJsonLsV62(getCardDimsKeyV62());
+            m[cid] = Object.assign({}, m[cid] || {}, { full: card.classList.contains('card-expanded-full') });
+            saveJsonLsV62(getCardDimsKeyV62(), m);
+          }, 0);
+        });
+      }
+      if (hBtn && !hBtn._v62PersistBound) {
+        hBtn._v62PersistBound = true;
+        hBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            const m = loadJsonLsV62(getCardDimsKeyV62());
+            m[cid] = Object.assign({}, m[cid] || {}, { tall: card.classList.contains('card-tall-mode') });
+            saveJsonLsV62(getCardDimsKeyV62(), m);
+          }, 0);
+        });
+      }
+    });
+  };
+}
+
+function initDeviceIsolatedTableWrapResizeV62() {
+  const isMob = getDeviceProfileV61() === 'mobile';
+  const saved = loadJsonLsV62(getTableWrapDimsKeyV62());
+  document.querySelectorAll('.table-wrap').forEach(wrap => {
+    if (wrap.closest('.modal-box')) return;
+    const tbl = wrap.querySelector('table');
+    const id = (tbl && tbl.id) || wrap.id;
+    if (!id) return;
+
+    if (!isMob && saved[id]) {
+      if (saved[id].h && saved[id].h >= 140) wrap.style.height = Math.min(saved[id].h, Math.round((window.innerHeight || 900) * 0.85)) + 'px';
+      if (saved[id].w && saved[id].w >= 320 && wrap.parentElement) {
+        const pw = wrap.parentElement.clientWidth || window.innerWidth;
+        if (saved[id].w < pw - 16) wrap.style.width = saved[id].w + 'px';
+        else wrap.style.width = '';
+      }
+    }
+
+    if (wrap._v62WrapDragBound) return;
+    wrap._v62WrapDragBound = true;
+    let startD = null;
+    wrap.addEventListener('pointerdown', () => {
+      if (getDeviceProfileV61() === 'mobile') { startD = null; return; }
+      startD = { w: Math.round(wrap.offsetWidth), h: Math.round(wrap.offsetHeight) };
+    });
+    window.addEventListener('pointerup', () => {
+      if (!startD || !wrap.offsetParent) { startD = null; return; }
+      const nw = Math.round(wrap.offsetWidth), nh = Math.round(wrap.offsetHeight);
+      if (Math.abs(nw - startD.w) >= 10 || Math.abs(nh - startD.h) >= 10) {
+        const cur = loadJsonLsV62(getTableWrapDimsKeyV62());
+        cur[id] = { w: nw, h: nh };
+        saveJsonLsV62(getTableWrapDimsKeyV62(), cur);
+      }
+      startD = null;
+    });
+  });
+}
+
+resetDeviceLayoutAndCardsV61 = async function() {
+  const prof = getDeviceProfileV61();
+  const profLbl = prof === 'mobile' ? '📱 الموبايل' : '💻 اللابتوب / الديسكتوب';
+  const ok = await uiConfirm(
+    `استعادة الترتيب والمقاسات الافتراضية لكل النوافذ المنبثقة والبطاقات والجداول وأعمدة العرض على بروفايل (${profLbl}) فقط؟\n(لن تتأثر إعدادات ومقاسات أجهزتك الأخرى إطلاقاً)`,
+    '↩️ استعادة الترتيب والمقاس الافتراضي لهذا الجهاز',
+    'نعم، استعادة'
+  );
+  if (!ok) return;
+  try {
+    localStorage.removeItem(getDeviceColWidthKeyV61());
+    localStorage.removeItem(getDeviceCardOrderKeyV61());
+    localStorage.removeItem(getModalDimsKeyV62());
+    localStorage.removeItem(getTableWrapDimsKeyV62());
+    localStorage.removeItem(getCardDimsKeyV62());
+    localStorage.removeItem(LAYOUT_LS_KEY + '_' + prof);
+    localStorage.removeItem('winget_tbl_dims_v6');
+    if (prof === 'desktop') localStorage.removeItem('winget_sb_width_v47');
+  } catch (e) {}
+  SAVED_COL_W_V18 = {};
+  document.querySelectorAll('table colgroup').forEach(cg => cg.remove());
+  document.querySelectorAll('table thead th').forEach(th => { th.style.width = ''; });
+  document.querySelectorAll('.table-wrap').forEach(w => { w.style.width = ''; w.style.height = ''; });
+  document.querySelectorAll('.card.card-expanded-full, .card.card-tall-mode').forEach(c => {
+    c.classList.remove('card-expanded-full', 'card-tall-mode');
+    c.style.width = ''; c.style.height = '';
+  });
+  document.querySelectorAll('.card-dim-btn').forEach(b => {
+    b.classList.remove('active');
+    if (b.classList.contains('card-w-btn')) b.textContent = '⤢';
+  });
+  if (typeof applySavedSidebarWidthV47 === 'function' && prof === 'desktop') applySavedSidebarWidthV47(244);
+  restoreAllCardGridsDefaultOrderV61();
+  if (typeof attachColumnResizers === 'function') attachColumnResizers();
+  toast(`↩️ تم استعادة كل المقاسات والترتيب الافتراضي لبروفايل ${profLbl}`);
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    initDeviceIsolatedTableWrapResizeV62();
+    if (typeof attachUniversalCardDimControls === 'function') attachUniversalCardDimControls();
+  }, 240);
+});
+const _v62PrevOpenTab = typeof openTab === 'function' ? openTab : null;
+if (_v62PrevOpenTab) {
+  openTab = function() {
+    const r = _v62PrevOpenTab.apply(this, arguments);
+    setTimeout(() => {
+      initDeviceIsolatedTableWrapResizeV62();
+      if (typeof attachUniversalCardDimControls === 'function') attachUniversalCardDimControls();
+    }, 80);
+    return r;
+  };
+}
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

@@ -1995,6 +1995,74 @@
     .wf-bar-fill { height: 100%; border-radius: 99px; transition: width .25s ease; }
     .mc-step-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); margin-bottom: 8px; flex-wrap: wrap; }
 
+  
+     
+    .rep-uid-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(30, 58, 138, 0.10);
+      color: var(--primary);
+      margin-inline-end: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.2px;
+    }
+    .subtab-btn.active .rep-uid-badge {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+    .v61-card-drag-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: grab;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 900;
+      user-select: none;
+      margin-inline-end: 6px;
+      flex-shrink: 0;
+      transition: .14s;
+    }
+    .v61-card-drag-handle:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .v61-card-drag-handle:active { cursor: grabbing; }
+    .card.v61-dragging {
+      opacity: 0.52;
+      outline: 2px dashed var(--primary) !important;
+      transform: scale(0.99);
+    }
+    .card.v61-drag-over {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45) !important;
+      border-color: var(--primary) !important;
+    }
+    .rep-fav-star-v61 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-inline-start: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      opacity: 0.72;
+      cursor: pointer;
+      transition: transform .12s, color .12s;
+    }
+    .rep-fav-star-v61:hover { transform: scale(1.22); opacity: 1; color: #f59e0b; }
+    .rep-fav-star-v61.lit { color: #f59e0b; opacity: 1; }
+    .subtab-btn.active .rep-fav-star-v61 { color: #fde68a; }
+    tr.v61-dbl-row { cursor: pointer; }
+    tr.v61-dbl-row:hover { background: var(--primary-soft) !important; }
+
   </style>
 </head>
 <body>
@@ -2048,7 +2116,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v60 LTS</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار الاحترافي v61 LTS</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -2152,8 +2220,10 @@
         <button class="btn btn-sm no-print" id="offlineQueuePill" style="display:none;background:var(--warning);color:#fff;border-color:var(--warning)" onclick="syncOfflineQueueNow()" title="قيود مسجلة أوفلاين في انتظار المزامنة">📴 أوفلاين (0)</button>
         <button class="btn btn-sm no-print" id="offlineMediaPill" style="display:none" onclick="openOfflineMediaQueueModal()" title="تسجيلات صوتية وصور إيصالات محفوظة مشفّرة أوفلاين بانتظار التحليل">📥 وسائط (0)</button>
         <button class="btn btn-success btn-sm no-print" id="pwaInstallTopBtn" style="display:none" onclick="triggerPwaInstall()" title="تثبيت التطبيق على الجهاز">📲 تثبيت</button>
-        <button type="button" class="btn btn-sm no-print" id="globalDbSearchTopBtn" onclick="openGlobalDbSearchModalV58()" title="بحث شامل عن أي كلمة أو رقم داخل قاعدة البيانات بالكامل (Ctrl&#43;Shift&#43;F)" style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:800">🔎 <span data-i18n="btn_db_word_search">بحث البيانات</span></button>
-        <button class="btn btn-sm no-print" onclick="openQuickJumpModal()" title="تنقل سريع لأي شاشة أو تقرير (Ctrl&#43;K)">🔍</button>
+        <div class="tb-pill-grp no-print" style="gap:4px">
+          <button type="button" class="btn btn-sm" id="globalDbSearchTopBtn" onclick="openGlobalDbSearchModalV58()" title="بحث شامل عن أي كلمة أو رقم داخل قاعدة البيانات بالكامل (Ctrl&#43;Shift&#43;F)" style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:800">🔎 <span data-i18n="btn_db_word_search">بحث البيانات</span></button>
+          <button type="button" class="btn btn-sm" id="globalScreenSearchTopBtn" onclick="openQuickJumpModal()" title="بحث فوري في كل الشاشات والتقارير والضبط بالمرادفات العربية (Ctrl&#43;K)" style="font-weight:700">🔍 بحث الشاشات والضبط</button>
+        </div>
         <div class="tb-drop-wrap no-print">
           <button class="btn btn-sm" id="topViewMenuBtn" onclick="toggleTopSubMenu('topViewMenuPop', event)" title="تنسيق الجداول، التلوين، الثيم، اللغة وتصحيح الكيبورد">🎨 العرض والتنسيق ▾</button>
           <div class="tb-drop-pop" id="topViewMenuPop">
@@ -2819,6 +2889,7 @@
                 <option value="Debt">فوائد وديون (Debt)</option>
               </select>
               <button type="button" class="btn btn-primary btn-sm" id="repOrganizerOpenBtnV59" onclick="openReportOrganizerModalV58()" title="نقل أي تقرير لشاشة أخرى، إنشاء تصنيف/جروب تقارير جديد، أو استعادة الوضع الافتراضي">📦 نقل / تصنيفات</button>
+              <button type="button" class="btn btn-sm" onclick="autoFitAllVisibleTableColsV61()" title="ضبط عرض كل أعمدة الجدول تلقائياً حسب المحتوى (Auto-Fit)">↔️ Auto-Fit الكل</button>
               <button class="btn btn-sm" onclick="smartPrintA4()">🖨️ A4</button>
               <button class="btn btn-success btn-sm" onclick="exportTableStyled('repMainTable','Winget_Report_' &#43; STATE.activeReport)">📥 <span data-i18n="btn_excel_colors">Excel بالألوان</span></button>
               <button class="btn btn-sm btn-root-del" onclick="removeCurrentReportFromRoots()" title="إلغاء هذا التقرير نهائياً من السيستم وكأنه لم يكن">🗑️ إلغاء هذا التقرير</button>
@@ -2833,70 +2904,72 @@
             <button type="button" class="rep-cat-pill" data-rcat="stmt" onclick="filterFinReportsCat('stmt',this)">🏛️ القوائم المالية</button>
           </div>
           <div class="subtabs no-print" id="repSubtabsBar">
-            <button class="subtab-btn active" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('excel_analysis',this)">⭐ تحليل المصروفات (Excel Style)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('excel_analysis_all',this)">⭐ تحليل كل الحسابات (Excel All)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('iou_loan_split',this)">💳 تحليل I.O.U و Loan</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('refs_audit',this)">🔎 مراجعة المراجع غير الصفرية (Ref &amp; Rest)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('two_month_bud_cmp',this)">⚖️ مقارنة شهرين: فعلي وموازنة</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('adv_filter_report',this)">🎛️ استعلام الفلاتر (من — إلى)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_budget" onclick="selectReport('setup_month',this)">1. Setup - Month</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('analysis_year',this)">2. Analysis - 12M</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('setup_dbase',this)">3. Multi-Year (كل الحسابات)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('trial_bal',this)">4. Trial Balance</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('net_worth',this)">5. Net Worth &amp; Savings</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('needs_wants',this)">6. Needs / Wants / Debt</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('sub_breakdown',this)">7. إجمالي الحسابات الفرعية (شهر/سنة/من-إلى)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('price_tracker',this)">🛒 متتبع الأسعار والمشتريات (الصنف والكمية)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('coa_summary',this)">8. إجمالي الحسابات الرئيسية (شهر/سنة/من-إلى)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('recurring_exp',this)">9. 🔁 المصاريف المتكررة</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('yoy_compare',this)">10. 📅 مقارنة سنتين YoY</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('income_sources',this)">11. 💎 مصادر الدخل</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('banks_wallets',this)">12. 🏦 البنوك والمحافظ</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('balance_sheet',this)">13. ⚖️ الميزانية العمومية</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('cash_flow_stmt',this)">14. 💵 التدفقات النقدية</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('quarterly_pl',this)">15. 📊 قائمة الدخل الربعية (Q1–Q4)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('cal_view',this)">16. 📅 التقويم المالي الشهري</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('tags_analysis',this)">17. 🏷️ تحليل التحليل والوسوم</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('weekly_summary',this)">18. 🗓️ ملخص الأسابيع (W1–W5)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('plan_vs_budget',this)">19. ⚖️ خطة المرتب مقابل الموازنة (Plan vs Budget)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('custom_periods_cmp',this)">20. ⚖️ مقارنة فترات مخصصة (سنوات/شهور)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('cashflow_forecast',this)">20. 🔮 توقّع السيولة (6 شهور قادمة)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('yoy_growth',this)">21. 🏆 مقارنة السنوات (YoY Growth)</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('fin_ratios',this)">1. 📊 المؤشرات المالية الذكية</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('savings_tips',this)">2. 💡 نصائح التوفير</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('goal_planner',this)">3. 🎯 مخطط الأهداف</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_audit" onclick="selectReport('aff_watchdog',this)">4. 🕵️ رادار العُهد المفتوحة</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_statements" onclick="selectReport('forecast_6m',this)">5. 🔮 توقع التدفق النقدي 6M</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('inflation_yoy',this)">6. 📈 التضخم الشخصي YoY%</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_statements" onclick="selectReport('gold_valuation',this)">7. 🥇 تقييم الذهب الحي</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_budget" onclick="selectReport('mom_compare',this)">8. 📊 مقارنة شهر بشهر MoM%</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_accounts" onclick="selectReport('cash_vs_bank',this)">9. 💵 نقدي مقابل بنكي</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('seasonal_heat',this)">10. 🔥 الخريطة الموسمية</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('spend_velocity',this)">11. 🗓️ سرعة الصرف اليومي</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('debt_payoff',this)">12. 📉 تسريع سداد الديون</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_audit" onclick="selectReport('data_quality',this)">13. 🔎 تدقيق جودة البيانات</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('fire_calc',this)">14. 🔥 الحرية المالية والطوارئ (FIRE)</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('outlier_radar',this)">15. 🎯 كاشف الانحرافات الشاذة</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('interest_giving',this)">16. 📋 الفوائد والرسوم والتأمينات</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('dow_spend',this)">17. 📆 الصرف حسب أيام الأسبوع</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('pay_methods',this)">18. 💳 توزيع طرق الدفع والحسابات</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('personal_inflation',this)">19. 📈 معدل التضخم الشخصي</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('car_cost_km',this)">20. 🚗 تكلفة الكيلومتر للسيارة</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('leak_detector',this)">21. 🔍 كاشف المصاريف الخفية</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('merchants_report',this)">22. 🏪 تحليل المحلات والجهات (من مين / لمين)</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('memo_timeline',this)">23. 📜 الخط الزمني للمذكرات والأحداث (Memo)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_audit" onclick="selectReport('acct_statement',this)">24. 📑 كشف حساب تفصيلي (برصيد متراكم)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_budget" onclick="selectReport('plan_vs_actual',this)">25. 🎯 خطة المرتب مقابل الفعلي الحقيقي</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_audit" onclick="selectReport('people_balances',this)">26. 👥 ميزان أرصدة الأشخاص والجهات</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rsec="reports" onclick="selectReport('exec_annual_review',this)">27. 🏆 التقرير السنوي التنفيذي (صفحة A4)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_statements" onclick="selectReport('cc_cycle_tracker',this)">28. 💳 دورة كروت الائتمان وفترة السماح</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('income_waterfall',this)">29. 🌊 أين ذهب الراتب؟ (تدفق الدخل)</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('what_if_sim',this)">30. 🎛️ محاكي السيناريوهات «ماذا لو؟»</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_audit" onclick="selectReport('aging_report',this)">31. ⏳ أعمار المعلّقات والديون (30/60/90+)</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_accounts" onclick="selectReport('cost_per_person',this)">32. 🧾 تحليل تكلفة الأسرة / الفرد / المحاور</button>
-            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_statements" onclick="selectReport('burn_rate_survival',this)">33. ⚡ معدل الحرق والقدرة على الصمود</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('real_purchasing_power',this)">34. 📈 القيمة الحقيقية (ذهب ودولار)</button>
-            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('unit_price_watch',this)">35. 🔁 مقارنة الأسعار التاريخية للأصناف</button>
+            <button class="subtab-btn active" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('excel_analysis',this)" data-rnum="01"><span class="rep-uid-badge">#01</span> ⭐ تحليل المصروفات (Excel Style)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('excel_analysis_all',this)" data-rnum="02"><span class="rep-uid-badge">#02</span> ⭐ تحليل كل الحسابات (Excel All)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('iou_loan_split',this)" data-rnum="03"><span class="rep-uid-badge">#03</span> 💳 تحليل I.O.U و Loan</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('refs_audit',this)" data-rnum="04"><span class="rep-uid-badge">#04</span> 🔎 مراجعة المراجع غير الصفرية (Ref &amp; Rest)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('two_month_bud_cmp',this)" data-rnum="05"><span class="rep-uid-badge">#05</span> ⚖️ مقارنة شهرين: فعلي وموازنة</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('adv_filter_report',this)" data-rnum="06"><span class="rep-uid-badge">#06</span> 🎛️ استعلام الفلاتر (من — إلى)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_budget" onclick="selectReport('setup_month',this)" data-rnum="07"><span class="rep-uid-badge">#07</span> Setup - Month</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('analysis_year',this)" data-rnum="08"><span class="rep-uid-badge">#08</span> Analysis - 12M</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('setup_dbase',this)" data-rnum="09"><span class="rep-uid-badge">#09</span> Multi-Year (كل الحسابات)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('trial_bal',this)" data-rnum="10"><span class="rep-uid-badge">#10</span> Trial Balance</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('net_worth',this)" data-rnum="11"><span class="rep-uid-badge">#11</span> Net Worth &amp; Savings</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('needs_wants',this)" data-rnum="12"><span class="rep-uid-badge">#12</span> Needs / Wants / Debt</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('sub_breakdown',this)" data-rnum="13"><span class="rep-uid-badge">#13</span> إجمالي الحسابات الفرعية (شهر/سنة/من-إلى)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('price_tracker',this)" data-rnum="14"><span class="rep-uid-badge">#14</span> 🛒 متتبع الأسعار والمشتريات (الصنف والكمية)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('coa_summary',this)" data-rnum="15"><span class="rep-uid-badge">#15</span> إجمالي الحسابات الرئيسية (شهر/سنة/من-إلى)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('recurring_exp',this)" data-rnum="16"><span class="rep-uid-badge">#16</span> 🔁 المصاريف المتكررة</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('yoy_compare',this)" data-rnum="17"><span class="rep-uid-badge">#17</span> 📅 مقارنة سنتين YoY</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('income_sources',this)" data-rnum="18"><span class="rep-uid-badge">#18</span> 💎 مصادر الدخل</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="audit" data-rsec="rep_audit" onclick="selectReport('banks_wallets',this)" data-rnum="19"><span class="rep-uid-badge">#19</span> 🏦 البنوك والمحافظ</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('balance_sheet',this)" data-rnum="20"><span class="rep-uid-badge">#20</span> ⚖️ الميزانية العمومية</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('cash_flow_stmt',this)" data-rnum="21"><span class="rep-uid-badge">#21</span> 💵 التدفقات النقدية</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('quarterly_pl',this)" data-rnum="22"><span class="rep-uid-badge">#22</span> 📊 قائمة الدخل الربعية (Q1–Q4)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('cal_view',this)" data-rnum="23"><span class="rep-uid-badge">#23</span> 📅 التقويم المالي الشهري</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" onclick="selectReport('tags_analysis',this)" data-rnum="24"><span class="rep-uid-badge">#24</span> 🏷️ تحليل التحليل والوسوم</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('weekly_summary',this)" data-rnum="25"><span class="rep-uid-badge">#25</span> 🗓️ ملخص الأسابيع (W1–W5)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('plan_vs_budget',this)" data-rnum="26"><span class="rep-uid-badge">#26</span> ⚖️ خطة المرتب مقابل الموازنة (Plan vs Budget)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="cmp" data-rsec="rep_budget" onclick="selectReport('custom_periods_cmp',this)" data-rnum="27"><span class="rep-uid-badge">#27</span> ⚖️ مقارنة فترات مخصصة (سنوات/شهور)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="stmt" data-rsec="rep_statements" onclick="selectReport('cashflow_forecast',this)" data-rnum="28"><span class="rep-uid-badge">#28</span> 🔮 توقّع السيولة (6 شهور قادمة)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="xl" data-rsec="reports" onclick="selectReport('yoy_growth',this)" data-rnum="29"><span class="rep-uid-badge">#29</span> 🏆 مقارنة السنوات (YoY Growth)</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('fin_ratios',this)" data-rnum="30"><span class="rep-uid-badge">#30</span> 📊 المؤشرات المالية الذكية</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('savings_tips',this)" data-rnum="31"><span class="rep-uid-badge">#31</span> 💡 نصائح التوفير</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('goal_planner',this)" data-rnum="32"><span class="rep-uid-badge">#32</span> 🎯 مخطط الأهداف</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_audit" onclick="selectReport('aff_watchdog',this)" data-rnum="33"><span class="rep-uid-badge">#33</span> 🕵️ رادار العُهد المفتوحة</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_statements" onclick="selectReport('forecast_6m',this)" data-rnum="34"><span class="rep-uid-badge">#34</span> 🔮 توقع التدفق النقدي 6M</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('inflation_yoy',this)" data-rnum="35"><span class="rep-uid-badge">#35</span> 📈 التضخم الشخصي YoY%</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_statements" onclick="selectReport('gold_valuation',this)" data-rnum="36"><span class="rep-uid-badge">#36</span> 🥇 تقييم الذهب الحي</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_budget" onclick="selectReport('mom_compare',this)" data-rnum="37"><span class="rep-uid-badge">#37</span> 📊 مقارنة شهر بشهر MoM%</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_accounts" onclick="selectReport('cash_vs_bank',this)" data-rnum="38"><span class="rep-uid-badge">#38</span> 💵 نقدي مقابل بنكي</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('seasonal_heat',this)" data-rnum="39"><span class="rep-uid-badge">#39</span> 🔥 الخريطة الموسمية</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('spend_velocity',this)" data-rnum="40"><span class="rep-uid-badge">#40</span> 🗓️ سرعة الصرف اليومي</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('debt_payoff',this)" data-rnum="41"><span class="rep-uid-badge">#41</span> 📉 تسريع سداد الديون</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_audit" onclick="selectReport('data_quality',this)" data-rnum="42"><span class="rep-uid-badge">#42</span> 🔎 تدقيق جودة البيانات</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('fire_calc',this)" data-rnum="43"><span class="rep-uid-badge">#43</span> 🔥 الحرية المالية والطوارئ (FIRE)</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('outlier_radar',this)" data-rnum="44"><span class="rep-uid-badge">#44</span> 🎯 كاشف الانحرافات الشاذة</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('interest_giving',this)" data-rnum="45"><span class="rep-uid-badge">#45</span> 📋 الفوائد والرسوم والتأمينات</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('dow_spend',this)" data-rnum="46"><span class="rep-uid-badge">#46</span> 📆 الصرف حسب أيام الأسبوع</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('pay_methods',this)" data-rnum="47"><span class="rep-uid-badge">#47</span> 💳 توزيع طرق الدفع والحسابات</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('personal_inflation',this)" data-rnum="48"><span class="rep-uid-badge">#48</span> 📈 معدل التضخم الشخصي</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('car_cost_km',this)" data-rnum="49"><span class="rep-uid-badge">#49</span> 🚗 تكلفة الكيلومتر للسيارة</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('leak_detector',this)" data-rnum="50"><span class="rep-uid-badge">#50</span> 🔍 كاشف المصاريف الخفية</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('merchants_report',this)" data-rnum="51"><span class="rep-uid-badge">#51</span> 🏪 تحليل المحلات والجهات (من مين / لمين)</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('memo_timeline',this)" data-rnum="52"><span class="rep-uid-badge">#52</span> 📜 الخط الزمني للمذكرات والأحداث (Memo)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_audit" onclick="selectReport('acct_statement',this)" data-rnum="53"><span class="rep-uid-badge">#53</span> 📑 كشف حساب تفصيلي (برصيد متراكم)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_budget" onclick="selectReport('plan_vs_actual',this)" data-rnum="54"><span class="rep-uid-badge">#54</span> 🎯 خطة المرتب مقابل الفعلي الحقيقي</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_audit" onclick="selectReport('people_balances',this)" data-rnum="55"><span class="rep-uid-badge">#55</span> 👥 ميزان أرصدة الأشخاص والجهات</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rsec="reports" onclick="selectReport('exec_annual_review',this)" data-rnum="56"><span class="rep-uid-badge">#56</span> 🏆 التقرير السنوي التنفيذي (صفحة A4)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_statements" onclick="selectReport('cc_cycle_tracker',this)" data-rnum="57"><span class="rep-uid-badge">#57</span> 💳 دورة كروت الائتمان وفترة السماح</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('income_waterfall',this)" data-rnum="58"><span class="rep-uid-badge">#58</span> 🌊 أين ذهب الراتب؟ (تدفق الدخل)</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('what_if_sim',this)" data-rnum="59"><span class="rep-uid-badge">#59</span> 🎛️ محاكي السيناريوهات «ماذا لو؟»</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_audit" onclick="selectReport('aging_report',this)" data-rnum="60"><span class="rep-uid-badge">#60</span> ⏳ أعمار المعلّقات والديون (30/60/90+)</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_accounts" onclick="selectReport('cost_per_person',this)" data-rnum="61"><span class="rep-uid-badge">#61</span> 🧾 تحليل تكلفة الأسرة / الفرد / المحاور</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rsec="rep_statements" onclick="selectReport('burn_rate_survival',this)" data-rnum="62"><span class="rep-uid-badge">#62</span> ⚡ معدل الحرق والقدرة على الصمود</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="insights" onclick="selectReport('real_purchasing_power',this)" data-rnum="63"><span class="rep-uid-badge">#63</span> 📈 القيمة الحقيقية (ذهب ودولار)</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" onclick="selectReport('unit_price_watch',this)" data-rnum="64"><span class="rep-uid-badge">#64</span> 🔁 مقارنة الأسعار التاريخية للأصناف</button>
+            <button class="subtab-btn" data-rgrp="fin" data-rcat="coa" data-rsec="rep_accounts" data-rnum="65" onclick="selectReport('cash_bank_credit_v61',this)"><span class="rep-uid-badge">#65</span> 💳 الكاش مقابل البنوك مقابل كروت الائتمان</button>
+            <button class="subtab-btn" data-rgrp="ins" data-rsec="rep_patterns" data-rnum="66" onclick="selectReport('bulk_inventory_v61',this)"><span class="rep-uid-badge">#66</span> 📦 محلل مشتريات الجملة والمخزون المنزلي (مستقل)</button>
           </div>
 
           
@@ -3583,8 +3656,8 @@
           </div>
 
           <div id="set-general" class="set-sub">
-            <div class="two-col">
-              <div class="card" style="margin:0;background:var(--surface-2)">
+            <div class="two-col v61-drag-grid" data-drag-grid="set-general-top">
+              <div class="card" id="setCardOpsV61" data-card-id="setCardOpsV61" style="margin:0;background:var(--surface-2)">
                 <h4 style="margin:0 0 9px" data-i18n="set_ops_hdr">الإعدادات التشغيلية وفورمات العرض</h4>
                 <div class="grid-2">
                   <div class="field"><label data-i18n="s_date_fmt">فورمات عرض التاريخ (آمن 100%)</label>
@@ -3601,8 +3674,8 @@
                 <div class="btn-group" style="margin-top:10px"><button class="btn btn-primary btn-sm" onclick="saveGeneralSettingsUI()">💾 <span data-i18n="btn_save_set">حفظ الإعدادات</span></button></div>
               </div>
 
-              <div class="card" style="margin:0;background:var(--surface-2)">
-                <h4 style="margin:0 0 9px">🔐 <span data-i18n="set_pw_hdr">قفل كلمة المرور (SHA-256)</span></h4>
+              <div class="card" id="setCardPwBioV61" data-card-id="setCardPwBioV61" style="margin:0;background:var(--surface-2)">
+                <h4 style="margin:0 0 9px">🔐 <span data-i18n="set_pw_hdr">قفل كلمة المرور (SHA-256) والبصمة</span></h4>
                 <div id="defaultPwWarnBanner" class="alert-item alert-danger" style="display:none;font-size:12px;margin-bottom:8px">⚠️ <strong>تحذير أمني مهم:</strong> ما زلت تستخدم كلمة المرور الافتراضية! يُرجى تغييرها فوراً إلى كلمة مرور قوية وفريدة لحماية بياناتك المالية.</div>
                 <div class="switch-row" style="margin-bottom:10px;width:100%;justify-content:space-between">
                   <span style="font-weight:700;font-size:12.5px" data-i18n="s_pw_toggle">تفعيل قفل كلمة المرور عند الدخول</span>
@@ -3611,13 +3684,28 @@
                 <div class="field" style="margin-bottom:8px"><label data-i18n="s_old_pw">كلمة المرور الحالية</label><input type="password" id="sOldPw"></div>
                 <div class="field" style="margin-bottom:10px"><label data-i18n="s_new_pw">كلمة المرور الجديدة</label><input type="password" id="sNewPw"></div>
                 <button class="btn btn-danger btn-sm" onclick="changePasswordUI()">🔑 <span data-i18n="btn_upd_pw">تحديث كلمة المرور</span></button>
-                <div id="autoLockQuickCardRowV58" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)">
-                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px">
-                    <strong style="font-size:12.5px;color:var(--primary)">⏱️ القفل التلقائي (موبايل أندرويد + لابتوب + بورتابل + ويب)</strong>
-                    <span id="autoLockStatusBadgeV58" class="badge badge-info">30 دقيقة</span>
+                <div id="androidBioSettingsRow" style="display:none;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <div>
+                      <strong style="font-size:12.5px;color:var(--primary)">👆 الدخول بالبصمة على الموبايل (Android Keystore)</strong>
+                      <div id="androidBioStatusLbl" style="font-size:11px;color:var(--muted)">غير مفعّل</div>
+                    </div>
+                    <div class="btn-group">
+                      <button type="button" class="btn btn-primary btn-sm" id="androidBioEnableBtn" onclick="openEnableAndroidBioModal()">👆 تفعيل البصمة</button>
+                      <button type="button" class="btn btn-danger btn-sm" id="androidBioDisableBtn" style="display:none" onclick="disableAndroidBioUI()">🗑️ إلغاء البصمة</button>
+                    </div>
                   </div>
+                </div>
+              </div>
+
+              <div class="card" id="setCardAutoLockDevV61" data-card-id="setCardAutoLockDevV61" style="margin:0;background:var(--surface-2)">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+                  <h4 style="margin:0;color:var(--primary)">⏱️ القفل التلقائي وربط الجهاز والتحديث الهوائي (OTA)</h4>
+                  <span id="autoLockStatusBadgeV58" class="badge badge-info">30 دقيقة</span>
+                </div>
+                <div id="autoLockQuickCardRowV58">
                   <div class="grid-2" style="margin-bottom:6px">
-                    <div class="field"><label>مدة القفل عند عدم النشاط (دقائق — 0 لإيقاف)</label>
+                    <div class="field"><label>مدة القفل عند عدم النشاط / الخروج التلقائي (دقائق — 0 لإيقاف)</label>
                       <input type="number" id="sAutoLockMirrorV58" min="0" max="480" value="30" oninput="syncAutoLockInputsV58(this.value)">
                     </div>
                     <div class="field"><label>عند الخروج / قفل شاشة الموبايل أو تصغير البرنامج</label>
@@ -3638,18 +3726,6 @@
                     <button type="button" class="btn btn-primary btn-sm" onclick="saveAutoLockSettingsV58()">💾 حفظ القفل التلقائي</button>
                   </div>
                 </div>
-                <div id="androidBioSettingsRow" style="display:none;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-                    <div>
-                      <strong style="font-size:12.5px;color:var(--primary)">👆 الدخول بالبصمة على الموبايل (Android Keystore)</strong>
-                      <div id="androidBioStatusLbl" style="font-size:11px;color:var(--muted)">غير مفعّل</div>
-                    </div>
-                    <div class="btn-group">
-                      <button type="button" class="btn btn-primary btn-sm" id="androidBioEnableBtn" onclick="openEnableAndroidBioModal()">👆 تفعيل البصمة</button>
-                      <button type="button" class="btn btn-danger btn-sm" id="androidBioDisableBtn" style="display:none" onclick="disableAndroidBioUI()">🗑️ إلغاء البصمة</button>
-                    </div>
-                  </div>
-                </div>
                 <div id="deviceLinkSettingsRow" style="display:none;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
@@ -3666,13 +3742,22 @@
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
                       <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
-                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v60 LTS</div>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v61 LTS</div>
                     </div>
                     <div class="btn-group">
                       <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
                       <button type="button" class="btn btn-warn btn-sm" id="otaRollbackBtnV50" style="display:none" onclick="rollbackOtaUpdateV50()">↩️ الرجوع للنسخة السابقة</button>
                     </div>
                   </div>
+                </div>
+              </div>
+
+              <div class="card" id="setCardLayoutResetV61" data-card-id="setCardLayoutResetV61" style="margin:0;background:var(--surface-2)">
+                <h4 style="margin:0 0 8px;color:var(--primary)">🧩 تخطيط وترتيب البطاقات ومقاسات الأعمدة (منفصل لكل جهاز)</h4>
+                <p style="font-size:12px;color:var(--muted);margin:0 0 10px">الجهاز الحالي: <strong id="v61DeviceProfileBadge">💻 لابتوب / ديسكتوب</strong> — يمكنك سحب أي بطاقة من مقبض (<strong>⠿</strong>) لإعادة ترتيبها، أو دبل كليك على الخط الأزرق لأي عمود للضبط التلقائي (Auto-Fit). يُحفظ تخطيط الموبايل منفصلاً تماماً عن اللابتوب.</p>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="autoFitAllVisibleTableColsV61()">↔️ Auto-Fit كل أعمدة الجدول الحالي</button>
+                  <button type="button" class="btn btn-warn btn-sm" onclick="resetDeviceLayoutAndCardsV61()">↩️ استعادة الترتيب والمقاس الافتراضي لهذا الجهاز</button>
                 </div>
               </div>
             </div>
@@ -3809,7 +3894,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v60 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v61 LTS)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4096,7 +4181,8 @@
     <button type="button" class="btn btn-sm" id="alignPickModeBtn" onclick="toggleAlignPickMode();document.getElementById('tblToolsPop').classList.remove('open')">🎯 تنسيق صف/عمود</button>
     <button type="button" class="btn btn-sm" id="wrapToggleBtn" onclick="toggleWrapTextUI()">↩️ التفاف: ON</button>
     <button type="button" class="btn btn-sm" id="resizeGripQuickBtn" onclick="toggleColResizeGripUI()">⇔ علامة الأعمدة</button>
-    <button type="button" class="btn btn-sm btn-warn" onclick="resetCurrentTabTablesLayout();document.getElementById('tblToolsPop').classList.remove('open')">↺ استعادة الأعمدة</button>
+    <button type="button" class="btn btn-sm btn-primary" onclick="autoFitAllVisibleTableColsV61();document.getElementById('tblToolsPop').classList.remove('open')">↔️ Auto-Fit الكل</button>
+    <button type="button" class="btn btn-sm btn-warn" style="grid-column:1/-1" onclick="resetDeviceLayoutAndCardsV61();document.getElementById('tblToolsPop').classList.remove('open')">↩️ استعادة الترتيب والمقاس الافتراضي لهذا الجهاز</button>
   </div>
   <div style="font-size:10.5px;color:var(--muted);margin-top:7px;text-align:center">💡 كليك يمين على أي عنوان أو صف لتنسيقه أو إعادة تسميته فوراً</div>
 </div>
@@ -4835,7 +4921,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار الاحترافي v60 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار الاحترافي v61 LTS', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -4892,7 +4978,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Enterprise Pro v60 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Enterprise Pro v61 LTS', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -28227,7 +28313,7 @@ function renderReportCrossCheckV47() {
     STATE.summary.forEach(r => { if (String(r[0] || '').startsWith(yr + '-') && r[1] === 'Expenses') ctrlTotal += (Number(r[8]) || 0); });
     ctrlTotal = Math.round(ctrlTotal * 100) / 100;
     ctrlLabel = `إجمالي مصروفات سنة ${yr} من الميزان`;
-    const totTd = footTds.length >= 13 ? footTds[12] : (footTds.length ? footTds[footTds.length - 1] : null);
+    const totTd = footTds.length ? footTds[footTds.length - 1] : null;
     if (totTd) displayedTotal = parseNumCellTextV47(totTd.textContent);
   } else if (rk === 'setup_month') {
     ctrlTotal = 0;
@@ -28281,10 +28367,11 @@ function renderReportCrossCheckV47() {
     if (footTds.length >= 3) displayedTotal = parseNumCellTextV47(footTds[2].textContent);
   } else if (rk === 'income_sources') {
     ctrlTotal = 0;
-    STATE.summary.forEach(r => { if (String(r[0] || '').startsWith(yr + '-') && r[1] === 'Income') ctrlTotal += Math.abs(Number(r[8]) || 0); });
+    STATE.summary.forEach(r => { if (String(r[0] || '').startsWith(yr + '-') && r[1] === 'Income') ctrlTotal += -(Number(r[8]) || 0); });
     ctrlTotal = Math.round(ctrlTotal * 100) / 100;
-    ctrlLabel = `إجمالي الدخل المرجعي لسنة ${yr}`;
-    if (footTds.length) displayedTotal = parseNumCellTextV47(footTds[0].textContent);
+    ctrlLabel = `صافي الدخل المرجعي (بعد العشور والتخفيضات) لسنة ${yr}`;
+    const netTd = document.querySelector('#repFoot td[data-inc-net="1"]') || (footTds.length >= 3 ? footTds[2] : (footTds.length ? footTds[footTds.length - 1] : null));
+    if (netTd) displayedTotal = parseNumCellTextV47(netTd.textContent);
   }
 
   if (ctrlTotal === null) {
@@ -32622,6 +32709,754 @@ renderActiveReport = function() {
   if (rk === 'unit_price_watch') { initReportsSelectors(false); renderUnitPriceWatchV61(); syncReportHeaderPeriodV40(); return; }
   return _v60RenderActiveRepV61();
 };
+
+
+
+
+
+
+function getDeviceProfileV61() {
+  const w = window.innerWidth || document.documentElement.clientWidth || 1200;
+  const isTouch = (navigator.maxTouchPoints > 0) || ('ontouchstart' in window);
+  return (w <= 768 || (isTouch && w <= 920)) ? 'mobile' : 'desktop';
+}
+
+function getDeviceColWidthKeyV61() {
+  return 'winget_col_widths_v61_' + getDeviceProfileV61();
+}
+
+function getDeviceCardOrderKeyV61() {
+  return 'winget_card_order_v61_' + getDeviceProfileV61();
+}
+
+(function initDeviceSeparatedColWidthsV61() {
+  const devKey = getDeviceColWidthKeyV61();
+  try {
+    const devSaved = localStorage.getItem(devKey);
+    if (devSaved) {
+      SAVED_COL_W_V18 = JSON.parse(devSaved) || {};
+    } else if (getDeviceProfileV61() === 'desktop') {
+      const legacy = localStorage.getItem(COL_W_V18_KEY);
+      if (legacy) {
+        SAVED_COL_W_V18 = JSON.parse(legacy) || {};
+        localStorage.setItem(devKey, legacy);
+      }
+    } else {
+      SAVED_COL_W_V18 = {};
+    }
+  } catch (e) {}
+
+  if (typeof saveTableColWidthsV38 === 'function') {
+    saveTableColWidthsV38 = function(tbl, ths) {
+      const tKey = getTableOrderKey(tbl) || tbl.id || '';
+      if (!tKey) return;
+      const cols = tbl.querySelectorAll('colgroup col');
+      ths.forEach((h, i) => {
+        const ck = h.dataset.colkey || h.dataset.ucol || String(i);
+        const w = parseInt((cols[i] && cols[i].style.width) || h.style.width, 10) || Math.round(h.getBoundingClientRect().width);
+        if (w >= 40) SAVED_COL_W_V18[tKey + '__' + ck] = w;
+      });
+      try { localStorage.setItem(getDeviceColWidthKeyV61(), JSON.stringify(SAVED_COL_W_V18)); } catch (er) {}
+    };
+  }
+})();
+
+function autoFitAllVisibleTableColsV61() {
+  const secId = 'sec-' + (STATE.currentTab === 'insights' ? 'reports' : STATE.currentTab);
+  const sec = document.getElementById(secId) || document;
+  const tbls = Array.from(sec.querySelectorAll('table')).filter(t => t.offsetParent !== null && t.querySelectorAll('thead th').length > 0);
+  if (!tbls.length) return toast('لا يوجد جدول ظاهر حالياً لضبط أعمدته');
+  let totalCols = 0;
+  tbls.forEach(tbl => {
+    const ths = Array.from(tbl.querySelectorAll('thead th'));
+    if (!ths.length) return;
+    const widths = ths.map((_, i) => {
+      if (typeof measureColAutoFitWidthV38 === 'function') return measureColAutoFitWidthV38(tbl, i);
+      return Math.max(70, Math.round(ths[i].getBoundingClientRect().width) || 100);
+    });
+    if (typeof applyExactTableWidthsV38 === 'function') {
+      applyExactTableWidthsV38(tbl, ths, widths);
+      saveTableColWidthsV38(tbl, ths);
+    }
+    totalCols += ths.length;
+  });
+  const prof = getDeviceProfileV61() === 'mobile' ? 'الموبايل' : 'اللابتوب';
+  toast(`↔️ تم ضبط Auto-Fit لجميع الأعمدة (${totalCols} عمود) وحفظها لبروفايل ${prof}`);
+}
+
+async function resetDeviceLayoutAndCardsV61() {
+  const prof = getDeviceProfileV61();
+  const profLbl = prof === 'mobile' ? '📱 الموبايل' : '💻 اللابتوب / الديسكتوب';
+  const ok = await uiConfirm(
+    `استعادة الترتيب والمقاسات الافتراضية لكل البطاقات وأعمدة الجداول على بروفايل (${profLbl}) فقط؟\n(لن تتأثر إعدادات أجهزتك الأخرى)`,
+    '↩️ استعادة الترتيب والمقاس الافتراضي',
+    'نعم، استعادة'
+  );
+  if (!ok) return;
+  try {
+    localStorage.removeItem(getDeviceColWidthKeyV61());
+    localStorage.removeItem(getDeviceCardOrderKeyV61());
+  } catch (e) {}
+  SAVED_COL_W_V18 = {};
+  document.querySelectorAll('table colgroup').forEach(cg => cg.remove());
+  document.querySelectorAll('table thead th').forEach(th => { th.style.width = ''; });
+  restoreAllCardGridsDefaultOrderV61();
+  if (typeof attachColumnResizers === 'function') attachColumnResizers();
+  toast(`↩️ تم استعادة الترتيب والمقاسات الافتراضية لبروفايل ${profLbl}`);
+}
+
+const _v61DefaultGridOrder = {};
+
+function getCardOrderMapV61() {
+  try { return JSON.parse(localStorage.getItem(getDeviceCardOrderKeyV61()) || '{}') || {}; } catch (e) { return {}; }
+}
+
+function saveCardOrderMapV61(map) {
+  try { localStorage.setItem(getDeviceCardOrderKeyV61(), JSON.stringify(map || {})); } catch (e) {}
+}
+
+function restoreAllCardGridsDefaultOrderV61() {
+  Object.keys(_v61DefaultGridOrder).forEach(gid => {
+    const grid = document.querySelector(`[data-drag-grid="${gid}"]`);
+    if (!grid) return;
+    const defIds = _v61DefaultGridOrder[gid] || [];
+    defIds.forEach(cid => {
+      const card = grid.querySelector(`:scope > .card[data-card-id="${cid}"]`);
+      if (card) grid.appendChild(card);
+    });
+  });
+}
+
+function initUniversalCardDragDropV61() {
+  const profBadge = document.getElementById('v61DeviceProfileBadge');
+  if (profBadge) {
+    profBadge.textContent = getDeviceProfileV61() === 'mobile' ? '📱 موبايل (بروفايل مستقل)' : '💻 لابتوب / ديسكتوب (بروفايل مستقل)';
+  }
+
+  const candidateGrids = [];
+  document.querySelectorAll('.v61-drag-grid, #sec-settings .two-col, #sec-dash .two-col, #sec-dash .grid-2').forEach((g, idx) => {
+    const cards = Array.from(g.querySelectorAll(':scope > .card'));
+    if (cards.length < 2) return;
+    if (!g.dataset.dragGrid) g.dataset.dragGrid = 'grid_' + (g.id || (g.closest('section')?.id || 'main') + '_' + idx);
+    cards.forEach((c, ci) => {
+      if (!c.dataset.cardId) c.dataset.cardId = c.id || (g.dataset.dragGrid + '_c' + ci);
+    });
+    candidateGrids.push(g);
+  });
+
+  const savedOrders = getCardOrderMapV61();
+  let draggedCard = null;
+  let draggedGridId = '';
+
+  candidateGrids.forEach(grid => {
+    const gid = grid.dataset.dragGrid;
+    const cards = Array.from(grid.querySelectorAll(':scope > .card'));
+    if (!_v61DefaultGridOrder[gid]) {
+      _v61DefaultGridOrder[gid] = cards.map(c => c.dataset.cardId);
+    }
+
+    if (Array.isArray(savedOrders[gid]) && savedOrders[gid].length) {
+      savedOrders[gid].forEach(cid => {
+        const c = grid.querySelector(`:scope > .card[data-card-id="${cid}"]`);
+        if (c) grid.appendChild(c);
+      });
+    }
+
+    cards.forEach(card => {
+      if (card.dataset.v61DragBound === '1') return;
+      card.dataset.v61DragBound = '1';
+
+      const hdr = card.querySelector(':scope > .card-hdr h3, :scope > .card-hdr h4, :scope > h3, :scope > h4, :scope > div:first-child > h4, :scope > div:first-child > h3');
+      if (hdr && !hdr.querySelector('.v61-card-drag-handle')) {
+        const handle = document.createElement('span');
+        handle.className = 'v61-card-drag-handle no-print';
+        handle.textContent = '⠿';
+        handle.title = 'اسحب البطاقة لتغيير مكانها (يُحفظ لهذا الجهاز فقط)';
+        handle.addEventListener('pointerdown', () => { card.setAttribute('draggable', 'true'); });
+        handle.addEventListener('pointerup', () => { setTimeout(() => card.removeAttribute('draggable'), 50); });
+        hdr.insertBefore(handle, hdr.firstChild);
+      }
+
+      card.addEventListener('dragstart', e => {
+        draggedCard = card;
+        draggedGridId = gid;
+        card.classList.add('v61-dragging');
+        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', card.dataset.cardId); }
+      });
+      card.addEventListener('dragend', () => {
+        card.classList.remove('v61-dragging');
+        card.removeAttribute('draggable');
+        grid.querySelectorAll('.v61-drag-over').forEach(el => el.classList.remove('v61-drag-over'));
+        draggedCard = null;
+        draggedGridId = '';
+      });
+      card.addEventListener('dragover', e => {
+        if (!draggedCard || draggedCard === card || draggedGridId !== gid) return;
+        e.preventDefault();
+        card.classList.add('v61-drag-over');
+      });
+      card.addEventListener('dragleave', () => { card.classList.remove('v61-drag-over'); });
+      card.addEventListener('drop', e => {
+        if (!draggedCard || draggedCard === card || draggedGridId !== gid) return;
+        e.preventDefault();
+        card.classList.remove('v61-drag-over');
+        const allC = Array.from(grid.querySelectorAll(':scope > .card'));
+        const fromIdx = allC.indexOf(draggedCard);
+        const toIdx = allC.indexOf(card);
+        if (fromIdx < toIdx) card.after(draggedCard);
+        else card.before(draggedCard);
+        const newOrder = Array.from(grid.querySelectorAll(':scope > .card')).map(c => c.dataset.cardId);
+        const curMap = getCardOrderMapV61();
+        curMap[gid] = newOrder;
+        saveCardOrderMapV61(curMap);
+        toast('✅ تم حفظ ترتيب البطاقات الجديد لهذا الجهاز');
+      });
+    });
+  });
+}
+
+function normArV61(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const AR_SYNONYMS_V61 = [
+  ['خروج تلقائي', 'القفل التلقائي', 'خمول', 'غلق تلقائي', 'قفل تلقائي', 'اقفل', 'autolock', 'auto lock', 'timeout', 'خلفيه'],
+  ['باسورد', 'باسوورد', 'كلمه المرور', 'كلمه السر', 'رمز سري', 'بصمه', 'password', 'pin', 'biometric', 'sha'],
+  ['الوان', 'ثيم', 'مظهر', 'ليلي', 'نهاري', 'دارك', 'تلوين', 'theme', 'dark', 'color', 'highlight'],
+  ['تحديث', 'هوائي', 'نسخه', 'اصدار', 'ota', 'update', 'github', 'جيت هاب'],
+  ['موازنه', 'ميزانيه', 'budget', 'بلان', 'خطه المرتب', 'plan'],
+  ['نسخ احتياطي', 'باك اب', 'استعاده', 'backup', 'restore', 'drive'],
+  ['كارت', 'كروت', 'فيزا', 'ائتمان', 'credit', 'visa', 'card'],
+  ['مخزون', 'جمله', 'كرتونه', 'مسحوق', 'عروض', 'bulk', 'inventory', 'stock'],
+  ['سياره', 'عربيه', 'كوين', 'بنزين', 'صيانه', 'car', 'queen', 'fuel'],
+  ['شجره', 'حسابات', 'فرعيه', 'coa', 'accounts', 'category'],
+  ['تنبيه', 'تذكير', 'اشعار', 'اشعارات', 'reminder', 'notification', 'alarm'],
+  ['اقفال', 'فتره', 'قفل الفتره', 'period lock', 'close'],
+  ['تخطيط', 'ترتيب', 'مقاس', 'مقاسات', 'اعمد', 'autofit', 'layout', 'reset'],
+  ['دخل', 'مرتب', 'راتب', 'عشور', 'عطا', 'income', 'salary', 'tithe']
+];
+
+function matchArSmartV61(haystackRaw, queryRaw) {
+  const q = normArV61(queryRaw);
+  if (!q) return true;
+  const hay = normArV61(haystackRaw);
+  if (hay.includes(q)) return true;
+
+  const tokens = q.split(' ').filter(Boolean);
+  if (tokens.length > 1 && tokens.every(t => hay.includes(t))) return true;
+
+  for (let i = 0; i < AR_SYNONYMS_V61.length; i++) {
+    const grp = AR_SYNONYMS_V61[i].map(normArV61);
+    const qMatchesGrp = grp.some(term => q.includes(term) || term.includes(q));
+    if (qMatchesGrp && grp.some(term => hay.includes(term))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+onSettingsLiveSearchV58 = function(rawQ) {
+  const q = normArV61(rawQ);
+  const bar = document.getElementById('settingsSearchResultsBar');
+  if (!bar) return;
+
+  document.querySelectorAll('#sec-settings .set-sub .card').forEach(c => { c.style.outline = ''; });
+  if (!q) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+
+  const hits = [];
+  document.querySelectorAll('#sec-settings .set-sub').forEach(sub => {
+    const subKey = (sub.id || '').replace(/^set-/, '');
+    const subName = (typeof SET_SUB_LABELS_V58 !== 'undefined' && SET_SUB_LABELS_V58[subKey]) || subKey;
+    const cards = Array.from(sub.querySelectorAll('.card'));
+    const targets = cards.length ? cards : [sub];
+    targets.forEach((card, idx) => {
+      const txt = (card.textContent || '') + ' ' + (card.id || '') + ' ' + subName;
+      if (matchArSmartV61(txt, rawQ)) {
+        const hEl = card.querySelector(':scope > .card-hdr h3, :scope > .card-hdr h4, :scope > h3, :scope > h4, :scope > div:first-child > h3, :scope > div:first-child > h4');
+        const title = hEl ? getCleanBtnLabelV46(hEl).replace(/^⠿\s*/, '') : subName;
+        hits.push({ subKey, subName, cardIdx: idx, isSubRoot: !cards.length, title });
+      }
+    });
+  });
+
+  bar.style.display = 'block';
+  if (!hits.length) {
+    bar.innerHTML = `<span style="font-size:12px;color:var(--muted)">لم يُعثر على إعداد مطابق لـ «<strong>${esc(rawQ)}</strong>» في أي شاشة ضبط.</span>`;
+    return;
+  }
+  bar.innerHTML = `
+    <div style="font-size:11.5px;font-weight:800;color:var(--primary);margin-bottom:6px">🔎 نتائج البحث الذكي في الضبط (${hits.length}) — اضغط على أي نتيجة للانتقال إليها فوراً:</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      ${hits.slice(0, 20).map(ht => `<button type="button" class="set-srch-chip" onclick="jumpToSettingSearchHitV58('${jsEsc(ht.subKey)}',${ht.cardIdx},${ht.isSubRoot ? 'true' : 'false'})"><span style="opacity:.7">${esc(ht.subName)} ←</span> ${esc(ht.title)}</button>`).join('')}
+    </div>`;
+};
+
+openQuickJumpModal = function() {
+  const navItems = Array.from(document.querySelectorAll('.sidebar-nav .nav-grp:not(#ng-fav) .nav-btn[data-tab]'))
+    .filter(b => b.style.display !== 'none')
+    .map(b => ({ kind: 'tab', key: b.dataset.tab, searchTxt: (b.textContent || '') + ' ' + b.dataset.tab, label: (b.querySelector('.ico')?.textContent || '') + ' ' + (b.querySelector('.lbl')?.textContent || b.dataset.tab) }));
+
+  const repItems = getAllReportsCatalog().map(r => ({ kind: 'rep', key: r.key, grp: r.grp, searchTxt: r.label + ' ' + r.key, label: '📊 ' + r.label }));
+
+  const setItems = [];
+  document.querySelectorAll('#sec-settings .set-sub').forEach(sub => {
+    const subKey = (sub.id || '').replace(/^set-/, '');
+    const subName = (typeof SET_SUB_LABELS_V58 !== 'undefined' && SET_SUB_LABELS_V58[subKey]) || subKey;
+    const cards = Array.from(sub.querySelectorAll('.card'));
+    const targets = cards.length ? cards : [sub];
+    targets.forEach((card, idx) => {
+      const hEl = card.querySelector(':scope > .card-hdr h3, :scope > .card-hdr h4, :scope > h3, :scope > h4, :scope > div:first-child > h3, :scope > div:first-child > h4');
+      const title = hEl ? getCleanBtnLabelV46(hEl).replace(/^⠿\s*/, '') : subName;
+      setItems.push({ kind: 'setting', subKey, cardIdx: idx, isSubRoot: !cards.length, searchTxt: (card.textContent || '') + ' ' + subName + ' ' + title, label: `⚙️ ${subName} ← ${title}` });
+    });
+  });
+
+  STATE._qjItems = navItems.concat(repItems).concat(setItems);
+
+  openModal(`
+    <div class="card-hdr"><h3>🔍 بحث الشاشات والتقارير والضبط (Ctrl+K)</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <input type="text" id="qjInp" placeholder="اكتب أي شاشة أو تقرير أو إعداد (مثلاً: خروج تلقائى، باسورد، مخزون، كروت، ذهب، مرتب...)" oninput="filterQuickJump()" style="margin-bottom:8px">
+    <div id="qjList" style="max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:5px"></div>
+  `);
+  filterQuickJump();
+  setTimeout(() => document.getElementById('qjInp')?.focus(), 40);
+};
+
+filterQuickJump = function() {
+  const raw = document.getElementById('qjInp')?.value || '';
+  const matches = (STATE._qjItems || []).filter(x => matchArSmartV61(x.searchTxt || x.label, raw)).slice(0, 35);
+  document.getElementById('qjList').innerHTML = matches.map((x, i) => `
+    <button type="button" class="btn" style="justify-content:space-between;width:100%" onclick="runQuickJump(${i})">
+      <span style="text-align:start">${esc(x.label)}</span>
+      <span class="badge ${x.kind==='setting'?'badge-warn':(x.kind==='rep'?'badge-ok':'badge-info')}">${x.kind==='tab'?'شاشة':(x.kind==='rep'?'تقرير':'ضبط')}</span>
+    </button>`).join('') || '<div style="text-align:center;color:var(--muted);padding:12px">لا توجد نتيجة مطابقة</div>';
+  STATE._qjFiltered = matches;
+};
+
+const _v60RunQuickJump = runQuickJump;
+runQuickJump = function(i) {
+  const item = STATE._qjFiltered && STATE._qjFiltered[i];
+  if (!item) return;
+  if (item.kind === 'setting') {
+    closeModal();
+    openTab('settings');
+    setTimeout(() => { jumpToSettingSearchHitV58(item.subKey, item.cardIdx, item.isSubRoot); }, 80);
+    return;
+  }
+  return _v60RunQuickJump(i);
+};
+
+function clearAllActiveHighlightsV61(silent) {
+  let cleared = 0;
+  document.querySelectorAll('.fav-pulse-v58').forEach(el => { el.classList.remove('fav-pulse-v58'); cleared++; });
+  document.querySelectorAll('.card[style*="outline"]').forEach(el => { el.style.outline = ''; cleared++; });
+  document.querySelectorAll('tr.selected, tr.hl-row, tr.row-selected, td.hl-cell').forEach(el => {
+    el.classList.remove('selected', 'hl-row', 'row-selected', 'hl-cell');
+    el.style.outline = '';
+    cleared++;
+  });
+  document.querySelectorAll('.db-hit-hl').forEach(el => { el.classList.remove('db-hit-hl'); cleared++; });
+  if (!silent && cleared > 0) toast('✨ تم إزالة التلوين والوميض (Esc)');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const openModals = document.querySelectorAll('.modal-backdrop.open, #modalBackdrop[style*="flex"]');
+  if (openModals.length > 0) return;
+  clearAllActiveHighlightsV61(false);
+});
+
+const REP_FAV_LS_V61 = 'winget_rep_favs_v61';
+function getRepFavSetV61() {
+  try { return new Set(JSON.parse(localStorage.getItem(REP_FAV_LS_V61) || '[]')); } catch (e) { return new Set(); }
+}
+function toggleReportFavoriteV61(repKey, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  const set = getRepFavSetV61();
+  if (set.has(repKey)) { set.delete(repKey); toast('☆ تم إزالة التقرير من مفضلة التقارير'); }
+  else { set.add(repKey); toast('⭐ تم إضافة التقرير إلى مفضلة التقارير'); }
+  try { localStorage.setItem(REP_FAV_LS_V61, JSON.stringify(Array.from(set))); } catch (e) {}
+  attachReportFavStarsV61();
+}
+function attachReportFavStarsV61() {
+  const favSet = getRepFavSetV61();
+  document.querySelectorAll('#repSubtabsBar .subtab-btn').forEach(btn => {
+    const m = (btn.getAttribute('onclick') || '').match(/selectReport\('([^']+)'/);
+    if (!m) return;
+    const rk = m[1];
+    let st = btn.querySelector('.rep-fav-star-v61');
+    if (!st) {
+      st = document.createElement('span');
+      st.className = 'rep-fav-star-v61';
+      st.addEventListener('click', ev => toggleReportFavoriteV61(rk, ev));
+      btn.appendChild(st);
+    }
+    const isLit = favSet.has(rk);
+    st.classList.toggle('lit', isLit);
+    st.textContent = isLit ? '★' : '☆';
+    st.title = isLit ? 'إزالة التقرير من المفضلة' : 'إضافة التقرير إلى المفضلة';
+  });
+}
+
+const _v60ExportTableStyled = exportTableStyled;
+exportTableStyled = function(tableId, filename) {
+  if (tableId !== 'repMainTable') return _v60ExportTableStyled(tableId, filename);
+  const tbl = document.getElementById(tableId);
+  const rich = document.getElementById('repRichPanel');
+  const banner = document.getElementById('repPeriodBanner');
+  if (!tbl && !rich) return;
+  let kpiHtml = '';
+  if (rich && rich.textContent.trim()) {
+    const cards = Array.from(rich.querySelectorAll('.kpi-card'));
+    if (cards.length) {
+      kpiHtml = '<table style="margin-bottom:12px"><tr>' +
+        cards.map(c => `<th style="background:#f1f5f9;color:#0f172a">${esc(c.querySelector('.kpi-lbl')?.textContent || '')}</th>`).join('') +
+        '</tr><tr>' +
+        cards.map(c => `<td style="font-weight:bold;text-align:center">${esc(c.querySelector('.kpi-val')?.textContent || '')} ${esc(c.querySelector('.kpi-sub')?.textContent || '')}</td>`).join('') +
+        '</tr></table>';
+    }
+  }
+  let tblHtml = '';
+  if (tbl && tbl.querySelectorAll('tr').length > 0) {
+    const clone = tbl.cloneNode(true);
+    clone.querySelectorAll('button').forEach(b => b.remove());
+    clone.querySelectorAll('input').forEach(i => { const sp = document.createElement('span'); sp.textContent = i.type==='checkbox'?(i.checked?'✓':'—'):i.value; i.replaceWith(sp); });
+    clone.querySelectorAll('select').forEach(s => { const sp = document.createElement('span'); sp.textContent = s.options[s.selectedIndex]?s.options[s.selectedIndex].text:s.value; s.replaceWith(sp); });
+    tblHtml = clone.outerHTML;
+  } else if (rich) {
+    const rClone = rich.cloneNode(true);
+    rClone.querySelectorAll('button').forEach(b => b.remove());
+    tblHtml = rClone.innerHTML;
+  }
+  const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
+  const hdrTitle = banner ? banner.textContent.trim() : filename;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"#,##0.00";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V61 LTS — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${kpiHtml}${tblHtml}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
+  a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`;
+  a.click();
+  toast('📥 تم تصدير التقرير الكامل إلى Excel بالألوان');
+};
+
+function openReportTxDrilldownV61(title, filtersObj) {
+  const flt = Object.assign({ page: 1, pageSize: 250 }, filtersObj || {});
+  runGAS('queryDatabase', [flt], res => {
+    const rows = (res && res.rows) || [];
+    let sumPos = 0, sumNeg = 0, net = 0;
+    const trRows = rows.map(r => {
+      const amt = Number(r.amount) || 0;
+      if (amt >= 0) sumPos += amt; else sumNeg += amt;
+      net += amt;
+      return [
+        `<td>${esc(r.jv || '')}</td>`,
+        `<td>${fmtDateUI(r.date || '')}</td>`,
+        `<td><strong>${esc(r.category || '')}</strong></td>`,
+        `<td>${esc(r.subCategory || '—')}</td>`,
+        `<td>${esc(r.description || '')}</td>`,
+        `<td class="num" style="font-weight:700;color:${amt<0?'var(--success)':'var(--text)'}">${fmt(amt)}</td>`,
+        `<td>${esc(r.cash || '')}</td>`
+      ];
+    });
+    const formula = `📊 عدد الحركات المعروضة: <strong>${rows.length}</strong> (من إجمالي ${res?.totalMatched || rows.length}) • الموجب: <strong>${fmt(sumPos)}</strong> • السالب: <strong>${fmt(sumNeg)}</strong> • الصافي: <strong>${fmt(net)}</strong>`;
+    showDrilldownModal(
+      title,
+      formula,
+      ['JV', 'التاريخ', 'الحساب الرئيسي', 'الفرعي', 'الوصف', 'المبلغ', 'كاش'],
+      trRows,
+      ['<td colspan="5"><strong>الإجمالي</strong></td>', `<td class="num"><strong>${fmt(net)}</strong></td>`, '<td></td>'],
+      `<button type="button" class="btn btn-primary btn-sm" onclick="closeModal();openTab('db')">📂 فتح قاعدة البيانات</button>`
+    );
+  }, '🔎 جاري تحميل تفاصيل الحركات...');
+}
+
+(function bindUniversalRepDblClickV61() {
+  const tbl = document.getElementById('repMainTable');
+  if (!tbl || tbl.dataset.v61DblBound === '1') return;
+  tbl.dataset.v61DblBound = '1';
+  tbl.addEventListener('dblclick', e => {
+    const tr = e.target.closest('tbody tr');
+    if (!tr) return;
+    if (tr.dataset.drillCat) {
+      const flt = { category: tr.dataset.drillCat };
+      if (tr.dataset.drillSub && tr.dataset.drillSub !== tr.dataset.drillCat) flt.subCategory = tr.dataset.drillSub;
+      if (tr.dataset.drillType) flt.type = tr.dataset.drillType;
+      if (tr.dataset.drillPeriod) { flt.periodFrom = tr.dataset.drillPeriod; flt.periodTo = tr.dataset.drillPeriod; }
+      else if (tr.dataset.drillYear && tr.dataset.drillYear !== 'ALL') { flt.periodFrom = tr.dataset.drillYear + '-01'; flt.periodTo = tr.dataset.drillYear + '-12'; }
+      if (tr.dataset.drillCash) flt.cash = tr.dataset.drillCash;
+      if (tr.dataset.drillSearch) flt.search = tr.dataset.drillSearch;
+      return openReportTxDrilldownV61(tr.dataset.drillTitle || ('تفاصيل: ' + tr.dataset.drillCat), flt);
+    }
+    const coaNames = new Set((STATE.meta?.coa || []).map(c => c.name));
+    const tds = Array.from(tr.querySelectorAll('td'));
+    let matchedCat = '';
+    for (let i = 0; i < Math.min(3, tds.length); i++) {
+      const t = (tds[i].textContent || '').trim();
+      if (coaNames.has(t)) { matchedCat = t; break; }
+    }
+    if (!matchedCat) return;
+    const yr = document.getElementById('repYearSel')?.value || dynCurYear_();
+    const flt = { category: matchedCat };
+    if (STATE.activeReport === 'setup_month') {
+      const mo = document.getElementById('repMonthSel')?.value || STATE.activeMonth;
+      if (mo) { flt.periodFrom = mo; flt.periodTo = mo; }
+    } else if (STATE.activeReport !== 'banks_wallets' && STATE.activeReport !== 'balance_sheet' && STATE.activeReport !== 'trial_bal') {
+      flt.periodFrom = yr + '-01'; flt.periodTo = yr + '-12';
+    }
+    openReportTxDrilldownV61(`تفاصيل حساب: ${matchedCat} (${flt.periodFrom ? flt.periodFrom + ' → ' + flt.periodTo : 'كل الفترات'})`, flt);
+  });
+})();
+
+function renderIncomeSourcesV61() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+  const yTo = document.getElementById('repYearSel')?.value || dynCurYear_();
+  const scopeAll = !!STATE._incAllYearsV61;
+  const queryYr = scopeAll ? 'ALL' : yTo;
+
+  if (banner) banner.textContent = `💎 #18 تحليل مصادر الدخل (إجمالي الدخل / التخفيضات والعشور / الصافي المتاح) — ${scopeAll ? 'كل السنوات' : 'سنة ' + yTo}`;
+  if (extra) {
+    extra.innerHTML = `<label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" ${scopeAll?'checked':''} onchange="STATE._incAllYearsV61=this.checked;renderIncomeSourcesV61()" style="width:15px;height:15px"> كل السنوات (All-Time)</label>
+    <span style="font-size:11px;color:var(--muted)">💡 دبل كليك على أي صف لعرض كل حركات الدخل والعشور بالتفصيل</span>`;
+  }
+
+  head.innerHTML = `<tr><th>مصدر الدخل (Category)</th><th>التفصيل (SubCategory)</th><th>عدد الحركات</th><th>💰 إجمالي الدخل (Gross)</th><th>🎁 التخفيضات / العشور / العطا</th><th>✅ صافي الدخل المتاح (Net)</th><th>النسبة %</th></tr>`;
+  body.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:18px">⏳ جاري حساب تفاصيل الدخل والعشور من قاعدة البيانات...</td></tr>';
+  foot.innerHTML = '';
+  if (rich) rich.innerHTML = '';
+
+  runGAS('getIncomeSourcesDetailedV61', [queryYr], res => {
+    const rows = (res && res.rows) || [];
+    const t = (res && res.totals) || { gross: 0, deductions: 0, net: 0, cnt: 0 };
+    const dedPct = t.gross ? Math.round((t.deductions / t.gross) * 1000) / 10 : 0;
+
+    if (rich) {
+      rich.innerHTML = `<div class="kpi-grid kpi-grid-slim">
+        <div class="kpi-card" style="border-inline-start:3px solid var(--success)"><div class="kpi-lbl">💰 إجمالي الدخل الفعلي (Gross)</div><div class="kpi-val">${fmt(t.gross)}</div><div class="kpi-sub">السالب فقط (قبل العشور والخصومات)</div></div>
+        <div class="kpi-card" style="border-inline-start:3px solid var(--warning)"><div class="kpi-lbl">🎁 التخفيضات / العشور / العطا</div><div class="kpi-val">${fmt(t.deductions)}</div><div class="kpi-sub">${dedPct}% من إجمالي الدخل</div></div>
+        <div class="kpi-card" style="border-inline-start:3px solid var(--primary)"><div class="kpi-lbl">✅ صافي الدخل المتاح (Net)</div><div class="kpi-val">${fmt(t.net)}</div><div class="kpi-sub">مطابق 100% لميزان المراجعة (${t.cnt} حركة)</div></div>
+      </div>`;
+    }
+
+    body.innerHTML = rows.map(x => {
+      const share = t.net ? Math.round((x.net / t.net) * 1000) / 10 : 0;
+      return `<tr class="v61-dbl-row" data-drill-cat="${esc(x.cat)}" data-drill-sub="${esc(x.sub)}" data-drill-type="Income" data-drill-year="${esc(queryYr)}" data-drill-title="تفاصيل دخل: ${esc(x.cat)} ← ${esc(x.sub)} (${scopeAll ? 'كل السنوات' : yTo})">
+        <td><strong>${esc(x.cat)}</strong></td>
+        <td>${esc(x.sub)}</td>
+        <td class="num">${x.cnt}</td>
+        <td class="num" style="color:var(--success);font-weight:700">${fmt(x.gross)}</td>
+        <td class="num" style="color:${x.deductions>0?'var(--warning)':'var(--muted)'}">${x.deductions ? fmt(x.deductions) : '0.00'}</td>
+        <td class="num"><strong>${fmt(x.net)}</strong></td>
+        <td><span class="badge badge-ok">${share}%</span></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:16px">لا توجد حركات دخل مسجلة لهذه الفترة</td></tr>';
+
+    foot.innerHTML = `<tr>
+      <td colspan="2"><strong>الإجمالي (${scopeAll ? 'كل السنوات' : yTo})</strong></td>
+      <td class="num"><strong>${t.cnt}</strong></td>
+      <td class="num"><strong>${fmt(t.gross)}</strong></td>
+      <td class="num"><strong>${fmt(t.deductions)}</strong></td>
+      <td class="num" data-inc-net="1"><strong>${fmt(t.net)}</strong></td>
+      <td><strong>100%</strong></td>
+    </tr>`;
+    applySmartCellStyling();
+    if (typeof verifyReportBalanceV47 === 'function' && !scopeAll) verifyReportBalanceV47();
+  }, false);
+}
+
+function renderCashBankCreditReportV61() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+  const yr = document.getElementById('repYearSel')?.value || dynCurYear_();
+  const scope = STATE._cbcScopeV61 || 'year';
+  const mo = document.getElementById('repMonthSel')?.value || STATE.activeMonth;
+
+  if (banner) banner.textContent = `💳 #65 تحليل الصرف حسب قناة الدفع: الكاش مقابل البنوك مقابل كروت الائتمان والمحافظ — ${scope==='all'?'كل السنوات':(scope==='month'?fmtPeriodUI(mo):'سنة '+yr)}`;
+  if (extra) {
+    extra.innerHTML = `
+      <select data-no-search="1" style="width:145px" onchange="STATE._cbcScopeV61=this.value;renderCashBankCreditReportV61()">
+        <option value="year" ${scope==='year'?'selected':''}>سنة ${esc(yr)}</option>
+        <option value="month" ${scope==='month'?'selected':''}>شهر ${esc(fmtPeriodUI(mo))}</option>
+        <option value="all" ${scope==='all'?'selected':''}>كل السنوات (تراكمي)</option>
+      </select>`;
+  }
+
+  head.innerHTML = '<tr><th>قناة الدفع</th><th>عدد الحركات</th><th>إجمالي المصروفات</th><th>الحصة %</th><th>متوسط الحركة</th><th>أعلى بنود الصرف على هذه القناة</th></tr>';
+  body.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:18px">⏳ جاري تحليل قنوات الدفع من القيود...</td></tr>';
+  foot.innerHTML = '';
+  if (rich) rich.innerHTML = '';
+
+  const req = scope === 'all' ? { year: 'ALL' } : (scope === 'month' ? { month: mo } : { year: yr });
+  runGAS('getCashBankCreditReportV61', [req], res => {
+    const chs = (res && res.channels) || [];
+    const tot = Number(res?.totalExp || 0);
+    const byKey = {}; chs.forEach(c => { byKey[c.key] = c; });
+
+    if (rich) {
+      rich.innerHTML = `<div class="kpi-grid kpi-grid-slim">
+        <div class="kpi-card" style="border-inline-start:3px solid #16a34a"><div class="kpi-lbl">💵 الكاش النقدي</div><div class="kpi-val">${fmt(byKey.cash?.amount || 0)}</div><div class="kpi-sub">${byKey.cash?.pct || 0}% (${byKey.cash?.cnt || 0} حركة)</div></div>
+        <div class="kpi-card" style="border-inline-start:3px solid #2563eb"><div class="kpi-lbl">🏦 البنوك والادخار</div><div class="kpi-val">${fmt(byKey.bank?.amount || 0)}</div><div class="kpi-sub">${byKey.bank?.pct || 0}% (${byKey.bank?.cnt || 0} حركة)</div></div>
+        <div class="kpi-card" style="border-inline-start:3px solid #dc2626"><div class="kpi-lbl">💳 كروت الائتمان</div><div class="kpi-val">${fmt(byKey.credit?.amount || 0)}</div><div class="kpi-sub">${byKey.credit?.pct || 0}% (${byKey.credit?.cnt || 0} حركة)</div></div>
+        <div class="kpi-card" style="border-inline-start:3px solid #9333ea"><div class="kpi-lbl">📱 المحافظ الرقمية</div><div class="kpi-val">${fmt(byKey.wallet?.amount || 0)}</div><div class="kpi-sub">${byKey.wallet?.pct || 0}% (${byKey.wallet?.cnt || 0} حركة)</div></div>
+      </div>`;
+    }
+
+    body.innerHTML = chs.map(c => {
+      const topHtml = (c.topCats || []).map(tc => `<span class="badge badge-info" style="margin:2px">${esc(tc.cat)}: ${fmt(tc.amt)}</span>`).join(' ') || '—';
+      const cashAttr = c.key === 'cash' ? 'data-drill-cash="Yes"' : '';
+      return `<tr class="v61-dbl-row" ${cashAttr} data-drill-type="Expenses" data-drill-year="${scope==='year'?esc(yr):'ALL'}" ${scope==='month'?`data-drill-period="${esc(mo)}"`:''} data-drill-title="حركات قناة: ${esc(c.label)}">
+        <td><strong>${esc(c.label)}</strong></td>
+        <td class="num">${c.cnt.toLocaleString()}</td>
+        <td class="num"><strong>${fmt(c.amount)}</strong></td>
+        <td><span class="badge ${c.key==='credit'?'badge-warn':'badge-ok'}">${c.pct}%</span></td>
+        <td class="num">${fmt(c.avgTx)}</td>
+        <td>${topHtml}</td>
+      </tr>`;
+    }).join('');
+
+    foot.innerHTML = `<tr><td><strong>إجمالي المصروفات المحلّلة</strong></td><td class="num"><strong>${(res?.scanned || 0).toLocaleString()}</strong></td><td class="num"><strong>${fmt(tot)}</strong></td><td><strong>100%</strong></td><td colspan="2"></td></tr>`;
+    applySmartCellStyling();
+  }, false);
+}
+
+function openBulkRulesModalV61() {
+  const rules = STATE._bulkRulesV61 || [];
+  openModal(`
+    <div class="card-hdr"><h3>⚙️ قواعد مدة كفاية مشتريات الجملة والمخزون</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 8px">يمكنك إضافة كلمات مفتاحية لتوزيع تكلفة الجملة تلقائياً، أو كتابة <code>#مخزون:4ش</code> أو <code>#4M</code> في خانة الوسم (Tag) لأي قيد.</p>
+    <div id="bulkRulesListV61" style="display:flex;flex-direction:column;gap:6px;max-height:48vh;overflow-y:auto;margin-bottom:10px">
+      ${rules.map(r => `
+        <div class="bulk-rule-row" style="display:grid;grid-template-columns:1.2fr 1.8fr 85px 38px;gap:6px;align-items:center">
+          <input type="text" class="br-lbl" value="${esc(r.label || '')}" placeholder="الاسم">
+          <input type="text" class="br-kw" value="${esc(r.keyword || '')}" placeholder="كلمات البحث مفصولة بـ |">
+          <input type="number" class="br-mo" min="1" max="24" value="${Number(r.months) || 3}" title="شهور الكفاية">
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>
+        </div>`).join('')}
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-sm" onclick="addBulkRuleRowV61()">➕ إضافة قاعدة</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="saveBulkRulesFromModalV61()">💾 حفظ وإعادة التحليل</button>
+    </div>
+  `);
+}
+function addBulkRuleRowV61() {
+  const box = document.getElementById('bulkRulesListV61');
+  if (!box) return;
+  const div = document.createElement('div');
+  div.className = 'bulk-rule-row';
+  div.style.cssText = 'display:grid;grid-template-columns:1.2fr 1.8fr 85px 38px;gap:6px;align-items:center';
+  div.innerHTML = `<input type="text" class="br-lbl" placeholder="مثلاً: بن وقهوة"><input type="text" class="br-kw" placeholder="بن|قهوة|نسكافيه|coffee"><input type="number" class="br-mo" min="1" max="24" value="2"><button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>`;
+  box.appendChild(div);
+}
+function saveBulkRulesFromModalV61() {
+  const rows = Array.from(document.querySelectorAll('#bulkRulesListV61 .bulk-rule-row')).map(r => ({
+    label: r.querySelector('.br-lbl')?.value.trim() || '',
+    keyword: r.querySelector('.br-kw')?.value.trim() || '',
+    months: Number(r.querySelector('.br-mo')?.value) || 3
+  })).filter(x => x.keyword);
+  runGAS('saveBulkInventoryRulesV61', [rows], res => {
+    STATE._bulkRulesV61 = (res && res.rules) || rows;
+    closeModal();
+    toast('✅ تم حفظ قواعد المخزون المنزلي ومشتريات الجملة');
+    renderBulkInventoryReportV61();
+  }, '💾 جاري حفظ قواعد المخزون...');
+}
+
+function renderBulkInventoryReportV61() {
+  const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
+  const yr = document.getElementById('repYearSel')?.value || dynCurYear_();
+  const allYr = !!STATE._bulkAllYrV61;
+
+  if (banner) banner.textContent = `📦 #66 محلل مشتريات الجملة والمخزون المنزلي (تقرير مستقل 100%) — ${allYr ? 'كل السنوات' : 'سنة ' + yr}`;
+  if (extra) {
+    extra.innerHTML = `
+      <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" ${allYr?'checked':''} onchange="STATE._bulkAllYrV61=this.checked;renderBulkInventoryReportV61()" style="width:15px;height:15px"> كل السنوات</label>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openBulkRulesModalV61()">⚙️ قواعد الأصناف والشهور</button>`;
+  }
+
+  head.innerHTML = '<tr><th>التاريخ</th><th>JV</th><th>الحساب</th><th>الصنف / الوصف</th><th>المدفوع فعلياً (كاش)</th><th>مدة الكفاية</th><th>الاستهلاك الشهري الحقيقي</th><th>تكلفة الوحدة</th><th>النفاد المتوقع / الحالة</th></tr>';
+  body.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:18px">⏳ جاري تحليل مشتريات الجملة وتوزيع الاستهلاك الشهري...</td></tr>';
+  foot.innerHTML = '';
+  if (rich) rich.innerHTML = '';
+
+  runGAS('getBulkInventoryReportV61', [{ year: allYr ? 'ALL' : yr }], res => {
+    const items = (res && res.items) || [];
+    const t = (res && res.totals) || { cashOut: 0, amortizedYr: 0, avgMonthlyTrue: 0, lowStockCount: 0 };
+    STATE._bulkRulesV61 = (res && res.rules) || [];
+
+    if (rich) {
+      rich.innerHTML = `
+        <div class="alert-item" style="margin-bottom:8px;font-size:12px;background:var(--surface-2);border:1px solid var(--border)">
+          📦 <strong>تقرير مستقل 100%:</strong> يحفظ الكاش والبنك بدقة 100% يوم الدفع، ويوزّع تكلفة الكراتين والعروض على شهور استهلاكها الحقيقية (اكتب <code>#مخزون:4ش</code> أو <code>#4M</code> في الوسم Tag، أو عدّل القواعد من الزر أعلاه). قابل للتعديل أو الإلغاء تماماً بزر <strong>🗑️ إلغاء هذا التقرير</strong> دون المساس بأي تقرير آخر.
+        </div>
+        <div class="kpi-grid kpi-grid-slim">
+          <div class="kpi-card" style="border-inline-start:3px solid var(--primary)"><div class="kpi-lbl">💵 إجمالي الصرف النقدي الفعلي للجملة</div><div class="kpi-val">${fmt(t.cashOut)}</div><div class="kpi-sub">${res?.totalItems || 0} فاتورة جملة مكتشفة</div></div>
+          <div class="kpi-card" style="border-inline-start:3px solid var(--success)"><div class="kpi-lbl">📊 متوسط الاستهلاك الشهري الحقيقي</div><div class="kpi-val">${fmt(t.avgMonthlyTrue)}</div><div class="kpi-sub">بدون قفزات وهمية في شهر الشراء</div></div>
+          <div class="kpi-card" style="border-inline-start:3px solid var(--warning)"><div class="kpi-lbl">🔔 أصناف قاربت على النفاد (≤ 15 يوم)</div><div class="kpi-val">${t.lowStockCount}</div><div class="kpi-sub">تنبيه استباقي قبل ما يخلص</div></div>
+        </div>`;
+    }
+
+    body.innerHTML = items.map(x => {
+      const stBadge = x.status === 'ok'
+        ? `<span class="badge badge-ok">🟢 متوفر (${x.remDays} يوم)</span>`
+        : (x.status === 'soon' ? `<span class="badge badge-warn">🟡 قارب النفاد (${x.remDays} يوم)</span>` : `<span class="badge badge-info">⚪ انتهت المدة (${fmtDateUI(x.stockoutDate)})</span>`);
+      return `<tr class="v61-dbl-row" data-drill-cat="${esc(x.cat)}" data-drill-year="${allYr?'ALL':esc(yr)}" data-drill-search="${esc(x.desc.slice(0,22))}" data-drill-title="تفاصيل مشتريات: ${esc(x.desc)}">
+        <td>${fmtDateUI(x.date)}</td>
+        <td>${esc(x.jv)}</td>
+        <td><strong>${esc(x.cat)}</strong></td>
+        <td>${esc(x.desc)} <span class="badge badge-info" style="font-size:10px">${esc(x.sourceTag)}</span></td>
+        <td class="num"><strong>${fmt(x.amt)}</strong></td>
+        <td class="num">${x.supplyMonths} شهور</td>
+        <td class="num" style="color:var(--success);font-weight:700">${fmt(x.monthlyCost)} / شهر</td>
+        <td class="num">${x.unitCost ? (fmt(x.unitCost) + ' (' + x.qty + ')') : '—'}</td>
+        <td>${stBadge}</td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px">لم تُكتشف مشتريات جملة في هذه الفترة — أضف <code>#مخزون:3ش</code> في وسم أي فاتورة كرتونة أو أضف قاعدة من «⚙️ قواعد الأصناف»</td></tr>';
+
+    foot.innerHTML = `<tr><td colspan="4"><strong>الإجمالي (${items.length} حركة)</strong></td><td class="num"><strong>${fmt(t.cashOut)}</strong></td><td>—</td><td class="num"><strong>${fmt(t.avgMonthlyTrue)} / شهر</strong></td><td colspan="2"></td></tr>`;
+    applySmartCellStyling();
+  }, false);
+}
+
+const _v61PrevResolvePer = resolveReportPeriodInfoV40;
+resolveReportPeriodInfoV40 = function(rk) {
+  const yr = document.getElementById('repYearSel')?.value || dynCurYear_();
+  const mo = document.getElementById('repMonthSel')?.value || STATE.activeMonth || (yr + '-12');
+  if (rk === 'income_sources') return { badge: STATE._incAllYearsV61 ? 'كل السنوات' : `سنة ${yr}`, sub: 'إجمالي الدخل / التخفيضات والعشور / الصافي', uses: STATE._incAllYearsV61 ? [] : ['year'] };
+  if (rk === 'cash_bank_credit_v61') return { badge: STATE._cbcScopeV61==='all'?'كل السنوات':(STATE._cbcScopeV61==='month'?fmtPeriodUI(mo):`سنة ${yr}`), sub: 'الكاش مقابل البنوك والكروت والمحافظ', uses: STATE._cbcScopeV61==='month'?['month']:['year'] };
+  if (rk === 'bulk_inventory_v61') return { badge: STATE._bulkAllYrV61 ? 'كل السنوات' : `سنة ${yr}`, sub: 'المخزون المنزلي ومشتريات الجملة (مستقل)', uses: ['year'] };
+  return _v61PrevResolvePer(rk);
+};
+
+const _v61PrevRenderActiveRep = renderActiveReport;
+renderActiveReport = function() {
+  const rk = STATE.activeReport;
+  if (rk === 'income_sources') { initReportsSelectors(false); renderIncomeSourcesV61(); syncReportHeaderPeriodV40(); return; }
+  if (rk === 'cash_bank_credit_v61') { initReportsSelectors(false); renderCashBankCreditReportV61(); syncReportHeaderPeriodV40(); return; }
+  if (rk === 'bulk_inventory_v61') { initReportsSelectors(false); renderBulkInventoryReportV61(); syncReportHeaderPeriodV40(); return; }
+  return _v61PrevRenderActiveRep();
+};
+
+const _v61PrevOpenTab = typeof openTab === 'function' ? openTab : null;
+if (_v61PrevOpenTab) {
+  openTab = function() {
+    const r = _v61PrevOpenTab.apply(this, arguments);
+    setTimeout(() => { initUniversalCardDragDropV61(); attachReportFavStarsV61(); }, 60);
+    return r;
+  };
+}
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => { initUniversalCardDragDropV61(); attachReportFavStarsV61(); }, 180);
+});
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

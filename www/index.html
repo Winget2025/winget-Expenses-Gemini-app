@@ -2230,7 +2230,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v64</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v65</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -3873,7 +3873,7 @@
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
                       <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
-                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v64</div>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v65</div>
                     </div>
                     <div class="btn-group">
                       <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
@@ -4036,7 +4036,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v64)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v65)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4913,7 +4913,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '64', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '65', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedV54 = localStorage.getItem(PW_VER_KEY_V54);
@@ -5064,7 +5064,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v64', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v65', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -5121,7 +5121,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v64', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v65', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -5932,7 +5932,7 @@ function loadDatabaseTab(page) {
     const _dbTopLeg = document.getElementById('dbTopNLegend'); if (_dbTopLeg) _dbTopLeg.textContent = res.topConfig && res.topConfig.enabled ? `🎨 Top ${res.topConfig.count}` : '—';
   }, t('syncing'));
 }
-function clearDbFilters() { ['dbSearch','dbFilterCat','dbFromDate','dbToDate'].forEach(id => document.getElementById(id).value = ''); loadDatabaseTab(1); }
+function clearDbFilters() { ['dbSearch','dbFilterCat','dbFromDate','dbToDate'].forEach(id => { const el = document.getElementById(id); if (el) { el.value = ''; el.removeAttribute('min'); el.removeAttribute('max'); if (el._scbSync) el._scbSync(); } }); loadDatabaseTab(1); }
 function changeDbPage(d) { loadDatabaseTab(Math.max(1, STATE.dbPage + d)); }
 async function mergeSelectedDbRows() {
   const rns = Array.from(document.querySelectorAll('.db-chk:checked')).map(c => Number(c.value));
@@ -7137,7 +7137,7 @@ function onAllocCatChange() {
   document.getElementById('allocSubSel').innerHTML = '<option value="">الكل</option>' + subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
 }
 function clearAllocFilters() {
-  ['allocSubSel','allocFromDate','allocToDate','allocSearch','allocAmtF','allocAmtT'].forEach(id => document.getElementById(id).value = '');
+  ['allocSubSel','allocFromDate','allocToDate','allocSearch','allocAmtF','allocAmtT'].forEach(id => { const el = document.getElementById(id); if (el) { el.value = ''; el.removeAttribute('min'); el.removeAttribute('max'); if (el._scbSync) el._scbSync(); } });
   document.getElementById('allocMarkerSel').value = 'Not Allocated';
 }
 loadAllocRows = function() {
@@ -8200,7 +8200,7 @@ runMaintQuery = function() {
 };
 clearMaintFilters = function() {
   ['mSerF','mSerT','mJvF','mJvT','mDateF','mDateT','mPerF','mPerT','mAmtF','mAmtT','mCodeF','mCodeT','mRefF','mRefT','mType','mCat','mSub','mDesc','mAnalysis','mCash','mMarker','mMode','mTag','mAllocF','mAllocT','mEntF','mEntT','mEdF','mEdT']
-    .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    .forEach(id => { const el = document.getElementById(id); if (el) { el.value = ''; el.removeAttribute('min'); el.removeAttribute('max'); if (el._scbSync) el._scbSync(); } });
 };
 
 async function runAutoJvGroupUI(apply, yrOverride) {
@@ -16729,7 +16729,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v' + ((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '64')) : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v' + ((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '65')) : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -26739,6 +26739,7 @@ openEditDbRowModal = function(r) {
 const _v41SaveDbRowEditV61 = saveDbRowEditV61;
 saveDbRowEditV61 = function(rn, ser) {
   const extraAnalysis = Array.from(document.querySelectorAll('.ed-extra-an')).map(x => x.value);
+  const isMan = STATE.calcMode === 'Manual';
   runGAS('updateDatabaseRow', [{
     rowNum: rn, ser,
     date: document.getElementById('edDate')?.value || '',
@@ -26753,12 +26754,15 @@ saveDbRowEditV61 = function(rn, ser) {
     extraAnalysis: extraAnalysis,
     item: (document.getElementById('edPurchItem')?.value || '').trim(),
     qtyUnit: (document.getElementById('edPurchQty')?.value || '').trim(),
-    merchant: (document.getElementById('edPurchMerch')?.value || '').trim()
-  }], () => {
-    closeModal(); toast('✅ تم حفظ التعديل بنجاح');
+    merchant: (document.getElementById('edPurchMerch')?.value || '').trim(),
+    manualMode: isMan
+  }], res => {
+    closeModal();
+    toast(res && res.deferredCalc ? '✅ تم تعديل السطر (وضع يدوي — اضغط 🧮 احسب عند الانتهاء)' : '✅ تم حفظ التعديل بنجاح');
     if (STATE.currentTab === 'maint') runMaintQuery(); else loadDatabaseTab(STATE.dbPage);
-    runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
-  }, t('syncing'));
+    if (res && res.deferredCalc) { STATE.pendingCalcs++; updateCalcModeUI(); }
+    else runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+  }, '💾 جاري حفظ التعديل...');
 };
 
 
@@ -29755,7 +29759,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 64;
+const WINGET_LOCAL_APP_VER_V50 = 65;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -31061,6 +31065,7 @@ function renderReportOrganizerModalBodyV58(srchTxt) {
 
     <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap">
       <input type="search" id="repOrgSrchInp" value="${esc(q)}" placeholder="🔍 ابحث عن تقرير لنقله..." oninput="renderReportOrganizerModalBodyV58(this.value)" style="flex:1;min-width:190px">
+      <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;cursor:pointer;background:var(--surface-2);padding:4px 8px;border-radius:8px;border:1px solid var(--border)"><input type="checkbox" ${cfg.autoRenumber?'checked':''} onchange="if(STATE._draftRepOrgV58){STATE._draftRepOrgV58.autoRenumber=this.checked;}"> 🔢 إعادة الترقيم تلقائياً عند النقل</label>
       <button type="button" class="btn btn-danger btn-sm" onclick="resetReportOrganizerToDefaultV58()">↩️ استعادة الوضع الافتراضي</button>
     </div>
 
@@ -33342,7 +33347,7 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V64 — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V65 — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
   a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`;
@@ -34391,7 +34396,7 @@ resetDeviceLayoutAndCardsV61 = async function() {
     '↩️ استعادة الترتيب والمقاس الافتراضي لهذا الجهاز',
     'نعم، استعادة'
   );
-  if (!ok) return;
+  if (!ok) return false;
   try {
     localStorage.removeItem(getDeviceColWidthKeyV61());
     localStorage.removeItem(getDeviceCardOrderKeyV61());
@@ -34425,6 +34430,7 @@ resetDeviceLayoutAndCardsV61 = async function() {
   if (typeof attachColumnResizers === 'function') attachColumnResizers();
   renderDashboardMonth(STATE.activeMonth);
   toast(`↩️ تم استعادة كل المقاسات والترتيب الافتراضي لبروفايل ${profLbl}`);
+  return true;
 };
 
 const _v62RenderDashMo = renderDashboardMonth;
@@ -34478,7 +34484,7 @@ async function revokeAllSessionsUI() {
       }
     });
     if (window.console && typeof console.log === 'function') {
-      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V64)', 'color:#dc2626;font-size:16px;font-weight:900');
+      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V65)', 'color:#dc2626;font-size:16px;font-weight:900');
       console.log('%cلا تلصق أي كود هنا من أي شخص مجهول. السيرفر محمي ببوابة Zero-Trust ولا يقبل أي طلب بدون توقيع جلسة مشفّر.', 'color:#1e3a8a;font-size:12px;font-weight:700');
     }
   } catch (e) {}
@@ -35160,9 +35166,11 @@ async function resetCustomFieldOrderV63() {
 
 const _v63PreFieldReset = resetDeviceLayoutAndCardsV61;
 resetDeviceLayoutAndCardsV61 = async function() {
-  await _v63PreFieldReset();
+  const confirmed = await _v63PreFieldReset();
+  if (!confirmed) return false;
   try { localStorage.removeItem(getFieldSizesKeyV63()); } catch (e) {}
   document.querySelectorAll('.field.v63-f-resizable').forEach(f => { f.style.width = ''; f.style.height = ''; });
+  return true;
 };
 
 const _v63FieldOpenTab = typeof openTab === 'function' ? openTab : null;

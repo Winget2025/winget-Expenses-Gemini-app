@@ -1,0 +1,44 @@
+name: Cleanup Old Artifacts & Caches
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete all Actions artifacts and caches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Collecting artifacts..."
+          IDS=$(gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[].id' 2>/dev/null || true)
+          if [ -n "$IDS" ]; then
+            COUNT=0
+            for id in $IDS; do
+              if gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" >/dev/null 2>&1; then
+                COUNT=$((COUNT + 1))
+              fi
+            done
+            echo "Deleted $COUNT artifacts."
+          else
+            echo "No artifacts found."
+          fi
+
+          echo "Collecting caches..."
+          CIDS=$(gh api --paginate "repos/${{ github.repository }}/actions/caches?per_page=100" --jq '.actions_caches[].id' 2>/dev/null || true)
+          if [ -n "$CIDS" ]; then
+            CCOUNT=0
+            for cid in $CIDS; do
+              if gh api -X DELETE "repos/${{ github.repository }}/actions/caches/$cid" >/dev/null 2>&1; then
+                CCOUNT=$((CCOUNT + 1))
+              fi
+            done
+            echo "Deleted $CCOUNT caches."
+          else
+            echo "No caches found."
+          fi

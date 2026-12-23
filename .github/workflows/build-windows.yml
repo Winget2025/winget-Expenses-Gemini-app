@@ -90,11 +90,4 @@ jobs:
             gh release create latest @uploadFiles --title "Winget Expenses ($shortVer)" --notes "أحدث نسخة جاهزة للتشغيل الفوري بدون تثبيت (Portable EXE) وللتثبيت على الويندوز والأندرويد ($shortVer) — تعمل أونلاين وأوفلاين مع التحديث الهوائي الاختياري OTA." --latest
           }
 
-      - name: Upload Windows Backup Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Winget_Expenses_${{ env.APP_VER }}_Windows
-          path: |
-            Winget_Expenses_*_Portable.exe
-            Winget_Expenses_*_Setup.exe
-            Winget_Expenses_*.msi
+ 

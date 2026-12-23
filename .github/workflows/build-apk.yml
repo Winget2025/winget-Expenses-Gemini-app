@@ -978,9 +978,3 @@ jobs:
           else
             gh release create latest "$APK_NAME" --title "Winget Expenses ($APP_VER)" --notes "أحدث نسخة جاهزة للتثبيت والتحديث المباشر على الأندرويد والويندوز ($APP_VER) — [$SIGN_MODE]" --latest
           fi
-
-      - name: Upload Backup Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Winget_Expenses_${{ env.APP_VER }}_APK
-          path: ${{ env.APK_NAME }}

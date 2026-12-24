@@ -2191,6 +2191,37 @@
       font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,.28); cursor: pointer; border: 1px solid rgba(255,255,255,.25);
     }
 
+  
+     
+    .v69-flex-flow {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: flex-end !important;
+      gap: 8px !important;
+    }
+    .v69-flex-flow > .field { flex: 1 1 175px; min-width: 120px; }
+    .v69-flex-flow > .field.v69-has-custom-w { flex: 0 0 auto !important; }
+    .v69-flex-flow > .field.v63-span-full { flex: 1 1 100% !important; }
+    .v69-flex-flow > .btn-group,
+    .v69-flex-flow > .v69-btn-field-item { flex: 0 0 auto !important; }
+
+    .v69-tb-item-draggable { transition: transform .12s, box-shadow .12s; }
+    .v69-tb-item-draggable:not(body.v63-lock-drag *):hover { cursor: grab; }
+    .v69-tb-dragging { opacity: .45 !important; outline: 2px dashed var(--primary) !important; }
+    .v69-tb-over { box-shadow: 0 0 0 2.5px var(--primary) !important; border-radius: 7px; }
+
+    body.v63-lock-resize .table-wrap,
+    body.v63-lock-resize .chart-wrap,
+    body.v63-lock-resize .modal-box,
+    body.v63-lock-resize .v63-float-rep,
+    [data-v63-screen-locked="1"] .table-wrap,
+    [data-v63-screen-locked="1"] .chart-wrap { resize: none !important; }
+    body.v63-lock-resize th .col-resizer,
+    body.v63-lock-resize #sidebarResizer,
+    [data-v63-screen-locked="1"] th .col-resizer { display: none !important; pointer-events: none !important; }
+    body.v63-lock-drag .col-draggable,
+    [data-v63-screen-locked="1"] .col-draggable { cursor: default !important; }
+
   </style>
 </head>
 <body>
@@ -2244,7 +2275,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v68</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v69</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -3892,7 +3923,7 @@
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
                       <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
-                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v68</div>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v69</div>
                     </div>
                     <div class="btn-group">
                       <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
@@ -3905,10 +3936,14 @@
               <div class="card" id="setCardLayoutResetV61" data-card-id="setCardLayoutResetV61" style="margin:0;background:var(--surface-2)">
                 <h4 style="margin:0 0 8px;color:var(--primary)">🧩 التحكم الكامل في السحب والترتيب والتسمية والمقاسات (منفصل لكل جهاز وشاشة)</h4>
                 <p style="font-size:12px;color:var(--muted);margin:0 0 8px">الجهاز الحالي: <strong id="v61DeviceProfileBadge">💻 لابتوب / ديسكتوب</strong> — اسحب أي حقل أو بطاقة من (<strong>⠿</strong>) لتغيير مكانه وترتيب زر <strong>Tab</strong>، أو دبل كليك على اسم أي حقل لتغيير تسميته، أو اسحب طرف الحقل لتكبيره وتصغيره. <strong style="color:var(--primary)">أقفال التخصيص لا تؤثر على التلوين نهائياً.</strong></p>
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;padding:8px 11px;border-radius:8px;background:var(--primary-soft);border:1.5px solid var(--primary)">
+                  <strong style="font-size:12.5px;color:var(--primary)" id="v69MasterLockLbl">🔓 وضع تعديل الشكل والمقاسات: مفتوح بالكامل</strong>
+                  <button type="button" class="btn btn-sm btn-danger" id="v69MasterLockBtn" onclick="toggleMasterCustomLockV69()">🔒 إيقاف كل تعديلات الشكل (قفل شامل)</button>
+                </div>
                 <div class="grid-3" style="gap:8px;margin-bottom:10px;background:var(--surface);padding:8px 10px;border-radius:8px;border:1px solid var(--border)">
-                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="v63AllowDragChk" checked onchange="toggleCustomLockPrefV63('allowDrag',this.checked)"> <span>⠿ السحب وإعادة الترتيب</span></label>
-                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="v63AllowRenameChk" checked onchange="toggleCustomLockPrefV63('allowRename',this.checked)"> <span>✎ تعديل أسماء الحقول (دبل كليك)</span></label>
-                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="v63AllowResizeChk" checked onchange="toggleCustomLockPrefV63('allowResize',this.checked)"> <span>⤢ تغيير مقاس الحقول بالماوس</span></label>
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="v63AllowDragChk" checked onchange="toggleCustomLockPrefV63('allowDrag',this.checked)"> <span>⠿ السحب وإعادة الترتيب (حقول/بطاقات/أزرار/أعمدة)</span></label>
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="v63AllowRenameChk" checked onchange="toggleCustomLockPrefV63('allowRename',this.checked)"> <span>✎ تعديل الأسماء والعناوين (دبل كليك وكليك يمين)</span></label>
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="v63AllowResizeChk" checked onchange="toggleCustomLockPrefV63('allowResize',this.checked)"> <span>⤢ تغيير المقاسات بالماوس (حقول/جداول/بطاقات/أعمدة)</span></label>
                 </div>
                 <div style="margin-bottom:10px">
                   <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px">🔒 قفل أو فتح التخصيص لكل شاشة على حدة (اضغط على اسم أي شاشة لقفلها أو فتحها):</div>
@@ -4054,9 +4089,9 @@
                 <div class="field"><label>لون الأرقام الموجبة</label><input type="color" id="csPosCol" value="#0f172a" style="height:34px"></div>
                 <div class="field"><label>لون الأرقام السالبة</label><input type="color" id="csNegCol" value="#dc2626" style="height:34px"></div>
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
-                <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
+                <div class="field"><label>تغيير القوائم والتواريخ والأرقام ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v68)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v69)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4344,6 +4379,7 @@
     <button type="button" class="btn btn-sm" id="wrapToggleBtn" onclick="toggleWrapTextUI()">↩️ التفاف: ON</button>
     <button type="button" class="btn btn-sm" id="resizeGripQuickBtn" onclick="toggleColResizeGripUI()">⇔ علامة الأعمدة</button>
     <button type="button" class="btn btn-sm btn-primary" onclick="autoFitAllVisibleTableColsV61();document.getElementById('tblToolsPop').classList.remove('open')">↔️ Auto-Fit الكل</button>
+    <button type="button" class="btn btn-sm btn-danger" id="v69QuickMasterLockBtn" style="grid-column:1/-1" onclick="toggleMasterCustomLockV69()">🔒 إيقاف تعديلات الشكل للنظام كله</button>
     <button type="button" class="btn btn-sm" id="v63QuickLockCurScreenBtn" style="grid-column:1/-1" onclick="toggleLockCurrentScreenV63()">🔓 قفل/فتح تخصيص هذه الشاشة</button>
     <button type="button" class="btn btn-sm btn-primary" style="grid-column:1/-1" onclick="document.getElementById('tblToolsPop').classList.remove('open');openSelectiveScreenResetModalV68()">↺ استعادة تنسيق هذه الشاشة (اختياري ومخصص)</button>
     <button type="button" class="btn btn-sm btn-warn" style="grid-column:1/-1" onclick="resetDeviceLayoutAndCardsV61();document.getElementById('tblToolsPop').classList.remove('open')">↩️ استعادة كل الشاشات على هذا الجهاز</button>
@@ -4941,7 +4977,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '68', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '69', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedV54 = localStorage.getItem(PW_VER_KEY_V54);
@@ -5092,7 +5128,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v68', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v69', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -5149,7 +5185,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v68', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v69', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -12439,6 +12475,28 @@ STATE.wheelSelectEnabled = localStorage.getItem('winget_wheel_select') !== 'No';
       const y = dt.getFullYear(), m = String(dt.getMonth() + 1).padStart(2, '0'), d = String(dt.getDate()).padStart(2, '0');
       dtInp.value = `${y}-${m}-${d}`;
       fireDebouncedChange(dtInp);
+      return;
+    }
+
+    
+    const numInp = e.target.closest && e.target.closest('input[type="number"]');
+    if (numInp && document.activeElement === numInp && !numInp.readOnly && !numInp.disabled) {
+      e.preventDefault();
+      const rawStep = String(numInp.getAttribute('step') || '').trim().toLowerCase();
+      let baseStep = (!rawStep || rawStep === 'any') ? 1 : (Number(rawStep) || 1);
+      if (e.shiftKey) baseStep = baseStep * 10;
+      else if (e.ctrlKey) baseStep = 0.01;
+      else if (e.altKey) baseStep = 0.1;
+      const curVal = Number(numInp.value);
+      let nextVal = (isFinite(curVal) ? curVal : 0) + (-dir * baseStep);
+      const minAttr = numInp.getAttribute('min');
+      const maxAttr = numInp.getAttribute('max');
+      if (minAttr !== null && minAttr !== '' && isFinite(Number(minAttr))) nextVal = Math.max(Number(minAttr), nextVal);
+      if (maxAttr !== null && maxAttr !== '' && isFinite(Number(maxAttr))) nextVal = Math.min(Number(maxAttr), nextVal);
+      nextVal = Math.round(nextVal * 10000) / 10000;
+      numInp.value = String(nextVal);
+      numInp.dispatchEvent(new Event('input', { bubbles: true }));
+      fireDebouncedChange(numInp);
     }
   }, { passive: false });
 })();
@@ -16790,8 +16848,8 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '68');
-    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '68';
+    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '69');
+    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '69';
     const verTxt = (window.__WINGET_STANDALONE__ && srvVer && cliVer && srvVer !== cliVer)
       ? (STATE.lang === 'en' ? `UI v${cliVer} / API v${srvVer}` : `واجهة v${cliVer} / سيرفر v${srvVer}`)
       : (`${baseTxt} v${cliVer}`);
@@ -29827,7 +29885,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 68;
+const WINGET_LOCAL_APP_VER_V50 = 69;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -33467,7 +33525,7 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V68 — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V69 — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
   a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`;
@@ -34604,7 +34662,7 @@ async function revokeAllSessionsUI() {
       }
     });
     if (window.console && typeof console.log === 'function') {
-      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V68)', 'color:#dc2626;font-size:16px;font-weight:900');
+      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V69)', 'color:#dc2626;font-size:16px;font-weight:900');
       console.log('%cلا تلصق أي كود هنا من أي شخص مجهول. السيرفر محمي ببوابة Zero-Trust ولا يقبل أي طلب بدون توقيع جلسة مشفّر.', 'color:#1e3a8a;font-size:12px;font-weight:700');
     }
   } catch (e) {}
@@ -35139,7 +35197,11 @@ function initUniversalFieldCustomizerV63(rootEl) {
 
       
       if (!isMob && savedSizes[fUid]) {
-        if (savedSizes[fUid].w >= 110) f.style.width = savedSizes[fUid].w + 'px';
+        if (savedSizes[fUid].w >= 110) {
+          f.style.width = savedSizes[fUid].w + 'px';
+          f.classList.add('v69-has-custom-w');
+          if (grid && !grid.classList.contains('v69-flex-flow')) grid.classList.add('v69-flex-flow');
+        }
         if (savedSizes[fUid].h >= 48) f.style.height = savedSizes[fUid].h + 'px';
       }
 
@@ -35266,6 +35328,17 @@ if (!window._v63FieldResizeUpBound) {
         const m = loadJsonLsV62(getFieldSizesKeyV63());
         m[fr.uid] = { w: nw, h: nh };
         saveJsonLsV62(getFieldSizesKeyV63(), m);
+        if (Math.abs(nw - fr.w) >= 8) {
+          fr.el.classList.add('v69-has-custom-w');
+          const pGrid = fr.el.parentElement;
+          if (pGrid && pGrid.matches('.v63-field-grid, .filter-box, .grid-2, .grid-3, .grid-4, .grid-5')) {
+            pGrid.classList.add('v69-flex-flow');
+            
+            Array.from(pGrid.children).forEach(ch => {
+              if (ch.classList.contains('field') && !ch.querySelector('input, select, textarea')) ch.classList.add('v69-btn-field-item');
+            });
+          }
+        }
       }
     }
     window._v63ActiveFieldRz = null;
@@ -35572,19 +35645,23 @@ function openPartialReturnModalV67(jvOverride) {
     const sumAll = Math.round(arr.reduce((s, l) => s + (Number(l.amount) || 0), 0) * 10000) / 10000;
     const wasBalanced = Math.abs(sumAll) < 0.0005 && arr.length > 1;
     let detectedPayLabel = 'نقدي (كاش الخزنة)';
+    let detectedMode = 'cash', detectedPayAcc = '';
     let payLineIdx = -1;
     if (wasBalanced) {
       payLineIdx = arr.findIndex(l => (Number(l.amount) || 0) < 0 && (l.type === 'Affliates' || l.type === 'Affiliates'));
       if (payLineIdx === -1) payLineIdx = arr.findIndex(l => (Number(l.amount) || 0) < 0);
-      if (payLineIdx >= 0) detectedPayLabel = 'حساب الدفع الأصلي: ' + arr[payLineIdx].category;
+      if (payLineIdx >= 0) {
+        detectedMode = 'account';
+        detectedPayAcc = String(arr[payLineIdx].category || '');
+        detectedPayLabel = detectedPayAcc;
+      }
     }
 
-    
     const retLines = arr.filter((l, idx) => idx !== payLineIdx && l.type !== 'Memo');
     const usableLines = retLines.length ? retLines : arr.filter(l => l.type !== 'Memo');
     if (!usableLines.length) return toast('لا توجد سطور مالية قابلة للمرتجع في هذا القيد', true);
 
-    STATE._partialRetDataV67 = { origJv: jv, lines: usableLines, detectedPayLabel };
+    STATE._partialRetDataV67 = { origJv: jv, lines: usableLines, detectedPayLabel, detectedMode, detectedPayAcc };
     const today = new Date().toISOString().slice(0, 10);
     const affAccs = (STATE.meta?.coa || []).filter(c => (c.type === 'Affliates' || c.type === 'Affiliates') && c.active !== 'No');
     const affOpts = affAccs.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
@@ -35614,15 +35691,18 @@ function openPartialReturnModalV67(jvOverride) {
       </div>
       <div style="background:var(--surface-2);padding:10px;border-radius:10px;border:1px solid var(--border);margin-bottom:10px">
         <div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:7px">💳 كيف تم استرداد المبلغ (طريقة الرد)؟</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-          <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700">
-            <input type="radio" name="prRefModeV67" value="same" checked onchange="onPartialRefModeChangeV67()"> 🔄 نفس الطريقة الأصلية (<span style="color:var(--primary)">${esc(detectedPayLabel)}</span>)
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:8px">
+          <label style="display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700;line-height:1.35">
+            <input type="radio" name="prRefModeV67" value="same" checked onchange="onPartialRefModeChangeV67()" style="flex-shrink:0">
+            <span>🔄 نفس الطريقة الأصلية<br><small style="color:var(--primary)">${esc(detectedPayLabel)}</small></span>
           </label>
-          <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700">
-            <input type="radio" name="prRefModeV67" value="cash" onchange="onPartialRefModeChangeV67()"> 💵 نقدي (كاش الخزنة)
+          <label style="display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700;line-height:1.35">
+            <input type="radio" name="prRefModeV67" value="cash" onchange="onPartialRefModeChangeV67()" style="flex-shrink:0">
+            <span>💵 نقدي (كاش الخزنة)</span>
           </label>
-          <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700">
-            <input type="radio" name="prRefModeV67" value="account" onchange="onPartialRefModeChangeV67()"> 💳 فيزا / بنك / محفظة أخرى
+          <label style="display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700;line-height:1.35">
+            <input type="radio" name="prRefModeV67" value="account" onchange="onPartialRefModeChangeV67()" style="flex-shrink:0">
+            <span>💳 فيزا / بنك / محفظة أخرى</span>
           </label>
         </div>
         <div id="prRefAccWrapV67" style="display:none;margin-bottom:8px">
@@ -35698,6 +35778,8 @@ function submitPartialReturnV67() {
     date: document.getElementById('prDateInpV67')?.value || new Date().toISOString().slice(0, 10),
     refundMethod: refundMethod,
     refundAccount: refundAccount,
+    detectedMode: data.detectedMode || '',
+    detectedPayAcc: data.detectedPayAcc || '',
     reason: (document.getElementById('prReasonInpV67')?.value || '').trim(),
     items: chosen,
     manualMode: STATE.calcMode === 'Manual'
@@ -35763,7 +35845,7 @@ function openSelectiveScreenResetModalV68() {
       <div style="font-size:12px;font-weight:800;margin-bottom:6px">2️⃣ اختر بالضبط ماذا تريد استعادته للافتراضي:</div>
       <div style="display:grid;grid-template-columns:1fr;gap:6px;background:var(--surface-2);padding:10px;border-radius:10px;border:1px solid var(--border)">
         <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer"><input type="checkbox" id="v68RstFieldSizes" checked> 📐 مقاسات الحقول وخانات الإدخال والفلاتر (العرض والطول)</label>
-        <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer"><input type="checkbox" id="v68RstFieldOrder" checked> ⠿ ترتيب الحقول ومسار زر Tab</label>
+        <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer"><input type="checkbox" id="v68RstFieldOrder" checked> ⠿ ترتيب الحقول والأزرار العلوية ومسار زر Tab</label>
         <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer"><input type="checkbox" id="v68RstCards" checked> 🧩 مقاسات وترتيب البطاقات وبطاقات الأرقام (KPIs)</label>
         <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer"><input type="checkbox" id="v68RstTables" checked> 📊 عرض وترتيب أعمدة الجداول وحاويات الجداول</label>
         <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer"><input type="checkbox" id="v68RstNames"> ✎ الأسماء والعناوين المعدّلة (حقول / بطاقات / أعمدة)</label>
@@ -35834,7 +35916,8 @@ function executeSelectiveScreenResetV68() {
   
   if (doFieldSizes) {
     pruneLsMap(getFieldSizesKeyV63(), k => screenFuids.has(k) || k.startsWith(tgt.secId + '_') || Array.from(screenFgrids).some(g => k.startsWith(g + '__')));
-    secEl.querySelectorAll('.field.v63-f-resizable').forEach(f => { f.style.width = ''; f.style.height = ''; });
+    secEl.querySelectorAll('.field.v63-f-resizable').forEach(f => { f.style.width = ''; f.style.height = ''; f.classList.remove('v69-has-custom-w'); });
+    secEl.querySelectorAll('.v69-flex-flow').forEach(g => g.classList.remove('v69-flex-flow'));
   }
 
   
@@ -35940,6 +36023,282 @@ if (_v67OpenTabForV68) {
   };
 }
 window.addEventListener('DOMContentLoaded', () => { setTimeout(attachPerScreenResetBtnV68, 220); });
+
+
+
+
+
+
+
+function getToolbarOrderKeyV69() {
+  return 'winget_toolbar_order_v69_' + (typeof getDeviceProfileV61 === 'function' ? getDeviceProfileV61() : 'desktop');
+}
+
+function toggleMasterCustomLockV69() {
+  const cfg = getCustomLocksV63();
+  const anyUnlocked = cfg.allowDrag || cfg.allowRename || cfg.allowResize;
+  const targetVal = !anyUnlocked; 
+  cfg.allowDrag = targetVal;
+  cfg.allowRename = targetVal;
+  cfg.allowResize = targetVal;
+  saveCustomLocksV63(cfg);
+  toast(targetVal
+    ? '🔓 تم فتح كل تعديلات الشكل والمقاسات والتسمية (التلوين يعمل دائماً)'
+    : '🔒 تم إيقاف كل تعديلات الشكل والمقاسات والتسمية بالكامل (التلوين يعمل بحرية)');
+}
+
+
+const _v68ApplyCustomLocks = applyCustomLocksToDomV63;
+applyCustomLocksToDomV63 = function() {
+  _v68ApplyCustomLocks();
+  const cfg = getCustomLocksV63();
+  const allLocked = !cfg.allowDrag && !cfg.allowRename && !cfg.allowResize;
+  const mLbl = document.getElementById('v69MasterLockLbl');
+  const mBtn = document.getElementById('v69MasterLockBtn');
+  const qMBtn = document.getElementById('v69QuickMasterLockBtn');
+  if (mLbl) {
+    mLbl.textContent = allLocked
+      ? '🔒 وضع تعديل الشكل والمقاسات: مقفول بالكامل (التلوين يعمل بحرية)'
+      : '🔓 وضع تعديل الشكل والمقاسات: مفتوح (يمكنك التخصيص بحرية)';
+    mLbl.style.color = allLocked ? 'var(--danger)' : 'var(--primary)';
+  }
+  if (mBtn) {
+    mBtn.textContent = allLocked ? '🔓 فتح تعديلات الشكل والمقاسات' : '🔒 إيقاف كل تعديلات الشكل (قفل شامل)';
+    mBtn.className = allLocked ? 'btn btn-sm btn-success' : 'btn btn-sm btn-danger';
+  }
+  if (qMBtn) {
+    qMBtn.textContent = allLocked ? '🔓 فتح تعديلات الشكل للنظام كله' : '🔒 إيقاف تعديلات الشكل للنظام كله';
+    qMBtn.className = allLocked ? 'btn btn-sm btn-success' : 'btn btn-sm btn-danger';
+  }
+  
+  document.querySelectorAll('[data-v69-tb-item]').forEach(el => {
+    const locked = !cfg.allowDrag || isScreenCustomizationLockedV63(resolveElementScreenKeyV63(el));
+    el.setAttribute('draggable', locked ? 'false' : 'true');
+  });
+};
+
+
+document.addEventListener('dragstart', e => {
+  const el = e.target;
+  if (!el || !el.nodeType || el.nodeType !== 1) return;
+  if (el.closest('.card, .kpi-card, .subtab-btn, .field, th.col-draggable, [data-v69-tb-item]')) {
+    const cfg = getCustomLocksV63();
+    const scrKey = resolveElementScreenKeyV63(el);
+    if (!cfg.allowDrag || isScreenCustomizationLockedV63(scrKey)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }
+}, true);
+
+
+const _v68RenameFromPop = typeof renameCurrentElementFromPop === 'function' ? renameCurrentElementFromPop : null;
+if (_v68RenameFromPop) {
+  renameCurrentElementFromPop = async function() {
+    const cfg = getCustomLocksV63();
+    const ctx = window._alignCtx;
+    const scrKey = ctx && ctx.el ? resolveElementScreenKeyV63(ctx.el) : '';
+    if (!cfg.allowRename || isScreenCustomizationLockedV63(scrKey)) {
+      closeAlignPop();
+      return toast('🔒 تعديل الأسماء والعناوين مقفول حالياً (افتحه من الضبط ← التحكم في التخصيص)');
+    }
+    return _v68RenameFromPop.apply(this, arguments);
+  };
+}
+
+
+function getTbItemKeyV69(el, idx) {
+  if (el.id) return 'id_' + el.id;
+  const oc = el.getAttribute('onclick') || '';
+  if (oc) return 'oc_' + oc.replace(/\s+/g, '').slice(0, 32);
+  const sp = el.querySelector('[id]');
+  if (sp && sp.id) return 'cid_' + sp.id;
+  const di = el.querySelector('[data-i18n]');
+  if (di && di.getAttribute('data-i18n')) return 'i18n_' + di.getAttribute('data-i18n');
+  return 'pos_' + idx;
+}
+
+function initUniversalToolbarDragV69(rootEl) {
+  const root = rootEl || document;
+  const savedAll = loadJsonLsV62(getToolbarOrderKeyV69());
+  const cfg = getCustomLocksV63();
+
+  const bars = [];
+  const seen = new Set();
+  root.querySelectorAll('.tab-sec .card > .card-hdr > .btn-group, .tab-sec .quick-tpl-bar, .tab-sec .entry-inline-bar > .btn-group').forEach((bar, bIdx) => {
+    if (seen.has(bar) || bar.closest('.modal-box')) return;
+    const kids = Array.from(bar.children).filter(ch => ch.nodeType === 1 && ch.tagName !== 'SCRIPT' && ch.tagName !== 'STYLE');
+    if (kids.length < 2) return;
+    seen.add(bar);
+    const scrKey = resolveElementScreenKeyV63(bar) || 'sec';
+    const barUid = bar.dataset.v69TbUid || bar.id || (scrKey + '_tb_' + bIdx);
+    bar.dataset.v69TbUid = barUid;
+    bars.push({ bar, barUid, scrKey, kids });
+  });
+
+  
+  root.querySelectorAll('[data-fgrid]').forEach(g => {
+    const kids = Array.from(g.children).filter(ch => ch.classList.contains('field'));
+    const hasBtnOnly = kids.some(ch => !ch.querySelector('input, select, textarea'));
+    if (!hasBtnOnly || kids.length < 2) return;
+    kids.forEach((ch, idx) => {
+      if (!ch.querySelector('input, select, textarea')) {
+        ch.classList.add('v69-btn-field-item');
+        if (!ch.dataset.v63Fuid) ch.dataset.v63Fuid = g.dataset.fgrid + '__btn_' + idx;
+        if (!ch.dataset.v63OrigIdx) ch.dataset.v63OrigIdx = String(idx);
+      }
+    });
+  });
+
+  let dragItem = null, dragBarUid = '';
+
+  bars.forEach(({ bar, barUid, scrKey, kids }) => {
+    kids.forEach((el, i) => {
+      if (!el.dataset.v69TbItem) el.dataset.v69TbItem = getTbItemKeyV69(el, i);
+      if (!el.dataset.v69TbOrigIdx) el.dataset.v69TbOrigIdx = String(i);
+      el.classList.add('v69-tb-item-draggable');
+      const locked = !cfg.allowDrag || isScreenCustomizationLockedV63(scrKey);
+      el.setAttribute('draggable', locked ? 'false' : 'true');
+    });
+
+    
+    const savedOrd = savedAll[barUid];
+    if (Array.isArray(savedOrd) && savedOrd.length) {
+      const curOrd = Array.from(bar.children).map(ch => ch.dataset.v69TbItem).filter(Boolean);
+      const desired = savedOrd.filter(k => curOrd.includes(k)).concat(curOrd.filter(k => !savedOrd.includes(k)));
+      if (desired.length === curOrd.length && desired.some((k, idx) => curOrd[idx] !== k)) {
+        desired.forEach(k => {
+          const t = Array.from(bar.children).find(ch => ch.dataset.v69TbItem === k);
+          if (t) bar.appendChild(t);
+        });
+      }
+    }
+
+    kids.forEach(el => {
+      if (el.dataset.v69TbBound === '1') return;
+      el.dataset.v69TbBound = '1';
+
+      el.addEventListener('dragstart', e => {
+        
+        if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
+          if (e.target === document.activeElement) { e.preventDefault(); return; }
+        }
+        const liveCfg = getCustomLocksV63();
+        if (!liveCfg.allowDrag || isScreenCustomizationLockedV63(resolveElementScreenKeyV63(el))) {
+          e.preventDefault(); return;
+        }
+        dragItem = el; dragBarUid = barUid;
+        el.classList.add('v69-tb-dragging');
+        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', el.dataset.v69TbItem); }
+      });
+
+      el.addEventListener('dragend', () => {
+        el.classList.remove('v69-tb-dragging');
+        bar.querySelectorAll('.v69-tb-over').forEach(x => x.classList.remove('v69-tb-over'));
+        dragItem = null; dragBarUid = '';
+      });
+
+      el.addEventListener('dragover', e => {
+        if (!dragItem || dragItem === el || dragBarUid !== barUid) return;
+        e.preventDefault();
+        el.classList.add('v69-tb-over');
+      });
+
+      el.addEventListener('dragleave', () => el.classList.remove('v69-tb-over'));
+
+      el.addEventListener('drop', e => {
+        if (!dragItem || dragItem === el || dragBarUid !== barUid) return;
+        e.preventDefault();
+        el.classList.remove('v69-tb-over');
+        const sibs = Array.from(bar.children);
+        if (sibs.indexOf(dragItem) < sibs.indexOf(el)) el.after(dragItem);
+        else el.before(dragItem);
+        const newOrd = Array.from(bar.children).map(ch => ch.dataset.v69TbItem).filter(Boolean);
+        const allM = loadJsonLsV62(getToolbarOrderKeyV69());
+        allM[barUid] = newOrd;
+        saveJsonLsV62(getToolbarOrderKeyV69(), allM);
+        window._v69JustDraggedBtnTs = Date.now();
+        toast('✅ تم حفظ ترتيب أزرار الشريط العلوي لهذا الجهاز');
+      });
+
+      
+      el.addEventListener('click', e => {
+        if (window._v69JustDraggedBtnTs && (Date.now() - window._v69JustDraggedBtnTs) < 280) {
+          e.preventDefault(); e.stopPropagation();
+        }
+      }, true);
+    });
+  });
+}
+
+
+const _v68ExecSelReset = executeSelectiveScreenResetV68;
+executeSelectiveScreenResetV68 = function() {
+  const scope = document.querySelector('input[name="v68RstScope"]:checked')?.value || 'screen';
+  const doFieldOrder = !!document.getElementById('v68RstFieldOrder')?.checked;
+  const tgt = getActiveScreenResetTargetV68();
+  const isAll = (scope === 'all');
+  const secEl = isAll ? document : (document.getElementById(tgt.secId) || document);
+
+  if (doFieldOrder) {
+    try {
+      const tbKey = getToolbarOrderKeyV69();
+      if (isAll) {
+        localStorage.removeItem(tbKey);
+      } else {
+        const obj = JSON.parse(localStorage.getItem(tbKey) || '{}') || {};
+        const screenBarIds = new Set();
+        secEl.querySelectorAll('[data-v69-tb-uid]').forEach(b => screenBarIds.add(b.dataset.v69TbUid));
+        Object.keys(obj).forEach(k => { if (screenBarIds.has(k) || k.startsWith(tgt.secId + '_')) delete obj[k]; });
+        localStorage.setItem(tbKey, JSON.stringify(obj));
+      }
+      secEl.querySelectorAll('[data-v69-tb-uid]').forEach(bar => {
+        const kids = Array.from(bar.children).filter(ch => ch.dataset.v69TbOrigIdx !== undefined);
+        kids.sort((a, b) => (Number(a.dataset.v69TbOrigIdx) || 0) - (Number(b.dataset.v69TbOrigIdx) || 0));
+        kids.forEach(k => bar.appendChild(k));
+      });
+    } catch (e) {}
+  }
+  return _v68ExecSelReset();
+};
+
+const _v68GlobalReset = resetDeviceLayoutAndCardsV61;
+resetDeviceLayoutAndCardsV61 = async function() {
+  const confirmed = await _v68GlobalReset();
+  if (!confirmed) return false;
+  try {
+    localStorage.removeItem(getToolbarOrderKeyV69());
+    localStorage.removeItem(getFieldOrderKeyV63());
+  } catch (e) {}
+  document.querySelectorAll('.v69-flex-flow').forEach(g => g.classList.remove('v69-flex-flow'));
+  document.querySelectorAll('.v69-has-custom-w').forEach(f => f.classList.remove('v69-has-custom-w'));
+  document.querySelectorAll('[data-v69-tb-uid]').forEach(bar => {
+    const kids = Array.from(bar.children).filter(ch => ch.dataset.v69TbOrigIdx !== undefined);
+    kids.sort((a, b) => (Number(a.dataset.v69TbOrigIdx) || 0) - (Number(b.dataset.v69TbOrigIdx) || 0));
+    kids.forEach(k => bar.appendChild(k));
+  });
+  return true;
+};
+
+
+const _v68OpenTabForV69 = typeof openTab === 'function' ? openTab : null;
+if (_v68OpenTabForV69) {
+  openTab = function() {
+    const r = _v68OpenTabForV69.apply(this, arguments);
+    setTimeout(() => {
+      const actSec = document.querySelector('.tab-sec.active') || document.getElementById('sec-' + (STATE.currentTab || 'dash'));
+      initUniversalToolbarDragV69(actSec || document);
+      applyCustomLocksToDomV63();
+    }, 65);
+    return r;
+  };
+}
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    initUniversalToolbarDragV69(document);
+    applyCustomLocksToDomV63();
+  }, 280);
+});
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

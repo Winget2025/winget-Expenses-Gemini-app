@@ -2177,6 +2177,20 @@
     }
     .v63-scr-lock-pill:hover { border-color: var(--primary); }
 
+  
+     
+    .row-resize-guide {
+      position: fixed; left: 0; right: 0; height: 2px; background: var(--primary);
+      z-index: 9998; pointer-events: none; display: none;
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.55);
+    }
+    .v67-ctx-resume-pill {
+      position: fixed; bottom: 14px; left: 14px; z-index: 6500;
+      display: none; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 99px; background: #0f1d4a; color: #fff; font-size: 11.5px;
+      font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,.28); cursor: pointer; border: 1px solid rgba(255,255,255,.25);
+    }
+
   </style>
 </head>
 <body>
@@ -2230,7 +2244,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v65</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v67</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -2461,8 +2475,9 @@
               </div>
               <input type="text" id="recallJvInput" data-i18n-ph="ph_jv_num" style="width:105px" data-f3="jv_recall">
               <button class="btn btn-sm" onclick="recallJVUI(false)">🔍 <span data-i18n="btn_recall">استدعاء للتعديل</span></button>
-              <button class="btn btn-sm" onclick="recallJVUI(true)">📑 <span data-i18n="btn_duplicate">تكرار</span></button>
-              <button class="btn btn-sm btn-warn" onclick="reverseJVUI()">↩️ <span data-i18n="btn_reverse">عكس</span></button>
+              <button class="btn btn-sm" onclick="duplicateCurrentOrRecalledJVUI()" title="نسخ القيد الحالي أو المستدعى برقم قيد جديد">📑 <span data-i18n="btn_duplicate">نسخ لقيد جديد</span></button>
+              <button class="btn btn-sm" style="background:var(--primary-soft);color:var(--primary);border-color:var(--primary)" onclick="openPartialReturnModalV67()" title="مرتجع جزئي لبعض بنود القيد (كاش أو فيزا أو نفس الطريقة)">🔄 مرتجع جزئي</button>
+              <button class="btn btn-sm btn-warn" onclick="reverseJVUI()" title="رد / عكس القيد بالكامل">↩️ <span data-i18n="btn_reverse">عكس / رد كامل</span></button>
               <button class="btn btn-success btn-sm" onclick="exportEntryDraftExcel()">📥 Excel</button>
               <button type="button" class="btn btn-sm" id="togglePurchColsBtn" onclick="togglePurchaseColsUI()" title="إظهار أو إخفاء أعمدة الصنف والكمية والمحل (اختياري)">🛒 تفاصيل الصنف: ON</button>
               <button type="button" class="btn btn-sm" onclick="autoSplitEntryLinesFromDescV42()" title="تفصيص البيان تلقائياً إلى: الصنف &#43; الكمية/الوحدة &#43; المحل/الجهة">🪄 تفصيص البيان</button>
@@ -2481,8 +2496,12 @@
           <div class="edit-banner no-print" id="entryEditBanner">
             <span id="entryEditBannerTxt">✏️ وضع تعديل القيد</span>
             <div class="btn-group">
-              <button type="button" class="btn btn-sm btn-warn" onclick="openSplitEditingJvModalUI()" title="فصل بعض سطور هذا القيد إلى رقم قيد JV جديد مستقل">✂️ فصل سطور لقيد جديد</button>
-              <button class="btn btn-sm" onclick="cancelEditJV()">↩️ <span data-i18n="btn_cancel_edit">إلغاء التعديل</span></button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="printJournalVoucher()" title="طباعة هذا القيد">🖨️ طباعة</button>
+              <button type="button" class="btn btn-sm" onclick="duplicateCurrentOrRecalledJVUI()" title="نسخ هذا القيد برقم قيد جديد">📑 نسخ لقيد جديد</button>
+              <button type="button" class="btn btn-sm" style="background:var(--primary-soft);color:var(--primary);border-color:var(--primary)" onclick="openPartialReturnModalV67()" title="مرتجع جزء من القيد">🔄 مرتجع جزئي</button>
+              <button type="button" class="btn btn-sm btn-warn" onclick="reverseJVUI()" title="رد / عكس القيد بالكامل">↩️ عكس كامل</button>
+              <button type="button" class="btn btn-sm btn-warn" onclick="openSplitEditingJvModalUI()" title="فصل بعض سطور هذا القيد إلى رقم قيد JV جديد مستقل">✂️ فصل سطور</button>
+              <button class="btn btn-sm" onclick="cancelEditJV()">✕ <span data-i18n="btn_cancel_edit">إلغاء التعديل</span></button>
               <button class="btn btn-sm btn-danger" onclick="deleteEditingJVUI()">🗑️ <span data-i18n="btn_del_jv_perm">حذف القيد نهائياً</span></button>
             </div>
           </div>
@@ -3435,7 +3454,7 @@
                 <div class="field"><label>تاريخ المطابقة AllocDate (من/إلى)</label><div style="display:flex;gap:4px"><input type="date" id="mAllocF"><input type="date" id="mAllocT"></div></div>
                 <div class="field"><label>تاريخ الإدخال EntryDate (من/إلى)</label><div style="display:flex;gap:4px"><input type="date" id="mEntF"><input type="date" id="mEntT"></div></div>
                 <div class="field"><label>آخر تعديل LastEdit (من/إلى)</label><div style="display:flex;gap:4px"><input type="date" id="mEdF"><input type="date" id="mEdT"></div></div>
-                <div class="field" style="grid-column:span 2;justify-content:flex-end;flex-direction:row;align-items:flex-end;gap:6px">
+                <div class="btn-group" style="grid-column:span 2;justify-content:flex-end;align-items:flex-end;gap:6px">
                   <button class="btn btn-primary btn-sm" onclick="runMaintQuery()">🔍 <span data-i18n="btn_run_maint">تشغيل التقرير</span></button>
                   <button class="btn btn-sm" onclick="clearMaintFilters()">🧹</button>
                   <button class="btn btn-success btn-sm" onclick="exportTableStyled('maintTable','DB_Maintenance')">📥 Excel</button>
@@ -3873,7 +3892,7 @@
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
                       <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
-                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v65</div>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v67</div>
                     </div>
                     <div class="btn-group">
                       <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
@@ -4036,7 +4055,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v65)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v67)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field" style="justify-content:flex-end"><button class="btn btn-primary btn-sm" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4425,6 +4444,12 @@
       <button type="button" class="btn btn-sm" style="flex:1;justify-content:center" onclick="setExactColWidthFromPop()">📏 تحديد العرض</button>
     </div>
     <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" id="alignRenameBtn" onclick="renameCurrentElementFromPop()">✏️ إعادة تسمية النص / العنوان</button>
+  </div>
+  <div id="alignQuickStudioV67" style="margin-top:7px;padding-top:7px;border-top:1px dashed var(--border);display:grid;grid-template-columns:1fr 1fr;gap:5px">
+    <button type="button" class="btn btn-sm" style="justify-content:center" onclick="toggleFavFromAlignPopV67()">⭐ تثبيت/إزالة مفضلة</button>
+    <button type="button" class="btn btn-sm" style="justify-content:center" onclick="copyAlignTargetTextV67()">📋 نسخ النص</button>
+    <button type="button" class="btn btn-sm" style="grid-column:1/-1;justify-content:center" id="alignManageRenBtnV67" onclick="openRenamedTitlesManagerModalV67()">📝 إدارة كل العناوين المعدّلة (0)</button>
+    <button type="button" class="btn btn-sm" style="grid-column:1/-1;justify-content:center;color:var(--muted)" onclick="togglePauseContextMenuV67(true)">🔒 إيقاف قائمة كليك يمين مؤقتاً (أو Shift+كليك يمين للمتصفح)</button>
   </div>
 </div>
 <button type="button" class="daily-side-rail-btn no-print" id="dailySideRailBtn" onclick="toggleDailyDrawer()" title="فتح القائمة الجانبية: الساعة &#43; الآية والحكمة &#43; الأجندة">📅<br>يومي</button>
@@ -4913,7 +4938,7 @@ async function triggerPwaInstall() {
           } catch (e) {}
         }
         const cached = await idbGet('auth_status');
-        doneOk(cached || { version: '65', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk(cached || { version: '67', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedV54 = localStorage.getItem(PW_VER_KEY_V54);
@@ -5064,7 +5089,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v65', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v67', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -5121,7 +5146,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v65', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v67', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -5914,10 +5939,18 @@ async function deleteEditingJVUI() {
     else runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
   }, t('syncing'));
 }
-async function reverseJVUI() {
-  const jv = document.getElementById('recallJvInput').value; if (!jv) return;
-  if (!(await uiConfirm(`هل تريد إنشاء قيد عكسي كامل للقيد #${jv}؟`, '↩️ عكس قيد'))) return;
-  runGAS('reverseJV', [jv], res => { toast(`↩️ JV #${res.jv}`); runGAS('getAppBootPayload', [], b => applyBootPayload(b), false); }, t('syncing'));
+async function reverseJVUI(jvOverride) {
+  const jv = String(jvOverride || STATE.editingJV || document.getElementById('recallJvInput')?.value || '').trim();
+  if (!jv) return toast('اكتب رقم القيد أو استدعِ قيداً أولاً', true);
+  if (!(await uiConfirm(`هل تريد إنشاء قيد عكسي / رد كامل للقيد #${jv} بتاريخ اليوم؟`, '↩️ عكس / رد كامل'))) return;
+  runGAS('reverseJV', [jv], res => {
+    toast(`↩️ تم إنشاء قيد العكس الكامل برقم #${res.jv}`);
+    if (res.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(res.nextJV);
+    STATE.loadedTabs.db = false;
+    if (res && res.deferredCalc) { STATE.pendingCalcs++; updateCalcModeUI(); }
+    else runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+    if (typeof showEntryPostSaveBar === 'function') showEntryPostSaveBar(res.jv, []);
+  }, t('syncing'));
 }
 
 
@@ -6475,7 +6508,26 @@ async function togglePasswordLockUI(enabled) {
     toast(res.lockEnabled ? '🔒 Password Lock ON' : '🔓 Password Lock OFF');
   }, t('syncing'));
 }
-function changePasswordUI() { runGAS('changePassword', [document.getElementById('sOldPw').value, document.getElementById('sNewPw').value], () => { document.getElementById('sOldPw').value=''; document.getElementById('sNewPw').value=''; document.getElementById('sPwLockToggle').checked=true; toast('🔑 ✅'); }, t('syncing')); }
+function changePasswordUI() {
+  const oldEl = document.getElementById('sOldPw'), newEl = document.getElementById('sNewPw');
+  const oldPw = oldEl ? oldEl.value : '', newPw = newEl ? newEl.value : '';
+  if (!newPw || newPw.length < 8) return toast('🔐 كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل', true);
+  runGAS('changePassword', [oldPw, newPw], () => {
+    if (oldEl) oldEl.value = '';
+    if (newEl) newEl.value = '';
+    const tog = document.getElementById('sPwLockToggle');
+    if (tog) tog.checked = true;
+    STATE.usingDefaultPw = false;
+    if (typeof updateDefaultPwWarnBannerV46 === 'function') updateDefaultPwWarnBannerV46(false);
+    try { localStorage.removeItem('winget_pwa_pwver_v54'); localStorage.removeItem('winget_pwa_pwhash_v19'); } catch (e) {}
+    if (typeof hasAndroidBioSaved === 'function' && hasAndroidBioSaved()) {
+      try { window.WingetAndroidBio.clear(); } catch (e) {}
+      if (typeof refreshAndroidBioUI === 'function') refreshAndroidBioUI();
+    }
+    toast('✅ تم تحديث كلمة المرور وتدوير الجلسات — يرجى الدخول بكلمة المرور الجديدة');
+    setTimeout(() => { if (typeof lockAppNow === 'function') lockAppNow(); }, 700);
+  }, t('syncing'));
+}
 function saveTopNSettingsUI() { runGAS('saveGeneralSettings', [{ TopNEnabled: document.getElementById('sTopNEnabled').value, TopNCount: document.getElementById('sTopNCount').value, TopNType: document.getElementById('sTopNType').value, TopNScope: document.getElementById('sTopNScope').value, TopNExpenseColor: document.getElementById('sTopNExpColor').value, TopNIncomeColor: document.getElementById('sTopNIncColor').value }], res => { STATE.meta = res.meta; STATE.loadedTabs.db = false; toast('✅'); }, t('syncing')); }
 function saveAiConfigUI() { runGAS('saveGeminiConfig', [document.getElementById('sAiKey').value, document.getElementById('sAiModel').value], res => { STATE.meta.aiStatus = res.aiStatus; document.getElementById('sAiKey').value=''; populateSettingsUI(); toast('✅'); }, t('syncing')); }
 function testAiKeyUI() { runGAS('testGeminiConnection', [], r => toast('✅ ' + r.reply), t('syncing')); }
@@ -8136,6 +8188,7 @@ openEditDbRowModal = function(r) {
       </div>
     </div>
     ${allocBanner}
+    ${(String(r.entryMode || '') === 'DOUBLE' && r.jv) ? `<div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;background:var(--warning-soft);color:var(--warning);font-size:11.5px;font-weight:700">⚠️ هذا السطر جزء من قيد مزدوج متوازن (#${esc(String(r.jv))}) — لو محتاج تغيّر <strong>المبلغ</strong> يفضّل الضغط على «📝 فتح القيد الكامل» أعلاه للحفاظ على توازن القيد.</div>` : ''}
     <div id="edRowFieldsGridV63" class="grid-3 v63-field-grid" data-fgrid="modal_edit_db_row">
       <div class="field v63-span-full" data-fkey="ed_desc" style="grid-column:1/-1"><label>البيان</label><input type="text" id="edDesc" value="${esc(r.description)}"></div>
       <div class="field" data-fkey="ed_date"><label>التاريخ</label><input type="date" id="edDate" value="${r.date}" onchange="if(this.value&&document.getElementById('edPeriod'))document.getElementById('edPeriod').value=this.value.slice(0,7)"></div>
@@ -8688,12 +8741,16 @@ renderActiveReport = function() {
     if (banner) banner.textContent = `🔁 كاشف المصاريف المتكررة والاشتراكات الثابتة — سنة ${yTo} (ظهرت في 6 شهور فأكثر)`;
     const map = {};
     STATE.summary.forEach(r => {
-      if (!r[0].startsWith(yTo + '-') || r[1] !== 'Expenses' || r[8] <= 0) return;
+      if (!r[0].startsWith(yTo + '-') || r[1] !== 'Expenses') return;
       const k = r[3] + ' → ' + (r[4] || r[3]);
-      if (!map[k]) map[k] = { cat: r[3], sub: r[4] || r[3], months: new Set(), total: 0 };
-      map[k].months.add(r[0]); map[k].total += r[8];
+      if (!map[k]) map[k] = { cat: r[3], sub: r[4] || r[3], byMo: {}, total: 0 };
+      map[k].byMo[r[0]] = (map[k].byMo[r[0]] || 0) + (Number(r[8]) || 0);
+      map[k].total += (Number(r[8]) || 0);
     });
-    const list = Object.values(map).filter(x => x.months.size >= 6).sort((a,b) => b.total - a.total);
+    const list = Object.values(map).map(x => {
+      x.months = new Set(Object.keys(x.byMo).filter(m => x.byMo[m] > 0.005));
+      return x;
+    }).filter(x => x.months.size >= 6 && x.total > 0.005).sort((a,b) => b.total - a.total);
     let sTot = 0;
     head.innerHTML = `<tr><th>الحساب الرئيسي</th><th>الحساب الفرعي</th><th>عدد الشهور (${yTo})</th><th>متوسط شهري</th><th>العبء السنوي</th></tr>`;
     body.innerHTML = list.map(x => { sTot += x.total; return `<tr><td><strong>${esc(x.cat)}</strong></td><td>${esc(x.sub)}</td><td class="num">${x.months.size} / 12</td><td class="num">${fmt(x.total/x.months.size)}</td><td class="num"><strong>${fmt(x.total)}</strong></td></tr>`; }).join('') || '<tr><td colspan="5" style="text-align:center">—</td></tr>';
@@ -16669,7 +16726,8 @@ document.addEventListener('click', e => {
 
 
 document.addEventListener('contextmenu', e => {
-  if (e.target.closest('input, textarea, select')) return; 
+  if (e.shiftKey || window._v67CtxPaused) return; 
+  if (e.target.closest('input, textarea, select')) return;
   const target = e.target.closest('table th, table td, .card-hdr h3, .card-hdr h4');
   if (!target) return;
   e.preventDefault();
@@ -16729,7 +16787,7 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v' + ((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '65')) : baseTxt;
+    el.textContent = STATE.showVersionBadge ? (baseTxt + ' v' + ((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '67')) : baseTxt;
   }
   const sel = document.getElementById('csShowVer');
   if (sel) sel.value = STATE.showVersionBadge ? 'Yes' : 'No';
@@ -18521,6 +18579,7 @@ openAlignPopForElement = function(el, clientX, clientY) {
 
 
 document.addEventListener('contextmenu', e => {
+  if (e.shiftKey || window._v67CtxPaused) return;
   if (e.target.closest('input, textarea, select')) return;
   const kpi = e.target.closest('.kpi-card, .exec-hero');
   if (kpi && !e.target.closest('table')) {
@@ -22445,9 +22504,12 @@ function showEntryPostSaveBar(jvNum, linesSnap) {
       ✅ تم حفظ وترحيل القيد <strong>#${jvNum}</strong> بنجاح! (${(linesSnap||[]).length} سطر)
     </div>
     <div class="btn-group">
-      <button type="button" class="btn btn-primary btn-sm" onclick="viewSavedJvModal('${jsEsc(String(jvNum||''))}')">👁️ عرض القيد #${jvNum}</button>
-      <button type="button" class="btn btn-sm" onclick="printSavedJvQuick('${jsEsc(String(jvNum||''))}')">🖨️ طباعة السند</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="viewSavedJvModal('${jsEsc(String(jvNum||''))}')">👁️ عرض #${jvNum}</button>
+      <button type="button" class="btn btn-sm" onclick="printSavedJvQuick('${jsEsc(String(jvNum||''))}')">🖨️ طباعة</button>
       <button type="button" class="btn btn-sm" onclick="document.getElementById('recallJvInput').value='${jsEsc(String(jvNum||''))}';recallJVUI(false)">✏️ تعديل</button>
+      <button type="button" class="btn btn-sm" onclick="document.getElementById('recallJvInput').value='${jsEsc(String(jvNum||''))}';recallJVUI(true)">📑 نسخ لقيد جديد</button>
+      <button type="button" class="btn btn-sm" style="background:var(--primary-soft);color:var(--primary)" onclick="openPartialReturnModalV67('${jsEsc(String(jvNum||''))}')">🔄 مرتجع جزئي</button>
+      <button type="button" class="btn btn-sm btn-warn" onclick="reverseJVUI('${jsEsc(String(jvNum||''))}')">↩️ عكس</button>
       <button type="button" class="btn btn-sm" onclick="document.getElementById('entryPostSaveBar').style.display='none'">✕</button>
     </div>`;
 }
@@ -22460,9 +22522,14 @@ function viewSavedJvModal(jvNum) {
     openModal(`
       <div class="card-hdr">
         <h3>📄 سند قيد يومية رقم #${jvNum}</h3>
-        <div class="btn-group">
-          <button type="button" class="btn btn-sm" onclick="printSavedJvQuick('${jsEsc(String(jvNum||''))}')">🖨️ طباعة السند</button>
+        <div class="btn-group" style="flex-wrap:wrap">
+          <button type="button" class="btn btn-sm" onclick="closeModal();document.getElementById('recallJvInput').value='${jsEsc(String(jvNum||''))}';openTab('entry');recallJVUI(false)">✏️ تعديل</button>
+          <button type="button" class="btn btn-sm" onclick="closeModal();document.getElementById('recallJvInput').value='${jsEsc(String(jvNum||''))}';openTab('entry');recallJVUI(true)">📑 نسخ لقيد جديد</button>
+          <button type="button" class="btn btn-sm" style="background:var(--primary-soft);color:var(--primary)" onclick="openPartialReturnModalV67('${jsEsc(String(jvNum||''))}')">🔄 مرتجع جزئي</button>
+          <button type="button" class="btn btn-sm btn-warn" onclick="reverseJVUI('${jsEsc(String(jvNum||''))}')">↩️ عكس</button>
+          <button type="button" class="btn btn-sm" onclick="printSavedJvQuick('${jsEsc(String(jvNum||''))}')">🖨️ طباعة</button>
           <button type="button" class="btn btn-success btn-sm" onclick="exportTableStyled('viewJvModalTbl','JV_${jsEsc(jvNum)}')">📥 Excel</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="closeModal();document.getElementById('recallJvInput').value='${jsEsc(String(jvNum||''))}';deleteEditingJVUI()">🗑️ حذف</button>
           <button class="btn btn-sm" onclick="closeModal()">✕</button>
         </div>
       </div>
@@ -24719,14 +24786,7 @@ async function disableAndroidBioUI() {
   toast('🗑️ تم إلغاء الدخول بالبصمة من هذا الجهاز');
 }
 
-const _v37ChangePasswordUI = changePasswordUI;
-changePasswordUI = function() {
-  if (hasAndroidBioSaved()) {
-    try { window.WingetAndroidBio.clear(); } catch (e) {}
-    refreshAndroidBioUI();
-  }
-  return _v37ChangePasswordUI();
-};
+
 
 window.addEventListener('DOMContentLoaded', () => {
   refreshAndroidBioUI();
@@ -29759,7 +29819,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 65;
+const WINGET_LOCAL_APP_VER_V50 = 67;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -33347,7 +33407,7 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V65 — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V67 — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
   a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`;
@@ -34484,7 +34544,7 @@ async function revokeAllSessionsUI() {
       }
     });
     if (window.console && typeof console.log === 'function') {
-      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V65)', 'color:#dc2626;font-size:16px;font-weight:900');
+      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V67)', 'color:#dc2626;font-size:16px;font-weight:900');
       console.log('%cلا تلصق أي كود هنا من أي شخص مجهول. السيرفر محمي ببوابة Zero-Trust ولا يقبل أي طلب بدون توقيع جلسة مشفّر.', 'color:#1e3a8a;font-size:12px;font-weight:700');
     }
   } catch (e) {}
@@ -34825,16 +34885,23 @@ function enforceRangePairOrderV63(changedId) {
     }
     if (!fVal || !tVal) return;
     if (fVal > tVal) {
-      if (changedId === fId) {
-        tEl.value = fVal;
-        if (tEl.type === 'date' || tEl.type === 'month') fEl.max = fVal;
-        if (tEl._scbSync) tEl._scbSync();
-        toast('📅 تم ضبط «إلى» تلقائياً ليطابق «من» (لا يمكن أن يكون من أكبر من إلى)');
-      } else {
-        fEl.value = tVal;
-        if (fEl.type === 'date' || fEl.type === 'month') tEl.min = tVal;
-        if (fEl._scbSync) fEl._scbSync();
-        toast('📅 تم ضبط «من» تلقائياً ليطابق «إلى» (لا يمكن أن يكون من أكبر من إلى)');
+      window._v66RangeSyncing = true;
+      try {
+        if (changedId === fId) {
+          tEl.value = fVal;
+          if (tEl.type === 'date' || tEl.type === 'month') fEl.max = fVal;
+          if (tEl._scbSync) tEl._scbSync();
+          tEl.dispatchEvent(new Event('change', { bubbles: true }));
+          toast('📅 تم ضبط «إلى» تلقائياً ليطابق «من» (لا يمكن أن يكون من أكبر من إلى)');
+        } else {
+          fEl.value = tVal;
+          if (fEl.type === 'date' || fEl.type === 'month') tEl.min = tVal;
+          if (fEl._scbSync) fEl._scbSync();
+          fEl.dispatchEvent(new Event('change', { bubbles: true }));
+          toast('📅 تم ضبط «من» تلقائياً ليطابق «إلى» (لا يمكن أن يكون من أكبر من إلى)');
+        }
+      } finally {
+        window._v66RangeSyncing = false;
       }
     }
     return;
@@ -34842,6 +34909,7 @@ function enforceRangePairOrderV63(changedId) {
 }
 
 document.addEventListener('change', e => {
+  if (window._v66RangeSyncing) return;
   const el = e.target;
   if (el && el.id) enforceRangePairOrderV63(el.id);
 }, true);
@@ -34972,7 +35040,7 @@ function initUniversalFieldCustomizerV63(rootEl) {
   const seenG = new Set();
   root.querySelectorAll('.v63-field-grid, .filter-box, .grid-2, .grid-3, .grid-4, .grid-5').forEach((g, gIdx) => {
     if (seenG.has(g)) return;
-    const directFields = Array.from(g.children).filter(ch => ch.classList.contains('field'));
+    const directFields = Array.from(g.children).filter(ch => ch.classList.contains('field') && ch.querySelector('input, select, textarea'));
     if (directFields.length < 2) return;
     seenG.add(g);
     const scrKey = resolveElementScreenKeyV63(g) || 'global';
@@ -34993,12 +35061,16 @@ function initUniversalFieldCustomizerV63(rootEl) {
 
     
     if (Array.isArray(savedOrders[gridUid]) && savedOrders[gridUid].length) {
-      savedOrders[gridUid].forEach(uid => {
-        const target = Array.from(grid.children).find(ch => ch.dataset.v63Fuid === uid);
-        if (target) grid.appendChild(target);
-      });
-      
-      Array.from(grid.children).filter(ch => !ch.classList.contains('field') && ch.classList.contains('btn-group')).forEach(bg => grid.appendChild(bg));
+      const curOrder = Array.from(grid.children).filter(ch => ch.classList.contains('field')).map(ch => ch.dataset.v63Fuid);
+      const desired = savedOrders[gridUid].filter(uid => curOrder.includes(uid)).concat(curOrder.filter(uid => !savedOrders[gridUid].includes(uid)));
+      const needsReorder = desired.length === curOrder.length && desired.some((uid, idx) => curOrder[idx] !== uid);
+      if (needsReorder) {
+        desired.forEach(uid => {
+          const target = Array.from(grid.children).find(ch => ch.dataset.v63Fuid === uid);
+          if (target) grid.appendChild(target);
+        });
+        Array.from(grid.children).filter(ch => !ch.classList.contains('field') && ch.classList.contains('btn-group')).forEach(bg => grid.appendChild(bg));
+      }
     }
 
     fields.forEach((f, i) => {
@@ -35177,7 +35249,10 @@ const _v63FieldOpenTab = typeof openTab === 'function' ? openTab : null;
 if (_v63FieldOpenTab) {
   openTab = function() {
     const r = _v63FieldOpenTab.apply(this, arguments);
-    setTimeout(() => { initUniversalFieldCustomizerV63(document); }, 70);
+    setTimeout(() => {
+      const actSec = document.querySelector('.tab-sec.active') || document.getElementById('sec-' + (STATE.currentTab || 'dash'));
+      initUniversalFieldCustomizerV63(actSec || document);
+    }, 60);
     return r;
   };
 }
@@ -35192,6 +35267,392 @@ if (_v63FieldOpenModal) {
 window.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => { initUniversalFieldCustomizerV63(document); }, 260);
 });
+
+
+
+
+
+
+
+
+
+(function initUniversalBlueResizeGuidesV67() {
+  if (!document.getElementById('rowResizeGuideV67')) {
+    const hLine = document.createElement('div');
+    hLine.id = 'rowResizeGuideV67';
+    hLine.className = 'row-resize-guide no-print';
+    document.body.appendChild(hLine);
+  }
+  function showBlueGuidesV67(x, y, labelTxt, showV, showH) {
+    const vG = document.getElementById('colResizeGuideV38');
+    const hG = document.getElementById('rowResizeGuideV67');
+    const bg = document.getElementById('colResizeBadgeV38');
+    if (vG) {
+      if (showV && x > 0) { vG.style.left = Math.round(x) + 'px'; vG.style.display = 'block'; }
+      else vG.style.display = 'none';
+    }
+    if (hG) {
+      if (showH && y > 0) { hG.style.top = Math.round(y) + 'px'; hG.style.display = 'block'; }
+      else hG.style.display = 'none';
+    }
+    if (bg && labelTxt) {
+      bg.textContent = labelTxt;
+      bg.style.left = Math.max(8, Math.min((window.innerWidth || 1200) - 120, Math.round(x) + 12)) + 'px';
+      bg.style.top = Math.max(8, Math.min((window.innerHeight || 800) - 34, Math.round(y) - 28)) + 'px';
+      bg.style.display = 'block';
+    }
+  }
+  function hideBlueGuidesV67() {
+    ['colResizeGuideV38', 'rowResizeGuideV67', 'colResizeBadgeV38'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+  }
+  window.__WG_SHOW_BLUE_GUIDES_V67__ = showBlueGuidesV67;
+  window.__WG_HIDE_BLUE_GUIDES_V67__ = hideBlueGuidesV67;
+
+  
+  let activeEl = null, activeKind = '', startRect = null;
+  document.addEventListener('pointerdown', e => {
+    if (typeof getDeviceProfileV61 === 'function' && getDeviceProfileV61() === 'mobile') return;
+    if (e.target.closest('.col-resizer')) return; 
+    if (e.target.closest('#sidebarResizer')) {
+      activeEl = document.getElementById('sidebar');
+      activeKind = 'sidebar';
+      startRect = activeEl ? activeEl.getBoundingClientRect() : null;
+      return;
+    }
+    const target = e.target.closest('.field.v63-f-resizable, .table-wrap, #modalBox, .v63-float-rep, .tab-sec .card');
+    if (!target) return;
+    const cs = window.getComputedStyle(target);
+    if (!cs || cs.resize === 'none') return;
+    const r = target.getBoundingClientRect();
+    const nearBottom = (r.bottom - e.clientY) <= 26 && e.clientY <= r.bottom + 4;
+    const nearEdge = (r.right - e.clientX) <= 26 || (e.clientX - r.left) <= 26;
+    if (nearBottom && nearEdge) {
+      activeEl = target;
+      activeKind = 'box';
+      startRect = r;
+    }
+  }, true);
+
+  window.addEventListener('pointermove', e => {
+    if (!activeEl) return;
+    const r = activeEl.getBoundingClientRect();
+    if (activeKind === 'sidebar') {
+      showBlueGuidesV67(e.clientX, e.clientY, `↔ ${Math.round(r.width)}px`, true, false);
+      return;
+    }
+    const dw = startRect ? Math.abs(r.width - startRect.width) : 0;
+    const dh = startRect ? Math.abs(r.height - startRect.height) : 0;
+    if (dw >= 2 || dh >= 2 || e.buttons === 1) {
+      showBlueGuidesV67(e.clientX, e.clientY, `⤢ ${Math.round(r.width)} × ${Math.round(r.height)} px`, true, true);
+    }
+  }, true);
+
+  const stopGuide = () => {
+    if (activeEl) {
+      activeEl = null; activeKind = ''; startRect = null;
+      hideBlueGuidesV67();
+    }
+  };
+  window.addEventListener('pointerup', stopGuide, true);
+  window.addEventListener('pointercancel', stopGuide, true);
+})();
+
+
+function countAllRenamedTitlesV67() {
+  let tot = 0;
+  try { tot += Object.keys(JSON.parse(localStorage.getItem(COL_NAMES_LS_KEY) || '{}') || {}).length; } catch (e) {}
+  try { tot += Object.keys(JSON.parse(localStorage.getItem(CARD_NAMES_LS_KEY) || '{}') || {}).length; } catch (e) {}
+  try { tot += Object.keys(JSON.parse(localStorage.getItem(V63_FIELD_LABELS_KEY) || '{}') || {}).length; } catch (e) {}
+  return tot;
+}
+
+const _v66OpenAlignPopForV67 = openAlignPopForElement;
+openAlignPopForElement = function(el, clientX, clientY) {
+  _v66OpenAlignPopForV67(el, clientX, clientY);
+  const btn = document.getElementById('alignManageRenBtnV67');
+  if (btn) btn.textContent = `📝 إدارة كل العناوين المعدّلة (${countAllRenamedTitlesV67()})`;
+};
+
+function copyAlignTargetTextV67() {
+  const ctx = window._alignCtx;
+  const txt = (ctx && ctx.el ? ctx.el.textContent : '').replace(/[⠿⇅▲▼⋮⇔★☆⤢⤡↕▾▸]/g, '').trim();
+  closeAlignPop();
+  if (!txt) return toast('لا يوجد نص للنسخ', true);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast('📋 تم نسخ النص: ' + txt.slice(0, 40))).catch(() => toast('📋 ' + txt.slice(0, 40)));
+  } else {
+    toast('📋 ' + txt.slice(0, 40));
+  }
+}
+
+function toggleFavFromAlignPopV67() {
+  const ctx = window._alignCtx;
+  let fk = '';
+  if (ctx && ctx.el) {
+    const card = ctx.el.closest('.tab-sec .card');
+    if (card && typeof getCardStableFavKeyV46 === 'function') fk = getCardStableFavKeyV46(card);
+  }
+  if (!fk && typeof getCurrentContextFavKeyV46 === 'function') fk = getCurrentContextFavKeyV46();
+  closeAlignPop();
+  if (!fk) return toast('هذا الجزء غير قابل للتثبيت في المفضلة', true);
+  if (typeof toggleFavoriteTab === 'function') toggleFavoriteTab(fk);
+}
+
+function togglePauseContextMenuV67(pause) {
+  window._v67CtxPaused = !!pause;
+  closeAlignPop();
+  let pill = document.getElementById('v67CtxResumePill');
+  if (!pill) {
+    pill = document.createElement('button');
+    pill.id = 'v67CtxResumePill';
+    pill.type = 'button';
+    pill.className = 'v67-ctx-resume-pill no-print';
+    pill.textContent = '🔓 تفعيل قائمة كليك يمين للنظام';
+    pill.onclick = () => togglePauseContextMenuV67(false);
+    document.body.appendChild(pill);
+  }
+  pill.style.display = window._v67CtxPaused ? 'inline-flex' : 'none';
+  toast(window._v67CtxPaused ? '🔒 تم إيقاف قائمة كليك يمين مؤقتاً — المتصفح يعمل افتراضياً' : '🔓 تم إعادة تفعيل قائمة كليك يمين للنظام');
+}
+
+function openRenamedTitlesManagerModalV67() {
+  closeAlignPop();
+  const rows = [];
+  const loadSafe = k => { try { const v = JSON.parse(localStorage.getItem(k) || '{}'); return (v && typeof v === 'object') ? v : {}; } catch (e) { return {}; } };
+  const cols = loadSafe(COL_NAMES_LS_KEY);
+  const cards = loadSafe(CARD_NAMES_LS_KEY);
+  const fields = loadSafe(V63_FIELD_LABELS_KEY);
+  Object.keys(cols).forEach(k => rows.push({ store: COL_NAMES_LS_KEY, kind: 'عمود جدول', key: k, val: cols[k] }));
+  Object.keys(cards).forEach(k => rows.push({ store: CARD_NAMES_LS_KEY, kind: 'عنوان بطاقة', key: k, val: cards[k] }));
+  Object.keys(fields).forEach(k => rows.push({ store: V63_FIELD_LABELS_KEY, kind: 'اسم حقل', key: k, val: fields[k] }));
+
+  openModal(`<div class="card-hdr">
+      <h3>📝 إدارة كل العناوين والأسماء المعدّلة (${rows.length})</h3>
+      <div class="btn-group">
+        ${rows.length ? `<button type="button" class="btn btn-danger btn-sm" onclick="resetAllRenamedTitlesV67()">↺ استعادة الكل</button>` : ''}
+        <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    ${rows.length ? `<div class="table-wrap"><table id="renamedMgrTblV67">
+      <thead><tr><th>النوع</th><th>الاسم المخصص الحالي</th><th>المعرف</th><th style="width:90px">استعادة</th></tr></thead>
+      <tbody>${rows.map(r => `<tr>
+        <td><span class="badge badge-info">${esc(r.kind)}</span></td>
+        <td><strong>${esc(String(r.val || ''))}</strong></td>
+        <td style="font-size:11px;color:var(--muted);direction:ltr">${esc(r.key)}</td>
+        <td><button type="button" class="btn btn-sm btn-warn" onclick="deleteSingleRenamedTitleV67('${jsEsc(r.store)}','${jsEsc(r.key)}')">↺ افتراضي</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>` : '<p style="text-align:center;color:var(--muted);padding:18px">✅ لم تقم بتعديل أي عناوين أو أسماء حقول بعد — اضغط كليك يمين على أي عنوان أو دبل كليك على اسم أي حقل لتعديله.</p>'}`);
+}
+
+function deleteSingleRenamedTitleV67(storeKey, itemKey) {
+  try {
+    const m = JSON.parse(localStorage.getItem(storeKey) || '{}') || {};
+    delete m[itemKey];
+    localStorage.setItem(storeKey, JSON.stringify(m));
+  } catch (e) {}
+  toast('↺ تم استعادة الاسم الافتراضي (سيظهر عند التحديث)');
+  openRenamedTitlesManagerModalV67();
+}
+
+async function resetAllRenamedTitlesV67() {
+  if (!(await uiConfirm('استعادة كل العناوين وأسماء الأعمدة والحقول للافتراضي؟ (لا يؤثر على البيانات المالية)', '↺ استعادة كل العناوين'))) return;
+  try {
+    localStorage.removeItem(COL_NAMES_LS_KEY);
+    localStorage.removeItem(CARD_NAMES_LS_KEY);
+    localStorage.removeItem(V63_FIELD_LABELS_KEY);
+  } catch (e) {}
+  closeModal();
+  toast('↺ تم استعادة كل العناوين والأسماء للافتراضي — أعد تحميل الصفحة أو التاب للتطبيق الفوري');
+}
+
+
+function duplicateCurrentOrRecalledJVUI() {
+  const recalled = String(document.getElementById('recallJvInput')?.value || '').trim();
+  if (STATE.editingJV) {
+    const origJv = STATE.editingJV;
+    const today = new Date().toISOString().slice(0, 10);
+    STATE.editingJV = null;
+    STATE.editingJvStamp = '';
+    const bnr = document.getElementById('entryEditBanner'); if (bnr) bnr.classList.remove('show');
+    ['entryCancelBtn', 'entryDelBtn', 'entryCancelBtnTop', 'entryDelBtnTop'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.style.display = 'none';
+    });
+    const subBtn = document.getElementById('entrySubmitBtn');
+    if (subBtn) subBtn.innerHTML = '💾 <span data-i18n="btn_save_jv">حفظ وترحيل القيد</span>';
+    if (typeof syncNextJvUI === 'function' && STATE.meta?.settings?.NextJV) syncNextJvUI(STATE.meta.settings.NextJV);
+    document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
+      const dEl = tr.querySelector('.e-date'); if (dEl) dEl.value = today;
+      const pEl = tr.querySelector('.e-per'); if (pEl) pEl.value = today.slice(0, 7);
+    });
+    updateEntryBalanceUI();
+    toast(`📑 تم نسخ سطور القيد #${origJv} برقم قيد جديد — عدّل ما تريد ثم اضغط حفظ`);
+    return;
+  }
+  if (recalled) {
+    recallJVUI(true);
+  } else {
+    toast('اكتب رقم القيد في خانة الاستدعاء أولاً أو افتح قيداً للتعديل ثم اضغط نسخ', true);
+  }
+}
+
+
+STATE._partialRetDataV67 = null;
+
+function openPartialReturnModalV67(jvOverride) {
+  const jv = String(jvOverride || STATE.editingJV || document.getElementById('recallJvInput')?.value || '').trim();
+  if (!jv) return toast('اكتب رقم القيد أو افتح قيداً أولاً لعمل مرتجع جزئي', true);
+
+  runGAS('getJVLines', [jv, false], lines => {
+    const arr = Array.isArray(lines) ? lines : [];
+    if (!arr.length) return toast('❌ لم يتم العثور على القيد #' + jv, true);
+
+    const sumAll = Math.round(arr.reduce((s, l) => s + (Number(l.amount) || 0), 0) * 10000) / 10000;
+    const wasBalanced = Math.abs(sumAll) < 0.0005 && arr.length > 1;
+    let detectedPayLabel = 'نقدي (كاش الخزنة)';
+    let payLineIdx = -1;
+    if (wasBalanced) {
+      payLineIdx = arr.findIndex(l => (Number(l.amount) || 0) < 0 && (l.type === 'Affliates' || l.type === 'Affiliates'));
+      if (payLineIdx === -1) payLineIdx = arr.findIndex(l => (Number(l.amount) || 0) < 0);
+      if (payLineIdx >= 0) detectedPayLabel = 'حساب الدفع الأصلي: ' + arr[payLineIdx].category;
+    }
+
+    
+    const retLines = arr.filter((l, idx) => idx !== payLineIdx && l.type !== 'Memo');
+    const usableLines = retLines.length ? retLines : arr.filter(l => l.type !== 'Memo');
+    if (!usableLines.length) return toast('لا توجد سطور مالية قابلة للمرتجع في هذا القيد', true);
+
+    STATE._partialRetDataV67 = { origJv: jv, lines: usableLines, detectedPayLabel };
+    const today = new Date().toISOString().slice(0, 10);
+    const affAccs = (STATE.meta?.coa || []).filter(c => (c.type === 'Affliates' || c.type === 'Affiliates') && c.active !== 'No');
+    const affOpts = affAccs.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+
+    openModal(`
+      <div class="card-hdr">
+        <h3>🔄 مرتجع جزئي من القيد #${esc(jv)}</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
+        حدّد البند أو البنود التي تم ردّها، واكتب <strong>مبلغ المرتجع</strong> (سواء كامل البند أو جزء منه فقط)، ثم اختر كيف استرددت الفلوس:
+      </div>
+      <div class="table-wrap" style="max-height:36vh;margin-bottom:10px">
+        <table id="partialRetTblV67">
+          <thead><tr><th style="width:32px">رد</th><th>الحساب الرئيسي / الفرعي</th><th>البيان</th><th>المبلغ الأصلي</th><th style="width:130px">مبلغ المرتجع</th></tr></thead>
+          <tbody>${usableLines.map((l, i) => {
+            const origAbs = Math.round(Math.abs(Number(l.amount) || 0) * 10000) / 10000;
+            return `<tr>
+              <td style="text-align:center"><input type="checkbox" class="pr-chk-v67" data-idx="${i}" ${usableLines.length === 1 ? 'checked' : ''} onchange="recalcPartialReturnSumV67()"></td>
+              <td><strong>${esc(l.category)}</strong>${l.subCategory && l.subCategory !== l.category ? `<div style="font-size:11px;color:var(--muted)">${esc(l.subCategory)}</div>` : ''}</td>
+              <td style="font-size:12px">${esc(l.description || '—')}</td>
+              <td class="num">${fmt(origAbs)}</td>
+              <td><input type="number" step="any" min="0" max="${origAbs}" class="pr-amt-v67" data-idx="${i}" value="${origAbs}" oninput="const c=document.querySelector('.pr-chk-v67[data-idx=\\'${i}\\']');if(c&&Number(this.value)>0)c.checked=true;recalcPartialReturnSumV67()" style="width:115px;font-weight:800"></td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+      <div style="background:var(--surface-2);padding:10px;border-radius:10px;border:1px solid var(--border);margin-bottom:10px">
+        <div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:7px">💳 كيف تم استرداد المبلغ (طريقة الرد)؟</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700">
+            <input type="radio" name="prRefModeV67" value="same" checked onchange="onPartialRefModeChangeV67()"> 🔄 نفس الطريقة الأصلية (<span style="color:var(--primary)">${esc(detectedPayLabel)}</span>)
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700">
+            <input type="radio" name="prRefModeV67" value="cash" onchange="onPartialRefModeChangeV67()"> 💵 نقدي (كاش الخزنة)
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700">
+            <input type="radio" name="prRefModeV67" value="account" onchange="onPartialRefModeChangeV67()"> 💳 فيزا / بنك / محفظة أخرى
+          </label>
+        </div>
+        <div id="prRefAccWrapV67" style="display:none;margin-bottom:8px">
+          <div class="field"><label>اختر الحساب المستلم للمرتجع (فيزا / بنك / محفظة)</label><select id="prRefAccSelV67">${affOpts}</select></div>
+        </div>
+        <div class="grid-2" style="gap:8px">
+          <div class="field"><label>تاريخ المرتجع</label><input type="date" id="prDateInpV67" value="${today}"></div>
+          <div class="field"><label>سبب / ملاحظة المرتجع (اختياري)</label><input type="text" id="prReasonInpV67" placeholder="مثلاً: رد صنف غير مطابق"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div style="font-size:13px;font-weight:900;color:var(--success)">💰 إجمالي المرتجع المحدد: <span id="prTotalSumV67">${fmt(0)}</span></div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="submitPartialReturnV67()">💾 ترحيل قيد المرتجع الجزئي</button>
+          <button type="button" class="btn" onclick="closeModal()">إلغاء</button>
+        </div>
+      </div>
+    `);
+    recalcPartialReturnSumV67();
+  }, '🔍 جاري تحميل بنود القيد للمرتجع...');
+}
+
+function onPartialRefModeChangeV67() {
+  const mode = document.querySelector('input[name="prRefModeV67"]:checked')?.value || 'same';
+  const wrap = document.getElementById('prRefAccWrapV67');
+  if (wrap) wrap.style.display = (mode === 'account') ? 'block' : 'none';
+}
+
+function recalcPartialReturnSumV67() {
+  let tot = 0;
+  document.querySelectorAll('.pr-chk-v67:checked').forEach(chk => {
+    const idx = chk.dataset.idx;
+    const inp = document.querySelector(`.pr-amt-v67[data-idx="${idx}"]`);
+    tot += Math.max(0, Number(inp?.value) || 0);
+  });
+  const el = document.getElementById('prTotalSumV67');
+  if (el) el.textContent = fmt(tot);
+}
+
+function submitPartialReturnV67() {
+  const data = STATE._partialRetDataV67;
+  if (!data || !data.lines) return;
+  const chosen = [];
+  let badAmt = false;
+  document.querySelectorAll('.pr-chk-v67:checked').forEach(chk => {
+    const idx = Number(chk.dataset.idx);
+    const orig = data.lines[idx];
+    const inp = document.querySelector(`.pr-amt-v67[data-idx="${idx}"]`);
+    const retAmt = Math.round((Number(inp?.value) || 0) * 10000) / 10000;
+    const maxAbs = Math.round(Math.abs(Number(orig.amount) || 0) * 10000) / 10000;
+    if (retAmt <= 0 || retAmt > maxAbs + 0.0001) { badAmt = true; return; }
+    chosen.push({
+      category: orig.category,
+      subCategory: orig.subCategory,
+      description: orig.description,
+      origAmount: orig.amount,
+      returnAmt: retAmt,
+      analysis: orig.analysis,
+      item: orig.item,
+      qtyUnit: orig.qtyUnit,
+      merchant: orig.merchant
+    });
+  });
+  if (badAmt) return toast('⚠️ مبلغ المرتجع يجب أن يكون أكبر من صفر وألا يتجاوز المبلغ الأصلي للبند', true);
+  if (!chosen.length) return toast('اختر بنداً واحداً على الأقل للمرتجع', true);
+
+  const refundMethod = document.querySelector('input[name="prRefModeV67"]:checked')?.value || 'same';
+  const refundAccount = document.getElementById('prRefAccSelV67')?.value || '';
+  if (refundMethod === 'account' && !refundAccount) return toast('اختر حساب الفيزا أو البنك المستلم للمرتجع', true);
+
+  const payload = {
+    origJv: data.origJv,
+    date: document.getElementById('prDateInpV67')?.value || new Date().toISOString().slice(0, 10),
+    refundMethod: refundMethod,
+    refundAccount: refundAccount,
+    reason: (document.getElementById('prReasonInpV67')?.value || '').trim(),
+    items: chosen,
+    manualMode: STATE.calcMode === 'Manual'
+  };
+
+  runGAS('postPartialReturnJV', [payload], res => {
+    closeModal();
+    toast(`✅ تم ترحيل المرتجع الجزئي بنجاح — قيد #${res.jv} (${fmt(res.totalReturned)} • ${res.refundLabel})`);
+    if (res.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(res.nextJV);
+    STATE.loadedTabs.db = false;
+    if (res && res.deferredCalc) { STATE.pendingCalcs++; updateCalcModeUI(); }
+    else runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+    if (typeof showEntryPostSaveBar === 'function') showEntryPostSaveBar(res.jv, chosen);
+  }, '🔄 جاري ترحيل قيد المرتجع الجزئي...');
+}
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

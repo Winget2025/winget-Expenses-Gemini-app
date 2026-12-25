@@ -1,5 +1,5 @@
-// Winget Expenses v69 — Offline-First Service Worker
-const CACHE_NAME = 'winget-expenses-v69';
+// Winget Expenses v75 — Offline-First Service Worker
+const CACHE_NAME = 'winget-expenses-v75';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -2206,7 +2206,9 @@
     .v69-flex-flow > .v69-btn-field-item { flex: 0 0 auto !important; }
 
     .v69-tb-item-draggable { transition: transform .12s, box-shadow .12s; }
-    body:not(.v63-lock-drag) .v69-tb-item-draggable:hover { cursor: grab; }
+    .v69-tb-item-draggable[draggable="true"] { -webkit-user-drag: element; user-select: none; }
+    body:not(.v63-lock-drag) .v69-tb-item-draggable[draggable="true"]:hover { cursor: grab; }
+    body:not(.v63-lock-drag) .v69-tb-item-draggable[draggable="true"]:active { cursor: grabbing; }
     .v69-tb-dragging { opacity: .45 !important; outline: 2px dashed var(--primary) !important; }
     .v69-tb-over { box-shadow: 0 0 0 2.5px var(--primary) !important; border-radius: 7px; }
 
@@ -2340,6 +2342,51 @@
       .modal-box > .card-hdr { top: -12px; margin-top: -8px; }
     }
 
+  
+     
+    @media (min-width: 769px) {
+      .v76-flex-item {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        box-sizing: border-box;
+        transition: box-shadow .12s;
+      }
+      .v76-flex-item.v76-f-resizable {
+        resize: horizontal;
+        overflow: hidden;
+        min-width: 78px;
+        max-width: 100%;
+        padding: 2px 3px 6px 6px;
+        border-radius: 8px;
+      }
+      html[dir="ltr"] .v76-flex-item.v76-f-resizable { padding: 2px 6px 6px 3px; }
+      .v76-flex-item.v76-f-resizable > input,
+      .v76-flex-item.v76-f-resizable > select,
+      .v76-flex-item.v76-f-resizable > button,
+      .v76-flex-item.v76-f-resizable > .scb-wrap {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .v76-flex-item.v76-has-custom-w { flex: 0 0 auto !important; }
+      .v76-flex-drag-grip {
+        position: absolute; top: 0; inset-inline-start: 2px;
+        font-size: 9.5px; line-height: 1; opacity: 0; cursor: grab;
+        color: var(--primary); background: var(--surface);
+        padding: 1px 3px; border-radius: 4px; z-index: 6; user-select: none;
+        box-shadow: 0 1px 3px rgba(15,23,42,.15);
+      }
+      .v76-flex-item:hover > .v76-flex-drag-grip { opacity: .92; }
+      .v76-flex-item.v76-f-over { outline: 2px dashed var(--primary); outline-offset: 2px; }
+      .v76-flex-item.v76-f-dragging { opacity: .45; }
+      .v76-flex-item:hover > .v72-gap-handle,
+      .v76-flex-item > .v72-gap-handle.active { opacity: .96; }
+      body.v63-lock-resize .v76-flex-item.v76-f-resizable { resize: none !important; }
+      body.v63-lock-drag .v76-flex-drag-grip { display: none !important; }
+      [data-v63-screen-locked="1"] .v76-flex-item.v76-f-resizable { resize: none !important; }
+      [data-v63-screen-locked="1"] .v76-flex-drag-grip { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -2393,7 +2440,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v75</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v77</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -2677,7 +2724,7 @@
             <select id="quickJvTplSelV75" data-no-search="1" onchange="onQuickJvTplDropdownPickV75(this)" style="min-width:190px;max-width:260px;height:30px;font-size:12px;font-weight:700" title="اختر نموذج قيد متكرر لينزل بالكامل بتاريخ اليوم والفترة المختارة (قابل للتعديل قبل الحفظ)">
               <option value="">⚡ اختر نموذج قيد جاهز...</option>
             </select>
-            <div id="quickTplChips" style="display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:140px"></div>
+            <div id="quickTplChips" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;flex:0 1 auto"></div>
             <button type="button" class="btn btn-primary btn-sm" onclick="openVoiceToJvModal()" title="سجل صوتك أو ارفع فويس ليتم تحويله لقيد وحفظ الصوت كمستند">🎙️ قيد بالصوت</button>
             <button type="button" class="btn btn-success btn-sm" onclick="openReceiptToJvModal()" title="صوّر ريسيت عربي أو إنجليزي ليوزع كل صنف على بنده ويحفظ الصورة كمستند">📸 قيد من ريسيت</button>
             <button type="button" class="btn btn-sm" onclick="saveCurrentLineAsTemplateUI()" title="احفظ القيد بالكامل (كل السطور &#43; نوع القيد) كنموذج متكرر">💾 حفظ القيد كنموذج</button>
@@ -2828,7 +2875,7 @@
             <div class="field"><label data-i18n="lbl_from_date">من تاريخ (يسرّع البحث 10x)</label><input type="date" id="allocFromDate"></div>
             <div class="field"><label data-i18n="lbl_to_date">إلى تاريخ</label><input type="date" id="allocToDate"></div>
             <div class="field"><label data-i18n="col_desc">بحث في البيان</label><input type="text" id="allocSearch" placeholder="ابحث عربي أو إنجليزي..." data-f3="alloc_search" onkeydown="if(event.key==='Enter')loadAllocRows()"></div>
-            <div class="field"><label data-i18n="f_amt">المبلغ (من / إلى)</label><div style="display:flex;gap:4px"><input type="number" step="0.01" id="allocAmtF" placeholder="من" onkeydown="if(event.key==='Enter')loadAllocRows()"><input type="number" step="0.01" id="allocAmtT" placeholder="إلى" onkeydown="if(event.key==='Enter')loadAllocRows()"></div></div>
+            <div class="field"><label data-i18n="f_amt">المبلغ (من / إلى)</label><div style="display:flex;gap:4px"><input type="number" step="any" id="allocAmtF" placeholder="من" onkeydown="if(event.key==='Enter')loadAllocRows()"><input type="number" step="any" id="allocAmtT" placeholder="إلى" onkeydown="if(event.key==='Enter')loadAllocRows()"></div></div>
             <div class="field"><label data-i18n="col_status">حالة المطابقة</label><select id="allocMarkerSel"><option value="Not Allocated">غير مطابق (معلق)</option><option value="Allocated">مطابق بالفعل</option><option value="ALL">الكل</option></select></div>
             <div class="btn-group">
               <button class="btn btn-primary btn-sm" onclick="STATE.allocPage=1;loadAllocRows()">🔍 <span data-i18n="btn_search">بحث سريع</span></button>
@@ -3032,7 +3079,7 @@
           <div class="kpi-grid kpi-grid-slim" id="planKpis"></div>
           <div id="planAddFormBox" class="grid-4 no-print filter-box" style="background:var(--surface-2);padding:9px;border-radius:8px;border:1px solid var(--border);margin-bottom:10px;align-items:end">
             <div class="field"><label data-i18n="col_item">البند</label><input type="text" id="planNewItem" data-f3="plan_item"></div>
-            <div class="field"><label data-i18n="lbl_plan_amt">المبلغ (+ / -)</label><input type="number" step="0.01" id="planNewAmt"></div>
+            <div class="field"><label data-i18n="lbl_plan_amt">المبلغ (+ / -)</label><input type="number" step="any" id="planNewAmt"></div>
             <div class="field"><label data-i18n="col_section">القسم / الدفع</label><div style="display:flex;gap:4px"><select id="planNewSec"><option value="Expense" data-i18n="opt_expense">مصروف / التزام</option><option value="Income" data-i18n="opt_income">إيراد</option></select><select id="planNewPay"><option value="تحويل">تحويل</option><option value="كاش">كاش</option></select></div></div>
             <button class="btn btn-primary" onclick="addPlanItemUI()">➕ <span data-i18n="btn_add_plan">إضافة</span></button>
           </div>
@@ -3607,7 +3654,7 @@
                 <div class="field"><label data-i18n="f_jv">JV (من/إلى)</label><div style="display:flex;gap:4px"><input type="text" id="mJvF" placeholder="1 أو M1"><input type="text" id="mJvT" placeholder="500 أو M20"></div></div>
                 <div class="field"><label data-i18n="f_date">التاريخ (من/إلى)</label><div style="display:flex;gap:4px"><input type="date" id="mDateF"><input type="date" id="mDateT"></div></div>
                 <div class="field"><label data-i18n="f_period">الفترة (من/إلى)</label><div style="display:flex;gap:4px"><input type="month" id="mPerF"><input type="month" id="mPerT"></div></div>
-                <div class="field"><label data-i18n="f_amt">المبلغ (من/إلى)</label><div style="display:flex;gap:4px"><input type="number" step="0.01" id="mAmtF"><input type="number" step="0.01" id="mAmtT"></div></div>
+                <div class="field"><label data-i18n="f_amt">المبلغ (من/إلى)</label><div style="display:flex;gap:4px"><input type="number" step="any" id="mAmtF"><input type="number" step="any" id="mAmtT"></div></div>
                 <div class="field"><label data-i18n="f_code">الكود (من/إلى)</label><div style="display:flex;gap:4px"><input type="number" id="mCodeF"><input type="number" id="mCodeT"></div></div>
                 <div class="field"><label data-i18n="col_main_acc">الحساب</label><select id="mCat"></select></div>
                 <div class="field"><label data-i18n="col_desc">البيان / التحليل</label><div style="display:flex;gap:4px"><input type="text" id="mDesc" placeholder="Desc"><input type="text" id="mAnalysis" placeholder="Analysis"></div></div>
@@ -3892,7 +3939,7 @@
             <div class="grid-4 no-print" style="background:var(--surface-2);padding:8px;border-radius:8px;border:1px solid var(--border);margin-bottom:8px;align-items:end">
               <div class="field"><label>الصنف المطلوب</label><input type="text" id="ltShopItem" placeholder="مثلاً: طماطم، لبن، منظف..." onkeydown="if(event.key==='Enter')addShoppingQuickUI()"></div>
               <div class="field"><label>الحساب (COA)</label><select id="ltShopCat"></select></div>
-              <div class="field"><label>السعر (اختياري)</label><input type="number" step="0.01" id="ltShopPrice" placeholder="0.00" onkeydown="if(event.key==='Enter')addShoppingQuickUI()"></div>
+              <div class="field"><label>السعر (اختياري)</label><input type="number" step="any" id="ltShopPrice" placeholder="0.00" onkeydown="if(event.key==='Enter')addShoppingQuickUI()"></div>
               <button type="button" class="btn btn-primary" onclick="addShoppingQuickUI()">➕ إضافة للقائمة</button>
             </div>
             <div class="table-wrap"><table id="ltShopTbl"><thead><tr><th style="width:48px">تم؟</th><th>الصنف</th><th>الحساب</th><th>السعر</th><th>ملاحظات</th><th class="no-print">إجراءات</th></tr></thead><tbody id="ltShopBody"></tbody><tfoot id="ltShopFoot"></tfoot></table></div>
@@ -4059,7 +4106,7 @@
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                     <div>
                       <strong style="font-size:12.5px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</strong>
-                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v75</div>
+                      <div id="otaSettingsStatusLbl" style="font-size:11px;color:var(--muted)">الإصدار الحالي: v77</div>
                     </div>
                     <div class="btn-group">
                       <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
@@ -4227,7 +4274,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم والتواريخ والأرقام ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v75)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v77)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field v72-btn-field" data-v72-btn-field="1" data-fkey="set_save_col_style" style="justify-content:flex-end"><button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -4804,9 +4851,17 @@ function dynMinYear_() {
   } catch (e) {}
   return String(new Date().getFullYear() - 5);
 }
+function localDateIsoV76(d) {
+  const dt = (d instanceof Date) ? d : new Date();
+  if (isNaN(dt.getTime())) return '';
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+}
+function localMonthIsoV76(d) {
+  return localDateIsoV76(d).slice(0, 7);
+}
 function dynCurMonth_() {
   if (typeof STATE !== 'undefined' && STATE.activeMonth && /^\d{4}-\d{2}$/.test(STATE.activeMonth)) return STATE.activeMonth;
-  return new Date().toISOString().slice(0, 7);
+  return localMonthIsoV76();
 }
 
 
@@ -5091,10 +5146,11 @@ async function triggerPwaInstall() {
     const conn = getConn();
     if (!conn.url || !conn.key) throw new Error('لم يتم ربط التطبيق بشيت Google بعد — اضغط (إعداد ربط Google Sheets)');
     const isBg = !!(opts && opts.background);
-    const timeoutMs = (opts && typeof opts.timeoutMs === 'number') ? opts.timeoutMs : (isBg ? 18000 : 0);
+    const timeoutMs = (opts && typeof opts.timeoutMs === 'number') ? opts.timeoutMs : (isBg ? 18000 : 95000);
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     if (ctrl && !isBg) _ACTIVE_USER_CTRLS_V56.add(ctrl);
-    const tmr = (ctrl && timeoutMs > 0) ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, timeoutMs) : null;
+    let timedOut = false;
+    const tmr = (ctrl && timeoutMs > 0) ? setTimeout(() => { timedOut = true; try { ctrl.abort(); } catch (e) {} }, timeoutMs) : null;
     let resp;
     try {
       resp = await fetch(conn.url, {
@@ -5107,7 +5163,7 @@ async function triggerPwaInstall() {
       if (tmr) clearTimeout(tmr);
       if (ctrl) _ACTIVE_USER_CTRLS_V56.delete(ctrl);
       if (netErr && netErr.name === 'AbortError') {
-        throw new Error(isBg ? 'توقف فحص الخلفية مؤقتاً' : 'تم إلغاء الطلب يدوياً — يمكنك المحاولة مجدداً في أي وقت');
+        throw new Error(isBg ? 'توقف فحص الخلفية مؤقتاً' : (timedOut ? '⏱️ انتهت مهلة انتظار السيرفر (95 ثانية) — تحقق من الإنترنت وأعد المحاولة' : 'تم إلغاء الطلب يدوياً — يمكنك المحاولة مجدداً في أي وقت'));
       }
       throw netErr;
     }
@@ -5171,7 +5227,7 @@ async function triggerPwaInstall() {
             return doneOk(res);
           } catch (e) {}
         }
-        doneOk({ version: '75', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk({ version: '77', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async pw => {
         const savedV54 = localStorage.getItem(PW_VER_KEY_V54);
@@ -5327,7 +5383,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v75', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v77', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -5384,7 +5440,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v75', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v77', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -5646,7 +5702,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (localStorage.getItem('winget_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   applyLanguage(false);
   if (localStorage.getItem('winget_sb_collapsed') === '1') toggleSidebar(true);
-  document.getElementById('entryDefaultDate').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('entryDefaultDate').value = localDateIsoV76();
 
   
   runGAS('getAuthStatus', [], st => {
@@ -5691,7 +5747,16 @@ function lockAppNow() {
   STATE.meta = null;
   STATE.summary = [];
   STATE.loadedTabs = {};
-  ['bankData','loanData','planData','carData','cashData','notesData','dailyData','attachData','_stmtLastResV60','_execSnap','_lastIouAuditV47','reminders'].forEach(k => { STATE[k] = null; });
+  [
+    'bankData','loansData','loanData','planData','carData','cashData','notesData','dailyData','attachData',
+    'dbData','allocRows','assets','subledgerData','lifeTools','reminders',
+    '_stmtLastResV60','_execSnap','_lastIouAuditV47','_holdItemsCacheV72','_rcptBatchV72','_voiceBatchV72',
+    '_stagedMediaAtt','_lastPreviewMediaV75','_pendingBankLink','_dashExpRows','_dashTrendData',
+    '_lastMaintRes','_ptCache','_refsAuditCache','_splitEditLinesV49','_editingHoldAttV72',
+    '_editingHoldSourceV72','editingHoldId','editingJV','editingJvStamp','_editingDbLastEdit'
+  ].forEach(k => { STATE[k] = null; });
+  ['_prePlan','_preRem','_preAssets','_preCash','_preLoans','_preSubledger','_notesLoaded','_dailyLoaded','_ltLoaded','_prefetched'].forEach(k => { STATE[k] = false; });
+  try { Object.keys(_V76_INFLIGHT_MAP).forEach(k => delete _V76_INFLIGHT_MAP[k]); } catch (e) {}
   try { document.querySelectorAll('.v63-float-rep').forEach(el => el.remove()); } catch (e) {}
   try { localStorage.removeItem('winget_v40_boot_cache'); localStorage.removeItem('winget_daily_cache_v36'); } catch(e){}
   
@@ -5806,18 +5871,39 @@ function applyLanguage(reRender) {
   }
 }
 
+const _V76_WRITE_GUARD_FNS = {
+  saveJournalEntry: 1, updateJV: 1, deleteJVPermanent: 1, reverseJV: 1, postPartialReturnJV: 1,
+  saveHoldJV: 1, postHoldJV: 1, postMultipleHoldJVs: 1, deleteHoldJV: 1,
+  splitRowsToNewJV: 1, mergeRowsIntoJV: 1, executeAllocation: 1,
+  postCashShortOverJV: 1, postBankAutoJV: 1, importOfflineQueue: 1,
+  updateDatabaseRow: 1, deleteDatabaseRow: 1
+};
+const _V76_INFLIGHT_MAP = {};
+
 function runGAS(fn, args, onOk, loaderMode) {
   const _isPubCall = (fn === 'getAuthStatus' || fn === 'verifyPassword' || fn === 'logoutSession');
   if (!_isPubCall && STATE.lockEnabled && (!STATE.unlocked || !_AUTH_VAULT.get())) {
     if (typeof hideLoader === 'function') hideLoader();
     return;
   }
+  const _guardKey = _V76_WRITE_GUARD_FNS[fn] ? String(fn) : '';
+  if (_guardKey) {
+    const _prevTs = _V76_INFLIGHT_MAP[_guardKey] || 0;
+    if (_prevTs && (Date.now() - _prevTs) < 45000) {
+      toast('⏳ العملية قيد التنفيذ بالفعل — انتظر ثانية لتجنب التكرار');
+      return;
+    }
+    _V76_INFLIGHT_MAP[_guardKey] = Date.now();
+  }
+  const _clearGuard = () => { if (_guardKey) delete _V76_INFLIGHT_MAP[_guardKey]; };
   if (loaderMode === false) setSyncing(true); else showLoader(loaderMode || t('syncing'));
   const sentToken = _AUTH_VAULT.get();
   const runner = google.script.run.withSuccessHandler(res => {
+    _clearGuard();
     if (loaderMode === false) setSyncing(false); else hideLoader();
     if (onOk) onOk(res);
   }).withFailureHandler(err => {
+    _clearGuard();
     if (loaderMode === false) setSyncing(false); else hideLoader();
     if (typeof PROG !== 'undefined' && PROG.finishBlocking) PROG.finishBlocking();
     const msg = String((err && err.message) || err || 'Error');
@@ -5911,7 +5997,7 @@ function renderDashboardMonth(monthStr) {
   const periodsSet = {};
   STATE.summary.forEach(r => { if (r[0]) periodsSet[r[0]] = true; });
   const periods = Object.keys(periodsSet).sort().reverse();
-  const activeM = monthStr || periods[0] || new Date().toISOString().slice(0, 7);
+  const activeM = monthStr || periods[0] || localMonthIsoV76();
   STATE.activeMonth = activeM;
 
   const pOpts = periods.map(p => `<option value="${p}" ${p===activeM?'selected':''}>${fmtPeriodUI(p)}</option>`).join('');
@@ -5989,7 +6075,7 @@ function renderDashboardMonth(monthStr) {
     <div class="kpi-card" data-kpi-role="expenses"><div class="kpi-lbl">💸 ${STATE.lang==='en'?'Expenses':'المصروفات'}</div><div class="kpi-val" style="color:var(--danger)">${fmt(mExp)}</div><div class="kpi-sub">${STATE.lang==='en'?'Budget:':'الموازنة:'} <span dir="ltr" style="unicode-bidi:isolate">${fmt(totBud)}</span></div></div>
     <div class="kpi-card" data-kpi-role="topexp"><div class="kpi-lbl">🔥 ${STATE.lang==='en'?'Top Expense':'أعلى مصروف'}</div><div class="kpi-val" style="font-size:14.5px">${esc(topE.cat)}</div><div class="kpi-sub"><span dir="ltr" style="unicode-bidi:isolate">${fmt(topE.act)}</span></div></div>
     <div class="kpi-card" data-kpi-role="networth"><div class="kpi-lbl">💎 ${STATE.lang==='en'?'Net Worth':'صافي الثروة'}</div><div class="kpi-val" style="color:var(--primary)">${fmt(assets - liab)}</div><div class="kpi-sub">${nwSubTxt}</div></div>
-    <div class="kpi-card" data-kpi-role="nwd"><div class="kpi-lbl">🧩 Needs / Wants / Debt</div><div class="kpi-val" style="font-size:13px" dir="ltr">${fmt(needs)} | ${fmt(wants)}</div><div class="kpi-sub">Debt/Fees: <span dir="ltr" style="unicode-bidi:isolate">${fmt(debt)}</span></div></div>
+    <div class="kpi-card" data-kpi-role="nwd"><div class="kpi-lbl">🧩 ${STATE.lang==='en'?'Needs / Wants / Debt':'أساسيات / متغيرات / ديون'}</div><div class="kpi-val" style="font-size:13px"><span dir="ltr" style="unicode-bidi:isolate">${fmt(needs)}</span> | <span dir="ltr" style="unicode-bidi:isolate">${fmt(wants)}</span></div><div class="kpi-sub">${STATE.lang==='en'?'Debt/Fees:':'ديون وفوائد:'} <span dir="ltr" style="unicode-bidi:isolate">${fmt(debt)}</span></div></div>
   `;
 
   document.getElementById('dashBudBody').innerHTML = expRows.map(r => {
@@ -6089,7 +6175,7 @@ function enterEditMode(jvNum) {
   document.getElementById('entryNextJV').value = 'EDIT JV #' + jvNum;
 }
 function applyDefaultDateToAllRows() {
-  const d = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const d = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   document.querySelectorAll('#entryLinesBody tr').forEach(tr => { tr.querySelector('.e-date').value = d; tr.querySelector('.e-period').value = d.slice(0, 7); });
   toast('✅ ' + fmtDateUI(d));
 }
@@ -6098,7 +6184,7 @@ function onRowDateChange(inp) { if (inp.value && inp.value.length >= 7) inp.clos
 function addEntryRow(prefill) {
   const tbody = document.getElementById('entryLinesBody');
   const idx = tbody.children.length + 1;
-  let defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  let defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   let defP = defD.slice(0, 7);
   if (!prefill && tbody.lastElementChild) {
     defD = tbody.lastElementChild.querySelector('.e-date').value || defD;
@@ -6117,7 +6203,7 @@ function addEntryRow(prefill) {
     <td><select class="e-sub" data-allow-new="1"><option value="">—</option></select></td>
     <td><input type="text" class="e-desc" data-f3="entry_desc" value="${esc(prefill?prefill.description:'')}" placeholder="..."></td>
     <td><input type="text" class="e-analysis" data-f3="entry_analysis" list="analysisDatalist" value="${esc(prefill?prefill.analysis:'')}" placeholder="..."></td>
-    <td><input type="number" step="0.01" class="e-amt num" data-f3="entry_amt" value="${prefill?prefill.amount:''}" oninput="updateEntryBalanceUI()" placeholder="0.00"></td>
+    <td><input type="number" step="any" class="e-amt num" data-f3="entry_amt" value="${prefill?prefill.amount:''}" oninput="updateEntryBalanceUI()" placeholder="0.00"></td>
     <td><select class="e-cash"><option value="Yes" ${(!prefill||prefill.cash==='Yes')?'selected':''}>Yes</option><option value="No" ${prefill&&prefill.cash==='No'?'selected':''}>No</option></select></td>
     <td><input type="text" class="e-tag" data-f3="entry_tag" value="${esc(prefill?prefill.tag:'')}"></td>
     <td><button class="btn btn-sm btn-danger" onclick="removeEntryRow(this)">✕</button></td>`;
@@ -6161,7 +6247,7 @@ function updateEntryBalanceUI() {
 
 function submitJournalEntry() {
   const isBal = document.getElementById('balancedSwitch').checked;
-  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   const lines = [];
   document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
     const cat = tr.querySelector('.e-cat').value, amt = Number(tr.querySelector('.e-amt').value) || 0;
@@ -6201,7 +6287,7 @@ function recallJVUI(isDuplicate) {
     document.getElementById('entryLinesBody').innerHTML = '';
     const sum = lines.reduce((s, l) => s + l.amount, 0);
     document.getElementById('balancedSwitch').checked = Math.abs(sum) < 0.01 && lines.length > 1;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDateIsoV76();
     lines.forEach(l => { const c = Object.assign({}, l); if (isDuplicate) { c.date = today; c.period = today.slice(0, 7); } addEntryRow(c); });
     if (isDuplicate) { STATE.editingJV = null; document.getElementById('entryEditBanner').classList.remove('show'); document.getElementById('entryCancelBtn').style.display = 'none'; document.getElementById('entryDelBtn').style.display = 'none'; }
     else enterEditMode(jv);
@@ -6280,7 +6366,7 @@ function openEditDbRowModal(r) {
     <div class="grid-2"><div class="field"><label>Date</label><input type="date" id="edDate" value="${r.date}"></div><div class="field"><label>Period</label><input type="month" id="edPeriod" value="${r.period}"></div>
     <div class="field"><label>JV</label><input type="text" id="edJV" value="${esc(String(r.jv || ''))}"></div><div class="field"><label>Account</label><select id="edCat">${catOpts}</select></div>
     <div class="field"><label>Sub</label><input type="text" id="edSub" value="${esc(r.subCategory)}"></div><div class="field"><label>Analysis</label><input type="text" id="edAnalysis" list="analysisDatalist" value="${esc(r.analysis)}"></div>
-    <div class="field"><label>Amount</label><input type="number" step="0.01" id="edAmt" value="${r.amount}"></div><div class="field"><label>Cash</label><select id="edCash"><option ${r.cash==='Yes'?'selected':''}>Yes</option><option ${r.cash==='No'?'selected':''}>No</option></select></div></div>
+    <div class="field"><label>Amount</label><input type="number" step="any" id="edAmt" value="${r.amount}"></div><div class="field"><label>Cash</label><select id="edCash"><option ${r.cash==='Yes'?'selected':''}>Yes</option><option ${r.cash==='No'?'selected':''}>No</option></select></div></div>
     <div class="field" style="margin-top:8px"><label>Description</label><input type="text" id="edDesc" value="${esc(r.description)}"></div>
     <div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="saveDbRowEdit(${r.rowNum},${r.ser})">💾 Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>`);
 }
@@ -6352,12 +6438,12 @@ function saveCashCountUI() {
   }, t('syncing'));
 }
 function clearCashCountsUI() { document.querySelectorAll('.cc-inp').forEach(i => i.value = 0); recalcCashUI(); }
-function logCashVarianceUI() { runGAS('logCashVariance', [{ date: new Date().toISOString().slice(0,10), actualCash: STATE.cashData._liveActual, dbSum: STATE.cashData.dbSum, variance: STATE.cashData._liveVariance, notes: document.getElementById('ccNotes').value }], r => { renderCashLogs(r.logs); toast('📝'); }, t('syncing')); }
+function logCashVarianceUI() { runGAS('logCashVariance', [{ date: localDateIsoV76(), actualCash: STATE.cashData._liveActual, dbSum: STATE.cashData.dbSum, variance: STATE.cashData._liveVariance, notes: document.getElementById('ccNotes').value }], r => { renderCashLogs(r.logs); toast('📝'); }, t('syncing')); }
 async function postCashShortOverUI() {
   const v = Math.round((STATE.cashData._liveVariance || 0) * 10000) / 10000;
   if (Math.abs(v) < 0.0001) return toast('✅ الخزنة مطابقة');
   if (!(await uiConfirm(`ترحيل قيد تسوية طرف واحد على Short & Over بقيمة ${fmt(-v)}؟`, '⚡ قيد تسوية الخزنة'))) return;
-  runGAS('postCashShortOverJV', [{ date: new Date().toISOString().slice(0,10), actualCash: STATE.cashData._liveActual, dbSum: STATE.cashData.dbSum, variance: v, notes: document.getElementById('ccNotes').value, manualMode: STATE.calcMode === 'Manual' }], r => {
+  runGAS('postCashShortOverJV', [{ date: localDateIsoV76(), actualCash: STATE.cashData._liveActual, dbSum: STATE.cashData.dbSum, variance: v, notes: document.getElementById('ccNotes').value, manualMode: STATE.calcMode === 'Manual' }], r => {
     toast(`⚡ تم ترحيل قيد التسوية #${r.jv}`);
     if (r && r.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(r.nextJV);
     STATE.loadedTabs.db = false;
@@ -6391,10 +6477,10 @@ function linkMissingBankJVsUI() {
 }
 function openAddBankRowModal() {
   openModal(`<div class="card-hdr"><h3>➕ Add Row to ${esc(STATE.bankData.sheetName)}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
-    <div class="grid-2"><div class="field"><label>Date</label><input type="date" id="abDate" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div class="grid-2"><div class="field"><label>Date</label><input type="date" id="abDate" value="${localDateIsoV76()}"></div>
     <div class="field"><label>Description</label><input type="text" id="abDesc" data-f3="bank_desc"></div>
-    <div class="field"><label>${STATE.bankData.isCC?'Debit (Purchase)':'Deposit (+)'}</label><input type="number" step="0.01" id="abD"></div>
-    <div class="field"><label>${STATE.bankData.isCC?'Payment (Credit)':'Withdraw (-)'}</label><input type="number" step="0.01" id="abE"></div></div>
+    <div class="field"><label>${STATE.bankData.isCC?'Debit (Purchase)':'Deposit (+)'}</label><input type="number" step="any" id="abD"></div>
+    <div class="field"><label>${STATE.bankData.isCC?'Payment (Credit)':'Withdraw (-)'}</label><input type="number" step="any" id="abE"></div></div>
     <div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="submitAddBankRow()">💾 Save</button></div>`);
 }
 function submitAddBankRow() { runGAS('addBankRowDirect', [{ sheetName: STATE.bankData.sheetName, date: document.getElementById('abDate').value, description: document.getElementById('abDesc').value, colD: document.getElementById('abD').value, colE: document.getElementById('abE').value }], () => { closeModal(); loadBankTab(STATE.bankData.sheetName); toast('✅'); }, t('syncing')); }
@@ -6444,8 +6530,8 @@ function toggleLoanPaidUI(sh, rn, chk) { runGAS('toggleLoanPaid', [sh, rn, chk],
 function openNewLoanModal() {
   openModal(`<div class="card-hdr"><h3>➕ New Loan</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
     <div class="grid-2"><div class="field"><label>Name</label><input type="text" id="nlName"></div><div class="field"><label>Amount</label><input type="number" id="nlAmt"></div>
-    <div class="field"><label>Annual Rate (%)</label><input type="number" step="0.01" id="nlRate"></div><div class="field"><label>Months</label><input type="number" id="nlMonths"></div>
-    <div class="field"><label>Start Date</label><input type="date" id="nlStart" value="${new Date().toISOString().slice(0,10)}"></div></div>
+    <div class="field"><label>Annual Rate (%)</label><input type="number" step="any" id="nlRate"></div><div class="field"><label>Months</label><input type="number" id="nlMonths"></div>
+    <div class="field"><label>Start Date</label><input type="date" id="nlStart" value="${localDateIsoV76()}"></div></div>
     <div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="submitNewLoan()">💾 Create</button></div>`);
 }
 function submitNewLoan() { runGAS('createNewLoan', [{ name: document.getElementById('nlName').value, amount: document.getElementById('nlAmt').value, annualRate: document.getElementById('nlRate').value, months: document.getElementById('nlMonths').value, startDate: document.getElementById('nlStart').value }], res => { closeModal(); STATE.loansData = res.data; STATE.activeLoanIdx = res.data.loans.length - 1; renderLoanSubtabs(); toast('✅'); }, t('syncing')); }
@@ -6453,8 +6539,8 @@ function openInstallmentModal(r) {
   openModal(`<div class="card-hdr"><h3>${r?'✏️ Edit Installment':'➕ Add Installment'}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
     <div class="grid-2"><div class="field"><label>Group / Person</label><input type="text" id="inGrp" data-f3="inst_grp" value="${esc(r?r.group:'')}"></div>
     <div class="field"><label>Item</label><input type="text" id="inItem" data-f3="inst_item" value="${esc(r?r.item:'')}"></div>
-    <div class="field"><label>Amount (+ / -)</label><input type="number" step="0.01" id="inAmt" value="${r?r.amount:0}"></div>
-    <div class="field"><label>Payment Date</label><input type="date" id="inDate" value="${r?r.date:new Date().toISOString().slice(0,10)}"></div></div>
+    <div class="field"><label>Amount (+ / -)</label><input type="number" step="any" id="inAmt" value="${r?r.amount:0}"></div>
+    <div class="field"><label>Payment Date</label><input type="date" id="inDate" value="${r?r.date:localDateIsoV76()}"></div></div>
     <div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="submitInstallment(${r?r.rowNum:0})">💾 Save</button></div>`);
 }
 function submitInstallment(rn) { runGAS('saveInstallmentRow', [{ rowNum: rn, group: document.getElementById('inGrp').value, item: document.getElementById('inItem').value, amount: document.getElementById('inAmt').value, date: document.getElementById('inDate').value }], res => { closeModal(); STATE.loansData = res.data; renderLoanSubtabs(); toast('✅'); }, t('syncing')); }
@@ -6472,18 +6558,18 @@ function renderPlanMonth() {
 }
 function addPlanItemUI() { const month = document.getElementById('planMonthSel').value || 'New', item = document.getElementById('planNewItem').value.trim(), amt = Number(document.getElementById('planNewAmt').value)||0, sec = document.getElementById('planNewSec').value; if (!item) return; runGAS('addPlanItem', [{ month, item, amount: sec==='Expense'?-Math.abs(amt):Math.abs(amt), paid: false, section: sec }], r => { STATE.planData = r.data; document.getElementById('planNewItem').value=''; document.getElementById('planNewAmt').value=''; renderPlanMonth(); toast('✅'); }, t('syncing')); }
 function togglePlanPaidUI(r, p) { r.paid = p; runGAS('updatePlanItem', [r], res => { STATE.planData = res.data; renderPlanMonth(); }, false); }
-function openEditPlanModal(r) { openModal(`<div class="card-hdr"><h3>✏️ ${esc(r.item)}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Item</label><input type="text" id="epItem" value="${esc(r.item)}"></div><div class="field"><label>Amount</label><input type="number" step="0.01" id="epAmt" value="${r.amount}"></div><div class="field"><label>Section</label><select id="epSec"><option value="Expense" ${r.section!=='Income'?'selected':''}>Expense</option><option value="Income" ${r.section==='Income'?'selected':''}>Income</option></select></div><div class="field"><label>Paid</label><select id="epPaid"><option value="true" ${r.paid?'selected':''}>Yes</option><option value="false" ${!r.paid?'selected':''}>No</option></select></div></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="savePlanEdit(${r.rowNum},'${jsEsc(r.month)}')">💾 Save</button></div>`); }
+function openEditPlanModal(r) { openModal(`<div class="card-hdr"><h3>✏️ ${esc(r.item)}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Item</label><input type="text" id="epItem" value="${esc(r.item)}"></div><div class="field"><label>Amount</label><input type="number" step="any" id="epAmt" value="${r.amount}"></div><div class="field"><label>Section</label><select id="epSec"><option value="Expense" ${r.section!=='Income'?'selected':''}>Expense</option><option value="Income" ${r.section==='Income'?'selected':''}>Income</option></select></div><div class="field"><label>Paid</label><select id="epPaid"><option value="true" ${r.paid?'selected':''}>Yes</option><option value="false" ${!r.paid?'selected':''}>No</option></select></div></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="savePlanEdit(${r.rowNum},'${jsEsc(r.month)}')">💾 Save</button></div>`); }
 function savePlanEdit(rn, m) { runGAS('updatePlanItem', [{ rowNum: rn, month: m, item: document.getElementById('epItem').value, amount: document.getElementById('epAmt').value, section: document.getElementById('epSec').value, paid: document.getElementById('epPaid').value==='true' }], r => { closeModal(); STATE.planData = r.data; renderPlanMonth(); toast('✅'); }, t('syncing')); }
 async function deletePlanItemUI(rn) { if (await uiConfirm('هل أنت متأكد من حذف هذا البند من الخطة؟', '🗑️ تأكيد الحذف')) runGAS('deletePlanItem', [rn], r => { STATE.planData = r.data; renderPlanMonth(); }, false); }
 function openCopyPlanModal() { const s = document.getElementById('planMonthSel').value; openModal(`<div class="card-hdr"><h3>📋 Copy Plan</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="field" style="margin-bottom:8px"><label>Source</label><input type="text" value="${esc(s)}" readonly></div><div class="field" style="margin-bottom:10px"><label>Target Month</label><input type="text" id="copyTargetMonth"></div><button class="btn btn-primary" onclick="submitCopyPlan('${jsEsc(s)}')">📋 Copy</button>`); }
 function submitCopyPlan(s) { const tg = document.getElementById('copyTargetMonth').value.trim(); if (!tg) return; runGAS('copyPlanMonth', [s, tg], r => { closeModal(); STATE.planData = r.data; document.getElementById('planMonthSel').innerHTML = r.data.months.map(m => `<option value="${esc(m)}" ${m===tg?'selected':''}>${esc(m)}</option>`).join(''); renderPlanMonth(); toast(`✅ ${r.copiedCount}`); }, t('syncing')); }
 
 function loadRemindersTab() { runGAS('getRemindersData', [], rows => { STATE.reminders = rows; document.getElementById('remBody').innerHTML = rows.map(r => `<tr><td><strong>${fmtDateUI(r.dueDate)}</strong></td><td>${esc(r.category)}</td><td>${esc(r.description)}</td><td class="num">${fmt(r.amount)}</td><td>${esc(r.frequency)}</td><td><span class="badge ${r.status==='Active'?'badge-info':'badge-ok'}">${esc(r.status)}</span></td><td class="btn-group"><button class="btn btn-sm" onclick="openReminderModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteReminderUI(${r.rowNum})">🗑️</button></td></tr>`).join(''); }, t('syncing')); }
-function openReminderModal(r) { openModal(`<div class="card-hdr"><h3>🔔 Reminder</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Due Date</label><input type="date" id="rmDate" value="${r?r.dueDate:new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Category</label><input type="text" id="rmCat" value="${esc(r?r.category:'')}"></div><div class="field"><label>Amount</label><input type="number" id="rmAmt" value="${r?r.amount:0}"></div><div class="field"><label>Frequency</label><input type="text" id="rmFreq" value="${esc(r?r.frequency:'Every 1 Month')}"></div><div class="field"><label>Status</label><select id="rmStat"><option value="Active" ${!r||r.status==='Active'?'selected':''}>Active</option><option value="Done" ${r&&r.status!=='Active'?'selected':''}>Done</option></select></div></div><div class="field" style="margin-top:8px"><label>Description</label><input type="text" id="rmDesc" value="${esc(r?r.description:'')}"></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="saveReminderUI(${r?r.rowNum:0})">💾 Save</button></div>`); }
+function openReminderModal(r) { openModal(`<div class="card-hdr"><h3>🔔 Reminder</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Due Date</label><input type="date" id="rmDate" value="${r?r.dueDate:localDateIsoV76()}"></div><div class="field"><label>Category</label><input type="text" id="rmCat" value="${esc(r?r.category:'')}"></div><div class="field"><label>Amount</label><input type="number" id="rmAmt" value="${r?r.amount:0}"></div><div class="field"><label>Frequency</label><input type="text" id="rmFreq" value="${esc(r?r.frequency:'Every 1 Month')}"></div><div class="field"><label>Status</label><select id="rmStat"><option value="Active" ${!r||r.status==='Active'?'selected':''}>Active</option><option value="Done" ${r&&r.status!=='Active'?'selected':''}>Done</option></select></div></div><div class="field" style="margin-top:8px"><label>Description</label><input type="text" id="rmDesc" value="${esc(r?r.description:'')}"></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="saveReminderUI(${r?r.rowNum:0})">💾 Save</button></div>`); }
 function saveReminderUI(rn) { runGAS('saveReminder', [{ rowNum: rn, dueDate: document.getElementById('rmDate').value, category: document.getElementById('rmCat').value, description: document.getElementById('rmDesc').value, amount: document.getElementById('rmAmt').value, frequency: document.getElementById('rmFreq').value, status: document.getElementById('rmStat').value }], () => { closeModal(); loadRemindersTab(); toast('✅'); }, t('syncing')); }
 async function deleteReminderUI(rn) { if (await uiConfirm('هل أنت متأكد من حذف هذا التذكير؟', '🗑️ تأكيد الحذف')) runGAS('deleteReminder', [rn], () => loadRemindersTab(), false); }
 
-function openCarModal(r) { openModal(`<div class="card-hdr"><h3>🚗 Car</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Date</label><input type="date" id="crDate" value="${r?r.date:new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Type</label><select id="crCat"><option ${r&&r.category==='بنزين'?'selected':''}>بنزين</option><option ${r&&r.category==='تغيير زيت'?'selected':''}>تغيير زيت</option><option ${r&&r.category==='صيانه'?'selected':''}>صيانه</option></select></div><div class="field"><label>Amount</label><input type="number" step="0.01" id="crAmt" value="${r?r.amount:0}"></div><div class="field"><label>Odometer KM</label><input type="number" id="crKm" value="${r&&r.km?r.km:''}"></div></div><div class="field" style="margin-top:8px"><label>Desc</label><input type="text" id="crDesc" value="${esc(r?r.description:'')}"></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="saveCarUI(${r?r.rowNum:0})">💾 Save</button></div>`); }
+function openCarModal(r) { openModal(`<div class="card-hdr"><h3>🚗 Car</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Date</label><input type="date" id="crDate" value="${r?r.date:localDateIsoV76()}"></div><div class="field"><label>Type</label><select id="crCat"><option ${r&&r.category==='بنزين'?'selected':''}>بنزين</option><option ${r&&r.category==='تغيير زيت'?'selected':''}>تغيير زيت</option><option ${r&&r.category==='صيانه'?'selected':''}>صيانه</option></select></div><div class="field"><label>Amount</label><input type="number" step="any" id="crAmt" value="${r?r.amount:0}"></div><div class="field"><label>Odometer KM</label><input type="number" id="crKm" value="${r&&r.km?r.km:''}"></div></div><div class="field" style="margin-top:8px"><label>Desc</label><input type="text" id="crDesc" value="${esc(r?r.description:'')}"></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="saveCarUI(${r?r.rowNum:0})">💾 Save</button></div>`); }
 
 function loadAssetsTab() { runGAS('getTechAssetsData', [], rows => { STATE.assets = rows; document.getElementById('assetsBody').innerHTML = rows.map(r => `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.capacity)}</td><td>${esc(r.model)}</td><td class="num">${r.qty}</td><td class="btn-group"><button class="btn btn-sm" onclick="openAssetModal(getRegRow(${regRow(r)}))">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteAssetUI(${r.rowNum})">🗑️</button></td></tr>`).join(''); }, t('syncing')); }
 function openAssetModal(r) { openModal(`<div class="card-hdr"><h3>💻 Asset</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div><div class="grid-2"><div class="field"><label>Type</label><input type="text" id="asType" value="${esc(r?r.type:'')}"></div><div class="field"><label>Capacity</label><input type="text" id="asCap" value="${esc(r?r.capacity:'')}"></div><div class="field"><label>Model</label><input type="text" id="asMod" value="${esc(r?r.model:'')}"></div><div class="field"><label>Qty</label><input type="number" id="asQty" value="${r?r.qty:1}"></div></div><div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="saveAssetUI(${r?r.rowNum:0})">💾 Save</button></div>`); }
@@ -6675,7 +6761,7 @@ function renderChartsTab() {
     options: { responsive: true, maintainAspectRatio: false, indexAxis: tp === 'hbar' ? 'y' : 'x' }
   });
 }
-function downloadChartPng() { const a = document.createElement('a'); a.download = 'Winget_Chart.png'; a.href = document.getElementById('mainAnalyticsChart').toDataURL('image/png'); a.click(); }
+function downloadChartPng() { const cvs = document.getElementById('mainAnalyticsChart'); if (!cvs) return toast('لا يوجد رسم بياني للتنزيل', true); downloadBase64ToDeviceV75('Winget_Chart_' + localDateIsoV76() + '.png', 'image/png', cvs.toDataURL('image/png')); }
 
 
 function sendQuickAi(q) { document.getElementById('aiInput').value = q; sendAiPrompt(); }
@@ -6734,10 +6820,8 @@ async function restoreBackupUI(id, name) {
 }
 function downloadJsonBackupUI() {
   runGAS('exportJsonSnapshot', [], snap => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' }));
-    a.download = `Winget_Snapshot_${new Date().toISOString().slice(0,10)}.json`;
-    a.click(); toast('💾 JSON Saved');
+    downloadBlobOrTextUniversalV75(`Winget_Snapshot_${localDateIsoV76()}.json`, 'application/json', JSON.stringify(snap, null, 2));
+    toast('💾 تم حفظ نسخة JSON الاحتياطية');
   }, t('syncing'));
 }
 function runMaintQuery() {
@@ -6901,9 +6985,9 @@ function exportTableStyled(tableId, filename) {
   clone.querySelectorAll('input').forEach(i => { const sp = document.createElement('span'); sp.textContent = i.type==='checkbox'?(i.checked?'✓':'—'):i.value; i.replaceWith(sp); });
   clone.querySelectorAll('select').forEach(s => { const sp = document.createElement('span'); sp.textContent = s.options[s.selectedIndex]?s.options[s.selectedIndex].text:s.value; s.replaceWith(sp); });
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${sanitizeExcelCellHtmlV63(clone.outerHTML)}
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses — ${esc(filename)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(clone.outerHTML)}
 </body></html>`;
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' })); a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`; a.click(); toast('📥 Excel');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' })); a.download = `${filename}_${localDateIsoV76()}.xls`; a.click(); toast('📥 Excel');
 }
 function exportCoaFullExcel() {
   if (!STATE.meta) return;
@@ -7565,8 +7649,8 @@ function openEditBankRowModal(r) {
     <div class="grid-2">
       <div class="field"><label>التاريخ</label><input type="date" id="ebDate" value="${r.date}"></div>
       <div class="field"><label>البيان</label><input type="text" id="ebDesc" value="${esc(r.description)}"></div>
-      <div class="field"><label>${STATE.bankData.isCC?'مشتريات (Debit)':'إيداع (+)'}</label><input type="number" step="0.01" id="ebD" value="${r.colD||''}"></div>
-      <div class="field"><label>${STATE.bankData.isCC?'سداد (Payment)':'سحب (-)'}</label><input type="number" step="0.01" id="ebE" value="${r.colE||''}"></div>
+      <div class="field"><label>${STATE.bankData.isCC?'مشتريات (Debit)':'إيداع (+)'}</label><input type="number" step="any" id="ebD" value="${r.colD||''}"></div>
+      <div class="field"><label>${STATE.bankData.isCC?'سداد (Payment)':'سحب (-)'}</label><input type="number" step="any" id="ebE" value="${r.colE||''}"></div>
     </div>
     <div class="btn-group" style="margin-top:10px"><button class="btn btn-primary" onclick="submitEditBankRow(${r.rowNum})">💾 حفظ وتحديث الأرصدة</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
 }
@@ -7628,7 +7712,7 @@ openCopyPlanModal = function() {
   const s = document.getElementById('planMonthSel').value;
   const now = new Date();
   const nextM = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-  const ym = nextM.toISOString().slice(0, 7);
+  const ym = localMonthIsoV76(nextM);
   const defName = `مرتب ${AR_MONTHS[nextM.getMonth()]} - ${nextM.getFullYear()}`;
   openModal(`<div class="card-hdr"><h3>📋 نسخ الخطة لشهر جديد</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
     <div class="field" style="margin-bottom:8px"><label>الشهر المصدر</label><input type="text" value="${esc(s)}" readonly></div>
@@ -7961,7 +8045,7 @@ openEditPlanModal = function(r) {
   openModal(`<div class="card-hdr"><h3>✏️ ${esc(r.item)}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
     <div class="grid-2">
       <div class="field"><label>البند</label><input type="text" id="epItem" value="${esc(r.item)}"></div>
-      <div class="field"><label>المبلغ</label><input type="number" step="0.01" id="epAmt" value="${r.amount}"></div>
+      <div class="field"><label>المبلغ</label><input type="number" step="any" id="epAmt" value="${r.amount}"></div>
       <div class="field"><label>القسم</label><select id="epSec"><option value="Expense" ${r.section!=='Income'?'selected':''}>مصروف / التزام</option><option value="Income" ${r.section==='Income'?'selected':''}>إيراد</option></select></div>
       <div class="field"><label>طريقة الدفع</label><select id="epPay"><option value="تحويل" ${r.payMethod!=='كاش'?'selected':''}>تحويل (بنك/إنستاباي)</option><option value="كاش" ${r.payMethod==='كاش'?'selected':''}>كاش (سحب نقدي)</option></select></div>
       <div class="field"><label>تم التنفيذ؟</label><select id="epPaid"><option value="true" ${r.paid?'selected':''}>نعم</option><option value="false" ${!r.paid?'selected':''}>لا</option></select></div>
@@ -9407,7 +9491,7 @@ addEntryRow = function(prefill) {
   applyEntryHeaderOrder();
   const tbody = document.getElementById('entryLinesBody');
   const idx = tbody.children.length + 1;
-  let defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  let defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   let defP = defD.slice(0, 7);
   if (!prefill && tbody.lastElementChild) {
     defD = tbody.lastElementChild.querySelector('.e-date')?.value || defD;
@@ -9425,7 +9509,7 @@ addEntryRow = function(prefill) {
     cat: `<td data-colkey="cat"><select class="e-cat" onchange="onEntryCatChange(this)">${catOpts}</select></td>`,
     sub: `<td data-colkey="sub"><select class="e-sub" data-allow-new="1"><option value="">—</option></select></td>`,
     desc: `<td data-colkey="desc"><input type="text" class="e-desc" data-f3="entry_desc" value="${esc(prefill?prefill.description:'')}" placeholder="..."></td>`,
-    amt: `<td data-colkey="amt"><input type="number" step="0.01" class="e-amt num" data-f3="entry_amt" value="${prefill?prefill.amount:''}" oninput="updateEntryBalanceUI()" placeholder="0.00"></td>`,
+    amt: `<td data-colkey="amt"><input type="number" step="any" class="e-amt num" data-f3="entry_amt" value="${prefill?prefill.amount:''}" oninput="updateEntryBalanceUI()" placeholder="0.00"></td>`,
     cash: `<td data-colkey="cash"><select class="e-cash"><option value="Yes" ${(!prefill||prefill.cash==='Yes')?'selected':''}>Yes</option><option value="No" ${prefill&&prefill.cash==='No'?'selected':''}>No</option></select></td>`,
     analysis: `<td data-colkey="analysis"><input type="text" class="e-analysis" data-f3="entry_analysis" list="analysisDatalist" value="${esc(prefill?prefill.analysis:'')}" placeholder="..."></td>`,
     tag: `<td data-colkey="tag"><input type="text" class="e-tag" data-f3="entry_tag" value="${esc(prefill?prefill.tag:'')}"></td>`,
@@ -10380,7 +10464,7 @@ function addMiniExcelRow(kind) {
 
 function recalcMiniExcel() {
   const f = document.getElementById('mxFrom').value, to = document.getElementById('mxTo').value;
-  document.getElementById('mxDocMeta').textContent = `الفترة: ${fmtPeriodUI(f)} → ${fmtPeriodUI(to)} | تاريخ الإصدار: ${fmtDateUI(new Date().toISOString().slice(0,10))}`;
+  document.getElementById('mxDocMeta').textContent = `الفترة: ${fmtPeriodUI(f)} → ${fmtPeriodUI(to)} | تاريخ الإصدار: ${fmtDateUI(localDateIsoV76())}`;
   const vals = {};
   
   STATE.mxRows.forEach((r, i) => {
@@ -10423,7 +10507,7 @@ function renderMiniExcelTable() {
     } else if (r.kind === 'formula') {
       srcCol = `<input type="text" class="mx-formula" value="${esc(r.formula)}" oninput="STATE.mxRows[${i}].formula=this.value;recalcMiniExcel()" placeholder="=SUM(R2:R4)">`;
     } else {
-      srcCol = `<input type="number" step="0.01" value="${r.manualVal}" oninput="STATE.mxRows[${i}].manualVal=Number(this.value)||0;recalcMiniExcel()">`;
+      srcCol = `<input type="number" step="any" value="${r.manualVal}" oninput="STATE.mxRows[${i}].manualVal=Number(this.value)||0;recalcMiniExcel()">`;
     }
     return `<tr>
       <td><input type="checkbox" ${r.chk?'checked':''} onchange="STATE.mxRows[${i}].chk=this.checked"></td>
@@ -10464,7 +10548,7 @@ function toggleAttModeUI() {
   document.getElementById('attLinkField').style.display = isLink ? 'flex' : 'none';
 }
 function loadAttachmentsTab() {
-  if (!document.getElementById('attDate').value) document.getElementById('attDate').value = new Date().toISOString().slice(0,10);
+  if (!document.getElementById('attDate').value) document.getElementById('attDate').value = localDateIsoV76();
   runGAS('getAttachmentsData', [], res => {
     STATE.attachData = res;
     document.getElementById('attachKpis').innerHTML = `
@@ -10514,7 +10598,7 @@ async function uploadAttachmentUI() {
   const payload = {
     mode, docType: document.getElementById('attType').value,
     refJV: document.getElementById('attRefJV').value.trim(),
-    date: document.getElementById('attDate').value || new Date().toISOString().slice(0,10),
+    date: document.getElementById('attDate').value || localDateIsoV76(),
     party: document.getElementById('attParty').value.trim(),
     notes: document.getElementById('attNotes').value.trim()
   };
@@ -10651,7 +10735,7 @@ function exportFullWorkbookXlsx() {
       const ws = XLSX.utils.aoa_to_sheet(snap.sheets[shName]);
       XLSX.utils.book_append_sheet(wb, ws, shName.slice(0, 31));
     });
-    XLSX.writeFile(wb, `Winget_Full_Workbook_${new Date().toISOString().slice(0,10)}.xlsx`);
+    XLSX.writeFile(wb, `Winget_Full_Workbook_${localDateIsoV76()}.xlsx`);
     toast('📗 تم تصدير ملف الإكسيل الشامل (.xlsx)');
   }, '📗 جاري تجهيز ملف الإكسيل الشامل...');
 }
@@ -10685,7 +10769,7 @@ async function runDeltaPreviewUI() {
         const keys = Object.keys(r);
         const getK = re => { const k = keys.find(x => re.test(x)); return k ? r[k] : ''; };
         let dt = getK(/^date$/i) || getK(/date/i);
-        if (dt instanceof Date) dt = dt.toISOString().slice(0,10);
+        if (dt instanceof Date) dt = localDateIsoV76(dt);
         else dt = String(dt || '').trim();
         const cat = String(getK(/^category$/i) || getK(/account/i) || '').trim();
         const amt = Number(String(getK(/^amount$/i) || 0).replace(/,/g,'')) || 0;
@@ -10809,6 +10893,7 @@ function parseSafeMath_(expr) {
 
 
 function cancelActiveLoaderRequestV56() {
+  try { Object.keys(_V76_INFLIGHT_MAP).forEach(k => delete _V76_INFLIGHT_MAP[k]); } catch (e) {}
   if (window.__WG_CANCEL_ACTIVE_NET__) window.__WG_CANCEL_ACTIVE_NET__();
   if (typeof PROG !== 'undefined' && PROG.finishBlocking) PROG.finishBlocking();
 }
@@ -10826,8 +10911,9 @@ const PROG = {
     this.renderBlocking(txt, this.pct);
     document.getElementById('loader').classList.add('show');
     this.timer = setInterval(() => {
+      if (this.pct >= 100) { clearInterval(this.timer); return; }
       const step = this.pct < 50 ? 9 : (this.pct < 78 ? 5 : (this.pct < 92 ? 2 : 0.25));
-      this.pct = Math.min(98, this.pct + step);
+      if (this.pct < 98) this.pct = Math.min(98, this.pct + step);
       this.renderBlocking(null, this.pct);
       const sec = Math.floor((Date.now() - this.startedAt) / 1000);
       if (sec >= 15 && window.__WINGET_STANDALONE__) {
@@ -10978,6 +11064,7 @@ async function startProgressiveFlashBoot() {
           if (b.cash) { STATE.cashData = b.cash; STATE._preCash = true; }
           if (b.loans) { STATE.loansData = b.loans; STATE._preLoans = true; }
         }
+        PROG.finishBlocking();
         PROG.setTopSync(30, navigator.onLine ? '⚡ تم الفتح فوراً — جاري التحديث الحي في الخلفية...' : '📴 وضع أوفلاين جاهز');
       }
     } catch (eSwr) {}
@@ -10989,6 +11076,7 @@ async function startProgressiveFlashBoot() {
   }
   runGAS('getQuickDashboardBoot', [false], quickRes => {
     if (!openedFromEncryptedCache) PROG.setBlocking(100, '✅ تم فتح الرئيسية!');
+    PROG.finishBlocking();
     const typingEntryNow = openedFromEncryptedCache && (STATE.currentTab === 'entry' || STATE.editingJV || STATE.editingHoldId);
     if (typingEntryNow && quickRes && quickRes.meta) {
       
@@ -11248,7 +11336,7 @@ async function buildEntryAttachmentPayload(jvNum, defaultDate, firstDesc) {
     mode: f ? 'Drive' : 'Link',
     docType: docType,
     refJV: '#' + jvNum,
-    date: defaultDate || new Date().toISOString().slice(0,10),
+    date: defaultDate || localDateIsoV76(),
     party: firstDesc || ('JV #' + jvNum),
     notes: 'مرفق مباشر من شاشة القيد #' + jvNum
   };
@@ -11304,7 +11392,7 @@ async function uploadAttachmentToCurrentJV() {
 
 submitJournalEntry = function() {
   const isBal = document.getElementById('balancedSwitch').checked;
-  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   const lines = [];
   document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
     const cat = tr.querySelector('.e-cat').value, amt = Number(tr.querySelector('.e-amt').value) || 0;
@@ -11891,7 +11979,7 @@ recallJVUI = function(isDuplicate) {
     document.getElementById('entryLinesBody').innerHTML = '';
     const sum = lines.reduce((s, l) => s + l.amount, 0);
     document.getElementById('balancedSwitch').checked = Math.abs(sum) < 0.01 && lines.length > 1;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDateIsoV76();
     lines.forEach(l => { const c = Object.assign({}, l); if (isDuplicate) { c.date = today; c.period = today.slice(0, 7); } addEntryRow(c); });
     if (isDuplicate) {
       STATE.editingJV = null;
@@ -12825,7 +12913,7 @@ STATE.wheelSelectEnabled = localStorage.getItem('winget_wheel_select') !== 'No';
     const moInp = e.target.closest && e.target.closest('input[type="month"]');
     if (moInp) {
       e.preventDefault();
-      const cur = moInp.value || new Date().toISOString().slice(0, 7);
+      const cur = moInp.value || localMonthIsoV76();
       const [yy, mm] = cur.split('-').map(Number);
       if (!yy || !mm) return;
       
@@ -12840,7 +12928,7 @@ STATE.wheelSelectEnabled = localStorage.getItem('winget_wheel_select') !== 'No';
     const dtInp = e.target.closest && e.target.closest('input[type="date"]');
     if (dtInp) {
       e.preventDefault();
-      const cur = dtInp.value || new Date().toISOString().slice(0, 10);
+      const cur = dtInp.value || localDateIsoV76();
       const dt = new Date(cur + 'T00:00:00');
       if (isNaN(dt.getTime())) return;
       dt.setDate(dt.getDate() - dir);
@@ -13640,9 +13728,9 @@ renderActiveReport = function() {
     if (banner) banner.textContent = `📅 الفترة: تراكمي (${fmtPeriodUI(minPer)} ← ${fmtPeriodUI(maxPer)}) | 🥇 تقييم الذهب متعدد العيارات (24 / 21 / 18) والأصول`;
     if (extra) {
       extra.innerHTML = `<div class="gold-bar-grid">
-        <span>عيار 24 (سعر/جم):</span><input type="number" id="gP24" value="${g.p24}" onchange="STATE._gp24=Number(this.value)||0;renderActiveReport()"><input type="number" step="0.01" id="gK24" value="${g.k24}" title="جرامات 24" onchange="STATE._gk24=Number(this.value)||0;renderActiveReport()">
-        <span>عيار 21 (سعر/جم):</span><input type="number" id="gP21" value="${g.p21}" onchange="STATE._gp21=Number(this.value)||0;renderActiveReport()"><input type="number" step="0.01" id="gK21" value="${g.k21}" title="جرامات 21" onchange="STATE._gk21=Number(this.value)||0;renderActiveReport()">
-        <span>عيار 18 (سعر/جم):</span><input type="number" id="gP18" value="${g.p18}" onchange="STATE._gp18=Number(this.value)||0;renderActiveReport()"><input type="number" step="0.01" id="gK18" value="${g.k18}" title="جرامات 18" onchange="STATE._gk18=Number(this.value)||0;renderActiveReport()">
+        <span>عيار 24 (سعر/جم):</span><input type="number" id="gP24" value="${g.p24}" onchange="STATE._gp24=Number(this.value)||0;renderActiveReport()"><input type="number" step="any" id="gK24" value="${g.k24}" title="جرامات 24" onchange="STATE._gk24=Number(this.value)||0;renderActiveReport()">
+        <span>عيار 21 (سعر/جم):</span><input type="number" id="gP21" value="${g.p21}" onchange="STATE._gp21=Number(this.value)||0;renderActiveReport()"><input type="number" step="any" id="gK21" value="${g.k21}" title="جرامات 21" onchange="STATE._gk21=Number(this.value)||0;renderActiveReport()">
+        <span>عيار 18 (سعر/جم):</span><input type="number" id="gP18" value="${g.p18}" onchange="STATE._gp18=Number(this.value)||0;renderActiveReport()"><input type="number" step="any" id="gK18" value="${g.k18}" title="جرامات 18" onchange="STATE._gk18=Number(this.value)||0;renderActiveReport()">
         <button class="btn btn-sm" onclick="autoCalcGoldRatiosFrom24()" title="حساب سعر 21 و 18 تلقائياً من عيار 24">⚖️ نسب تلقائية</button>
         <button class="btn btn-primary btn-sm" onclick="saveGoldConfigV15()">💾 حفظ</button>
       </div>`;
@@ -13766,10 +13854,10 @@ exportTableStyled = function(tableId, filename) {
   clone.querySelectorAll('select').forEach(s => { const sp = document.createElement('span'); sp.textContent = s.options[s.selectedIndex]?s.options[s.selectedIndex].text:s.value; s.replaceWith(sp); });
 
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
-  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}</body></html>`;
+  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses — ${esc(filename)} (${fmtDateUI(localDateIsoV76())})</h3>${clone.outerHTML}</body></html>`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
-  a.download = `${filename}_${new Date().toISOString().slice(0,10)}.xls`;
+  a.download = `${filename}_${localDateIsoV76()}.xls`;
   a.click();
   toast('📥 تم التصدير إلى Excel بالألوان والتنسيق');
 };
@@ -14933,7 +15021,7 @@ function saveReminderPrefsUI() {
 function showStartupRemindersModal(manualPreview) {
   const cfg = getReminderPrefsV18();
   if (!manualPreview && cfg.mode === 'off') return;
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = localDateIsoV76();
   if (!manualPreview && localStorage.getItem('winget_rem_dismissed_day') === todayKey) return;
   const dueList = getDueRemindersMatchingPrefs();
   if (!dueList.length) {
@@ -15006,7 +15094,7 @@ deleteDbRowUI = async function(rn, ser) {
 
 function printJournalVoucher() {
   const jvLabel = document.getElementById('entryNextJV')?.value || ('JV #' + (STATE.editingJV || 'NEW'));
-  const defD = document.getElementById('entryDefaultDate')?.value || new Date().toISOString().slice(0, 10);
+  const defD = document.getElementById('entryDefaultDate')?.value || localDateIsoV76();
   const isBal = document.getElementById('balancedSwitch')?.checked;
   const lines = [];
   let totDr = 0, totCr = 0;
@@ -15032,7 +15120,7 @@ function printJournalVoucher() {
 
   const net = Math.round((totDr - totCr) * 10000) / 10000;
   const isHoldDraftPrint = !!STATE.editingHoldId;
-  const nowStr = fmtDateUI(new Date().toISOString().slice(0, 10)) + ' ' + new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+  const nowStr = fmtDateUI(localDateIsoV76()) + ' ' + new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
   let sheet = document.getElementById('jvPrintSheet');
   if (!sheet) { sheet = document.createElement('div'); sheet.id = 'jvPrintSheet'; document.body.appendChild(sheet); }
   sheet.innerHTML = `
@@ -15211,7 +15299,7 @@ renderActiveReport = function() {
       
       const startOffset = (firstDay.getDay() + 1) % 7;
       const dowNames = ['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = localDateIsoV76();
 
       let gridHtml = `<div class="cal-grid">` + dowNames.map(d => `<div class="cal-dow">${d}</div>`).join('');
       for (let i = 0; i < startOffset; i++) gridHtml += `<div class="cal-cell cal-empty"></div>`;
@@ -15449,6 +15537,7 @@ function syncOfflineQueueNow() {
     saveOfflineQueue([]);
     if (res && res.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(res.nextJV);
     if (res && res.holdCount !== undefined && typeof updateHoldCountBadgesV72 === 'function') updateHoldCountBadgesV72(res.holdCount);
+    if (res && Array.isArray(res.addedSubCategories) && res.addedSubCategories.length && typeof mergeAddedSubCategoriesClientV75 === 'function') mergeAddedSubCategoriesClientV75(res.addedSubCategories);
     const holdPart = (res && res.importedHold) ? ` + ${res.importedHold} قيد للهولد` : '';
     toast(`✅ تمت مزامنة ${res.imported || 0} حركة${holdPart}${res.skippedDuplicates ? ` (تخطي ${res.skippedDuplicates} مكرر)` : ''}!`);
     STATE.loadedTabs.db = false;
@@ -15472,7 +15561,7 @@ const _v17SubmitJV = submitJournalEntry;
 submitJournalEntry = function() {
   if (!navigator.onLine && !STATE.editingJV) {
     const isBal = document.getElementById('balancedSwitch').checked;
-    const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+    const defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
     const lines = [];
     document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
       const cat = tr.querySelector('.e-cat').value, amt = Number(tr.querySelector('.e-amt').value) || 0;
@@ -15496,12 +15585,8 @@ submitJournalEntry = function() {
 
 function downloadMobileSnapshotFile() {
   runGAS('getMobileOfflineSnapshot', [], snap => {
-    const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `Winget_Mobile_Snapshot_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    toast('📱 تم تنزيل بيانات الموبايل الأوفلاين — افتحها داخل Winget_Mobile_Offline.html');
+    downloadBlobOrTextUniversalV75(`Winget_Mobile_Snapshot_${localDateIsoV76()}.json`, 'application/json', JSON.stringify(snap, null, 2));
+    toast('📱 تم تنزيل بيانات الموبايل الأوفلاين');
   }, '📱 جاري تجهيز لقطة الموبايل...');
 }
 async function importMobileQueueFileUI() {
@@ -15846,7 +15931,7 @@ if (typeof OPTIONAL_MODULES_META !== 'undefined' && !OPTIONAL_MODULES_META.some(
 }
 
 function loadSubledgerTab(force) {
-  if (!document.getElementById('slTxDate').value) document.getElementById('slTxDate').value = new Date().toISOString().slice(0, 10);
+  if (!document.getElementById('slTxDate').value) document.getElementById('slTxDate').value = localDateIsoV76();
   if (!force && STATE._preSubledger && STATE.subledgerData && STATE.subledgerData.ledgers) {
     renderSubledgerUI();
     return;
@@ -15969,7 +16054,7 @@ async function deleteActiveSubledgerUI() {
 
 function editSubledgerLineUI(r) {
   STATE.editingSubledgerRow = r.rowNum;
-  document.getElementById('slTxDate').value = r.date || new Date().toISOString().slice(0, 10);
+  document.getElementById('slTxDate').value = r.date || localDateIsoV76();
   document.getElementById('slTxDesc').value = r.description || '';
   document.getElementById('slTxAmt').value = r.amount;
   document.getElementById('slTxNotes').value = r.notes || '';
@@ -15993,7 +16078,7 @@ function saveSubledgerLineUI() {
   const payload = {
     rowNum: STATE.editingSubledgerRow || 0,
     ledgerId: STATE.activeSubledgerId,
-    date: document.getElementById('slTxDate').value || new Date().toISOString().slice(0, 10),
+    date: document.getElementById('slTxDate').value || localDateIsoV76(),
     description: document.getElementById('slTxDesc').value.trim(),
     amount: Math.round(amtVal * 10000) / 10000,
     notes: document.getElementById('slTxNotes').value.trim()
@@ -16076,10 +16161,15 @@ function getQuickTemplates() {
 }
 function saveQuickTemplatesList(arr) {
   const json = JSON.stringify(arr);
+  if (json.length > 47000) {
+    toast('⚠️ عدد النماذج وصل للحد الأقصى لخلية Google Sheets (47 KB) — احذف بعض النماذج القديمة من «⚙️ النماذج» قبل إضافة المزيد', true);
+    return false;
+  }
   try { localStorage.setItem('winget_quick_tpls_v19', json); } catch (e) {}
   if (STATE.meta && STATE.meta.settings) STATE.meta.settings.QuickTemplatesJSON = json;
   renderQuickTemplatesBar();
   if (STATE.unlocked) runGAS('saveGeneralSettings', [{ QuickTemplatesJSON: json }], () => {}, false);
+  return true;
 }
 function renderQuickTemplatesBar() {
   const box = document.getElementById('quickTplChips');
@@ -16116,7 +16206,7 @@ async function saveCurrentLineAsTemplateUI() {
 function applyQuickTemplate(idx) {
   const tpl = getQuickTemplates()[idx];
   if (!tpl) return;
-  const today = document.getElementById('entryDefaultDate')?.value || new Date().toISOString().slice(0, 10);
+  const today = document.getElementById('entryDefaultDate')?.value || localDateIsoV76();
   const rows = document.querySelectorAll('#entryLinesBody tr');
   if (rows.length === 1 && !rows[0].querySelector('.e-cat')?.value && !(Number(rows[0].querySelector('.e-amt')?.value))) {
     document.getElementById('entryLinesBody').innerHTML = '';
@@ -16129,10 +16219,16 @@ function applyQuickTemplate(idx) {
   });
   toast(`⚡ تم إدراج قالب (${tpl.title})`);
 }
-function deleteQuickTemplate(idx) {
+async function deleteQuickTemplate(idx, reopenMgr) {
   const list = getQuickTemplates();
+  const target = list[idx];
+  if (!target) return;
+  const nm = String(target.title || target.category || 'هذا النموذج');
+  if (!(await uiConfirm(`هل تريد حذف نموذج القيد «${nm}»؟`, '🗑️ حذف نموذج قيد', 'نعم، حذف'))) return;
   list.splice(idx, 1);
   saveQuickTemplatesList(list);
+  toast(`🗑️ تم حذف النموذج «${nm}»`);
+  if (reopenMgr && typeof openManageQuickTemplatesModalV75 === 'function') openManageQuickTemplatesModalV75();
 }
 
 const _v18RenderRep = renderActiveReport;
@@ -17297,8 +17393,8 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '75');
-    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '75';
+    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '77');
+    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '77';
     const verTxt = (window.__WINGET_STANDALONE__ && srvVer && cliVer && srvVer !== cliVer)
       ? (STATE.lang === 'en' ? `UI v${cliVer} / API v${srvVer}` : `واجهة v${cliVer} / سيرفر v${srvVer}`)
       : (`${baseTxt} v${cliVer}`);
@@ -17365,7 +17461,7 @@ function ignoreStartupRemUI(id, title, btnEl) {
 showStartupRemindersModal = function(manualPreview) {
   const cfg = getReminderPrefsV18();
   if (!manualPreview && cfg.mode === 'off') return;
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = localDateIsoV76();
   if (!manualPreview && localStorage.getItem('winget_rem_dismissed_day') === todayKey) return;
   let ignored = []; try { ignored = JSON.parse(STATE.meta?.settings?.IgnoredAlertsJSON || '[]'); } catch (e) {}
   const ignIds = new Set(ignored.map(x => x.id));
@@ -17545,7 +17641,7 @@ addEntryRow = function(prefill) {
   applyEntryHeaderOrder();
   const tbody = document.getElementById('entryLinesBody');
   const idx = tbody.children.length + 1;
-  let defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  let defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   let defP = defD.slice(0, 7);
   if (!prefill && tbody.lastElementChild) {
     defD = tbody.lastElementChild.querySelector('.e-date')?.value || defD;
@@ -17567,7 +17663,7 @@ addEntryRow = function(prefill) {
     cat: `<td data-colkey="cat"><select class="e-cat" onchange="onEntryCatChange(this);checkEntryAccountingHints()">${catOpts}</select></td>`,
     sub: `<td data-colkey="sub"><select class="e-sub" data-allow-new="1" onchange="checkEntryAccountingHints()"><option value="">—</option></select></td>`,
     desc: `<td data-colkey="desc"><input type="text" class="e-desc" data-f3="entry_desc" value="${esc(prefill?prefill.description:'')}" oninput="checkEntryAccountingHints()" placeholder="..."></td>`,
-    amt: `<td data-colkey="amt"><input type="number" step="0.01" class="e-amt num" data-f3="entry_amt" value="${prefill?prefill.amount:''}" oninput="updateEntryBalanceUI();checkEntryAccountingHints()" placeholder="0.00"></td>`,
+    amt: `<td data-colkey="amt"><input type="number" step="any" class="e-amt num" data-f3="entry_amt" value="${prefill?prefill.amount:''}" oninput="updateEntryBalanceUI();checkEntryAccountingHints()" placeholder="0.00"></td>`,
     cash: `<td data-colkey="cash"><select class="e-cash" onchange="checkEntryAccountingHints()"><option value="Yes" ${(!prefill||prefill.cash==='Yes')?'selected':''}>Yes</option><option value="No" ${prefill&&prefill.cash==='No'?'selected':''}>No</option></select></td>`,
     marker: `<td data-colkey="marker"><select class="e-marker">${mrkOpts}</select></td>`,
     analysis: `<td data-colkey="analysis"><input type="text" class="e-analysis" data-f3="entry_analysis" list="analysisDatalist" value="${esc(prefill?prefill.analysis:'')}" placeholder="..."></td>`,
@@ -17605,7 +17701,7 @@ addEntryRow = function(prefill) {
 
 submitJournalEntry = function() {
   const isBal = document.getElementById('balancedSwitch').checked;
-  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
   const lines = [];
   document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
@@ -17966,11 +18062,12 @@ previewAttachmentModal = function(url, fileName, mode, fileId) {
         stage.innerHTML = `<div style="color:#fff;text-align:center;padding:24px">تم حجب معاينة هذا النوع من الملفات للأمان</div>`;
         return;
       }
+      STATE._lastPreviewMediaV75 = { fileName: res.fileName || 'Attachment', mimeType: mime, dataUri: res.dataUri };
       if (/^image\/(?:jpeg|jpg|png|gif|webp|bmp)$/.test(mime)) {
-        stage.innerHTML = `<img id="attPrevImg" src="${safeUri}" alt="${esc(res.fileName)}">`;
+        stage.innerHTML = `<div style="text-align:center;width:100%"><img id="attPrevImg" src="${safeUri}" alt="${esc(res.fileName)}"><div style="margin-top:10px"><button type="button" class="btn btn-success btn-sm" onclick="downloadLastPreviewMediaV75()">⬇️ حفظ الصورة على الجهاز</button></div></div>`;
         ['attZoomOut', 'attZoomRst', 'attZoomIn'].forEach(id => { const b = document.getElementById(id); if (b) b.style.display = 'inline-flex'; });
       } else if (mime === 'application/pdf') {
-        stage.innerHTML = `<iframe sandbox="allow-same-origin" src="${safeUri}" style="width:100%;height:70vh;border:0;border-radius:8px;background:#fff"></iframe>`;
+        stage.innerHTML = `<div style="width:100%"><iframe sandbox="allow-same-origin" src="${safeUri}" style="width:100%;height:66vh;border:0;border-radius:8px;background:#fff"></iframe><div style="text-align:center;margin-top:8px"><button type="button" class="btn btn-success btn-sm" onclick="downloadLastPreviewMediaV75()">⬇️ حفظ ملف PDF على الجهاز</button></div></div>`;
       } else if (mime.startsWith('audio/')) {
         STATE._lastPreviewMediaV75 = { fileName: res.fileName || 'Voice_Attachment.webm', mimeType: mime, dataUri: res.dataUri };
         stage.innerHTML = `<div style="text-align:center;color:#fff;padding:20px"><div style="font-size:40px;margin-bottom:10px">🎧</div><div style="margin-bottom:10px">${esc(res.fileName)}</div><audio controls autoplay src="${safeUri}" style="max-width:100%"></audio><div style="margin-top:12px"><button type="button" class="btn btn-success btn-sm" onclick="downloadLastPreviewMediaV75()">⬇️ حفظ الصوت على الجهاز</button></div></div>`;
@@ -18078,10 +18175,10 @@ exportTableStyled = function(tableId, filename) {
 
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
   const safeName = String(filename || 'Winget_Export').replace(/[^\w\u0600-\u06FF-]+/g, '_');
-  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses — ${esc(filename)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${clone.outerHTML}</body></html>`;
+  const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"#,##0.00";text-align:center}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses — ${esc(filename)} (${fmtDateUI(localDateIsoV76())})</h3>${clone.outerHTML}</body></html>`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
-  a.download = `${safeName}_${new Date().toISOString().slice(0,10)}.xls`;
+  a.download = `${safeName}_${localDateIsoV76()}.xls`;
   a.click();
   toast('📥 تم التصدير إلى Excel بنجاح');
 };
@@ -18288,6 +18385,7 @@ function bindFreeLayoutDragHandlers() {
     el._flBound = true;
 
     el.addEventListener('dragstart', e => {
+      if (e.target !== el) return;
       if (!window._freeLayoutMode) { e.preventDefault(); return; }
       if (e.target.closest('input, select, textarea, th')) return;
       e.stopPropagation();
@@ -21211,7 +21309,7 @@ async function parseReceiptImageUI() {
     const b64 = outDataUrl.split(',')[1];
     hideLoader();
     runGAS('parseMediaToJournalLines', [{ base64Data: b64, mimeType: 'image/jpeg', kind: 'receipt', groupSimilar, defaultDate: document.getElementById('entryDefaultDate')?.value }], res => {
-      populateEntryFromParsedMedia(res, 'Receipt_' + new Date().toISOString().slice(0,10) + '.jpg', 'image/jpeg', b64, 'إيصال مصروف');
+      populateEntryFromParsedMedia(res, 'Receipt_' + localDateIsoV76() + '.jpg', 'image/jpeg', b64, 'إيصال مصروف');
     }, '🧠 جاري قراءة الأصناف وتوزيعها على الحسابات...');
   } catch (e) {
     hideLoader();
@@ -21227,7 +21325,7 @@ buildEntryAttachmentPayload = async function(jvNum, defaultDate, firstDesc) {
       mode: 'Drive',
       docType: m.docType || 'إيصال مصروف',
       refJV: '#' + jvNum,
-      date: defaultDate || new Date().toISOString().slice(0, 10),
+      date: defaultDate || localDateIsoV76(),
       party: firstDesc || ('JV #' + jvNum),
       notes: m.summary || ('مرفق ذكي للقيد #' + jvNum),
       fileName: m.fileName,
@@ -21243,7 +21341,7 @@ submitJournalEntry = function() {
   const staged = STATE._stagedMediaAtt;
   if (staged && !document.getElementById('eAttUrl').value) {
     const isBal = document.getElementById('balancedSwitch').checked;
-    const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+    const defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
     const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
     const lines = [];
     document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
@@ -21262,7 +21360,22 @@ submitJournalEntry = function() {
       }
     });
     if (!lines.length) return toast('❌ أدخل سطراً واحداً على الأقل بحساب ومبلغ', true);
-    if (!navigator.onLine && !STATE.editingJV) { queueEntryOffline({ balanced: isBal, date: defD, lines }); return; }
+    if (!navigator.onLine && !STATE.editingJV) {
+    if (STATE._stagedMediaAtt && !STATE._stagedMediaAtt.queueId && typeof MEDIA_VAULT_V28 !== 'undefined') {
+      const _sm = STATE._stagedMediaAtt;
+      MEDIA_VAULT_V28.addItem({
+        kind: String(_sm.mimeType || '').startsWith('audio/') ? 'voice' : 'receipt',
+        fileName: _sm.fileName, mimeType: _sm.mimeType, base64Data: _sm.base64Data,
+        sizeKB: Math.max(1, Math.round((String(_sm.base64Data || '').length * 3) / 4 / 1024)),
+        defaultDate: defD, note: _sm.summary || '', docType: _sm.docType || 'إيصال مصروف'
+      }).then(() => { if (typeof refreshOfflineMediaIndicators === 'function') refreshOfflineMediaIndicators(); }).catch(() => {});
+      STATE._stagedMediaAtt = null;
+      if (typeof showStagedMediaBar === 'function') showStagedMediaBar();
+      toast('📎 تم حفظ المرفق مشفّراً في صندوق الوسائط الأوفلاين حتى لا يضيع مع القيد!');
+    }
+    queueEntryOffline({ balanced: isBal, date: defD, lines });
+    return;
+  }
     const isMan = STATE.calcMode === 'Manual';
     const fn = STATE.editingJV ? 'updateJV' : 'saveJournalEntry';
     const payload = STATE.editingJV ? { jv: STATE.editingJV, balanced: isBal, date: defD, lines, manualMode: isMan } : { balanced: isBal, date: defD, lines, manualMode: isMan };
@@ -21315,7 +21428,7 @@ function unignoreReminderAlertUI(remId) {
 renderRemindersRows = function(rows) {
   const list = Array.isArray(rows) ? rows : [];
   const cfg = getReminderPrefsV18();
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = localDateIsoV76();
   const todayMs = localTodayMsV63();
   const curYM = todayStr.slice(0, 7);
 
@@ -21405,7 +21518,7 @@ function toggleDailyDrawer(forceVal) {
     const lbl = document.getElementById('dailyTodayFullDate');
     if (lbl) lbl.textContent = `${daysAr[now.getDay()]}، ${now.getDate()} ${AR_MONTHS_FULL_V26[now.getMonth()]} ${now.getFullYear()}`;
     const dInp = document.getElementById('dailyAgendaDateInp');
-    if (dInp && !dInp.value) dInp.value = now.toISOString().slice(0, 10);
+    if (dInp && !dInp.value) dInp.value = localDateIsoV76(now);
 
     if (!STATE._dailyLoaded) {
       runGAS('getDailyCompanionData', [], res => {
@@ -21471,7 +21584,7 @@ function submitAddWisdomUI() {
   }, false);
 }
 function renderDailyAgendaList() {
-  const d = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const d = document.getElementById('dailyAgendaDateInp')?.value || localDateIsoV76();
   const items = (STATE.dailyData.agenda || []).filter(x => x.date === d);
   const box = document.getElementById('dailyAgendaList');
   if (!box) return;
@@ -21485,7 +21598,7 @@ function renderDailyAgendaList() {
     </div>`).join('') || '<div style="font-size:11.5px;color:var(--muted);text-align:center;padding:8px">لا توجد مهام مسجلة في هذا اليوم — أضف مهمة بالأعلى</div>';
 }
 function saveDailyAgendaUI() {
-  const date = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const date = document.getElementById('dailyAgendaDateInp')?.value || localDateIsoV76();
   const title = (document.getElementById('dailyAgTitleInp')?.value || '').trim();
   const alsoAddReminder = !!document.getElementById('dailyAgLinkRemChk')?.checked;
   if (!title) return toast('اكتب عنوان المهمة أولاً', true);
@@ -21532,7 +21645,7 @@ function loadLifeToolsTab(force) {
 
 function renderAllLifeTools() {
   const lt = STATE.lifeTools || {};
-  const todayMs = new Date(new Date().toISOString().slice(0, 10)).getTime();
+  const todayMs = typeof parseIsoLocalMsV63 === 'function' ? parseIsoLocalMsV63(localDateIsoV76()) : new Date(localDateIsoV76() + 'T00:00:00').getTime();
 
   const goals = lt.goals || [];
   let gTgt = 0, gSav = 0;
@@ -21622,7 +21735,7 @@ function openLifeGoalModal(g) {
   g = g || {};
   openModal(`<div class="card-hdr"><h3>🎯 ${g.rowNum?'تعديل هدف ادخار':'هدف ادخار جديد'}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
     <div class="grid-2"><div class="field"><label>اسم الهدف</label><input id="lgName" value="${esc(g.Name||'')}"></div><div class="field"><label>تاريخ الهدف</label><input type="date" id="lgDate" value="${esc(g.TargetDate||'')}"></div>
-    <div class="field"><label>المبلغ المستهدف</label><input type="number" step="0.01" id="lgTgt" value="${g.TargetAmount||0}"></div><div class="field"><label>المبلغ المُدّخر حالياً</label><input type="number" step="0.01" id="lgSav" value="${g.SavedAmount||0}"></div></div>
+    <div class="field"><label>المبلغ المستهدف</label><input type="number" step="any" id="lgTgt" value="${g.TargetAmount||0}"></div><div class="field"><label>المبلغ المُدّخر حالياً</label><input type="number" step="any" id="lgSav" value="${g.SavedAmount||0}"></div></div>
     <div class="field" style="margin:8px 0"><label>ملاحظات</label><input id="lgNotes" value="${esc(g.Notes||'')}"></div>
     <button class="btn btn-primary" onclick="saveLifeGoalUI(${g.rowNum||0},'${jsEsc(g.ID||'')}')">💾 حفظ</button>`);
 }
@@ -21647,7 +21760,7 @@ function convertBoughtShoppingToJV() {
   if (!bought.length) return toast('علّم على الأصناف التي اشتريتها وأدخل سعرها أولاً لتحويلها لقيد', true);
   openTab('entry');
   if (STATE.editingJV || STATE.editingHoldId) resetEntryForm();
-  const today = document.getElementById('entryDefaultDate')?.value || new Date().toISOString().slice(0, 10);
+  const today = document.getElementById('entryDefaultDate')?.value || localDateIsoV76();
   const tbody = document.getElementById('entryLinesBody');
   if (tbody && tbody.children.length === 1 && !tbody.children[0].querySelector('.e-cat')?.value) tbody.innerHTML = '';
   bought.forEach(x => addEntryRow({ date: today, period: today.slice(0,7), category: x.Category || 'Food', description: x.Item, amount: Number(x.EstPrice), cash: 'Yes', tag: 'Shopping' }));
@@ -21677,7 +21790,7 @@ function openLifeRecurModal(r) {
   const cats = (STATE.meta?.coa || []).map(c => `<option value="${esc(c.name)}" ${r.Category===c.name?'selected':''}>${esc(c.name)}</option>`).join('');
   openModal(`<div class="card-hdr"><h3>🔄 ${r.rowNum?'تعديل قيد دوري':'فاتورة / قيد دوري جديد'}</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
     <div class="grid-2"><div class="field"><label>البيان / الفاتورة</label><input id="rcTitle" value="${esc(r.Title||'')}"></div><div class="field"><label>الحساب</label><select id="rcCat" data-no-search="1">${cats}</select></div>
-    <div class="field"><label>الفرعي (اختياري)</label><input id="rcSub" value="${esc(r.SubCategory||'')}"></div><div class="field"><label>المبلغ</label><input type="number" step="0.01" id="rcAmt" value="${r.Amount||0}"></div>
+    <div class="field"><label>الفرعي (اختياري)</label><input id="rcSub" value="${esc(r.SubCategory||'')}"></div><div class="field"><label>المبلغ</label><input type="number" step="any" id="rcAmt" value="${r.Amount||0}"></div>
     <div class="field"><label>نقدي</label><select id="rcCash" data-no-search="1"><option ${r.Cash!=='No'?'selected':''}>Yes</option><option ${r.Cash==='No'?'selected':''}>No</option></select></div><div class="field"><label>يوم الاستحقاق بالشهر</label><input type="number" min="1" max="31" id="rcDay" value="${r.DayOfMonth||1}"></div></div>
     <button class="btn btn-primary" style="margin-top:10px" onclick="saveLifeRecurUI(${r.rowNum||0},'${jsEsc(r.ID||'')}')">💾 حفظ</button>`);
 }
@@ -21695,7 +21808,7 @@ function loadRecurringToJournalUI() {
   if (!active.length) return toast('لا توجد قيود دورية نشطة حالياً', true);
   openTab('entry');
   if (STATE.editingJV || STATE.editingHoldId) resetEntryForm();
-  const today = document.getElementById('entryDefaultDate')?.value || new Date().toISOString().slice(0, 10);
+  const today = document.getElementById('entryDefaultDate')?.value || localDateIsoV76();
   const tbody = document.getElementById('entryLinesBody');
   if (tbody && tbody.children.length === 1 && !tbody.children[0].querySelector('.e-cat')?.value) tbody.innerHTML = '';
   active.forEach(r => addEntryRow({ date: today, period: today.slice(0,7), category: r.Category, subCategory: r.SubCategory, description: r.Title, amount: Number(r.Amount), cash: r.Cash || 'Yes', tag: 'Recurring' }));
@@ -21718,7 +21831,7 @@ function saveLifeDocUI(rn, id) {
 function addDocExpiryReminderUI(d) {
   const exp = new Date(d.ExpiryDate);
   exp.setDate(exp.getDate() - 30);
-  const dueDate = exp.toISOString().slice(0, 10);
+  const dueDate = localDateIsoV76(exp);
   runGAS('saveReminder', [{ rowNum: 0, dueDate, category: 'وثائق وضمانات', description: `تجديد/انتهاء: ${d.DocName} (ينتهي في ${d.ExpiryDate})`, amount: 0, frequency: 'Once', status: 'Active' }], () => {
     STATE._preRem = false;
     toast(`🔔 تم إضافة تذكير قبل الانتهاء بشهر (${fmtDateUI(dueDate)})`);
@@ -21770,7 +21883,7 @@ renderActiveReport = function() {
       if (r[1] === 'Income') mMap[r[0]].inc += -(Number(r[8]) || 0);
       else if (r[1] === 'Expenses') mMap[r[0]].exp += r[8];
     });
-    const curIsoMo = new Date().toISOString().slice(0, 7);
+    const curIsoMo = localMonthIsoV76();
     const allSortedM = Object.keys(mMap).sort();
     const completedM = allSortedM.filter(m => m < curIsoMo);
     const last6 = (completedM.length >= 3 ? completedM : allSortedM).slice(-6);
@@ -22097,7 +22210,7 @@ async function processCapturedMediaV28(opts) {
     base64Data: opts.base64Data,
     sizeKB: sizeKB,
     groupSimilar: !!opts.groupSimilar,
-    defaultDate: opts.defaultDate || document.getElementById('entryDefaultDate')?.value || new Date().toISOString().slice(0, 10),
+    defaultDate: opts.defaultDate || document.getElementById('entryDefaultDate')?.value || localDateIsoV76(),
     note: String(opts.note || '').trim(),
     docType: opts.docType || (opts.kind === 'voice' ? 'تسجيل صوتي' : 'إيصال مصروف')
   };
@@ -22355,7 +22468,7 @@ parseReceiptImageUI = async function() {
     hideLoader();
     await processCapturedMediaV28({
       kind: 'receipt',
-      fileName: (userNote ? userNote.replace(/[^\w\u0600-\u06FF-]+/g, '_').slice(0, 22) + '_' : 'Receipt_') + new Date().toISOString().slice(0,10) + '.jpg',
+      fileName: (userNote ? userNote.replace(/[^\w\u0600-\u06FF-]+/g, '_').slice(0, 22) + '_' : 'Receipt_') + localDateIsoV76() + '.jpg',
       mimeType: 'image/jpeg',
       base64Data: b64,
       groupSimilar: groupSimilar,
@@ -22476,9 +22589,7 @@ const _v27BuildAtt = buildEntryAttachmentPayload;
 buildEntryAttachmentPayload = async function(jvNum, defaultDate, firstDesc) {
   const qId = STATE._stagedMediaAtt && STATE._stagedMediaAtt.queueId;
   const payload = await _v27BuildAtt(jvNum, defaultDate, firstDesc);
-  if (qId) {
-    MEDIA_VAULT_V28.removeItem(qId).then(() => refreshOfflineMediaIndicators());
-  }
+  if (payload && qId) payload._queueId = qId;
   return payload;
 };
 
@@ -22870,7 +22981,7 @@ function buildPreviewLinesForBankRows(bankRows) {
   bankRows.forEach(r => {
     const amt = Math.round((Number(r.signed) || 0) * 100) / 100;
     const absAmt = Math.abs(amt);
-    const dt = r.date || new Date().toISOString().slice(0, 10);
+    const dt = r.date || localDateIsoV76();
     const per = dt.slice(0, 7);
     lines.push({ date: dt, period: per, category: bankCat, subCategory: '', description: r.description, amount: amt, cash: 'No', tag: 'BankAuto' });
 
@@ -23119,7 +23230,7 @@ function printSavedJvQuick(jvNum) {
 
 submitJournalEntry = function() {
   const isBal = document.getElementById('balancedSwitch').checked;
-  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
   const lines = [];
   document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
@@ -23143,7 +23254,22 @@ submitJournalEntry = function() {
     const sum = Math.round(lines.reduce((s, l) => s + l.amount, 0) * 10000) / 10000;
     if (Math.abs(sum) > 0.0001) return toast(`❌ القيد المتوازن غير متزن بفرق: ${fmt(sum)}`, true);
   }
-  if (!navigator.onLine && !STATE.editingJV) { queueEntryOffline({ balanced: isBal, date: defD, lines }); return; }
+  if (!navigator.onLine && !STATE.editingJV) {
+    if (STATE._stagedMediaAtt && !STATE._stagedMediaAtt.queueId && typeof MEDIA_VAULT_V28 !== 'undefined') {
+      const _sm = STATE._stagedMediaAtt;
+      MEDIA_VAULT_V28.addItem({
+        kind: String(_sm.mimeType || '').startsWith('audio/') ? 'voice' : 'receipt',
+        fileName: _sm.fileName, mimeType: _sm.mimeType, base64Data: _sm.base64Data,
+        sizeKB: Math.max(1, Math.round((String(_sm.base64Data || '').length * 3) / 4 / 1024)),
+        defaultDate: defD, note: _sm.summary || '', docType: _sm.docType || 'إيصال مصروف'
+      }).then(() => { if (typeof refreshOfflineMediaIndicators === 'function') refreshOfflineMediaIndicators(); }).catch(() => {});
+      STATE._stagedMediaAtt = null;
+      if (typeof showStagedMediaBar === 'function') showStagedMediaBar();
+      toast('📎 تم حفظ المرفق مشفّراً في صندوق الوسائط الأوفلاين حتى لا يضيع مع القيد!');
+    }
+    queueEntryOffline({ balanced: isBal, date: defD, lines });
+    return;
+  }
 
   const isMan = STATE.calcMode === 'Manual';
   const wasEditing = !!STATE.editingJV;
@@ -23175,7 +23301,8 @@ submitJournalEntry = function() {
         }
       } catch (e) { toast(`✅ تم حفظ القيد #${savedJV} (تعذر رفع المرفق: ${e.message})`, true); }
     } else {
-      toast(wasEditing ? `✅ تم تحديث القيد #${savedJV} بنجاح!` : `✅ تم حفظ وترحيل القيد #${savedJV} بنجاح!`);
+      const _sMs = (res && res._ms) ? ` (${(res._ms / 1000).toFixed(1)}ث)` : '';
+      toast(wasEditing ? `✅ تم تحديث القيد #${savedJV} بنجاح${_sMs}!` : `✅ تم حفظ وترحيل القيد #${savedJV} بنجاح${_sMs}!`);
     }
 
     if (res && Array.isArray(res.addedSubCategories) && res.addedSubCategories.length) {
@@ -23459,7 +23586,7 @@ async function deleteCurrentWisdomUI(kind) {
 
 
 function syncMiniCalFromInput() {
-  const v = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const v = document.getElementById('dailyAgendaDateInp')?.value || localDateIsoV76();
   const parts = v.split('-');
   if (parts.length === 3) {
     STATE._dailyCalYear = Number(parts[0]);
@@ -23489,8 +23616,8 @@ function renderDailyMiniCal() {
   const yr = STATE._dailyCalYear, mo = STATE._dailyCalMonth;
   titleEl.textContent = `${AR_MONTHS_FULL_V26[mo]} ${yr}`;
 
-  const selDate = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const selDate = document.getElementById('dailyAgendaDateInp')?.value || localDateIsoV76();
+  const todayIso = localDateIsoV76();
   const busyDates = new Set();
   ((STATE.dailyData && STATE.dailyData.agenda) || []).forEach(a => { if (a.date) busyDates.add(a.date); });
   (STATE.reminders || []).forEach(r => { if (r.status === 'Active' && r.dueDate) busyDates.add(String(r.dueDate).slice(0, 10)); });
@@ -23512,7 +23639,7 @@ function renderDailyMiniCal() {
 
 function promptSaveDailyAgendaUI() {
   const title = (document.getElementById('dailyAgTitleInp')?.value || '').trim();
-  const date = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const date = document.getElementById('dailyAgendaDateInp')?.value || localDateIsoV76();
   const timeFrom = (document.getElementById('dailyAgFromInp')?.value || '').trim();
   const timeTo = (document.getElementById('dailyAgToInp')?.value || '').trim();
   const notes = (document.getElementById('dailyAgNoteInp')?.value || '').trim();
@@ -23581,7 +23708,7 @@ let _agDragIdV36 = null;
 renderDailyAgendaList = function() {
   const box = document.getElementById('dailyAgendaList');
   if (!box) return;
-  const d = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const d = document.getElementById('dailyAgendaDateInp')?.value || localDateIsoV76();
   const all = (STATE.dailyData && STATE.dailyData.agenda) || [];
   const items = all.filter(x => x.date === d);
   const dayRems = (STATE.reminders || []).filter(r => r.status === 'Active' && String(r.dueDate || '').slice(0, 10) === d);
@@ -23693,7 +23820,7 @@ toggleDailyDrawer = function(forceVal) {
     ensureDailyClockRunning();
     initDailyCardsDragV36();
     const dInp = document.getElementById('dailyAgendaDateInp');
-    if (dInp && !dInp.value) dInp.value = new Date().toISOString().slice(0, 10);
+    if (dInp && !dInp.value) dInp.value = localDateIsoV76();
 
     
     if (!STATE.dailyData || !(STATE.dailyData.wisdom || []).length) {
@@ -23784,12 +23911,12 @@ function renderCreditCardReconCard(res) {
       <span style="font-size:11.5px;color:var(--muted)">اضغط على عمود <strong>P/U</strong> بجانب أي حركة للتبديل بين (فارغ ← U ← P)</span>
     </div>
     <div class="cc-recon-grid">
-      <div class="cc-recon-item"><label>Limit (الحد الائتماني)</label><input type="number" step="0.01" value="${limit || ''}" placeholder="70000" onchange="saveCardReconField('${jsEsc(res.sheetName)}','limit',this.value)"></div>
-      <div class="cc-recon-item"><label>Last Payment (آخر سداد)</label><input type="number" step="0.01" value="${lastPay || ''}" placeholder="0.00" onchange="saveCardReconField('${jsEsc(res.sheetName)}','lastPayment',this.value)"></div>
+      <div class="cc-recon-item"><label>Limit (الحد الائتماني)</label><input type="number" step="any" value="${limit || ''}" placeholder="70000" onchange="saveCardReconField('${jsEsc(res.sheetName)}','limit',this.value)"></div>
+      <div class="cc-recon-item"><label>Last Payment (آخر سداد)</label><input type="number" step="any" value="${lastPay || ''}" placeholder="0.00" onchange="saveCardReconField('${jsEsc(res.sheetName)}','lastPayment',this.value)"></div>
       <div class="cc-recon-item"><label>Available (المتاح المحسوب)</label><div class="cc-val" style="color:${available < 0 ? '#dc2626' : 'var(--text)'}">${fmt(available)}</div></div>
       <div class="cc-recon-item"><label>Unsettled Transaction (${res.unsettledCount || 0} حركة U)</label><div class="cc-val">${fmt(unsettled)}</div></div>
       <div class="cc-recon-item"><label>Due (المستحق / الرصيد)</label><div class="cc-val">${fmt(due)}</div></div>
-      <div class="cc-recon-item"><label>Installment (الأقساط)</label><input type="number" step="0.01" value="${inst || ''}" placeholder="0.00" onchange="saveCardReconField('${jsEsc(res.sheetName)}','installment',this.value)"></div>
+      <div class="cc-recon-item"><label>Installment (الأقساط)</label><input type="number" step="any" value="${inst || ''}" placeholder="0.00" onchange="saveCardReconField('${jsEsc(res.sheetName)}','installment',this.value)"></div>
     </div>`;
 }
 
@@ -24652,7 +24779,7 @@ function renderAdvFilterReportV37() {
             <tr><td>Category</td><td colspan="2"><select id="afCat">${coaOpts}</select></td></tr>
             <tr><td>Sub Category</td><td colspan="2"><input type="text" id="afSub" placeholder="اسم الحساب الفرعي..."></td></tr>
             <tr><td>Description</td><td colspan="2"><input type="text" id="afDesc" placeholder="كلمة في البيان..."></td></tr>
-            <tr><td>Amount</td><td><input type="number" step="0.01" id="afAmtF" placeholder="من مبلغ"></td><td><input type="number" step="0.01" id="afAmtT" placeholder="إلى مبلغ"></td></tr>
+            <tr><td>Amount</td><td><input type="number" step="any" id="afAmtF" placeholder="من مبلغ"></td><td><input type="number" step="any" id="afAmtT" placeholder="إلى مبلغ"></td></tr>
             <tr><td>Marker</td><td colspan="2"><select id="afMarker" data-no-search="1"><option value="">— الكل —</option><option value="Allocated">Allocated</option><option value="Not Allocated">Not Allocated</option></select></td></tr>
             <tr><td>Allocation Ref</td><td><input type="text" id="afRefF" placeholder="من مرجع"></td><td><input type="text" id="afRefT" placeholder="إلى مرجع"></td></tr>
             <tr><td>J.V Number</td><td><input type="text" id="afJvF" placeholder="من JV أو M1"></td><td><input type="text" id="afJvT" placeholder="إلى JV أو M20"></td></tr>
@@ -25426,7 +25553,7 @@ renderDailyWisdomCards = function() {
 };
 
 function syncDhCalFromInput() {
-  const v = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const v = document.getElementById('dhDateInp')?.value || localDateIsoV76();
   const parts = v.split('-');
   if (parts.length === 3) {
     STATE._dailyCalYear = Number(parts[0]);
@@ -25448,7 +25575,7 @@ function selectDailyHubDay(isoDate) {
 
 function promptSaveDailyHubAgendaUI() {
   const title = (document.getElementById('dhAgTitleInp')?.value || '').trim();
-  const date = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const date = document.getElementById('dhDateInp')?.value || localDateIsoV76();
   const timeFrom = (document.getElementById('dhAgFromInp')?.value || '').trim();
   const timeTo = (document.getElementById('dhAgToInp')?.value || '').trim();
   const notes = (document.getElementById('dhAgNoteInp')?.value || '').trim();
@@ -25484,7 +25611,7 @@ function editDailyHubItemUI(itemId) {
   const it = ((STATE.dailyData && STATE.dailyData.agenda) || []).find(x => x.id === itemId);
   if (!it) return;
   document.getElementById('dhAgEditId').value = it.id;
-  document.getElementById('dhDateInp').value = it.date || new Date().toISOString().slice(0, 10);
+  document.getElementById('dhDateInp').value = it.date || localDateIsoV76();
   document.getElementById('dhAgTitleInp').value = it.title || '';
   document.getElementById('dhAgFromInp').value = it.timeFrom || '';
   document.getElementById('dhAgToInp').value = it.timeTo || '';
@@ -25521,15 +25648,15 @@ function renderDailyHubTab() {
   renderDailyWisdomCards();
 
   const dInp = document.getElementById('dhDateInp');
-  if (dInp && !dInp.value) dInp.value = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
-  const selDate = dInp ? dInp.value : new Date().toISOString().slice(0, 10);
+  if (dInp && !dInp.value) dInp.value = document.getElementById('dailyAgendaDateInp')?.value || localDateIsoV76();
+  const selDate = dInp ? dInp.value : localDateIsoV76();
 
   const grid = document.getElementById('dhMiniCalGrid');
   const titleEl = document.getElementById('dhMiniCalTitle');
   if (grid && titleEl) {
     const yr = STATE._dailyCalYear, mo = STATE._dailyCalMonth;
     titleEl.textContent = `${AR_MONTHS_FULL_V26[mo]} ${yr}`;
-    const todayIso = new Date().toISOString().slice(0, 10);
+    const todayIso = localDateIsoV76();
     const busyDates = new Set();
     ((STATE.dailyData && STATE.dailyData.agenda) || []).forEach(a => { if (a.date) busyDates.add(a.date); });
     (STATE.reminders || []).forEach(r => { if (r.status === 'Active' && r.dueDate) busyDates.add(String(r.dueDate).slice(0, 10)); });
@@ -26840,7 +26967,7 @@ renderSidebarFavorites = function() {
 
 
 function getNext6MonthsDynamicV41() {
-  const baseStr = STATE.activeMonth || new Date().toISOString().slice(0, 7);
+  const baseStr = STATE.activeMonth || localMonthIsoV76();
   const parts = baseStr.split('-').map(Number);
   const baseY = parts[0] || new Date().getFullYear();
   const baseM = parts[1] || (new Date().getMonth() + 1);
@@ -27329,7 +27456,7 @@ addEntryRow = function(prefill) {
 
 submitJournalEntry = function() {
   const isBal = document.getElementById('balancedSwitch').checked;
-  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
   const lines = [];
   document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
@@ -27356,7 +27483,22 @@ submitJournalEntry = function() {
     const sum = Math.round(lines.reduce((s, l) => s + l.amount, 0) * 100) / 100;
     if (Math.abs(sum) > 0.01) return toast(`❌ القيد المتوازن غير متزن بفرق: ${fmt(sum)}`, true);
   }
-  if (!navigator.onLine && !STATE.editingJV) { queueEntryOffline({ balanced: isBal, date: defD, lines }); return; }
+  if (!navigator.onLine && !STATE.editingJV) {
+    if (STATE._stagedMediaAtt && !STATE._stagedMediaAtt.queueId && typeof MEDIA_VAULT_V28 !== 'undefined') {
+      const _sm = STATE._stagedMediaAtt;
+      MEDIA_VAULT_V28.addItem({
+        kind: String(_sm.mimeType || '').startsWith('audio/') ? 'voice' : 'receipt',
+        fileName: _sm.fileName, mimeType: _sm.mimeType, base64Data: _sm.base64Data,
+        sizeKB: Math.max(1, Math.round((String(_sm.base64Data || '').length * 3) / 4 / 1024)),
+        defaultDate: defD, note: _sm.summary || '', docType: _sm.docType || 'إيصال مصروف'
+      }).then(() => { if (typeof refreshOfflineMediaIndicators === 'function') refreshOfflineMediaIndicators(); }).catch(() => {});
+      STATE._stagedMediaAtt = null;
+      if (typeof showStagedMediaBar === 'function') showStagedMediaBar();
+      toast('📎 تم حفظ المرفق مشفّراً في صندوق الوسائط الأوفلاين حتى لا يضيع مع القيد!');
+    }
+    queueEntryOffline({ balanced: isBal, date: defD, lines });
+    return;
+  }
 
   const isMan = STATE.calcMode === 'Manual';
   const wasEditing = !!STATE.editingJV;
@@ -27379,12 +27521,23 @@ submitJournalEntry = function() {
       }, false);
     }
 
+    if (res && Array.isArray(res.addedSubCategories) && res.addedSubCategories.length && typeof mergeAddedSubCategoriesClientV75 === 'function') {
+      mergeAddedSubCategoriesClientV75(res.addedSubCategories);
+    }
+
     if (hasAtt) {
       try {
         const attPayload = await buildEntryAttachmentPayload(savedJV, defD, lines[0].description || lines[0].category);
+        const queuedMediaId = attPayload && attPayload._queueId;
+        if (attPayload) delete attPayload._queueId;
         STATE._stagedMediaAtt = null; showStagedMediaBar();
         if (attPayload) {
-          runGAS('uploadAttachment', [attPayload], () => toast(`✅ تم ترحيل القيد #${savedJV} + حفظ المرفق تلقائياً!`), '📎 جاري حفظ المستند في Drive...');
+          runGAS('uploadAttachment', [attPayload], () => {
+            if (queuedMediaId && typeof MEDIA_VAULT_V28 !== 'undefined') {
+              MEDIA_VAULT_V28.removeItem(queuedMediaId).then(() => { if (typeof refreshOfflineMediaIndicators === 'function') refreshOfflineMediaIndicators(); });
+            }
+            toast(`✅ تم ترحيل القيد #${savedJV} + حفظ المرفق تلقائياً!`);
+          }, '📎 جاري حفظ المستند في Drive...');
         }
       } catch (e) { toast(`✅ تم حفظ القيد #${savedJV} (تعذر رفع المرفق: ${e.message})`, true); }
     } else {
@@ -27396,7 +27549,7 @@ submitJournalEntry = function() {
     STATE.loadedTabs.db = false;
     showEntryPostSaveBar(savedJV, lines);
     if (res.deferredCalc) { STATE.pendingCalcs++; updateCalcModeUI(); }
-    else runGAS('getQuickDashboardBoot', [true], b => applyBootPayload(b), false);
+    else runGAS('getQuickDashboardBoot', [false], b => applyBootPayload(b), false);
   }, '💾 جاري حفظ القيد...');
 };
 
@@ -27911,7 +28064,7 @@ openTab = function(tab) {
     const dc = document.getElementById('deltaCutoffDate');
     if (dc && !dc.value) {
       const d = new Date(Date.now() - 7 * 86400000);
-      dc.value = d.toISOString().slice(0, 10);
+      dc.value = localDateIsoV76(d);
     }
   }
   if (tab === 'settings') renderGitHubDeployStatusUI();
@@ -28141,10 +28294,10 @@ function resolveTableTitleAndPeriodV46(tbl, fallbackFilename) {
     const yrs = STATE.slState && STATE.slState.years && STATE.slState.years.size ? Array.from(STATE.slState.years).sort().join('، ') : '';
     period = yrs ? (isEn ? `Years: ${yrs}` : `السنوات: ${yrs}`) : (isEn ? 'All Years' : 'جميع السنوات');
   } else if (tab === 'dailyhub') {
-    const dd = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+    const dd = document.getElementById('dhDateInp')?.value || localDateIsoV76();
     period = isEn ? `Date: ${fmtDateUI(dd)}` : `تاريخ ${fmtDateUI(dd)}`;
   } else {
-    period = isEn ? `As of ${fmtDateUI(new Date().toISOString().slice(0, 10))}` : `حتى تاريخ ${fmtDateUI(new Date().toISOString().slice(0, 10))}`;
+    period = isEn ? `As of ${fmtDateUI(localDateIsoV76())}` : `حتى تاريخ ${fmtDateUI(localDateIsoV76())}`;
   }
   return { title, period };
 }
@@ -28178,7 +28331,7 @@ smartPrintA4 = function() {
     ph.innerHTML = `
       <div class="poh-title">${esc(meta.title)}</div>
       <div class="poh-period">📅 الفترة: ${esc(meta.period)}</div>
-      <div class="poh-meta">Winget Expenses • تاريخ الطباعة: ${fmtDateUI(new Date().toISOString().slice(0, 10))}</div>`;
+      <div class="poh-meta">Winget Expenses • تاريخ الطباعة: ${fmtDateUI(localDateIsoV76())}</div>`;
   }
   return _v45SmartPrint();
 };
@@ -28225,7 +28378,7 @@ exportTableStyled = function(tableId, filename) {
   const colSpan = Math.max(1, clone.querySelectorAll('thead tr:first-child th').length || clone.querySelectorAll('tr:first-child td').length || 4);
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
   const safeName = String(meta.title || filename || 'Winget_Export').replace(/[^\w\u0600-\u06FF-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 64) || 'Winget_Export';
-  const expDate = fmtDateUI(new Date().toISOString().slice(0, 10));
+  const expDate = fmtDateUI(localDateIsoV76());
 
   const titleBannerTable = `
     <table style="border-collapse:collapse;width:100%;margin-bottom:8px">
@@ -28235,7 +28388,7 @@ exportTableStyled = function(tableId, filename) {
 
   const numFmtEx = getDecimalPlacesV63() > 0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0';
   const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px;text-align:center} td{border:1px solid #cbd5e1;padding:5px 7px} tfoot td{background:#e2e8f0;font-weight:bold;border-top:2px solid #1e3a8a} .num{mso-number-format:"${numFmtEx}";text-align:center}</style></head><body>${titleBannerTable}${sanitizeExcelCellHtmlV63(clone.outerHTML)}</body></html>`;
-  downloadBlobOrTextUniversalV75(`${safeName}_${new Date().toISOString().slice(0,10)}.xls`, 'application/vnd.ms-excel', '\ufeff' + htmlDoc);
+  downloadBlobOrTextUniversalV75(`${safeName}_${localDateIsoV76()}.xls`, 'application/vnd.ms-excel', '\ufeff' + htmlDoc);
   toast(`📥 تم تصدير «${meta.title}» إلى Excel باسم التقرير والفترة بنجاح`);
 };
 
@@ -29593,7 +29746,7 @@ resetEntryForm = function() {
 
 submitJournalEntry = function() {
   const isBal = document.getElementById('balancedSwitch').checked;
-  const defD = document.getElementById('entryDefaultDate').value || new Date().toISOString().slice(0, 10);
+  const defD = document.getElementById('entryDefaultDate').value || localDateIsoV76();
   const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
   const lines = [];
   document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
@@ -29621,7 +29774,22 @@ submitJournalEntry = function() {
     const sum = Math.round(lines.reduce((s, l) => s + l.amount, 0) * 100) / 100;
     if (Math.abs(sum) > 0.01) return toast(`❌ القيد المتوازن غير متزن بفرق: ${fmt(sum)}`, true);
   }
-  if (!navigator.onLine && !STATE.editingJV) { queueEntryOffline({ balanced: isBal, date: defD, lines }); return; }
+  if (!navigator.onLine && !STATE.editingJV) {
+    if (STATE._stagedMediaAtt && !STATE._stagedMediaAtt.queueId && typeof MEDIA_VAULT_V28 !== 'undefined') {
+      const _sm = STATE._stagedMediaAtt;
+      MEDIA_VAULT_V28.addItem({
+        kind: String(_sm.mimeType || '').startsWith('audio/') ? 'voice' : 'receipt',
+        fileName: _sm.fileName, mimeType: _sm.mimeType, base64Data: _sm.base64Data,
+        sizeKB: Math.max(1, Math.round((String(_sm.base64Data || '').length * 3) / 4 / 1024)),
+        defaultDate: defD, note: _sm.summary || '', docType: _sm.docType || 'إيصال مصروف'
+      }).then(() => { if (typeof refreshOfflineMediaIndicators === 'function') refreshOfflineMediaIndicators(); }).catch(() => {});
+      STATE._stagedMediaAtt = null;
+      if (typeof showStagedMediaBar === 'function') showStagedMediaBar();
+      toast('📎 تم حفظ المرفق مشفّراً في صندوق الوسائط الأوفلاين حتى لا يضيع مع القيد!');
+    }
+    queueEntryOffline({ balanced: isBal, date: defD, lines });
+    return;
+  }
 
   const isMan = STATE.calcMode === 'Manual';
   const wasEditing = !!STATE.editingJV;
@@ -30122,7 +30290,7 @@ function parseChecklistLinesV49(rawText) {
 
 promptSaveDailyHubAgendaUI = async function() {
   const editId = (document.getElementById('dhAgEditId')?.value || '').trim();
-  const dt = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const dt = document.getElementById('dhDateInp')?.value || localDateIsoV76();
   const title = (document.getElementById('dhAgTitleInp')?.value || '').trim();
   const timeFrom = (document.getElementById('dhAgFromInp')?.value || '').trim();
   const timeTo = (document.getElementById('dhAgToInp')?.value || '').trim();
@@ -30194,7 +30362,7 @@ function toggleAgendaChecklistSubV49(itemId, subIdx, checked) {
 function openRepeatAgendaModalV49(itemIds, headerLabel) {
   if (!itemIds || !itemIds.length) return toast('لا توجد مهام لتكرارها في هذا اليوم', true);
   STATE._repeatAgIdsV49 = itemIds;
-  const baseDate = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const baseDate = document.getElementById('dhDateInp')?.value || localDateIsoV76();
   const addDays = (iso, n) => {
     const p = iso.split('-').map(Number);
     const d = new Date(p[0], p[1] - 1, p[2] + n);
@@ -30229,7 +30397,7 @@ function openRepeatAgendaModalV49(itemIds, headerLabel) {
 }
 
 function addNext7RepeatDatesV49(baseDate) {
-  const p = String(baseDate || new Date().toISOString().slice(0, 10)).split('-').map(Number);
+  const p = String(baseDate || localDateIsoV76()).split('-').map(Number);
   for (let i = 1; i <= 7; i++) {
     const d = new Date(p[0], p[1] - 1, p[2] + i);
     addRepeatDateChipV49(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
@@ -30271,7 +30439,7 @@ function submitRepeatAgendaV49() {
   }, '🔁 جاري تكرار المهام...');
 }
 function openRepeatDayAgendaModalV49() {
-  const selDate = document.getElementById('dhDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const selDate = document.getElementById('dhDateInp')?.value || localDateIsoV76();
   const ids = (STATE.dailyData?.agenda || []).filter(x => x.date === selDate).map(x => x.id);
   openRepeatAgendaModalV49(ids, `كل مهام يوم ${fmtDateUI(selDate)}`);
 }
@@ -30280,7 +30448,7 @@ const _v48RenderDailyHub = renderDailyHubTab;
 renderDailyHubTab = function() {
   _v48RenderDailyHub();
   const dInp = document.getElementById('dhDateInp');
-  const selDate = dInp ? dInp.value : new Date().toISOString().slice(0, 10);
+  const selDate = dInp ? dInp.value : localDateIsoV76();
   const scope = document.getElementById('dhViewScopeSel')?.value || 'day';
   const all = (STATE.dailyData && STATE.dailyData.agenda) || [];
   let rows = all;
@@ -30331,7 +30499,7 @@ renderDailyAgendaList = function() {
   _v48RenderDailyList();
   const box = document.getElementById('dailyAgendaList');
   if (!box) return;
-  const d = document.getElementById('dailyAgendaDateInp')?.value || new Date().toISOString().slice(0, 10);
+  const d = document.getElementById('dailyAgendaDateInp')?.value || localDateIsoV76();
   const items = (STATE.dailyData?.agenda || []).filter(x => x.date === d);
   items.forEach(x => {
     const el = box.querySelector(`.daily-ag-item[data-agid="${x.id}"]`);
@@ -30462,7 +30630,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 75;
+const WINGET_LOCAL_APP_VER_V50 = 77;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -31314,7 +31482,7 @@ function setSlicerSingleDayV58() {
   const f = document.getElementById('slDateFrom');
   const t = document.getElementById('slDateTo');
   if (!f || !t) return;
-  const pick = f.value || t.value || new Date().toISOString().slice(0, 10);
+  const pick = f.value || t.value || localDateIsoV76();
   f.value = pick;
   t.value = pick;
   runSlicersDetailedQueryV58();
@@ -32045,7 +32213,6 @@ function executeGlobalDbSearchV58() {
       bar.innerHTML = `
         <div style="font-size:12.5px">✅ تم العثور على <strong>${totalMatched.toLocaleString()}</strong> حركة • الإجمالي: <strong style="color:var(--primary)">${fmt(totalSum)}</strong>${rows.length < totalMatched ? ` <span style="font-size:11px;color:var(--muted)">(معروض أحدث ${rows.length})</span>` : ''}</div>
         <div class="btn-group">
-          <button type="button" class="btn btn-success btn-sm" onclick="exportTableStyled('gdbResTableV58','DB_Search_${jsEsc(q.slice(0,20))}')">📥 Excel</button>
           <button type="button" class="btn btn-sm" onclick="openGlobalSearchInDbTabV58('${jsEsc(q)}')">📂 فتح في قاعدة البيانات</button>
         </div>`;
     }
@@ -32572,7 +32739,7 @@ function renderSmartPlanForecastRowsV60() {
         <option value="كاش" ${r.payMethod==='كاش'?'selected':''}>💵 كاش</option>
       </select>
     </td>
-    <td><input type="number" step="0.01" min="0" value="${Number(r.amount) || 0}" class="${r.edited ? 'spf-edited-inp' : ''}" style="font-size:12.5px;text-align:center;font-weight:800" oninput="onSpfAmountLiveV60(${i},this)"></td>
+    <td><input type="number" step="any" min="0" value="${Number(r.amount) || 0}" class="${r.edited ? 'spf-edited-inp' : ''}" style="font-size:12.5px;text-align:center;font-weight:800" oninput="onSpfAmountLiveV60(${i},this)"></td>
     <td>
       <div><span class="badge ${r.section==='Income'?'badge-ok':'badge-info'}" style="font-size:10px">${esc(r.badge || 'توقع')}</span></div>
       ${r.detail ? `<div class="spf-reason-txt">${esc(r.detail)}</div>` : ''}
@@ -32704,7 +32871,7 @@ function renderAccountStatementReportV60() {
   const cat = STATE._stmtCatV60 || ((STATE.meta?.coa || []).find(c => c.type === 'Affliates' || c.type === 'Affiliates')?.name || '');
   const sub = STATE._stmtSubV60 || '';
   const dF = STATE._stmtDateFromV60 ?? (curYr + '-01-01');
-  const dT = STATE._stmtDateToV60 ?? new Date().toISOString().slice(0, 10);
+  const dT = STATE._stmtDateToV60 ?? localDateIsoV76();
 
   const coaOpts = '<option value="">— كل الحسابات (بحث بالفرعي) —</option>' + (STATE.meta?.coa || []).map(c => `<option value="${esc(c.name)}" ${c.name===cat?'selected':''}>${esc(c.code + ' - ' + c.name)} (${esc(c.type)})</option>`).join('');
   const subList = cat ? ((STATE.meta?.subMap && STATE.meta.subMap[cat]) || []) : [];
@@ -34118,8 +34285,8 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = STATE.lang === 'en' ? 'ltr' : 'rtl';
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V75 — ${esc(hdrTitle)} (${fmtDateUI(new Date().toISOString().slice(0,10))})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
-  downloadBlobOrTextUniversalV75(`${filename}_${new Date().toISOString().slice(0,10)}.xls`, 'application/vnd.ms-excel', '\ufeff' + html);
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V77 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  downloadBlobOrTextUniversalV75(`${filename}_${localDateIsoV76()}.xls`, 'application/vnd.ms-excel', '\ufeff' + html);
   toast('📥 تم تصدير التقرير الكامل إلى Excel بالألوان');
 };
 
@@ -34823,7 +34990,8 @@ initUniversalCardDragDropV61 = function() {
       }
 
       item.addEventListener('dragstart', e => {
-        if (item.getAttribute('draggable') !== 'true') return;
+        if (e.target !== item || item.getAttribute('draggable') !== 'true') return;
+        e.stopPropagation();
         draggedEl = item;
         draggedGid = gid;
         item.classList.add('v61-dragging');
@@ -35136,10 +35304,7 @@ function exportFloatReportExcelV63(winId, rk) {
   const dp = getDecimalPlacesV63();
   const numFmt = dp > 0 ? ('#,##0.' + '0'.repeat(dp)) : '#,##0';
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${numFmt}";text-align:left}</style></head><body><h3>${esc(title)}</h3>${sanitizeExcelCellHtmlV63(sanitizePopupHtmlV63(body.innerHTML))}</body></html>`;
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' }));
-  a.download = `Winget_Detached_${rk}_${new Date().toISOString().slice(0,10)}.xls`;
-  a.click();
+  downloadBlobOrTextUniversalV75(`Winget_Detached_${rk}_${localDateIsoV76()}.xls`, 'application/vnd.ms-excel', '\ufeff' + html);
   toast('📥 تم تصدير التقرير المفصول إلى Excel');
 }
 
@@ -35253,7 +35418,7 @@ async function revokeAllSessionsUI() {
       }
     });
     if (window.console && typeof console.log === 'function') {
-      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V75)', 'color:#dc2626;font-size:16px;font-weight:900');
+      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V77)', 'color:#dc2626;font-size:16px;font-weight:900');
       console.log('%cلا تلصق أي كود هنا من أي شخص مجهول. السيرفر محمي ببوابة Zero-Trust ولا يقبل أي طلب بدون توقيع جلسة مشفّر.', 'color:#1e3a8a;font-size:12px;font-weight:700');
     }
   } catch (e) {}
@@ -35871,6 +36036,7 @@ function initUniversalFieldCustomizerV63(rootEl) {
       
       f.addEventListener('dragstart', ev => {
         if (f.getAttribute('draggable') !== 'true') return;
+        ev.stopPropagation();
         dragField = f; dragGridUid = gridUid;
         f.classList.add('v63-f-dragging');
         if (ev.dataTransfer) { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', fUid); }
@@ -36212,7 +36378,7 @@ function duplicateCurrentOrRecalledJVUI() {
   const recalled = String(document.getElementById('recallJvInput')?.value || '').trim();
   if (STATE.editingHoldId) {
     const origHold = STATE.editingHoldId;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDateIsoV76();
     if (typeof exitHoldEditModeUIOnlyV72 === 'function') exitHoldEditModeUIOnlyV72();
     const attChips = document.getElementById('eAttExistingChips'); if (attChips) attChips.innerHTML = '';
     if (typeof syncNextJvUI === 'function' && STATE.meta?.settings?.NextJV) syncNextJvUI(STATE.meta.settings.NextJV);
@@ -36226,7 +36392,7 @@ function duplicateCurrentOrRecalledJVUI() {
   }
   if (STATE.editingJV) {
     const origJv = STATE.editingJV;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDateIsoV76();
     STATE.editingJV = null;
     STATE.editingJvStamp = '';
     const bnr = document.getElementById('entryEditBanner'); if (bnr) bnr.classList.remove('show');
@@ -36293,7 +36459,7 @@ function openPartialReturnModalV67(jvOverride) {
     if (!usableLines.length) return toast('لا توجد سطور مالية قابلة للمرتجع في هذا القيد', true);
 
     STATE._partialRetDataV67 = { origJv: jv, lines: usableLines, detectedPayLabel, detectedMode, detectedPayAcc };
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDateIsoV76();
     const affAccs = (STATE.meta?.coa || []).filter(c => (c.type === 'Affliates' || c.type === 'Affiliates') && c.active !== 'No');
     const affOpts = affAccs.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
 
@@ -36406,7 +36572,7 @@ function submitPartialReturnV67() {
 
   const payload = {
     origJv: data.origJv,
-    date: document.getElementById('prDateInpV67')?.value || new Date().toISOString().slice(0, 10),
+    date: document.getElementById('prDateInpV67')?.value || localDateIsoV76(),
     refundMethod: refundMethod,
     refundAccount: refundAccount,
     detectedMode: data.detectedMode || '',
@@ -36757,8 +36923,8 @@ function initUniversalToolbarDragV69(rootEl) {
 
   const bars = [];
   const seen = new Set();
-  root.querySelectorAll('.tab-sec .card > .card-hdr > .btn-group, .tab-sec .quick-tpl-bar, .tab-sec .entry-inline-bar > .btn-group').forEach((bar, bIdx) => {
-    if (seen.has(bar) || bar.closest('.modal-box')) return;
+  root.querySelectorAll('.card > .card-hdr > .btn-group, .quick-tpl-bar, .entry-inline-bar > .btn-group, #modalBox .card-hdr > .btn-group').forEach((bar, bIdx) => {
+    if (seen.has(bar) || !bar.closest('.tab-sec, #modalBox')) return;
     const kids = Array.from(bar.children).filter(ch => ch.nodeType === 1 && ch.tagName !== 'SCRIPT' && ch.tagName !== 'STYLE');
     if (kids.length < 2) return;
     seen.add(bar);
@@ -36782,16 +36948,23 @@ function initUniversalToolbarDragV69(rootEl) {
     });
   });
 
-  let dragItem = null, dragBarUid = '';
+  if (!window._v69ActiveTbDrag) window._v69ActiveTbDrag = { item: null, barUid: '' };
+  const tbGapsMap = (typeof getFieldGapsKeyV72 === 'function') ? loadJsonLsV62(getFieldGapsKeyV72()) : {};
 
   bars.forEach(({ bar, barUid, scrKey, kids }) => {
     kids.forEach((el, i) => {
       if (!el.dataset.v69TbItem) el.dataset.v69TbItem = getTbItemKeyV69(el, i);
       if (!el.dataset.v69TbOrigIdx) el.dataset.v69TbOrigIdx = String(i);
+      el.dataset.v69ParentBar = barUid;
       el.classList.add('v69-tb-item-draggable');
       const isFormEl = (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT');
       const locked = isFormEl || !cfg.allowDrag || isScreenCustomizationLockedV63(scrKey);
       el.setAttribute('draggable', locked ? 'false' : 'true');
+      
+      const gKey = 'tb_' + barUid + '__' + el.dataset.v69TbItem;
+      if (tbGapsMap[gKey] && typeof applyGapObjToElementV72 === 'function') {
+        applyGapObjToElementV72(el, tbGapsMap[gKey]);
+      }
     });
 
     
@@ -36812,7 +36985,6 @@ function initUniversalToolbarDragV69(rootEl) {
       el.dataset.v69TbBound = '1';
 
       el.addEventListener('dragstart', e => {
-        
         if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
           if (e.target === document.activeElement) { e.preventDefault(); return; }
         }
@@ -36820,29 +36992,36 @@ function initUniversalToolbarDragV69(rootEl) {
         if (!liveCfg.allowDrag || isScreenCustomizationLockedV63(resolveElementScreenKeyV63(el))) {
           e.preventDefault(); return;
         }
-        dragItem = el; dragBarUid = barUid;
+        e.stopPropagation();
+        window._v69ActiveTbDrag = { item: el, barUid: barUid };
         el.classList.add('v69-tb-dragging');
-        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', el.dataset.v69TbItem); }
+        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', el.dataset.v69TbItem || 'tb'); }
       });
 
-      el.addEventListener('dragend', () => {
+      el.addEventListener('dragend', e => {
+        e.stopPropagation();
         el.classList.remove('v69-tb-dragging');
         bar.querySelectorAll('.v69-tb-over').forEach(x => x.classList.remove('v69-tb-over'));
-        dragItem = null; dragBarUid = '';
+        window._v69ActiveTbDrag = { item: null, barUid: '' };
       });
 
       el.addEventListener('dragover', e => {
-        if (!dragItem || dragItem === el || dragBarUid !== barUid) return;
+        const st = window._v69ActiveTbDrag;
+        if (!st || !st.item || st.item === el || st.barUid !== barUid) return;
         e.preventDefault();
+        e.stopPropagation();
         el.classList.add('v69-tb-over');
       });
 
       el.addEventListener('dragleave', () => el.classList.remove('v69-tb-over'));
 
       el.addEventListener('drop', e => {
-        if (!dragItem || dragItem === el || dragBarUid !== barUid) return;
+        const st = window._v69ActiveTbDrag;
+        if (!st || !st.item || st.item === el || st.barUid !== barUid) return;
         e.preventDefault();
+        e.stopPropagation();
         el.classList.remove('v69-tb-over');
+        const dragItem = st.item;
         const sibs = Array.from(bar.children);
         if (sibs.indexOf(dragItem) < sibs.indexOf(el)) el.after(dragItem);
         else el.before(dragItem);
@@ -36851,7 +37030,8 @@ function initUniversalToolbarDragV69(rootEl) {
         allM[barUid] = newOrd;
         saveJsonLsV62(getToolbarOrderKeyV69(), allM);
         window._v69JustDraggedBtnTs = Date.now();
-        toast('✅ تم حفظ ترتيب أزرار الشريط العلوي لهذا الجهاز');
+        window._v69ActiveTbDrag = { item: null, barUid: '' };
+        toast('✅ تم حفظ الترتيب الجديد للأزرار لهذا الجهاز');
       });
 
       
@@ -36861,6 +37041,41 @@ function initUniversalToolbarDragV69(rootEl) {
         }
       }, true);
     });
+
+    
+    if (bar.dataset.v77BarDropBound !== '1') {
+      bar.dataset.v77BarDropBound = '1';
+      bar.addEventListener('dragover', e => {
+        const st = window._v69ActiveTbDrag;
+        if (!st || !st.item || st.barUid !== barUid) return;
+        e.preventDefault();
+      });
+      bar.addEventListener('drop', e => {
+        const st = window._v69ActiveTbDrag;
+        if (!st || !st.item || st.barUid !== barUid) return;
+        
+        e.preventDefault();
+        const dragItem = st.item;
+        const isRtl = (document.documentElement.getAttribute('dir') || 'rtl') === 'rtl';
+        const sibs = Array.from(bar.children).filter(ch => ch !== dragItem && ch.nodeType === 1 && ch.tagName !== 'SCRIPT' && ch.tagName !== 'STYLE');
+        let targetEl = null;
+        for (let si = 0; si < sibs.length; si++) {
+          const r = sibs[si].getBoundingClientRect();
+          const midX = r.left + r.width / 2;
+          if (isRtl ? (e.clientX > midX) : (e.clientX < midX)) { targetEl = sibs[si]; break; }
+        }
+        if (targetEl) targetEl.before(dragItem);
+        else bar.appendChild(dragItem);
+        const newOrd = Array.from(bar.children).map(ch => ch.dataset.v69TbItem).filter(Boolean);
+        const allM = loadJsonLsV62(getToolbarOrderKeyV69());
+        allM[barUid] = newOrd;
+        saveJsonLsV62(getToolbarOrderKeyV69(), allM);
+        window._v69JustDraggedBtnTs = Date.now();
+        window._v69ActiveTbDrag = { item: null, barUid: '' };
+        bar.querySelectorAll('.v69-tb-over, .v69-tb-dragging').forEach(x => x.classList.remove('v69-tb-over', 'v69-tb-dragging'));
+        toast('✅ تم حفظ الترتيب الجديد للأزرار لهذا الجهاز');
+      });
+    }
   });
 }
 
@@ -37185,6 +37400,32 @@ document.addEventListener('contextmenu', e => {
   if (e.target.closest('input, textarea, select')) return;
   if (e.target.closest('table th, table td, .card-hdr h3, .card-hdr h4, .kpi-card, .exec-hero')) return;
   const f = e.target.closest('.field.v63-f-resizable');
+  const tbEl = !f ? e.target.closest('[data-v69-tb-item]') : null;
+  if (tbEl && tbEl.dataset.v69TbItem && tbEl.dataset.v69ParentBar) {
+    e.preventDefault();
+    if (typeof clearSelectedAlignOutline === 'function') clearSelectedAlignOutline();
+    tbEl.classList.add('align-target-selected');
+    const tbKey = 'tb_' + tbEl.dataset.v69ParentBar + '__' + tbEl.dataset.v69TbItem;
+    const tbLbl = (tbEl.textContent || 'الزر').replace(/[⠿↹]/g, '').trim().slice(0, 26) || 'الزر';
+    window._alignCtx = { el: tbEl, isFieldV72: true, gapKind: 'field', gapKey: tbKey, scope: 'field' };
+    const titleEl = document.getElementById('alignPopTitle');
+    if (titleEl) titleEl.textContent = '↹ مسافة وتخطيط الزر: ' + tbLbl;
+    const sRow = document.getElementById('alignScopeRow'); if (sRow) sRow.style.display = 'none';
+    const aRow = document.querySelector('#alignPop .align-act-row'); if (aRow) aRow.style.display = 'none';
+    const stRow = document.getElementById('alignStyleRow'); if (stRow) stRow.style.display = 'none';
+    const swRow = document.getElementById('alignSwatchesRow'); if (swRow) swRow.style.display = 'none';
+    const rRow = document.getElementById('alignRenameRow'); if (rRow) rRow.style.display = 'none';
+    const gBox = document.getElementById('alignGapStudioV72'); if (gBox) gBox.style.display = 'block';
+    syncGapStudioInputsV72(tbEl, 'field', tbKey);
+    const pop = document.getElementById('alignPop');
+    if (pop) {
+      pop.classList.add('open');
+      const pw = pop.offsetWidth || 275, ph = pop.offsetHeight || 220;
+      pop.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, e.clientX)) + 'px';
+      pop.style.top  = Math.max(8, Math.min(window.innerHeight - ph - 8, e.clientY)) + 'px';
+    }
+    return;
+  }
   if (!f || !f.dataset.v63Fuid) return;
   e.preventDefault();
   if (typeof clearSelectedAlignOutline === 'function') clearSelectedAlignOutline();
@@ -37354,7 +37595,7 @@ executeSelectiveScreenResetV68 = function() {
         Object.keys(obj).forEach(k => { if (fuids.has(k) || k.startsWith(tgt.secId + '_')) delete obj[k]; });
         saveJsonLsV62(fKey, obj);
       }
-      secEl.querySelectorAll('.field.v63-f-resizable').forEach(f => applyGapObjToElementV72(f, {}));
+      secEl.querySelectorAll('.field.v63-f-resizable, [data-v69-tb-item]').forEach(f => applyGapObjToElementV72(f, {}));
     } catch (e) {}
   }
   if (doCards) {
@@ -37384,7 +37625,7 @@ resetDeviceLayoutAndCardsV61 = async function() {
     localStorage.removeItem(getFieldGapsKeyV72());
     localStorage.removeItem(getCardGapsKeyV72());
   } catch (e) {}
-  document.querySelectorAll('.field.v63-f-resizable, .tab-sec .card').forEach(el => applyGapObjToElementV72(el, {}));
+  document.querySelectorAll('.field.v63-f-resizable, [data-v69-tb-item], .tab-sec .card').forEach(el => applyGapObjToElementV72(el, {}));
   return true;
 };
 
@@ -37465,7 +37706,7 @@ applyBootPayload = function(res) {
 
 function collectEntryLinesV72() {
   const isBal = !!document.getElementById('balancedSwitch')?.checked;
-  const defD = document.getElementById('entryDefaultDate')?.value || new Date().toISOString().slice(0, 10);
+  const defD = document.getElementById('entryDefaultDate')?.value || localDateIsoV76();
   const extraCols = (STATE.meta && STATE.meta.extraAnalysisCols) || [];
   const lines = [];
   document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
@@ -37612,7 +37853,7 @@ recallJVUI = function(isDuplicate) {
       if (isDuplicate) {
         enterHoldEditModeV72(found);
         exitHoldEditModeUIOnlyV72();
-        const today = new Date().toISOString().slice(0, 10);
+        const today = localDateIsoV76();
         document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
           const dEl = tr.querySelector('.e-date'); if (dEl) dEl.value = today;
           const pEl = tr.querySelector('.e-period'); if (pEl) pEl.value = today.slice(0, 7);
@@ -37637,6 +37878,17 @@ async function saveCurrentEntryToHoldV72() {
   if (!lines.length) return toast('❌ أدخل سطراً واحداً على الأقل لحفظه في الهولد', true);
   if (!navigator.onLine) {
     if (STATE.editingHoldId) return toast('📴 تعديل قيد هولد محفوظ على السيرفر يتطلب اتصالاً بالإنترنت', true);
+    if (STATE._stagedMediaAtt && !STATE._stagedMediaAtt.queueId && typeof MEDIA_VAULT_V28 !== 'undefined') {
+      const _smH = STATE._stagedMediaAtt;
+      MEDIA_VAULT_V28.addItem({
+        kind: String(_smH.mimeType || '').startsWith('audio/') ? 'voice' : 'receipt',
+        fileName: _smH.fileName, mimeType: _smH.mimeType, base64Data: _smH.base64Data,
+        sizeKB: Math.max(1, Math.round((String(_smH.base64Data || '').length * 3) / 4 / 1024)),
+        defaultDate: defD, note: _smH.summary || '', docType: _smH.docType || 'إيصال مصروف'
+      }).then(() => { if (typeof refreshOfflineMediaIndicators === 'function') refreshOfflineMediaIndicators(); }).catch(() => {});
+      STATE._stagedMediaAtt = null;
+      if (typeof showStagedMediaBar === 'function') showStagedMediaBar();
+    }
     queueEntryOffline({
       targetHold: true,
       source: 'manual',
@@ -37650,10 +37902,12 @@ async function saveCurrentEntryToHoldV72() {
   }
 
   let attPayload = null;
+  let queuedMediaIdH = '';
   const hasAtt = !!(STATE._stagedMediaAtt || document.getElementById('eAttFile')?.files?.[0] || (document.getElementById('eAttUrl')?.value || '').trim());
   if (hasAtt) {
     try {
       attPayload = await buildEntryAttachmentPayload(STATE.editingHoldId || 'HOLD', defD, lines[0].description || lines[0].category);
+      if (attPayload && attPayload._queueId) { queuedMediaIdH = attPayload._queueId; delete attPayload._queueId; }
     } catch (e) {}
   }
 
@@ -37668,6 +37922,9 @@ async function saveCurrentEntryToHoldV72() {
   };
 
   runGAS('saveHoldJV', [payload], res => {
+    if (queuedMediaIdH && typeof MEDIA_VAULT_V28 !== 'undefined') {
+      MEDIA_VAULT_V28.removeItem(queuedMediaIdH).then(() => { if (typeof refreshOfflineMediaIndicators === 'function') refreshOfflineMediaIndicators(); });
+    }
     STATE._stagedMediaAtt = null;
     if (typeof showStagedMediaBar === 'function') showStagedMediaBar();
     updateHoldCountBadgesV72(res.holdCount);
@@ -37692,10 +37949,13 @@ async function postCurrentlyEditedHoldJvV72() {
     if (Math.abs(sum) > 0.0001) return toast(`❌ القيد المتوازن غير متزن بفرق: ${fmt(sum)}`, true);
   }
 
-  let attPayload = null;
+  let attPayload = null, queuedMediaIdP = '';
   const hasNewAtt = !!(STATE._stagedMediaAtt || document.getElementById('eAttFile')?.files?.[0] || (document.getElementById('eAttUrl')?.value || '').trim());
   if (hasNewAtt) {
-    try { attPayload = await buildEntryAttachmentPayload(hid, defD, lines[0].description || lines[0].category); } catch (e) {}
+    try {
+      attPayload = await buildEntryAttachmentPayload(hid, defD, lines[0].description || lines[0].category);
+      if (attPayload && attPayload._queueId) { queuedMediaIdP = attPayload._queueId; delete attPayload._queueId; }
+    } catch (e) {}
   }
 
   runGAS('postHoldJV', [hid, {
@@ -37705,6 +37965,9 @@ async function postCurrentlyEditedHoldJvV72() {
     manualMode: STATE.calcMode === 'Manual',
     attachment: attPayload
   }], res => {
+    if (queuedMediaIdP && typeof MEDIA_VAULT_V28 !== 'undefined') {
+      MEDIA_VAULT_V28.removeItem(queuedMediaIdP).then(() => { if (typeof refreshOfflineMediaIndicators === 'function') refreshOfflineMediaIndicators(); });
+    }
     STATE._stagedMediaAtt = null;
     if (typeof showStagedMediaBar === 'function') showStagedMediaBar();
     updateHoldCountBadgesV72(res.holdCount);
@@ -37887,6 +38150,9 @@ async function postSelectedHoldJVsV72(postAll) {
   runGAS('postMultipleHoldJVs', [ids, { manualMode: STATE.calcMode === 'Manual' }], res => {
     const okCnt = (res.posted || []).length;
     const failArr = res.failed || [];
+    if (res && Array.isArray(res.addedSubCategories) && res.addedSubCategories.length && typeof mergeAddedSubCategoriesClientV75 === 'function') {
+      mergeAddedSubCategoriesClientV75(res.addedSubCategories);
+    }
     if (STATE.editingHoldId && (res.posted || []).some(p => String(p.holdId).toUpperCase() === String(STATE.editingHoldId).toUpperCase())) resetEntryForm();
     updateHoldCountBadgesV72(res.holdCount);
     if (res.nextJV && typeof syncNextJvUI === 'function') syncNextJvUI(res.nextJV);
@@ -38037,7 +38303,7 @@ parseReceiptImageUI = async function() {
   const groupSimilar = !!document.getElementById('rcptGroupSimChk')?.checked;
   const userNote = (document.getElementById('rcptNoteInp')?.value || '').trim();
   const sendToHold = (batch.length > 1) || !!document.getElementById('rcptSendToHoldChkV72')?.checked;
-  const defDate = document.getElementById('entryDefaultDate')?.value || new Date().toISOString().slice(0, 10);
+  const defDate = document.getElementById('entryDefaultDate')?.value || localDateIsoV76();
   closeModal();
 
   
@@ -38169,7 +38435,7 @@ startVoiceRecUI = async function() {
         const idx = (STATE._voiceBatchV72 || []).length + 1;
         const sizeKB = Math.max(1, Math.round((b64.length * 3) / 4 / 1024));
         STATE._voiceBatchV72.push({
-          fileName: `Voice_${idx}_${new Date().toISOString().slice(0, 10)}.${ext}`,
+          fileName: `Voice_${idx}_${localDateIsoV76()}.${ext}`,
           mimeType: mime,
           base64Data: b64,
           sizeKB: sizeKB
@@ -38223,7 +38489,7 @@ parseUploadedVoiceUI = async function() {
   if (!batch.length) return toast('سجّل فويساً أو ارفع ملف صوت أولاً', true);
   const userNote = (document.getElementById('vNoteInp')?.value || '').trim();
   const sendToHold = (batch.length > 1) || !!document.getElementById('voiceSendToHoldChkV72')?.checked;
-  const defDate = document.getElementById('entryDefaultDate')?.value || new Date().toISOString().slice(0, 10);
+  const defDate = document.getElementById('entryDefaultDate')?.value || localDateIsoV76();
   closeModal();
 
   if (batch.length === 1 && !sendToHold) {
@@ -38429,6 +38695,7 @@ function normalizeQuickTemplateV75(tpl) {
     return {
       title: String(tpl.title || 'نموذج قيد').trim(),
       balanced: !!tpl.balanced,
+      useCount: Math.max(0, Number(tpl.useCount) || 0),
       lines: tpl.lines.map(l => ({
         category: String(l.category || '').trim(),
         subCategory: String(l.subCategory || '').trim(),
@@ -38450,6 +38717,7 @@ function normalizeQuickTemplateV75(tpl) {
     return {
       title: String(tpl.title || tpl.category).trim(),
       balanced: false,
+      useCount: Math.max(0, Number(tpl.useCount) || 0),
       lines: [{
         category: String(tpl.category || '').trim(),
         subCategory: String(tpl.subCategory || '').trim(),
@@ -38487,15 +38755,22 @@ renderQuickTemplatesBar = function() {
   
   const box = document.getElementById('quickTplChips');
   if (box) {
-    box.innerHTML = list.slice(0, 8).map((tpl, i) => {
-      const cnt = tpl.lines.length;
-      const sumDr = tpl.lines.reduce((s, l) => s + (Number(l.amount) > 0 ? Number(l.amount) : 0), 0);
-      const tip = `${cnt} سطر${tpl.balanced ? ' (متوازن)' : ''} • ${fmt(sumDr)}`;
-      return `<span class="qt-chip" onclick="applyQuickTemplate(${i})" title="${esc(tip)}">
-        <span>⚡ ${esc(tpl.title)}${cnt > 1 ? ` <small style="opacity:.75">(${cnt})</small>` : ''}</span>
-        <span class="qt-del" onclick="event.stopPropagation();deleteQuickTemplate(${i})" title="حذف النموذج">✕</span>
-      </span>`;
-    }).join('') || '<span style="font-size:11px;color:var(--muted)">احفظ أي قيد متكرر كامل (بكل سطوره) واختره من القائمة لينزل بتاريخ اليوم جاهزاً للتعديل والحفظ</span>';
+    const top3 = list
+      .map((tpl, origIdx) => ({ tpl, origIdx }))
+      .sort((a, b) => (b.tpl.useCount || 0) - (a.tpl.useCount || 0) || a.origIdx - b.origIdx)
+      .slice(0, 3);
+    const topLbl = STATE.lang === 'en' ? '🔥 Top 3:' : '🔥 أشهر 3:';
+    box.innerHTML = top3.length
+      ? (`<span style="font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap">${topLbl}</span>` + top3.map(({ tpl, origIdx }) => {
+          const cnt = tpl.lines.length;
+          const sumDr = tpl.lines.reduce((s, l) => s + (Number(l.amount) > 0 ? Number(l.amount) : 0), 0);
+          const tip = `${cnt} سطر${tpl.balanced ? ' (متوازن)' : ''} • ${fmt(sumDr)} • استُخدم ${tpl.useCount || 0} مرة`;
+          return `<span class="qt-chip" onclick="applyQuickTemplate(${origIdx})" title="${esc(tip)}">
+            <span>⚡ ${esc(tpl.title)}${cnt > 1 ? ` <small style="opacity:.75">(${cnt})</small>` : ''}</span>
+            <span class="qt-del" onclick="event.stopPropagation();deleteQuickTemplate(${origIdx})" title="حذف النموذج">✕</span>
+          </span>`;
+        }).join(''))
+      : '';
   }
 };
 
@@ -38543,7 +38818,7 @@ saveCurrentLineAsTemplateUI = async function() {
   const existIdx = list.findIndex(x => x.title.toLowerCase() === cleanTitle.toLowerCase());
   if (existIdx >= 0) {
     const overwrite = await uiConfirm(`يوجد نموذج بنفس الاسم «${cleanTitle}» — هل تريد تحديثه بالسطور الحالية؟`, '♻️ تحديث نموذج موجود', 'نعم، تحديث');
-    if (overwrite) list[existIdx] = tplObj;
+    if (overwrite) { tplObj.useCount = Number(list[existIdx].useCount) || 0; list[existIdx] = tplObj; }
     else list.push(tplObj);
   } else {
     list.push(tplObj);
@@ -38580,7 +38855,7 @@ applyQuickTemplate = async function(idx) {
     tbody.innerHTML = '';
   }
 
-  const chosenDate = document.getElementById('entryDefaultDate')?.value || new Date().toISOString().slice(0, 10);
+  const chosenDate = document.getElementById('entryDefaultDate')?.value || localDateIsoV76();
   const chosenPeriod = chosenDate.slice(0, 7);
 
   const balSw = document.getElementById('balancedSwitch');
@@ -38607,6 +38882,11 @@ applyQuickTemplate = async function(idx) {
     });
   });
 
+  try {
+    list[idx].useCount = (Number(list[idx].useCount) || 0) + 1;
+    saveQuickTemplatesList(list);
+  } catch (eUc) {}
+  if (typeof syncEntryMemoModeVisualV49 === 'function') syncEntryMemoModeVisualV49();
   updateEntryBalanceUI();
   toast(`⚡ تم إدراج نموذج «${tpl.title}» (${tpl.lines.length} سطر) بتاريخ ${fmtDateUI(chosenDate)} — عدّل ما تريد واضغط حفظ وترحيل!`);
 };
@@ -38625,7 +38905,7 @@ function openManageQuickTemplatesModalV75() {
       <td class="btn-group" style="white-space:nowrap">
         <button type="button" class="btn btn-sm btn-primary" onclick="closeModal();applyQuickTemplate(${i})">⚡ استخدام</button>
         <button type="button" class="btn btn-sm" onclick="renameQuickTemplateV75(${i})">✏️</button>
-        <button type="button" class="btn btn-sm btn-danger" onclick="deleteQuickTemplate(${i});openManageQuickTemplatesModalV75()">🗑️</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="deleteQuickTemplate(${i},true)">🗑️</button>
       </td>
     </tr>`;
   }).join('') || '<tr><td colspan="5" style="text-align:center;padding:22px;color:var(--muted)">لا توجد نماذج قيود محفوظة بعد — اكتب أي قيد متكرر في شاشة القيود واضغط «💾 حفظ القيد كنموذج».</td></tr>';
@@ -38810,6 +39090,477 @@ function downloadLastPreviewMediaV75() {
   const m = STATE._lastPreviewMediaV75;
   if (!m || !m.dataUri) return toast('لا يوجد ملف صوتي للمعاينة حالياً', true);
   downloadBase64ToDeviceV75(m.fileName, m.mimeType, m.dataUri);
+}
+
+
+
+
+
+
+
+
+
+
+function getModalFlexKeyV76(kind) {
+  const prof = (typeof getDeviceProfileV61 === 'function') ? getDeviceProfileV61() : 'desktop';
+  return `winget_modal_flex_${kind}_v76_${prof}`;
+}
+
+function resolveModalStableIdV76(modalBox) {
+  if (!modalBox) return 'modal_gen';
+  const h3 = modalBox.querySelector('.card-hdr h3, .card-hdr h4');
+  const raw = (h3 ? h3.textContent : '').replace(/\(\d[\d,.\s]*[^)]*\)/g, '').replace(/\d+/g, '').replace(/[^\w\u0600-\u06FF]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 32);
+  const firstInp = modalBox.querySelector('input[id], select[id], table[id]');
+  return 'mdl_' + (firstInp && firstInp.id ? firstInp.id.slice(0, 24) : (raw || 'pop'));
+}
+
+function getFlexItemStableUidV76(el, barUid, idx) {
+  if (!el) return barUid + '__i' + idx;
+  const ctrl = el.matches('input, select, textarea, button') ? el : el.querySelector('input[id], select[id], button[id], textarea[id]');
+  if (ctrl && ctrl.id) return barUid + '__' + ctrl.id;
+  const oc = (ctrl && ctrl.getAttribute && ctrl.getAttribute('onclick')) || '';
+  if (oc) return barUid + '__oc_' + oc.replace(/[^a-zA-Z0-9_]/g, '').slice(0, 24);
+  const txt = (el.textContent || '').replace(/[⠿↹✕×]/g, '').trim().slice(0, 18);
+  return barUid + '__' + (txt ? txt.replace(/\s+/g, '_') : ('i' + idx));
+}
+
+function initUniversalModalFlexCanvasV76(modalBox) {
+  const mb = modalBox || document.getElementById('modalBox');
+  if (!mb || !mb.offsetParent) return;
+  const isMob = (typeof getDeviceProfileV61 === 'function') && getDeviceProfileV61() === 'mobile';
+  if (isMob) return;
+
+  const modalId = resolveModalStableIdV76(mb);
+  mb.dataset.v76ModalId = modalId;
+
+  const savedOrders = loadJsonLsV62(getModalFlexKeyV76('order'));
+  const savedSizes  = loadJsonLsV62(getModalFlexKeyV76('sizes'));
+  const savedGaps   = loadJsonLsV62(getModalFlexKeyV76('gaps'));
+
+  
+  if (!document.getElementById('v72GapVisualBar')) {
+    const bar = document.createElement('div');
+    bar.id = 'v72GapVisualBar';
+    bar.className = 'v72-gap-visual-bar no-print';
+    document.body.appendChild(bar);
+  }
+
+  
+  const bars = [];
+  let bIdx = 0;
+  mb.querySelectorAll('div').forEach(div => {
+    if (div.closest('.card-hdr, table, .v63-field-grid, .grid-2, .grid-3, .grid-4, .grid-5, .v76-flex-item, .omq-card, .v72-batch-item')) return;
+    if (div.classList.contains('v76-flex-bar-init')) { bars.push(div); return; }
+    const cs = getComputedStyle(div);
+    if (cs.display !== 'flex' && cs.display !== 'inline-flex') return;
+    if (cs.flexDirection === 'column') return;
+    const directCtrls = Array.from(div.children).filter(ch => {
+      if (ch.nodeType !== 1 || ch.tagName === 'SCRIPT' || ch.tagName === 'STYLE') return false;
+      if (ch.classList.contains('v76-flex-item')) return true;
+      if (ch.matches('input, select, textarea, button, label.btn, .scb-wrap')) {
+        const t = (ch.textContent || '').trim();
+        if (ch.tagName === 'BUTTON' && (/excel/i.test(t) || t === '✕' || t === '×' || t === 'إلغاء' || t === 'إغلاق')) return false;
+        return true;
+      }
+      return false;
+    });
+    if (directCtrls.length < 2) return;
+    
+    const hasInputLike = directCtrls.some(ch => ch.matches('input, select, textarea, .scb-wrap') || ch.querySelector('input, select, textarea'));
+    if (!hasInputLike) return;
+
+    const barUid = div.dataset.v76BarUid || (modalId + '_fbar_' + (bIdx++));
+    div.dataset.v76BarUid = barUid;
+    div.classList.add('v76-flex-bar-init');
+
+    
+    directCtrls.forEach((ch, idx) => {
+      if (ch.classList.contains('v76-flex-item')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'v76-flex-item v76-f-resizable';
+      const uid = getFlexItemStableUidV76(ch, barUid, idx);
+      wrap.dataset.v76ItemUid = uid;
+      wrap.dataset.v76OrigIdx = String(idx);
+      
+      if (ch.style.flex && ch.style.flex.startsWith('1')) { wrap.style.flex = '1 1 200px'; wrap.style.minWidth = '150px'; }
+      else if (ch.style.width) { wrap.style.width = ch.style.width; }
+      ch.parentNode.insertBefore(wrap, ch);
+      wrap.appendChild(ch);
+    });
+    bars.push(div);
+  });
+
+  
+  const hasAnyCustomTarget = bars.length > 0 || !!mb.querySelector('.v63-f-resizable');
+  const hdrGrp = mb.querySelector('.card-hdr > .btn-group');
+  if (hasAnyCustomTarget && hdrGrp && !hdrGrp.querySelector('.v76-modal-rst-btn')) {
+    const rb = document.createElement('button');
+    rb.type = 'button';
+    rb.className = 'btn btn-sm v76-modal-rst-btn no-print';
+    rb.textContent = '↺';
+    rb.title = 'استعادة مقاسات وترتيب ومسافات هذه النافذة للافتراضي';
+    rb.onclick = () => resetCurrentModalFlexLayoutV76(mb);
+    hdrGrp.prepend(rb);
+  }
+
+  let dragWrap = null, dragBarUid = '';
+
+  bars.forEach(bar => {
+    const barUid = bar.dataset.v76BarUid;
+    const items = Array.from(bar.children).filter(ch => ch.classList.contains('v76-flex-item'));
+    if (items.length < 2) return;
+
+    
+    if (Array.isArray(savedOrders[barUid]) && savedOrders[barUid].length) {
+      const curOrd = items.map(x => x.dataset.v76ItemUid);
+      const desired = savedOrders[barUid].filter(u => curOrd.includes(u)).concat(curOrd.filter(u => !savedOrders[barUid].includes(u)));
+      if (desired.some((u, i) => curOrd[i] !== u)) {
+        desired.forEach(u => {
+          const t = items.find(x => x.dataset.v76ItemUid === u);
+          if (t) bar.appendChild(t);
+        });
+      }
+    }
+
+    const orderedItems = Array.from(bar.children).filter(ch => ch.classList.contains('v76-flex-item'));
+    orderedItems.forEach(wrap => {
+      const uid = wrap.dataset.v76ItemUid;
+
+      
+      if (savedSizes[uid] && savedSizes[uid].w >= 72) {
+        wrap.style.width = savedSizes[uid].w + 'px';
+        wrap.style.flex = '0 0 auto';
+        wrap.classList.add('v76-has-custom-w');
+      }
+      if (savedGaps[uid] && typeof applyGapObjToElementV72 === 'function') {
+        applyGapObjToElementV72(wrap, savedGaps[uid]);
+      }
+
+      
+      if (!wrap.querySelector('.v76-flex-drag-grip')) {
+        const grip = document.createElement('span');
+        grip.className = 'v76-flex-drag-grip no-print';
+        grip.textContent = '⠿';
+        grip.title = 'اسحب لتغيير مكان هذا العنصر';
+        grip.addEventListener('pointerdown', ev => {
+          const cfg = getCustomLocksV63();
+          if (!cfg.allowDrag) return;
+          ev.stopPropagation();
+          wrap.setAttribute('draggable', 'true');
+        });
+        grip.addEventListener('pointerup', () => setTimeout(() => wrap.removeAttribute('draggable'), 80));
+        wrap.appendChild(grip);
+      }
+
+      
+      if (!wrap.querySelector('.v72-gap-handle')) {
+        const gh = document.createElement('span');
+        gh.className = 'v72-gap-handle no-print';
+        gh.textContent = '↹';
+        gh.title = 'اسحب لإضافة أو تقليل مساحة بيضاء فارغة بعد هذا العنصر (دبل كليك لإعادة الصفر)';
+        gh.addEventListener('dblclick', ev => {
+          ev.stopPropagation(); ev.preventDefault();
+          const m = loadJsonLsV62(getModalFlexKeyV76('gaps'));
+          if (m[uid]) { delete m[uid].after; if (!m[uid].before && !m[uid].top && !m[uid].autoPush) delete m[uid]; saveJsonLsV62(getModalFlexKeyV76('gaps'), m); }
+          wrap.style.marginInlineEnd = '';
+          toast('↺ تم تصفير المسافة البيضاء');
+        });
+        gh.addEventListener('pointerdown', ev => {
+          const cfg = getCustomLocksV63();
+          if (!cfg.allowResize) return;
+          ev.stopPropagation(); ev.preventDefault();
+          
+          snapshotFlexBarWidthsV76(bar);
+          const isRtl = (document.documentElement.getAttribute('dir') || 'rtl') === 'rtl';
+          const startX = ev.clientX;
+          const startGap = parseFloat(wrap.style.marginInlineEnd) || 0;
+          const rect = wrap.getBoundingClientRect();
+          gh.classList.add('active');
+          const visBar = document.getElementById('v72GapVisualBar');
+          const onMove = mv => {
+            const dx = isRtl ? (startX - mv.clientX) : (mv.clientX - startX);
+            const nextGap = Math.max(0, Math.min(700, Math.round(startGap + dx)));
+            wrap.style.marginInlineEnd = nextGap > 0 ? (nextGap + 'px') : '';
+            if (visBar && nextGap > 2) {
+              visBar.style.display = 'block';
+              visBar.style.top = Math.round(rect.top) + 'px';
+              visBar.style.height = Math.round(rect.height) + 'px';
+              visBar.style.width = nextGap + 'px';
+              visBar.style.left = isRtl ? Math.round(rect.left - nextGap) + 'px' : Math.round(rect.right) + 'px';
+            } else if (visBar) visBar.style.display = 'none';
+          };
+          const onUp = () => {
+            gh.classList.remove('active');
+            if (visBar) visBar.style.display = 'none';
+            window.removeEventListener('pointermove', onMove, true);
+            window.removeEventListener('pointerup', onUp, true);
+            window.removeEventListener('pointercancel', onUp, true);
+            const finalGap = Math.max(0, Math.round(parseFloat(wrap.style.marginInlineEnd) || 0));
+            const m = loadJsonLsV62(getModalFlexKeyV76('gaps'));
+            const cur = Object.assign({}, m[uid] || {});
+            if (finalGap > 0) cur.after = finalGap; else delete cur.after;
+            if (!cur.after && !cur.before && !cur.top && !cur.autoPush) delete m[uid]; else m[uid] = cur;
+            saveJsonLsV62(getModalFlexKeyV76('gaps'), m);
+            if (finalGap > 0) toast(`↹ تم حفظ مساحة بيضاء (${finalGap}px)`);
+          };
+          window.addEventListener('pointermove', onMove, true);
+          window.addEventListener('pointerup', onUp, true);
+          window.addEventListener('pointercancel', onUp, true);
+        });
+        wrap.appendChild(gh);
+      }
+
+      if (wrap.dataset.v76Bound === '1') return;
+      wrap.dataset.v76Bound = '1';
+
+      
+      wrap.addEventListener('dragstart', ev => {
+        if (wrap.getAttribute('draggable') !== 'true') return;
+        ev.stopPropagation();
+        dragWrap = wrap; dragBarUid = barUid;
+        wrap.classList.add('v76-f-dragging');
+        if (ev.dataTransfer) { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', uid); }
+      });
+      wrap.addEventListener('dragend', () => {
+        wrap.classList.remove('v76-f-dragging');
+        wrap.removeAttribute('draggable');
+        bar.querySelectorAll('.v76-f-over').forEach(x => x.classList.remove('v76-f-over'));
+        dragWrap = null; dragBarUid = '';
+      });
+      wrap.addEventListener('dragover', ev => {
+        if (!dragWrap || dragWrap === wrap || dragBarUid !== barUid) return;
+        ev.preventDefault();
+        wrap.classList.add('v76-f-over');
+      });
+      wrap.addEventListener('dragleave', () => wrap.classList.remove('v76-f-over'));
+      wrap.addEventListener('drop', ev => {
+        if (!dragWrap || dragWrap === wrap || dragBarUid !== barUid) return;
+        ev.preventDefault();
+        wrap.classList.remove('v76-f-over');
+        const sibs = Array.from(bar.children).filter(ch => ch.classList.contains('v76-flex-item'));
+        if (sibs.indexOf(dragWrap) < sibs.indexOf(wrap)) wrap.after(dragWrap);
+        else wrap.before(dragWrap);
+        const newOrd = Array.from(bar.children).filter(ch => ch.classList.contains('v76-flex-item')).map(ch => ch.dataset.v76ItemUid);
+        const allO = loadJsonLsV62(getModalFlexKeyV76('order'));
+        allO[barUid] = newOrd;
+        saveJsonLsV62(getModalFlexKeyV76('order'), allO);
+        toast('✅ تم حفظ الترتيب الجديد في هذه النافذة');
+      });
+
+      
+      wrap.addEventListener('pointerdown', ev => {
+        if (getDeviceProfileV61() === 'mobile' || !getCustomLocksV63().allowResize) return;
+        const r = wrap.getBoundingClientRect();
+        const nearB = (r.bottom - ev.clientY) <= 18;
+        const nearS = (r.right - ev.clientX) <= 18 || (ev.clientX - r.left) <= 18;
+        if (nearB && nearS) {
+          window._v76ActiveModalFlexRz = { el: wrap, bar, uid, w: Math.round(r.width) };
+        }
+      });
+    });
+  });
+}
+
+function snapshotFlexBarWidthsV76(bar) {
+  if (!bar) return;
+  const sizesMap = loadJsonLsV62(getModalFlexKeyV76('sizes'));
+  let dirty = false;
+  const snaps = [];
+  Array.from(bar.children).forEach(ch => {
+    if (!ch.classList.contains('v76-flex-item')) return;
+    if (!ch.classList.contains('v76-has-custom-w')) {
+      const w = Math.round(ch.getBoundingClientRect().width);
+      if (w >= 72) snaps.push({ el: ch, w });
+    }
+  });
+  snaps.forEach(({ el, w }) => {
+    el.style.width = w + 'px';
+    el.style.flex = '0 0 auto';
+    el.classList.add('v76-has-custom-w');
+    const u = el.dataset.v76ItemUid;
+    if (u && !sizesMap[u]) { sizesMap[u] = { w }; dirty = true; }
+  });
+  if (dirty) saveJsonLsV62(getModalFlexKeyV76('sizes'), sizesMap);
+}
+
+if (!window._v76ModalFlexRzBound) {
+  window._v76ModalFlexRzBound = true;
+  window.addEventListener('pointerup', () => {
+    const rz = window._v76ActiveModalFlexRz;
+    window._v76ActiveModalFlexRz = null;
+    if (!rz || !rz.el || !rz.el.offsetParent) return;
+    const nw = Math.round(rz.el.getBoundingClientRect().width);
+    if (Math.abs(nw - rz.w) >= 6) {
+      snapshotFlexBarWidthsV76(rz.bar);
+      rz.el.style.width = nw + 'px';
+      rz.el.style.flex = '0 0 auto';
+      rz.el.classList.add('v76-has-custom-w');
+      const m = loadJsonLsV62(getModalFlexKeyV76('sizes'));
+      m[rz.uid] = { w: nw };
+      saveJsonLsV62(getModalFlexKeyV76('sizes'), m);
+    }
+  });
+}
+
+
+document.addEventListener('contextmenu', e => {
+  if (e.shiftKey || window._v67CtxPaused) return;
+  const wrap = e.target.closest('.v76-flex-item');
+  if (!wrap || !wrap.dataset.v76ItemUid) return;
+  if (e.target.closest('input[type="text"], input[type="search"], input[type="number"], textarea')) return; 
+  e.preventDefault();
+  if (typeof clearSelectedAlignOutline === 'function') clearSelectedAlignOutline();
+  wrap.classList.add('align-target-selected');
+  const lblTxt = (wrap.textContent || 'العنصر').replace(/[⠿↹]/g, '').trim().slice(0, 24) || 'العنصر';
+  window._alignCtx = { el: wrap, isModalFlexV76: true, gapKind: 'mflex', gapKey: wrap.dataset.v76ItemUid, scope: 'field' };
+  const titleEl = document.getElementById('alignPopTitle');
+  if (titleEl) titleEl.textContent = '↹ تخطيط نافذة: ' + lblTxt;
+  const sRow = document.getElementById('alignScopeRow'); if (sRow) sRow.style.display = 'none';
+  const aRow = document.querySelector('#alignPop .align-act-row'); if (aRow) aRow.style.display = 'none';
+  const stRow = document.getElementById('alignStyleRow'); if (stRow) stRow.style.display = 'none';
+  const swRow = document.getElementById('alignSwatchesRow'); if (swRow) swRow.style.display = 'none';
+  const rRow = document.getElementById('alignRenameRow'); if (rRow) rRow.style.display = 'none';
+  const gBox = document.getElementById('alignGapStudioV72'); if (gBox) gBox.style.display = 'block';
+  syncGapStudioInputsV72(wrap, 'mflex', wrap.dataset.v76ItemUid);
+  const pop = document.getElementById('alignPop');
+  if (pop) {
+    pop.classList.add('open');
+    const pw = pop.offsetWidth || 275, ph = pop.offsetHeight || 220;
+    pop.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, e.clientX)) + 'px';
+    pop.style.top  = Math.max(8, Math.min(window.innerHeight - ph - 8, e.clientY)) + 'px';
+  }
+});
+
+
+const _v75SyncGapInputs = syncGapStudioInputsV72;
+syncGapStudioInputsV72 = function(el, kind, key) {
+  if (kind === 'mflex') {
+    const obj = (loadJsonLsV62(getModalFlexKeyV76('gaps')))[key] || {};
+    const aEl = document.getElementById('v72GapAfterInp');
+    const bEl = document.getElementById('v72GapBeforeInp');
+    const tEl = document.getElementById('v72GapTopInp');
+    if (aEl) aEl.value = obj.after || 0;
+    if (bEl) bEl.value = obj.before || 0;
+    if (tEl) tEl.value = obj.top || 0;
+    return;
+  }
+  return _v75SyncGapInputs(el, kind, key);
+};
+
+const _v75ApplyGapPop = applyGapFromPopV72;
+applyGapFromPopV72 = function(side, val) {
+  const t = getActiveGapTargetV72();
+  if (t && t.kind === 'mflex') {
+    if (!getCustomLocksV63().allowResize) return toast('🔒 تعديل المقاسات والمسافات مقفول حالياً');
+    snapshotFlexBarWidthsV76(t.el.parentElement);
+    const n = Math.max(0, Math.min(900, Math.round(Number(val) || 0)));
+    const lsKey = getModalFlexKeyV76('gaps');
+    const m = loadJsonLsV62(lsKey);
+    const cur = Object.assign({}, m[t.key] || {});
+    if (side === 'after') { if (n > 0) cur.after = n; else delete cur.after; }
+    else if (side === 'before') { cur.autoPush = false; if (n > 0) cur.before = n; else delete cur.before; }
+    else if (side === 'top') { if (n > 0) cur.top = n; else delete cur.top; }
+    if (!cur.after && !cur.before && !cur.top && !cur.autoPush) delete m[t.key]; else m[t.key] = cur;
+    saveJsonLsV62(lsKey, m);
+    applyGapObjToElementV72(t.el, cur);
+    return;
+  }
+  return _v75ApplyGapPop(side, val);
+};
+
+const _v75ToggleAutoPush = toggleAutoPushGapV72;
+toggleAutoPushGapV72 = function() {
+  const t = getActiveGapTargetV72();
+  if (t && t.kind === 'mflex') {
+    if (!getCustomLocksV63().allowResize) return toast('🔒 تعديل المقاسات والمسافات مقفول حالياً');
+    snapshotFlexBarWidthsV76(t.el.parentElement);
+    const lsKey = getModalFlexKeyV76('gaps');
+    const m = loadJsonLsV62(lsKey);
+    const cur = Object.assign({}, m[t.key] || {});
+    cur.autoPush = !cur.autoPush;
+    if (cur.autoPush) delete cur.before;
+    if (!cur.after && !cur.before && !cur.top && !cur.autoPush) delete m[t.key]; else m[t.key] = cur;
+    saveJsonLsV62(lsKey, m);
+    applyGapObjToElementV72(t.el, cur);
+    toast(cur.autoPush ? '⇥ تم دفع العنصر لأقصى الطرف بمسافة بيضاء مرنة' : '↺ تم إلغاء الدفع التلقائي');
+    return;
+  }
+  return _v75ToggleAutoPush();
+};
+
+const _v75ResetCurGap = resetCurrentGapV72;
+resetCurrentGapV72 = function() {
+  const t = getActiveGapTargetV72();
+  if (t && t.kind === 'mflex') {
+    const lsKey = getModalFlexKeyV76('gaps');
+    const m = loadJsonLsV62(lsKey);
+    delete m[t.key];
+    saveJsonLsV62(lsKey, m);
+    applyGapObjToElementV72(t.el, {});
+    syncGapStudioInputsV72(t.el, 'mflex', t.key);
+    toast('↺ تم تصفير المسافات البيضاء لهذا العنصر');
+    return;
+  }
+  return _v75ResetCurGap();
+};
+
+function resetCurrentModalFlexLayoutV76(modalBox) {
+  const mb = modalBox || document.getElementById('modalBox');
+  if (!mb) return;
+  const bars = Array.from(mb.querySelectorAll('[data-v76-bar-uid]'));
+  const barUids = new Set(bars.map(b => b.dataset.v76BarUid));
+  const itemUids = new Set();
+  mb.querySelectorAll('[data-v76-item-uid]').forEach(el => itemUids.add(el.dataset.v76ItemUid));
+
+  ['order', 'sizes', 'gaps'].forEach(kind => {
+    const k = getModalFlexKeyV76(kind);
+    const obj = loadJsonLsV62(k);
+    Object.keys(obj).forEach(key => {
+      if (barUids.has(key) || itemUids.has(key)) delete obj[key];
+    });
+    saveJsonLsV62(k, obj);
+  });
+
+  bars.forEach(bar => {
+    const items = Array.from(bar.children).filter(ch => ch.classList.contains('v76-flex-item'));
+    items.sort((a, b) => (Number(a.dataset.v76OrigIdx) || 0) - (Number(b.dataset.v76OrigIdx) || 0));
+    items.forEach(el => {
+      el.style.width = '';
+      el.style.flex = el.querySelector('input[type="search"], input[type="text"]') ? '1 1 200px' : '';
+      el.classList.remove('v76-has-custom-w');
+      applyGapObjToElementV72(el, {});
+      bar.appendChild(el);
+    });
+  });
+
+  
+  mb.querySelectorAll('.field.v63-f-resizable').forEach(f => {
+    f.style.width = ''; f.style.height = ''; f.classList.remove('v69-has-custom-w');
+    applyGapObjToElementV72(f, {});
+  });
+  toast('↺ تم استعادة مقاسات وترتيب ومسافات هذه النافذة للافتراضي');
+}
+
+
+const _v75GlobalResetForV76 = resetDeviceLayoutAndCardsV61;
+resetDeviceLayoutAndCardsV61 = async function() {
+  const ok = await _v75GlobalResetForV76();
+  if (!ok) return false;
+  ['order', 'sizes', 'gaps'].forEach(kind => { try { localStorage.removeItem(getModalFlexKeyV76(kind)); } catch (e) {} });
+  return true;
+};
+
+const _v75OpenModalForV76 = typeof openModal === 'function' ? openModal : null;
+if (_v75OpenModalForV76) {
+  openModal = function() {
+    const r = _v75OpenModalForV76.apply(this, arguments);
+    setTimeout(() => {
+      const mb = document.getElementById('modalBox');
+      initUniversalModalFlexCanvasV76(mb);
+      if (typeof initUniversalToolbarDragV69 === 'function') initUniversalToolbarDragV69(mb);
+    }, 75);
+    return r;
+  };
 }
 
 

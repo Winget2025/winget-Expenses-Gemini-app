@@ -1,5 +1,5 @@
-// Winget Expenses v77 — Offline-First Service Worker
-const CACHE_NAME = 'winget-expenses-v77';
+// Winget Expenses v80 — Offline-First Service Worker
+const CACHE_NAME = 'winget-expenses-v80';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -23,8 +23,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) return;
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+  if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com') || url.hostname.includes('githubusercontent.com') || url.hostname.includes('api.github.com')) return;
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/') || url.pathname.endsWith('version.json')) {
     e.respondWith(fetch(new Request(req.url, { cache: 'no-cache' })).then(r => { if (r && r.ok) { const cp = r.clone(); caches.open(CACHE_NAME).then(c => c.put(req, cp)); } return r; }).catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
     return;
   }

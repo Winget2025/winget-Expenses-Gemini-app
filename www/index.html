@@ -2630,6 +2630,30 @@
     #planCashTransferBox { position: relative; }
     #planCashTransferBox:hover > .v72-gap-handle { opacity: .96; }
 
+  
+     
+    .field:has(input[type="range"]) { overflow: visible !important; resize: none !important; }
+    input[type="range"] { padding: 0 !important; min-height: 22px !important; border: none !important; background: transparent !important; }
+    @media (min-width: 769px) {
+      .v85-ws-host { position: relative; }
+      .v85-ws-host > .v85-ws-handle {
+        position: absolute; top: 3px; inset-inline-end: 3px;
+        width: 19px; height: 19px; border-radius: 6px;
+        background: var(--primary); color: #fff; font-size: 11px; font-weight: 900;
+        display: inline-flex; align-items: center; justify-content: center;
+        opacity: 0; cursor: move; z-index: 12; user-select: none;
+        box-shadow: 0 2px 6px rgba(15,23,42,.25); transition: opacity .15s, transform .15s;
+      }
+      .v85-ws-host:hover > .v85-ws-handle,
+      .v85-ws-host > .v85-ws-handle.active { opacity: .94; }
+      .v85-ws-host > .v85-ws-handle:hover { transform: scale(1.12); background: #2563eb; }
+      body.v63-lock-resize .v85-ws-handle,
+      [data-v63-screen-locked="1"] .v85-ws-handle { display: none !important; }
+    }
+    @media (max-width: 768px) {
+      .v85-ws-handle { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -2689,7 +2713,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v84</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v85</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -4415,7 +4439,7 @@
 
               <div class="card" id="otaSettingsRowV50" data-card-id="setCardOtaUpdateV81" style="display:none;margin:0;background:var(--surface-2);border:1.5px solid var(--primary)">
                 <h4 style="margin:0 0 8px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</h4>
-                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v84</div>
+                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v85</div>
                 <div class="btn-group">
                   <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
                   <button type="button" class="btn btn-warn btn-sm" id="otaRollbackBtnV50" style="display:none" onclick="rollbackOtaUpdateV50()">↩️ الرجوع للنسخة السابقة</button>
@@ -4597,7 +4621,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم والتواريخ والأرقام ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v84)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v85)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field v72-btn-field" data-v72-btn-field="1" data-fkey="set_save_col_style" style="justify-content:flex-end"><button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -5584,7 +5608,7 @@ async function triggerPwaInstall() {
             return doneOk(res);
           } catch (e) {}
         }
-        doneOk({ version: '84', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk({ version: '85', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async (pw, deviceId, username) => {
         const cleanUser = String(username || '').trim().toLowerCase();
@@ -5784,7 +5808,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v84', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v85', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -5841,7 +5865,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v84', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v85', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -17846,8 +17870,8 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '84');
-    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '84';
+    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '85');
+    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '85';
     const verTxt = (window.__WINGET_STANDALONE__ && srvVer && cliVer && srvVer !== cliVer)
       ? (STATE.lang === 'en' ? `UI v${cliVer} / API v${srvVer}` : `واجهة v${cliVer} / سيرفر v${srvVer}`)
       : (`${baseTxt} v${cliVer}`);
@@ -31177,7 +31201,7 @@ renderActiveNotesBoard = function() {
 
 window.addEventListener('DOMContentLoaded', () => {
   const st = localStorage.getItem(CLOCK_STYLE_LS_V49) || 'classic';
-  setClockStyleV49(st);
+  setClockStyleV49(st, false);
 });
 
 
@@ -31187,7 +31211,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 84;
+const WINGET_LOCAL_APP_VER_V50 = 85;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -34867,7 +34891,7 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = (document.documentElement.dir === 'ltr' || document.documentElement.dir === 'rtl') ? document.documentElement.dir : (STATE.lang === 'en' ? 'ltr' : 'rtl');
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V84 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V85 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
   downloadBlobOrTextUniversalV75(`${filename}_${localDateIsoV76()}.xls`, 'application/vnd.ms-excel', '\ufeff' + html);
   toast('📥 تم تصدير التقرير الكامل إلى Excel بالألوان');
 };
@@ -36000,7 +36024,7 @@ async function revokeAllSessionsUI() {
       }
     });
     if (window.console && typeof console.log === 'function') {
-      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V84)', 'color:#dc2626;font-size:16px;font-weight:900');
+      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V85)', 'color:#dc2626;font-size:16px;font-weight:900');
       console.log('%cلا تلصق أي كود هنا من أي شخص مجهول. السيرفر محمي ببوابة Zero-Trust ولا يقبل أي طلب بدون توقيع جلسة مشفّر.', 'color:#1e3a8a;font-size:12px;font-weight:700');
     }
   } catch (e) {}
@@ -43607,10 +43631,11 @@ applyClockPrefsToDomV81 = function() {
 
 
 const _v83SetClockStyleV84 = setClockStyleV49;
-setClockStyleV49 = function(st) {
+setClockStyleV49 = function(st, isUserAction) {
   _v83SetClockStyleV84(st);
-  if (st === 'photo') {
-    const hasId = !!(STATE.meta && STATE.meta.settings && STATE.meta.settings.ClockCustomPhotoFileId);
+  
+  if (st === 'photo' && isUserAction !== false && STATE.unlocked && STATE.meta) {
+    const hasId = !!(STATE.meta.settings && STATE.meta.settings.ClockCustomPhotoFileId);
     if (!STATE._clockPhotoDataUriV81 && !hasId) {
       setTimeout(() => openClockStudioModalV81(true), 120);
     }
@@ -44024,6 +44049,254 @@ renderPlanMonth = function() {
   setTimeout(bindPlanSideBoxWhiteSpaceV84, 25);
   return r;
 };
+
+
+
+
+
+
+
+
+function getUniversalWsKeyV85() {
+  const prof = (typeof getDeviceProfileV61 === 'function') ? getDeviceProfileV61() : 'desktop';
+  return 'winget_uni_whitespace_v85_' + prof;
+}
+
+function resolveUniversalWsUidV85(el, idx) {
+  if (!el) return '';
+  if (el.dataset.v85WsKey) return el.dataset.v85WsKey;
+  const sec = el.closest('.tab-sec');
+  const secId = (sec && sec.id) || 'global';
+  const idPart = el.id || el.dataset.cardId || el.dataset.dhcard || el.dataset.v81KpiKey || el.dataset.kpiUid || '';
+  const clsTag = el.classList.contains('card') ? 'card'
+    : (el.classList.contains('kpi-card') ? 'kpi'
+    : (el.classList.contains('table-wrap') ? 'tw'
+    : (el.classList.contains('subtabs') ? 'sub' : 'box')));
+  const uid = idPart ? (`ws_${secId}_${idPart}`) : (`ws_${secId}_${clsTag}_${idx}`);
+  el.dataset.v85WsKey = uid;
+  return uid;
+}
+
+function initUniversalWhiteSpaceEverywhereV85(rootEl) {
+  if (typeof getDeviceProfileV61 === 'function' && getDeviceProfileV61() === 'mobile') return;
+  const root = rootEl || document;
+  const saved = loadJsonLsV62(getUniversalWsKeyV85());
+  const targets = root.querySelectorAll(
+    '.tab-sec .card, .tab-sec .kpi-card, .tab-sec .exec-hero, .tab-sec .table-wrap, .tab-sec .plan-side-box, .tab-sec .entry-totals-bar, .tab-sec .entry-smart-hints, .tab-sec .car-mini-strip, .tab-sec .subtabs'
+  );
+  targets.forEach((el, idx) => {
+    if (el.closest('.modal-box, #lockOverlay, .daily-drawer')) return;
+    const uid = resolveUniversalWsUidV85(el, idx);
+    if (saved[uid] && typeof applyGapObjToElementV72 === 'function') {
+      applyGapObjToElementV72(el, saved[uid]);
+    }
+    el.classList.add('v85-ws-host');
+    const wantHandle = el.matches('.card, .plan-side-box, .entry-totals-bar, .entry-smart-hints, .car-mini-strip, .table-wrap');
+    if (wantHandle && !el.querySelector(':scope > .v85-ws-handle') && !el.querySelector(':scope > .v72-gap-handle')) {
+      const gh = document.createElement('span');
+      gh.className = 'v85-ws-handle no-print';
+      gh.textContent = '↹';
+      gh.title = 'اسحب عمودياً أو أفقياً لإضافة مساحة بيضاء حرة حول هذا القسم (دبل كليك لإعادة الصفر، أو كليك يمين لفتح استوديو المسافات)';
+      gh.addEventListener('dblclick', ev => {
+        ev.stopPropagation(); ev.preventDefault();
+        const m = loadJsonLsV62(getUniversalWsKeyV85());
+        delete m[uid];
+        saveJsonLsV62(getUniversalWsKeyV85(), m);
+        applyGapObjToElementV72(el, {});
+        toast('↺ تم تصفير المساحة البيضاء لهذا القسم');
+      });
+      gh.addEventListener('pointerdown', ev => {
+        const cfg = getCustomLocksV63();
+        if (!cfg.allowResize || isScreenCustomizationLockedV63(resolveElementScreenKeyV63(el))) return;
+        ev.stopPropagation(); ev.preventDefault();
+        const isRtl = (document.documentElement.getAttribute('dir') || 'rtl') === 'rtl';
+        const sX = ev.clientX, sY = ev.clientY;
+        const startTop = parseFloat(el.style.marginTop) || 0;
+        const startStart = parseFloat(el.style.marginInlineStart) || 0;
+        const startEnd = parseFloat(el.style.marginInlineEnd) || 0;
+        gh.classList.add('active');
+        const onMove = mv => {
+          const dx = mv.clientX - sX;
+          const dy = mv.clientY - sY;
+          if (Math.abs(dy) >= Math.abs(dx)) {
+            const nt = Math.max(0, Math.min(700, Math.round(startTop + dy)));
+            el.style.marginTop = nt > 0 ? (nt + 'px') : '';
+          } else {
+            const shift = isRtl ? -dx : dx;
+            if (shift >= 0) {
+              const nb = Math.max(0, Math.min(600, Math.round(startStart + shift)));
+              el.style.marginInlineStart = nb > 0 ? (nb + 'px') : '';
+            } else {
+              const na = Math.max(0, Math.min(600, Math.round(startEnd + Math.abs(shift))));
+              el.style.marginInlineEnd = na > 0 ? (na + 'px') : '';
+            }
+          }
+        };
+        const onUp = () => {
+          gh.classList.remove('active');
+          window.removeEventListener('pointermove', onMove, true);
+          window.removeEventListener('pointerup', onUp, true);
+          window.removeEventListener('pointercancel', onUp, true);
+          const fTop = Math.max(0, Math.round(parseFloat(el.style.marginTop) || 0));
+          const fBef = Math.max(0, Math.round(parseFloat(el.style.marginInlineStart) || 0));
+          const fAft = Math.max(0, Math.round(parseFloat(el.style.marginInlineEnd) || 0));
+          const m = loadJsonLsV62(getUniversalWsKeyV85());
+          const cur = Object.assign({}, m[uid] || {});
+          if (fTop > 0) cur.top = fTop; else delete cur.top;
+          if (fBef > 0) cur.before = fBef; else delete cur.before;
+          if (fAft > 0) cur.after = fAft; else delete cur.after;
+          if (!cur.after && !cur.before && !cur.top && !cur.autoPush) delete m[uid]; else m[uid] = cur;
+          saveJsonLsV62(getUniversalWsKeyV85(), m);
+          if (fTop || fBef || fAft) toast(`↹ تم حفظ المساحة البيضاء (فوق: ${fTop}px • قبل: ${fBef}px • بعد: ${fAft}px)`);
+        };
+        window.addEventListener('pointermove', onMove, true);
+        window.addEventListener('pointerup', onUp, true);
+        window.addEventListener('pointercancel', onUp, true);
+      });
+      el.appendChild(gh);
+    }
+  });
+}
+
+document.addEventListener('contextmenu', e => {
+  if (e.shiftKey || window._v67CtxPaused) return;
+  if (e.target.closest('input, textarea, select, button:not(.v85-ws-handle), a, table th, table td, .card-hdr h3, .card-hdr h4, .lt-sub h4, .field.v63-f-resizable, [data-v69-tb-item], .v76-flex-item, #planCashTransferBox')) return;
+  const host = e.target.closest('.v85-ws-host');
+  if (!host || !host.dataset.v85WsKey) return;
+  e.preventDefault();
+  if (typeof clearSelectedAlignOutline === 'function') clearSelectedAlignOutline();
+  host.classList.add('align-target-selected');
+  const uid = host.dataset.v85WsKey;
+  const lbl = (host.querySelector(':scope > .card-hdr h3, :scope > .card-hdr h4, :scope > h4, :scope > .kpi-lbl')?.textContent || 'القسم').replace(/[⠿↹✕]/g, '').trim().slice(0, 26) || 'القسم';
+  window._alignCtx = { el: host, isUniWsV85: true, gapKind: 'uniws', gapKey: uid, scope: 'card' };
+  const titleEl = document.getElementById('alignPopTitle');
+  if (titleEl) titleEl.textContent = '↹ مساحة بيضاء: ' + lbl;
+  const sRow = document.getElementById('alignScopeRow'); if (sRow) sRow.style.display = 'none';
+  const aRow = document.querySelector('#alignPop .align-act-row'); if (aRow) aRow.style.display = 'none';
+  const stRow = document.getElementById('alignStyleRow'); if (stRow) stRow.style.display = 'none';
+  const swRow = document.getElementById('alignSwatchesRow'); if (swRow) swRow.style.display = 'none';
+  const rRow = document.getElementById('alignRenameRow'); if (rRow) rRow.style.display = 'none';
+  const gBox = document.getElementById('alignGapStudioV72'); if (gBox) gBox.style.display = 'block';
+  syncGapStudioInputsV72(host, 'uniws', uid);
+  const pop = document.getElementById('alignPop');
+  if (pop) {
+    pop.classList.add('open');
+    const pw = pop.offsetWidth || 275, ph = pop.offsetHeight || 220;
+    pop.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, e.clientX)) + 'px';
+    pop.style.top  = Math.max(8, Math.min(window.innerHeight - ph - 8, e.clientY)) + 'px';
+  }
+});
+
+const _v84SyncGap = syncGapStudioInputsV72;
+syncGapStudioInputsV72 = function(el, kind, key) {
+  if (kind === 'uniws') {
+    const obj = (loadJsonLsV62(getUniversalWsKeyV85()))[key] || {};
+    const aEl = document.getElementById('v72GapAfterInp');
+    const bEl = document.getElementById('v72GapBeforeInp');
+    const tEl = document.getElementById('v72GapTopInp');
+    if (aEl) aEl.value = obj.after || 0;
+    if (bEl) bEl.value = obj.before || 0;
+    if (tEl) tEl.value = obj.top || 0;
+    return;
+  }
+  return _v84SyncGap(el, kind, key);
+};
+
+const _v84ApplyGap = applyGapFromPopV72;
+applyGapFromPopV72 = function(side, val) {
+  const t = getActiveGapTargetV72();
+  if (t && t.kind === 'uniws') {
+    const cfg = getCustomLocksV63();
+    if (!cfg.allowResize || isScreenCustomizationLockedV63(resolveElementScreenKeyV63(t.el))) {
+      return toast('🔒 تعديل المقاسات والمسافات مقفول حالياً');
+    }
+    const n = Math.max(0, Math.min(1200, Math.round(Number(val) || 0)));
+    const lsKey = getUniversalWsKeyV85();
+    const m = loadJsonLsV62(lsKey);
+    const cur = Object.assign({}, m[t.key] || {});
+    if (side === 'after') { if (n > 0) cur.after = n; else delete cur.after; }
+    else if (side === 'before') { cur.autoPush = false; if (n > 0) cur.before = n; else delete cur.before; }
+    else if (side === 'top') { if (n > 0) cur.top = n; else delete cur.top; }
+    if (!cur.after && !cur.before && !cur.top && !cur.autoPush) delete m[t.key]; else m[t.key] = cur;
+    saveJsonLsV62(lsKey, m);
+    applyGapObjToElementV72(t.el, cur);
+    return;
+  }
+  return _v84ApplyGap(side, val);
+};
+
+const _v84TogglePush = toggleAutoPushGapV72;
+toggleAutoPushGapV72 = function() {
+  const t = getActiveGapTargetV72();
+  if (t && t.kind === 'uniws') {
+    const cfg = getCustomLocksV63();
+    if (!cfg.allowResize || isScreenCustomizationLockedV63(resolveElementScreenKeyV63(t.el))) return toast('🔒 تعديل المقاسات والمسافات مقفول حالياً');
+    const lsKey = getUniversalWsKeyV85();
+    const m = loadJsonLsV62(lsKey);
+    const cur = Object.assign({}, m[t.key] || {});
+    cur.autoPush = !cur.autoPush;
+    if (cur.autoPush) delete cur.before;
+    if (!cur.after && !cur.before && !cur.top && !cur.autoPush) delete m[t.key]; else m[t.key] = cur;
+    saveJsonLsV62(lsKey, m);
+    applyGapObjToElementV72(t.el, cur);
+    toast(cur.autoPush ? '⇥ تم دفع القسم لأقصى الطرف بمسافة بيضاء مرنة' : '↺ تم إلغاء الدفع التلقائي');
+    return;
+  }
+  return _v84TogglePush();
+};
+
+const _v84ResetGap = resetCurrentGapV72;
+resetCurrentGapV72 = function() {
+  const t = getActiveGapTargetV72();
+  if (t && t.kind === 'uniws') {
+    const lsKey = getUniversalWsKeyV85();
+    const m = loadJsonLsV62(lsKey);
+    delete m[t.key];
+    saveJsonLsV62(lsKey, m);
+    applyGapObjToElementV72(t.el, {});
+    syncGapStudioInputsV72(t.el, 'uniws', t.key);
+    toast('↺ تم تصفير المسافات البيضاء لهذا القسم');
+    return;
+  }
+  return _v84ResetGap();
+};
+
+const _v84GlobalReset = resetDeviceLayoutAndCardsV61;
+resetDeviceLayoutAndCardsV61 = async function() {
+  const ok = await _v84GlobalReset();
+  if (!ok) return false;
+  try { localStorage.removeItem(getUniversalWsKeyV85()); } catch (e) {}
+  document.querySelectorAll('.v85-ws-host').forEach(el => applyGapObjToElementV72(el, {}));
+  return true;
+};
+
+const _v84SelReset = executeSelectiveScreenResetV68;
+executeSelectiveScreenResetV68 = function(secId) {
+  const r = _v84SelReset.apply(this, arguments);
+  const secEl = document.getElementById(secId);
+  if (secEl) {
+    const lsKey = getUniversalWsKeyV85();
+    const m = loadJsonLsV62(lsKey);
+    let dirty = false;
+    secEl.querySelectorAll('.v85-ws-host').forEach(el => {
+      const k = el.dataset.v85WsKey;
+      if (k && m[k]) { delete m[k]; dirty = true; }
+      applyGapObjToElementV72(el, {});
+    });
+    if (dirty) saveJsonLsV62(lsKey, m);
+  }
+  return r;
+};
+
+const _v84OpenTabWs = openTab;
+openTab = function(tab) {
+  const r = _v84OpenTabWs(tab);
+  setTimeout(() => initUniversalWhiteSpaceEverywhereV85(getActiveTabSectionElV73()), 75);
+  return r;
+};
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => initUniversalWhiteSpaceEverywhereV85(document), 420);
+});
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window._v75BypassUnload = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

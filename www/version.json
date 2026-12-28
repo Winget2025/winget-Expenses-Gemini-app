@@ -1,8 +1,8 @@
 {
-  "version": 87,
-  "semver": "87.0.0",
-  "sha256": "87dfa39c0376447bade3cfbfaa8b5b7b0a1650e7cac1fe7f4a67ef8185de7161",
-  "sizeBytes": 2640552,
-  "publishedAt": "2026-12-27 17:51",
-  "notes": "Release v87 — Auto-published from Winget Expenses Apps Script"
+  "version": 90,
+  "semver": "90.0.0",
+  "sha256": "adb05bdd8448bf150b148885aac4b51de0e2f28c8de9b23891157064a55511e7",
+  "sizeBytes": 2718218,
+  "publishedAt": "2026-12-28 09:05",
+  "notes": "Release v90 — Auto-published from Winget Expenses Apps Script"
 }

@@ -2812,6 +2812,50 @@
       .alert-item > div:first-child { min-width: 200px; }
     }
 
+  
+     
+    .v92-ac-pop {
+      position: fixed; z-index: 9450; display: none;
+      background: var(--surface); border: 1.5px solid var(--primary);
+      border-radius: 10px; box-shadow: 0 12px 32px rgba(15,23,42,.26);
+      max-height: 220px; overflow-y: auto; padding: 4px;
+      min-width: 210px; max-width: min(460px, calc(100vw - 16px));
+    }
+    .v92-ac-pop.open { display: block; }
+    .v92-ac-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 3px 7px 4px; font-size: 10.5px; font-weight: 800; color: var(--muted);
+      border-bottom: 1px dashed var(--border); margin-bottom: 3px;
+    }
+    .v92-ac-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; text-align: start; padding: 6px 8px; border-radius: 7px;
+      border: none; background: transparent; color: var(--text);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; min-height: 32px;
+      transition: background .1s;
+    }
+    .v92-ac-item:hover, .v92-ac-item.active {
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .v92-ac-txt {
+      flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      direction: auto; unicode-bidi: plaintext;
+    }
+    .v92-ac-txt mark {
+      background: rgba(37, 99, 235, .18); color: var(--primary);
+      font-weight: 900; padding: 0 1px; border-radius: 3px;
+    }
+    .v92-ac-tag {
+      font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
+      background: var(--surface-2); color: var(--muted); flex-shrink: 0; white-space: nowrap;
+    }
+    .v92-ac-item.active .v92-ac-tag {
+      background: var(--primary); color: #fff;
+    }
+    @media (max-width: 768px) {
+      .v92-ac-item { min-height: 38px; font-size: 13px; padding: 7px 10px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2835,7 +2879,6 @@
       <button type="button" class="btn btn-success btn-sm" id="pwaInstallLockBtn" style="display:none;width:100%;justify-content:center" onclick="triggerPwaInstall()">📲 تثبيت التطبيق على الموبايل / الكمبيوتر</button>
       <button type="button" class="btn btn-sm" id="pwaConfigBtn" style="display:none;width:100%;justify-content:center" onclick="openPwaConnectionSetup()">🔗 إعداد ربط Google Sheets (مرة واحدة)</button>
     </div>
-    <div id="pendingShareLockBadgeV90" style="display:none;margin-top:8px;padding:7px 10px;border-radius:8px;background:var(--primary-soft);border:1.5px solid var(--primary);color:var(--primary);font-size:12px;font-weight:800;text-align:center"></div>
     <div id="loginErr" style="color:var(--danger);font-size:12px;font-weight:700;margin-top:8px"></div>
     <div style="margin-top:14px;font-size:11px;color:var(--muted);font-weight:700">© جميع الحقوق محفوظة لـ Winget Tech</div>
   </div>
@@ -2872,7 +2915,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v90</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v92</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -3002,6 +3045,7 @@
             <button class="btn btn-sm" id="ctxPauseTopBtnV84" onclick="closeTopSubMenus();togglePauseContextMenuV67(!window._v67CtxPaused)" title="تفعيل أو إيقاف قائمة كليك يمين الخاصة بالنظام (Shift&#43;Right-Click يفتح قائمة المتصفح دائماً)">🖱️ قائمة كليك يمين: مفعّلة</button>
             <button class="btn btn-sm" id="displayScaleQuickBtnV86" onclick="closeTopSubMenus();openDisplayScalePopoverV86()" title="تكبير/تصغير حجم الشاشة بالكامل &#43; حجم الخط &#43; نوع الخط العربي (شريط سحب حر)">🔍 الزوم والخط (<span id="dispScaleQuickLblV86">100%</span>)</button>
             <button class="btn btn-sm" id="textCaseTopBtnV88" onclick="cycleGlobalTextCaseModeV88()" title="تنسيق حالة الحروف الإنجليزية تلقائياً في كل خانات الإدخال بالسيستم (Normal / Auto Proper / AUTO CAPITAL / auto small)">Aa حالة الحروف: Normal</button>
+            <button class="btn btn-sm btn-primary" id="acToggleTopBtnV92" onclick="toggleExcelAutoCompleteV92()" title="إكمال تلقائي ذكي مثل Excel أثناء الكتابة بناءً على مدخلاتك السابقة في قاعدة البيانات">⚡ إكمال تلقائي (Excel): ON</button>
           </div>
         </div>
         <div class="tb-drop-wrap no-print">
@@ -3539,6 +3583,14 @@
             <div class="field"><label data-i18n="lbl_plan_amt">المبلغ (+ / -)</label><input type="number" step="any" id="planNewAmt"></div>
             <div class="field"><label data-i18n="col_section">القسم / الدفع</label><div style="display:flex;gap:4px"><select id="planNewSec"><option value="Expense" data-i18n="opt_expense">مصروف / التزام</option><option value="Income" data-i18n="opt_income">إيراد</option></select><select id="planNewPay"><option value="تحويل">تحويل</option><option value="كاش">كاش</option></select></div></div>
             <button class="btn btn-primary" onclick="addPlanItemUI()">➕ <span data-i18n="btn_add_plan">إضافة</span></button>
+          </div>
+          <div id="planQuickFiltersBarV90" class="no-print" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:6px 9px;background:var(--surface-2);border:1px solid var(--border);border-radius:9px">
+            <div class="btn-group" style="gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm" id="planHideZeroBtnV90" onclick="togglePlanFilterV90('hideZero')" title="إخفاء البنود الصفرية (0 أو فارغ) من العرض فقط دون حذفها ودون التأثير على الإجماليات">👁️ إخفاء الصفر (0)</button>
+              <button type="button" class="btn btn-sm" id="planHidePaidBtnV90" onclick="togglePlanFilterV90('hidePaid')" title="إخفاء البنود التي تم تنفيذها ✓ ليتبقى أمامك المتبقي فقط (دون التأثير على الإجماليات)">☑️ إخفاء اللي تم (0)</button>
+              <button type="button" class="btn btn-sm" id="planShowAllBtnV90" style="display:none" onclick="resetPlanFiltersV90()" title="إظهار كل بنود الشهر">↺ إظهار الكل</button>
+            </div>
+            <span id="planFilterStatusLblV90" style="font-size:11px;font-weight:800;color:var(--muted)"></span>
           </div>
           <div class="plan-layout">
             <div class="table-wrap"><table id="planTable"><thead><tr><th style="width:50px" data-i18n="col_done">تم</th><th data-i18n="col_section">القسم</th><th data-i18n="col_item">البند</th><th>الدفع (كاش/تحويل)</th><th data-i18n="col_planned">المبلغ</th><th style="width:110px" data-i18n="col_actions">إجراءات</th></tr></thead><tbody id="planBody"></tbody><tfoot id="planFoot"></tfoot></table></div>
@@ -4618,7 +4670,7 @@
 
               <div class="card" id="otaSettingsRowV50" data-card-id="setCardOtaUpdateV81" style="display:none;margin:0;background:var(--surface-2);border:1.5px solid var(--primary)">
                 <h4 style="margin:0 0 8px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</h4>
-                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v90</div>
+                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v92</div>
                 <div class="btn-group">
                   <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
                   <button type="button" class="btn btn-warn btn-sm" id="otaRollbackBtnV50" style="display:none" onclick="rollbackOtaUpdateV50()">↩️ الرجوع للنسخة السابقة</button>
@@ -4665,6 +4717,13 @@
                       <option value="lower">auto small — كل الحروف صغيرة (hello world)</option>
                     </select>
                   </div>
+                </div>
+                <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                  <label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;cursor:pointer">
+                    <label class="switch"><input type="checkbox" id="sExcelAutoCompV92" checked onchange="setExcelAutoCompleteV92(this.checked, true)"><span class="slider"></span></label>
+                    <span>⚡ تفعيل الإكمال التلقائي الذكي مثل Excel (يقترح ويكمل من مدخلاتك السابقة حسب الحساب والفرعي — يعمل أوفلاين)</span>
+                  </label>
+                  <button type="button" class="btn btn-sm" onclick="refreshAutocompleteDictFromServerV92(true)" title="تحديث قاموس الإكمال التلقائي فوراً من آخر 6,000 صف في قاعدة البيانات">🔄 تحديث قاموس الإكمال</button>
                 </div>
               </div>
 
@@ -4835,7 +4894,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم والتواريخ والأرقام ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v90)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v92)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field v72-btn-field" data-v72-btn-field="1" data-fkey="set_save_col_style" style="justify-content:flex-end"><button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -5816,7 +5875,8 @@ async function triggerPwaInstall() {
     getDailyCompanionData: 'daily',
     getLifeToolsData: 'lifetools',
     getAllocationRefsAudit: 'refs_audit',
-    getHoldJVs: 'hold_jvs'
+    getHoldJVs: 'hold_jvs',
+    getAutocompleteDictV92: 'ac_dict_v92'
   };
 
   function makeRunner(okCb, failCb) {
@@ -5843,7 +5903,7 @@ async function triggerPwaInstall() {
             return doneOk(res);
           } catch (e) {}
         }
-        doneOk({ version: '90', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk({ version: '92', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async (pw, deviceId, username) => {
         const cleanUser = String(username || '').trim().toLowerCase();
@@ -6043,7 +6103,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v90', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v92', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -6100,7 +6160,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v90', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v92', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -18111,8 +18171,8 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '90');
-    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '90';
+    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '92');
+    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '92';
     const verTxt = (window.__WINGET_STANDALONE__ && srvVer && cliVer && srvVer !== cliVer)
       ? (STATE.lang === 'en' ? `UI v${cliVer} / API v${srvVer}` : `واجهة v${cliVer} / سيرفر v${srvVer}`)
       : (`${baseTxt} v${cliVer}`);
@@ -23069,7 +23129,6 @@ startVoiceRecUI = async function() {
     return toast('⚠️ المايكروفون غير مدعوم هنا — يمكنك رفع ملف فويس جاهز بالأسفل', true);
   }
   const userNote = (document.getElementById('vNoteInp')?.value || '').trim();
-  const voiceOutLang = document.getElementById('voiceTranslateEnChkV89')?.checked ? 'en' : (getEffectiveAiMediaLangV89() === 'ar' ? 'ar' : 'original');
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     _vRecChunks = [];
@@ -31495,7 +31554,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 90;
+const WINGET_LOCAL_APP_VER_V50 = 92;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -35178,7 +35237,7 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = (document.documentElement.dir === 'ltr' || document.documentElement.dir === 'rtl') ? document.documentElement.dir : (STATE.lang === 'en' ? 'ltr' : 'rtl');
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V90 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V92 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
   downloadBlobOrTextUniversalV75(`${filename}_${localDateIsoV76()}.xls`, 'application/vnd.ms-excel', '\ufeff' + html);
   toast('📥 تم تصدير التقرير الكامل إلى Excel بالألوان');
 };
@@ -36311,7 +36370,7 @@ async function revokeAllSessionsUI() {
       }
     });
     if (window.console && typeof console.log === 'function') {
-      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V90)', 'color:#dc2626;font-size:16px;font-weight:900');
+      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V92)', 'color:#dc2626;font-size:16px;font-weight:900');
       console.log('%cلا تلصق أي كود هنا من أي شخص مجهول. السيرفر محمي ببوابة Zero-Trust ولا يقبل أي طلب بدون توقيع جلسة مشفّر.', 'color:#1e3a8a;font-size:12px;font-weight:700');
     }
   } catch (e) {}
@@ -39406,7 +39465,6 @@ parseUploadedVoiceUI = async function() {
       mimeType: it.mimeType,
       base64Data: it.base64Data,
       note: userNote,
-      outputLang: voiceOutLang,
       docType: 'تسجيل صوتي',
       defaultDate: defDate
     });
@@ -46865,160 +46923,597 @@ applyBootPayload = function(res) {
 
 
 
+const PLAN_FILTERS_LS_V90 = 'winget_plan_filters_v90';
 
-STATE._pendingSharePayloadV90 = null;
-
-function isLikelyBankOtpTextV90(txt) {
-  const s = String(txt || '');
-  return /(\bOTP\b|one[\s\-]?time\s*(?:password|passcode|pin)|verification\s*code|security\s*code|do\s*not\s*share|رمز\s*التحقق|كود\s*التحقق|كود\s*التفعيل|الرقم\s*السري\s*المتغير|كلمة\s*المرور\s*لمرة\s*واحدة|لا\s*تشارك|ممنوع\s*مشاركة)/i.test(s);
+function getPlanFiltersV90() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PLAN_FILTERS_LS_V90) || 'null');
+    if (raw && typeof raw === 'object') {
+      return { hideZero: !!raw.hideZero, hidePaid: !!raw.hidePaid };
+    }
+  } catch (e) {}
+  return { hideZero: false, hidePaid: false };
 }
 
-function updatePendingShareLockBadgeV90() {
-  const el = document.getElementById('pendingShareLockBadgeV90');
-  if (!el) return;
-  const p = STATE._pendingSharePayloadV90;
-  if (!p || STATE.unlocked) {
-    el.style.display = 'none';
-    el.textContent = '';
-    return;
+function savePlanFiltersV90(cfg) {
+  try { localStorage.setItem(PLAN_FILTERS_LS_V90, JSON.stringify({ hideZero: !!cfg.hideZero, hidePaid: !!cfg.hidePaid })); } catch (e) {}
+}
+
+function togglePlanFilterV90(key) {
+  const cfg = getPlanFiltersV90();
+  cfg[key] = !cfg[key];
+  savePlanFiltersV90(cfg);
+  applyPlanRowFiltersV90();
+}
+
+function resetPlanFiltersV90() {
+  savePlanFiltersV90({ hideZero: false, hidePaid: false });
+  applyPlanRowFiltersV90();
+  toast('↺ تم إظهار جميع بنود خطة المرتب');
+}
+
+function applyPlanRowFiltersV90() {
+  const cfg = getPlanFiltersV90();
+  const m = document.getElementById('planMonthSel')?.value || '';
+  const allRows = (STATE.planData && STATE.planData.rows || []).filter(r => r.month === m && !isPlanCustomDivider(r) && !isLegacyPlanSubtotalRow(r.item));
+  const rowByRn = {};
+  allRows.forEach(r => { rowByRn[String(r.rowNum)] = r; });
+
+  const trs = Array.from(document.querySelectorAll('#planBody tr[data-plan-rn]'));
+  let totalCount = trs.length;
+  let zeroCount = 0;
+  let paidCount = 0;
+  let hiddenCount = 0;
+
+  trs.forEach(tr => {
+    const r = rowByRn[tr.dataset.planRn];
+    if (!r) return;
+    const isZero = Math.abs(Number(r.amount) || 0) < 0.0001;
+    const isPaid = !!r.paid;
+    if (isZero) zeroCount++;
+    if (isPaid) paidCount++;
+
+    const hide = (cfg.hideZero && isZero) || (cfg.hidePaid && isPaid);
+    tr.style.display = hide ? 'none' : '';
+    if (hide) hiddenCount++;
+  });
+
+  const zBtn = document.getElementById('planHideZeroBtnV90');
+  if (zBtn) {
+    zBtn.className = 'btn btn-sm ' + (cfg.hideZero ? 'btn-primary' : '');
+    zBtn.textContent = cfg.hideZero ? `✅ الصفر مخفي (${zeroCount})` : `👁️ إخفاء الصفر (${zeroCount})`;
   }
-  const kindLbl = p.kind === 'image'
-    ? `📸 ${((p.items || []).length || 1)} صورة إيصال مشارَكة`
-    : (p.kind === 'audio' ? `🎙️ ${((p.items || []).length || 1)} تسجيل صوتي مشارَك` : '📝 رسالة / نص مشارَك');
-  el.textContent = `📥 لديك (${kindLbl}) جاهزة — افتح القفل بالبصمة للمتابعة فوراً`;
-  el.style.display = 'block';
+  const pBtn = document.getElementById('planHidePaidBtnV90');
+  if (pBtn) {
+    pBtn.className = 'btn btn-sm ' + (cfg.hidePaid ? 'btn-success' : '');
+    pBtn.textContent = cfg.hidePaid ? `✅ المنفّذ مخفي (${paidCount})` : `☑️ إخفاء اللي تم (${paidCount})`;
+  }
+  const rBtn = document.getElementById('planShowAllBtnV90');
+  if (rBtn) rBtn.style.display = (cfg.hideZero || cfg.hidePaid) ? 'inline-flex' : 'none';
+
+  const stLbl = document.getElementById('planFilterStatusLblV90');
+  if (stLbl) {
+    if (hiddenCount > 0) {
+      stLbl.textContent = `معروض ${totalCount - hiddenCount} من ${totalCount} بند (مخفي ${hiddenCount} — الإجماليات للشهر بالكامل)`;
+    } else if (cfg.hideZero || cfg.hidePaid) {
+      stLbl.textContent = `كل البنود المعروضة (${totalCount}) مطابقة للفلتر`;
+    } else {
+      stLbl.textContent = `إجمالي البنود: ${totalCount}`;
+    }
+  }
 }
 
-function ingestSharedPayloadV90(payload) {
-  if (!payload || !payload.kind) return;
-  STATE._pendingSharePayloadV90 = payload;
-  if (STATE.unlocked) {
-    setTimeout(consumeAndRoutePendingShareV90, 140);
+const _v89RenderPlanV90 = renderPlanMonth;
+renderPlanMonth = function() {
+  const r = _v89RenderPlanV90();
+  applyPlanRowFiltersV90();
+  return r;
+};
+
+const _v89TogglePlanPaidV90 = togglePlanPaidUI;
+togglePlanPaidUI = function(r, p) {
+  const res = _v89TogglePlanPaidV90(r, p);
+  applyPlanRowFiltersV90();
+  return res;
+};
+
+
+
+
+
+
+
+
+
+
+
+const AC_ENABLED_LS_V92 = 'winget_excel_ac_enabled_v92';
+STATE._acDictV92 = null;
+STATE._acStateV92 = { el: null, items: [], activeIdx: 0, suppressInline: false, inlineMeta: null };
+
+function isExcelAutoCompleteOnV92() {
+  try {
+    const loc = localStorage.getItem(AC_ENABLED_LS_V92);
+    if (loc === 'No') return false;
+    if (loc === 'Yes') return true;
+  } catch (e) {}
+  if (STATE.meta && STATE.meta.settings && STATE.meta.settings.ExcelAutoCompleteEnabled === 'No') return false;
+  return true;
+}
+
+function syncExcelAutoCompleteUiV92() {
+  const on = isExcelAutoCompleteOnV92();
+  const topBtn = document.getElementById('acToggleTopBtnV92');
+  if (topBtn) {
+    topBtn.textContent = on ? '⚡ إكمال تلقائي (Excel): ON' : '⏸️ إكمال تلقائي (Excel): OFF';
+    topBtn.className = 'btn btn-sm ' + (on ? 'btn-primary' : '');
+  }
+  const chk = document.getElementById('sExcelAutoCompV92');
+  if (chk) chk.checked = on;
+}
+
+function setExcelAutoCompleteV92(enabled, saveCloud) {
+  const on = !!enabled;
+  try { localStorage.setItem(AC_ENABLED_LS_V92, on ? 'Yes' : 'No'); } catch (e) {}
+  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.ExcelAutoCompleteEnabled = on ? 'Yes' : 'No';
+  syncExcelAutoCompleteUiV92();
+  if (!on) closeAcPopupV92();
+  if (saveCloud && STATE.unlocked) {
+    runGAS('saveGeneralSettings', [{ ExcelAutoCompleteEnabled: on ? 'Yes' : 'No' }], () => {}, false);
+  }
+  toast(on ? '⚡ تم تفعيل الإكمال التلقائي الذكي مثل Excel' : '⏸️ تم إيقاف الإكمال التلقائي');
+}
+
+function toggleExcelAutoCompleteV92() {
+  setExcelAutoCompleteV92(!isExcelAutoCompleteOnV92(), true);
+}
+
+function refreshAutocompleteDictFromServerV92(forceManual) {
+  if (!STATE.unlocked) return;
+  runGAS('getAutocompleteDictV92', [!!forceManual], res => {
+    if (res && res.ok) {
+      STATE._acDictV92 = res;
+      if (forceManual) {
+        const cnt = (res.descGlobal || []).length + (res.analysis || []).length + (res.item || []).length + (res.merchant || []).length;
+        toast(`✅ تم تحديث قاموس الإكمال التلقائي بنجاح (${cnt} عبارة محفوظة جاهزة للعمل أونلاين وأوفلاين)!`);
+      }
+    }
+  }, forceManual ? '🔄 جاري بناء قاموس الإكمال التلقائي من قاعدة البيانات...' : false);
+}
+
+function normAcV92(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[\u064B-\u0652]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function isAcEligibleInputV92(el) {
+  if (!el || el.tagName !== 'INPUT' || el.readOnly || el.disabled) return false;
+  const tp = (el.type || 'text').toLowerCase();
+  if (tp !== 'text' && tp !== '') return false;
+  if (el.dataset && el.dataset.noAc === '1') return false;
+  if (el.classList && el.classList.contains('scb-input')) return false;
+  if (el.closest && el.closest('#lockOverlay, .scb-wrap, .modal-box #qjInp')) return false;
+  if (el.id && /^(pwaKeyInp|pwaUrlInp|biRenEnInp|eAttUrl|attUrlInp|sAiKey|loginPwInput|loginUserInputV81|sOldPw|sNewPw|bioSetupPwInp|ghOwnerInp|ghRepoInp|ghBranchInp|ghTokenInp|uEdNameV81|uEdPwV81|v86BulkDelPwInp|settingsLiveSearchInp|qjInp|gdbWordInpV58|dbSearchBox|coaSearchBox|recallJvInput|mcDisp|attSearch|budSearch)$/i.test(el.id)) return false;
+  const ph = String(el.placeholder || '');
+  if (/https?:\/\/|password|كلمة المرور|بحث|search/i.test(ph)) return false;
+  return !!(
+    el.classList.contains('e-desc') ||
+    el.classList.contains('e-analysis') ||
+    el.classList.contains('e-item') ||
+    el.classList.contains('e-qty') ||
+    el.classList.contains('e-merch') ||
+    el.classList.contains('e-tag') ||
+    el.classList.contains('e-extra-an') ||
+    el.dataset.f3 ||
+    /^(planNewItem|epItem|dhAgTitleInp|dhAgNoteInp|rmDesc|rmCat|crDesc|asType|asMod|asCap|subDesc|bkEditDesc|bkAddDesc)$/i.test(el.id || '')
+  );
+}
+
+function getFieldAcBucketsV92(el) {
+  const dict = STATE._acDictV92 || {};
+  const buckets = []; 
+
+  
+  if (typeof getF3ListForElement === 'function') {
+    const f3 = getF3ListForElement(el);
+    if (f3 && f3.length) buckets.push({ list: f3, tag: '🕒 حديث' });
+  }
+
+  
+  if (el.classList.contains('e-desc')) {
+    const tr = el.closest('tr');
+    const cat = String(tr?.querySelector('.e-cat')?.value || '').trim().toLowerCase();
+    const sub = String(tr?.querySelector('.e-sub')?.value || '').trim().toLowerCase();
+    if (cat && sub && dict.descByCatSub && dict.descByCatSub[cat + '|' + sub]) {
+      buckets.push({ list: dict.descByCatSub[cat + '|' + sub], tag: '🎯 نفس الحساب والفرعي' });
+    }
+    if (cat && dict.descByCat && dict.descByCat[cat]) {
+      buckets.push({ list: dict.descByCat[cat], tag: '📂 نفس الحساب' });
+    }
+    if (Array.isArray(dict.descGlobal) && dict.descGlobal.length) {
+      buckets.push({ list: dict.descGlobal, tag: '📊 القاعدة' });
+    }
+  } else if (el.classList.contains('e-analysis') || el.classList.contains('e-extra-an')) {
+    if (STATE.meta && Array.isArray(STATE.meta.analysisList)) buckets.push({ list: STATE.meta.analysisList, tag: '🏷️ التحليل' });
+    if (Array.isArray(dict.analysis)) buckets.push({ list: dict.analysis, tag: '📊 القاعدة' });
+  } else if (el.classList.contains('e-tag')) {
+    if (Array.isArray(dict.tag)) buckets.push({ list: dict.tag, tag: '🏷️ وسم' });
+  } else if (el.classList.contains('e-item')) {
+    if (Array.isArray(dict.item)) buckets.push({ list: dict.item, tag: '🛒 صنف' });
+  } else if (el.classList.contains('e-qty')) {
+    if (Array.isArray(dict.qtyUnit)) buckets.push({ list: dict.qtyUnit, tag: '⚖️ كمية' });
+  } else if (el.classList.contains('e-merch')) {
+    if (Array.isArray(dict.merchant)) buckets.push({ list: dict.merchant, tag: '🏪 جهة/محل' });
+  } else if (el.id === 'planNewItem' || el.id === 'epItem') {
+    const curPlanItems = (STATE.planData && Array.isArray(STATE.planData.rows))
+      ? Array.from(new Set(STATE.planData.rows.map(r => String(r.item || '').trim()).filter(Boolean)))
+      : [];
+    if (curPlanItems.length) buckets.push({ list: curPlanItems, tag: '📅 خطة المرتب' });
+    if (Array.isArray(dict.planItems)) buckets.push({ list: dict.planItems, tag: '📅 سابق' });
+  } else if (el.id === 'dhAgTitleInp' || el.id === 'dhAgNoteInp') {
+    const agList = (STATE.dailyData && Array.isArray(STATE.dailyData.agenda))
+      ? Array.from(new Set(STATE.dailyData.agenda.map(a => String(el.id === 'dhAgTitleInp' ? a.title : a.notes || '').trim()).filter(Boolean)))
+      : [];
+    if (agList.length) buckets.push({ list: agList, tag: '📅 الأجندة' });
+  } else if (el.id === 'rmDesc' || el.id === 'rmCat') {
+    const remList = Array.isArray(STATE.reminders)
+      ? Array.from(new Set(STATE.reminders.map(r => String(el.id === 'rmDesc' ? r.description : r.category || '').trim()).filter(Boolean)))
+      : [];
+    if (remList.length) buckets.push({ list: remList, tag: '🔔 تذكيرات' });
+  } else if (el.id === 'crDesc') {
+    const crList = (STATE.carData && Array.isArray(STATE.carData.rows))
+      ? Array.from(new Set(STATE.carData.rows.map(r => String(r.description || '').trim()).filter(Boolean)))
+      : [];
+    if (crList.length) buckets.push({ list: crList, tag: '🚗 السيارة' });
+  } else if (el.id === 'subDesc') {
+    const sList = (STATE.subledgerData && Array.isArray(STATE.subledgerData.lines))
+      ? Array.from(new Set(STATE.subledgerData.lines.map(r => String(r.description || '').trim()).filter(Boolean)))
+      : [];
+    if (sList.length) buckets.push({ list: sList, tag: '📓 الدفتر المساعد' });
   } else {
-    updatePendingShareLockBadgeV90();
+    
+    if (Array.isArray(dict.descGlobal) && dict.descGlobal.length) buckets.push({ list: dict.descGlobal, tag: '📊 القاعدة' });
   }
+
+  return buckets;
 }
 
-function consumeAndRoutePendingShareV90() {
-  if (!STATE.unlocked) {
-    updatePendingShareLockBadgeV90();
-    return;
-  }
-  const p = STATE._pendingSharePayloadV90;
-  if (!p) return;
-  STATE._pendingSharePayloadV90 = null;
-  updatePendingShareLockBadgeV90();
+function findAcCandidatesV92(el, rawTyped) {
+  const qNorm = normAcV92(rawTyped).trimStart();
+  if (qNorm.length < 2) return { prefix: [], contains: [] };
 
-  openTab('entry');
+  const buckets = getFieldAcBucketsV92(el);
+  const seen = new Set();
+  const prefix = [];
+  const contains = [];
 
-  if (p.kind === 'text') {
-    const rawTxt = String(p.text || '').trim();
-    if (!rawTxt) return;
-    openTextSmsToJvModalV89();
-    setTimeout(() => {
-      const ta = document.getElementById('txtSmsInpV89');
-      if (ta) {
-        ta.value = rawTxt;
-        if (typeof updateTextSmsCountPreviewV89 === 'function') updateTextSmsCountPreviewV89();
-      }
-      if (isLikelyBankOtpTextV90(rawTxt)) {
-        const mb = document.getElementById('modalBox');
-        if (mb && !document.getElementById('otpShieldWarnV90')) {
-          const warn = document.createElement('div');
-          warn.id = 'otpShieldWarnV90';
-          warn.className = 'alert-item alert-danger';
-          warn.style.cssText = 'border:2px solid #dc2626;font-weight:800;font-size:12px;margin-bottom:8px';
-          warn.innerHTML = '🛡️ <strong>تحذير أمان (OTP):</strong> هذه الرسالة تبدو كأنها تحتوي على <strong>رمز تحقق بنكي سري (OTP)</strong> — يُنصح بإغلاق النافذة وعدم إرسال أكواد التحقق للتحليل!';
-          const hdr = mb.querySelector('.card-hdr');
-          if (hdr) hdr.insertAdjacentElement('afterend', warn);
-        }
-      } else {
-        toast('📥 تم استلام الرسالة المشارَكة — راجعها واضغط «تحليل وتحويل»!');
-      }
-    }, 60);
-    return;
-  }
-
-  if (p.kind === 'image' && Array.isArray(p.items) && p.items.length) {
-    openReceiptToJvModal();
-    STATE._rcptBatchV72 = p.items.map((it, idx) => ({
-      fileName: String(it.fileName || ('Shared_Receipt_' + (idx + 1) + '.jpg')),
-      mimeType: String(it.mimeType || 'image/jpeg'),
-      base64Data: String(it.base64Data || ''),
-      sizeKB: Number(it.sizeKB) || Math.max(1, Math.round((String(it.base64Data || '').length * 3) / 4 / 1024)),
-      previewUrl: 'data:' + String(it.mimeType || 'image/jpeg') + ';base64,' + String(it.base64Data || '')
-    })).filter(x => x.base64Data.length > 20);
-    if (typeof renderReceiptBatchListV72 === 'function') renderReceiptBatchListV72();
-    toast(`📸 تم استلام ${STATE._rcptBatchV72.length} صورة إيصال مشارَكة — اضغط «قراءة الريسيت» للتجهيز!`);
-    return;
-  }
-
-  if (p.kind === 'audio' && Array.isArray(p.items) && p.items.length) {
-    openVoiceToJvModal();
-    STATE._voiceBatchV72 = p.items.map((it, idx) => ({
-      fileName: String(it.fileName || ('Shared_Voice_' + (idx + 1) + '.ogg')),
-      mimeType: String(it.mimeType || 'audio/ogg'),
-      base64Data: String(it.base64Data || ''),
-      sizeKB: Number(it.sizeKB) || Math.max(1, Math.round((String(it.base64Data || '').length * 3) / 4 / 1024))
-    })).filter(x => x.base64Data.length > 20);
-    if (typeof renderVoiceBatchListV72 === 'function') renderVoiceBatchListV72();
-    toast(`🎙️ تم استلام ${STATE._voiceBatchV72.length} ملف صوتي مشارَك — اضغط «تحليل الفويس الآن»!`);
-  }
-}
-
-function pollIncomingSharesV90() {
-  
-  try {
-    if (window.WingetAndroidShare && typeof window.WingetAndroidShare.consumePendingShare === 'function') {
-      const raw = String(window.WingetAndroidShare.consumePendingShare() || '').trim();
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.kind) {
-          ingestSharedPayloadV90(parsed);
-          return;
-        }
+  for (let bi = 0; bi < buckets.length; bi++) {
+    const b = buckets[bi];
+    const arr = b.list || [];
+    for (let i = 0; i < arr.length; i++) {
+      const val = String(arr[i] || '').trim();
+      if (!val || val.length <= rawTyped.length) continue;
+      const vNorm = normAcV92(val);
+      if (seen.has(vNorm)) continue;
+      if (vNorm.startsWith(qNorm)) {
+        seen.add(vNorm);
+        prefix.push({ val, tag: b.tag, isPrefix: true });
+        if (prefix.length >= 6) break;
+      } else if (contains.length < 4 && vNorm.includes(qNorm)) {
+        seen.add(vNorm);
+        contains.push({ val, tag: b.tag, isPrefix: false });
       }
     }
-  } catch (e) {}
+    if (prefix.length >= 6) break;
+  }
+
+  return { prefix, contains };
+}
+
+function ensureAcPopupElV92() {
+  let pop = document.getElementById('v92AcPop');
+  if (!pop) {
+    pop = document.createElement('div');
+    pop.id = 'v92AcPop';
+    pop.className = 'v92-ac-pop no-print';
+    document.body.appendChild(pop);
+  }
+  return pop;
+}
+
+function closeAcPopupV92() {
+  const pop = document.getElementById('v92AcPop');
+  if (pop) { pop.classList.remove('open'); pop.innerHTML = ''; }
+  STATE._acStateV92.items = [];
+  STATE._acStateV92.activeIdx = 0;
+  STATE._acStateV92.inlineMeta = null;
+}
+
+function positionAcPopupV92(el, pop) {
+  if (!el || !pop) return;
+  const r = el.getBoundingClientRect();
+  const vpW = window.innerWidth, vpH = window.innerHeight;
+  const w = Math.min(440, Math.max(220, Math.round(r.width)));
+  pop.style.width = w + 'px';
+  let left = r.left;
+  if (left + w > vpW - 8) left = Math.max(8, vpW - w - 8);
+  pop.style.left = Math.max(8, Math.round(left)) + 'px';
+
+  const spaceBelow = vpH - r.bottom - 10;
+  const popH = Math.min(220, pop.scrollHeight || 150);
+  if (spaceBelow >= Math.min(130, popH) || r.top < 140) {
+    pop.style.top = Math.round(r.bottom + 3) + 'px';
+    pop.style.bottom = 'auto';
+  } else {
+    pop.style.top = 'auto';
+    pop.style.bottom = Math.round(vpH - r.top + 3) + 'px';
+  }
+}
+
+function acceptAcCandidateV92(el, fullVal, keepFocus) {
+  if (!el || !fullVal) return;
+  el.value = fullVal;
+  try { el.setSelectionRange(fullVal.length, fullVal.length); } catch (e) {}
+  closeAcPopupV92();
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.dispatchEvent(new Event('change', { bubbles: true }));
+  if (keepFocus) { try { el.focus(); } catch (e) {} }
+}
+
+function renderAcPopupV92(el, typed, list) {
+  const pop = ensureAcPopupElV92();
+  if (!list || !list.length) { closeAcPopupV92(); return; }
+  STATE._acStateV92.el = el;
+  STATE._acStateV92.items = list;
+  STATE._acStateV92.activeIdx = 0;
+
+  const isTouch = (window.innerWidth <= 900) || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+  const hintTxt = isTouch ? 'اضغط للإكمال الفوري' : 'Tab / Enter للقبول • ↑↓ للتبديل';
+
+  const highlightMatch = val => {
+    const idx = normAcV92(val).indexOf(normAcV92(typed).trimStart());
+    if (idx < 0) return esc(val);
+    const len = typed.trimStart().length;
+    return esc(val.slice(0, idx)) + '<mark>' + esc(val.slice(idx, idx + len)) + '</mark>' + esc(val.slice(idx + len));
+  };
+
+  pop.innerHTML = `<div class="v92-ac-hdr"><span>⚡ إكمال تلقائي (Excel)</span><span>${hintTxt}</span></div>` +
+    list.map((it, idx) => `<button type="button" class="v92-ac-item${idx === 0 ? ' active' : ''}" data-acidx="${idx}">
+      <span class="v92-ac-txt">${highlightMatch(it.val)}</span>
+      <span class="v92-ac-tag">${esc(it.tag)}</span>
+    </button>`).join('');
+
+  pop.querySelectorAll('.v92-ac-item').forEach(btn => {
+    btn.addEventListener('pointerdown', ev => {
+      ev.preventDefault(); 
+      const i = Number(btn.dataset.acidx);
+      const picked = STATE._acStateV92.items[i];
+      if (picked && STATE._acStateV92.el) acceptAcCandidateV92(STATE._acStateV92.el, picked.val, true);
+    });
+  });
+
+  pop.classList.add('open');
+  positionAcPopupV92(el, pop);
+}
+
+function highlightAcItemV92(nextIdx) {
+  const st = STATE._acStateV92;
+  if (!st.items.length) return;
+  const n = st.items.length;
+  st.activeIdx = ((nextIdx % n) + n) % n;
+  const pop = document.getElementById('v92AcPop');
+  if (!pop) return;
+  pop.querySelectorAll('.v92-ac-item').forEach((b, i) => {
+    b.classList.toggle('active', i === st.activeIdx);
+    if (i === st.activeIdx) b.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+
+function learnAutocompleteEntryV92(cat, sub, desc, analysis, tag, item, qty, merch) {
+  if (!STATE._acDictV92) {
+    STATE._acDictV92 = { ok: true, descGlobal: [], descByCat: {}, descByCatSub: {}, analysis: [], tag: [], item: [], qtyUnit: [], merchant: [], planItems: [] };
+  }
+  const d = STATE._acDictV92;
+  const pushFront = (arr, v, cap) => {
+    const s = String(v || '').trim();
+    if (s.length < 2 || s.length > 140) return;
+    const low = s.toLowerCase();
+    const ex = arr.findIndex(x => String(x).toLowerCase() === low);
+    if (ex >= 0) arr.splice(ex, 1);
+    arr.unshift(s);
+    if (arr.length > cap) arr.length = cap;
+  };
+  if (desc) {
+    pushFront(d.descGlobal, desc, 450);
+    const ck = String(cat || '').trim().toLowerCase();
+    if (ck) {
+      if (!d.descByCat[ck]) d.descByCat[ck] = [];
+      pushFront(d.descByCat[ck], desc, 40);
+      const sk = String(sub || '').trim().toLowerCase();
+      if (sk) {
+        const csk = ck + '|' + sk;
+        if (!d.descByCatSub[csk]) d.descByCatSub[csk] = [];
+        pushFront(d.descByCatSub[csk], desc, 20);
+      }
+    }
+  }
+  if (analysis) pushFront(d.analysis, analysis, 180);
+  if (tag) pushFront(d.tag, tag, 100);
+  if (item) pushFront(d.item, item, 220);
+  if (qty) pushFront(d.qtyUnit, qty, 90);
+  if (merch) pushFront(d.merchant, merch, 180);
+}
+
+
+document.addEventListener('input', e => {
+  if (!STATE.unlocked || !isExcelAutoCompleteOnV92()) return;
+  const el = e.target;
+  if (!isAcEligibleInputV92(el)) return;
+  if (e.isComposing) return;
+
+  const isDelete = e.inputType && /delete/i.test(e.inputType);
+  const typed = String(el.value || '');
+  if (typed.trim().length < 2) { closeAcPopupV92(); return; }
 
   
-  try {
-    const sp = new URLSearchParams(window.location.search || '');
-    const st = (sp.get('shared_text') || '').trim();
-    const sTitle = (sp.get('shared_title') || '').trim();
-    const sUrl = (sp.get('shared_url') || '').trim();
-    const combined = [sTitle, st, sUrl].filter(Boolean).join('\n').trim();
-    if (combined) {
+  const runAc = () => {
+    const curVal = String(el.value || '');
+    if (curVal.trim().length < 2) { closeAcPopupV92(); return; }
+    const { prefix, contains } = findAcCandidatesV92(el, curVal);
+    const combined = prefix.concat(contains).slice(0, 6);
+    if (!combined.length) { closeAcPopupV92(); return; }
+
+    const isTouch = (window.innerWidth <= 900) || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+    const atEnd = (el.selectionStart === curVal.length && el.selectionEnd === curVal.length);
+    const allowInline = !isTouch && !isDelete && !STATE._acStateV92.suppressInline && e.inputType === 'insertText' && e.data !== ' ' && atEnd && prefix.length > 0;
+    STATE._acStateV92.suppressInline = false;
+
+    if (allowInline) {
+      const best = prefix[0].val;
+      if (best.length > curVal.length) {
+        el.value = curVal + best.slice(curVal.length);
+        try { el.setSelectionRange(curVal.length, best.length); } catch (er) {}
+        STATE._acStateV92.inlineMeta = { typed: curVal, full: best };
+      }
+    } else {
+      STATE._acStateV92.inlineMeta = null;
+    }
+
+    renderAcPopupV92(el, curVal, combined);
+  };
+
+  if (e.data === ' ') setTimeout(runAc, 10);
+  else runAc();
+});
+
+document.addEventListener('keydown', e => {
+  const st = STATE._acStateV92;
+  const el = e.target;
+  if (!el || st.el !== el) return;
+  const pop = document.getElementById('v92AcPop');
+  const isOpen = !!(pop && pop.classList.contains('open') && st.items.length);
+
+  if (e.key === 'Backspace' || e.key === 'Delete') {
+    st.suppressInline = true;
+    st.inlineMeta = null;
+    return;
+  }
+  if (!isOpen && !st.inlineMeta) return;
+
+  if (e.key === 'ArrowDown' && isOpen) {
+    e.preventDefault();
+    highlightAcItemV92(st.activeIdx + 1);
+    return;
+  }
+  if (e.key === 'ArrowUp' && isOpen) {
+    e.preventDefault();
+    highlightAcItemV92(st.activeIdx - 1);
+    return;
+  }
+  if (e.key === 'Escape') {
+    if (st.inlineMeta && el.selectionStart !== el.selectionEnd) {
+      el.value = st.inlineMeta.typed;
+      try { el.setSelectionRange(el.value.length, el.value.length); } catch (er) {}
+    }
+    closeAcPopupV92();
+    return;
+  }
+  if (e.key === 'Enter' && isOpen) {
+    const picked = st.items[st.activeIdx] || st.items[0];
+    if (picked) {
+      e.preventDefault();
+      acceptAcCandidateV92(el, picked.val, true);
+    }
+    return;
+  }
+  if (e.key === 'Tab') {
+    const picked = (st.inlineMeta && st.activeIdx === 0) ? { val: st.inlineMeta.full } : (isOpen ? st.items[st.activeIdx] : null);
+    if (picked && picked.val && picked.val !== el.value) {
+      el.value = picked.val;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    } else if (st.inlineMeta && el.selectionStart !== el.selectionEnd) {
       
-      try {
-        sp.delete('shared_text'); sp.delete('shared_title'); sp.delete('shared_url');
-        const cleanQ = sp.toString();
-        window.history.replaceState({}, document.title, window.location.pathname + (cleanQ ? '?' + cleanQ : '') + window.location.hash);
-      } catch (eH) {}
-      ingestSharedPayloadV90({ kind: 'text', text: combined, subject: sTitle, ts: Date.now() });
+      el.value = st.inlineMeta.full;
+      el.dispatchEvent(new Event('change', { bubbles: true }));
     }
-  } catch (e) {}
-}
-
-window.onWingetAndroidShareReady = function() {
-  pollIncomingSharesV90();
-};
-
-window.addEventListener('DOMContentLoaded', () => {
-  setTimeout(pollIncomingSharesV90, 220);
+    closeAcPopupV92();
+    return; 
+  }
+  if ((e.key === 'End' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') && st.inlineMeta && el.selectionStart !== el.selectionEnd) {
+    
+    const isLatin = /^[A-Za-z0-9]/.test(st.inlineMeta.typed);
+    const acceptKey = e.key === 'End' || (isLatin ? e.key === 'ArrowRight' : e.key === 'ArrowLeft');
+    if (acceptKey) {
+      e.preventDefault();
+      acceptAcCandidateV92(el, st.inlineMeta.full, true);
+    }
+  }
 });
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) setTimeout(pollIncomingSharesV90, 160);
-});
 
-const _v89ApplyBootV90 = applyBootPayload;
-applyBootPayload = function(res) {
-  _v89ApplyBootV90(res);
+
+document.addEventListener('focusout', e => {
+  const el = e.target;
+  if (el && isAcEligibleInputV92(el)) {
+    const val = String(el.value || '').trim();
+    if (val.length >= 3 && el.classList.contains('e-desc')) {
+      const tr = el.closest('tr');
+      learnAutocompleteEntryV92(tr?.querySelector('.e-cat')?.value, tr?.querySelector('.e-sub')?.value, val);
+    }
+  }
   setTimeout(() => {
-    pollIncomingSharesV90();
-    consumeAndRoutePendingShareV90();
-  }, 260);
+    if (!document.activeElement || document.activeElement !== STATE._acStateV92.el) closeAcPopupV92();
+  }, 150);
+});
+window.addEventListener('resize', () => {
+  const pop = document.getElementById('v92AcPop');
+  if (pop && pop.classList.contains('open') && STATE._acStateV92.el) positionAcPopupV92(STATE._acStateV92.el, pop);
+});
+
+
+const _v91SubmitJvV92 = submitJournalEntry;
+submitJournalEntry = function() {
+  try {
+    document.querySelectorAll('#entryLinesBody tr').forEach(tr => {
+      learnAutocompleteEntryV92(
+        tr.querySelector('.e-cat')?.value,
+        tr.querySelector('.e-sub')?.value,
+        tr.querySelector('.e-desc')?.value,
+        tr.querySelector('.e-analysis')?.value,
+        tr.querySelector('.e-tag')?.value,
+        tr.querySelector('.e-item')?.value,
+        tr.querySelector('.e-qty')?.value,
+        tr.querySelector('.e-merch')?.value
+      );
+    });
+  } catch (e) {}
+  return _v91SubmitJvV92();
 };
+
+
+const _v91LockAppV92 = lockAppNow;
+lockAppNow = function() {
+  STATE._acDictV92 = null;
+  closeAcPopupV92();
+  return _v91LockAppV92();
+};
+
+
+const _v91ApplyBootV92 = applyBootPayload;
+applyBootPayload = function(res) {
+  _v91ApplyBootV92(res);
+  syncExcelAutoCompleteUiV92();
+  if (!STATE._acDictV92) {
+    setTimeout(() => refreshAutocompleteDictFromServerV92(false), 900);
+  }
+};
+(function initExcelAcUiV92() { try { syncExcelAutoCompleteUiV92(); } catch (e) {} })();
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window._v75BypassUnload = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

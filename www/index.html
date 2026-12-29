@@ -3056,6 +3056,30 @@
     .card.v98-plain-folded > .v98-plain-hdr { margin-bottom: 0 !important; }
     .filter-fold-btn-v98 { font-weight: 800 !important; padding: 3px 8px !important; font-size: 11.5px !important; }
 
+  
+     
+    body.v99-full-width .content-wrap {
+      max-width: 100% !important;
+      padding-inline: 12px !important;
+    }
+    .v99-age-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800;
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      color: #be185d; border: 1px solid #f9a8d4; margin-inline-start: 5px;
+      white-space: nowrap;
+    }
+    body.dark .v99-age-badge {
+      background: rgba(236, 72, 153, .22); color: #fbcfe8; border-color: rgba(244, 114, 182, .45);
+    }
+    .v99-age-badge.anniv {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      color: #3730a3; border-color: #a5b4fc;
+    }
+    body.dark .v99-age-badge.anniv {
+      background: rgba(99, 102, 241, .22); color: #c7d2fe; border-color: rgba(129, 140, 248, .45);
+    }
+
   </style>
 </head>
 <body>
@@ -3116,7 +3140,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v98</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v99</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -3247,6 +3271,7 @@
             <button class="btn btn-sm" id="displayScaleQuickBtnV86" onclick="closeTopSubMenus();openDisplayScalePopoverV86()" title="تكبير/تصغير حجم الشاشة بالكامل &#43; حجم الخط &#43; نوع الخط العربي (شريط سحب حر)">🔍 الزوم والخط (<span id="dispScaleQuickLblV86">100%</span>)</button>
             <button class="btn btn-sm" id="textCaseTopBtnV88" onclick="cycleGlobalTextCaseModeV88()" title="تنسيق حالة الحروف الإنجليزية تلقائياً في كل خانات الإدخال بالسيستم (Normal / Auto Proper / AUTO CAPITAL / auto small)">Aa حالة الحروف: Normal</button>
             <button class="btn btn-sm btn-primary" id="acToggleTopBtnV92" onclick="toggleExcelAutoCompleteV92()" title="إكمال تلقائي ذكي مثل Excel أثناء الكتابة بناءً على مدخلاتك السابقة في قاعدة البيانات">⚡ إكمال تلقائي (Excel): ON</button>
+            <button class="btn btn-sm btn-primary" id="fullWidthTopBtnV99" onclick="toggleFullWidthModeV99()" title="إلغاء فراغات الجوانب وملء الشاشة 100% بالكامل (ممتاز مع زوم 70%–80% والشاشة الكبيرة)">↔️ ملء الشاشة: ON</button>
             <button class="btn btn-sm btn-primary" id="colVisToggleTopBtnV97" onclick="toggleColToggleBtnV97()" title="إظهار أو إخفاء زرار «👁️ الأعمدة» فوق الجداول لاختيار الأعمدة الظاهرة والمخفية لكل جهاز">👁️ زرار الأعمدة: ON</button>
             <button class="btn btn-sm btn-primary" id="smartTipsTopBtnV97" onclick="toggleSmartTipsV97()" title="إظهار أو إخفاء التلميحات والنصائح الذكية التفاعلية">💡 التلميحات الذكية: ON</button>
           </div>
@@ -4595,6 +4620,11 @@
                   <input type="time" id="dhAgToInp" style="padding:4px 6px;font-size:12px">
                 </div>
                 <input type="text" id="dhAgNoteInp" placeholder="تفاصيل وملاحظات إضافية (اختياري)..." style="font-size:12px">
+                <div id="dhAgOriginWrapV99" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 7px;border-radius:7px;background:var(--surface-2);border:1px dashed var(--border)">
+                  <label style="font-size:11px;font-weight:800;color:var(--primary);margin:0" for="dhAgOriginDateV99">🎂 تاريخ الميلاد / البداية (اختياري):</label>
+                  <input type="date" id="dhAgOriginDateV99" style="padding:3px 6px;font-size:11.5px;width:138px" onchange="updateDhOriginAgePreviewV99()">
+                  <span id="dhAgOriginAgePreviewV99" class="badge badge-ok" style="display:none;font-size:11px"></span>
+                </div>
                 <textarea id="dhAgChkInp" rows="3" placeholder="☑️ قائمة مهام فرعية / طلبات (اختياري — اكتب كل طلب في سطر منفصل)..." style="font-size:11.5px;resize:vertical"></textarea>
                 <div class="btn-group">
                   <button type="button" class="btn btn-primary btn-sm" id="dhAgSaveBtn" onclick="promptSaveDailyHubAgendaUI()">➕ حفظ الموعد</button>
@@ -4899,7 +4929,7 @@
 
               <div class="card" id="otaSettingsRowV50" data-card-id="setCardOtaUpdateV81" style="display:none;margin:0;background:var(--surface-2);border:1.5px solid var(--primary)">
                 <h4 style="margin:0 0 8px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</h4>
-                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v98</div>
+                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v99</div>
                 <div class="btn-group">
                   <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
                   <button type="button" class="btn btn-warn btn-sm" id="otaRollbackBtnV50" style="display:none" onclick="rollbackOtaUpdateV50()">↩️ الرجوع للنسخة السابقة</button>
@@ -4920,8 +4950,15 @@
                   <button type="button" class="btn btn-sm" onclick="resetDisplayTypographyV86()">↺ استعادة 100% الافتراضي</button>
                 </div>
                 <div class="grid-4" style="align-items:end">
-                  <div class="field"><label>🖥️ نسبة حجم الشاشة (Zoom): <strong id="sZoomPctValV86" style="color:var(--primary)">100%</strong></label>
+                  <div class="field"><label>🖥️ نسبة حجم الشاشة (Zoom): <strong id="sZoomPctValV86" style="color:var(--primary)">100%</strong> <span id="sZoomProfBadgeV99" class="badge badge-info" style="font-size:10px">💻 لابتوب</span></label>
                     <input type="range" id="sZoomRangeV86" min="50" max="130" step="1" value="100" oninput="onDisplayTypographyChangeV86(false)" onchange="onDisplayTypographyChangeV86(true)">
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">
+                      <button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:10.5px" onclick="applyQuickZoomPresetV99(70)">70%</button>
+                      <button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:10.5px" onclick="applyQuickZoomPresetV99(75)">75%</button>
+                      <button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:10.5px" onclick="applyQuickZoomPresetV99(80)">80%</button>
+                      <button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:10.5px" onclick="applyQuickZoomPresetV99(90)">90%</button>
+                      <button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:10.5px" onclick="applyQuickZoomPresetV99(100)">100%</button>
+                    </div>
                   </div>
                   <div class="field"><label>🔤 حجم خط السيستم: <strong id="sFontPctValV86" style="color:var(--primary)">100%</strong></label>
                     <input type="range" id="sFontRangeV86" min="85" max="130" step="1" value="100" oninput="onDisplayTypographyChangeV86(false)" onchange="onDisplayTypographyChangeV86(true)">
@@ -4955,6 +4992,10 @@
                   <button type="button" class="btn btn-sm" onclick="refreshAutocompleteDictFromServerV92(true)" title="تحديث قاموس الإكمال التلقائي فوراً من آخر 6,000 صف في قاعدة البيانات">🔄 تحديث قاموس الإكمال</button>
                 </div>
                 <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--border);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;align-items:center">
+                  <label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;cursor:pointer">
+                    <label class="switch"><input type="checkbox" id="sFullWidthModeV99" checked onchange="setFullWidthModeV99(this.checked, true)"><span class="slider"></span></label>
+                    <span>↔️ ملء عرض الشاشة بالكامل (إلغاء فراغ الجوانب على الزوم 70%–80% والشاشة الكبيرة)</span>
+                  </label>
                   <label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;cursor:pointer">
                     <label class="switch"><input type="checkbox" id="sShowColToggleBtnV97" checked onchange="setColToggleBtnV97(this.checked, true)"><span class="slider"></span></label>
                     <span>👁️ إظهار زرار «الأعمدة» فوق كل الجداول (إخفاء/إظهار الأعمدة منفصل للموبايل واللابتوب)</span>
@@ -5141,7 +5182,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم والتواريخ والأرقام ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v98)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v99)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field v72-btn-field" data-v72-btn-field="1" data-fkey="set_save_col_style" style="justify-content:flex-end"><button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -6150,7 +6191,7 @@ async function triggerPwaInstall() {
             return doneOk(res);
           } catch (e) {}
         }
-        doneOk({ version: '98', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk({ version: '99', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async (pw, deviceId, username) => {
         const cleanUser = String(username || '').trim().toLowerCase();
@@ -6350,7 +6391,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v98', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v99', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -6407,7 +6448,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v98', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v99', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -18430,8 +18471,8 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '98');
-    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '98';
+    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '99');
+    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '99';
     const verTxt = (window.__WINGET_STANDALONE__ && srvVer && cliVer && srvVer !== cliVer)
       ? (STATE.lang === 'en' ? `UI v${cliVer} / API v${srvVer}` : `واجهة v${cliVer} / سيرفر v${srvVer}`)
       : (`${baseTxt} v${cliVer}`);
@@ -31818,7 +31859,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 98;
+const WINGET_LOCAL_APP_VER_V50 = 99;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -35501,7 +35542,7 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = (document.documentElement.dir === 'ltr' || document.documentElement.dir === 'rtl') ? document.documentElement.dir : (STATE.lang === 'en' ? 'ltr' : 'rtl');
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V98 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V99 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
   downloadBlobOrTextUniversalV75(`${filename}_${localDateIsoV76()}.xls`, 'application/vnd.ms-excel', '\ufeff' + html);
   toast('📥 تم تصدير التقرير الكامل إلى Excel بالألوان');
 };
@@ -36634,7 +36675,7 @@ async function revokeAllSessionsUI() {
       }
     });
     if (window.console && typeof console.log === 'function') {
-      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V98)', 'color:#dc2626;font-size:16px;font-weight:900');
+      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V99)', 'color:#dc2626;font-size:16px;font-weight:900');
       console.log('%cلا تلصق أي كود هنا من أي شخص مجهول. السيرفر محمي ببوابة Zero-Trust ولا يقبل أي طلب بدون توقيع جلسة مشفّر.', 'color:#1e3a8a;font-size:12px;font-weight:700');
     }
   } catch (e) {}
@@ -51637,6 +51678,592 @@ applyBootPayload = function(res) {
     attachKpiFoldButtons();
   }, 220);
 };
+
+
+
+
+
+
+
+
+
+
+const FULL_WIDTH_LS_V99 = 'winget_full_width_v99';
+
+function getDisplayZoomProfileV99() {
+  if (window.innerWidth <= 900) return 'mobile';
+  
+  const sw = (window.screen && window.screen.width) || window.innerWidth;
+  if (sw >= 1800 && window.innerWidth >= 1450) return 'wide';
+  return 'laptop';
+}
+
+function getZoomProfileLabelV99(prof) {
+  const p = prof || getDisplayZoomProfileV99();
+  if (p === 'mobile') return '📱 موبايل';
+  if (p === 'wide') return '🖥️ شاشة كبيرة';
+  return '💻 لابتوب';
+}
+
+
+getDisplayTypoKeyV86 = function() {
+  const p = getDisplayZoomProfileV99();
+  return 'winget_disp_typo_v99_' + p;
+};
+
+
+const _v98LoadTypoV99 = loadDisplayTypoPrefsV86;
+loadDisplayTypoPrefsV86 = function() {
+  try {
+    const k99 = getDisplayTypoKeyV86();
+    const raw = localStorage.getItem(k99);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object') return { zoom: Number(obj.zoom) || 100, font: Number(obj.font) || 100, family: obj.family || 'system' };
+    }
+    const legProf = (getDisplayZoomProfileV99() === 'mobile') ? 'mobile' : 'desktop';
+    const legRaw = localStorage.getItem('winget_disp_typo_v86_' + legProf);
+    if (legRaw) {
+      const lo = JSON.parse(legRaw);
+      if (lo && typeof lo === 'object') return { zoom: Number(lo.zoom) || 100, font: Number(lo.font) || 100, family: lo.family || 'system' };
+    }
+  } catch (e) {}
+  return _v98LoadTypoV99();
+};
+
+function isFullWidthModeOnV99() {
+  try {
+    const loc = localStorage.getItem(FULL_WIDTH_LS_V99);
+    if (loc === 'No') return false;
+    if (loc === 'Yes') return true;
+  } catch (e) {}
+  if (STATE.meta && STATE.meta.settings && STATE.meta.settings.UiFullWidth === 'No') return false;
+  return true; 
+}
+
+function syncFullWidthUiV99() {
+  const on = isFullWidthModeOnV99();
+  document.body.classList.toggle('v99-full-width', on);
+  const topB = document.getElementById('fullWidthTopBtnV99');
+  if (topB) {
+    topB.textContent = on ? '↔️ ملء الشاشة: ON' : '↔️ ملء الشاشة: OFF';
+    topB.className = 'btn btn-sm ' + (on ? 'btn-primary' : '');
+  }
+  const chk = document.getElementById('sFullWidthModeV99');
+  if (chk) chk.checked = on;
+  const pBdg = document.getElementById('sZoomProfBadgeV99');
+  if (pBdg) pBdg.textContent = getZoomProfileLabelV99();
+}
+
+function setFullWidthModeV99(enabled, saveCloud) {
+  const on = !!enabled;
+  try { localStorage.setItem(FULL_WIDTH_LS_V99, on ? 'Yes' : 'No'); } catch (e) {}
+  if (STATE.meta && STATE.meta.settings) STATE.meta.settings.UiFullWidth = on ? 'Yes' : 'No';
+  syncFullWidthUiV99();
+  if (saveCloud && STATE.unlocked) {
+    runGAS('saveGeneralSettings', [{ UiFullWidth: on ? 'Yes' : 'No' }], () => {}, false);
+  }
+  toast(on ? '↔️ تم تفعيل ملء عرض الشاشة 100% (بلا فراغات جانبية)' : '↔️ تم العودة للعرض المحدود (1680px)');
+}
+
+function toggleFullWidthModeV99() {
+  setFullWidthModeV99(!isFullWidthModeOnV99(), true);
+}
+
+function applyQuickZoomPresetV99(pct) {
+  const z = Math.max(50, Math.min(130, Number(pct) || 100));
+  const cur = loadDisplayTypoPrefsV86();
+  const next = { zoom: z, font: cur.font || 100, family: cur.family || 'system' };
+  try { localStorage.setItem(getDisplayTypoKeyV86(), JSON.stringify(next)); } catch (e) {}
+  applyDisplayTypographyV86(next);
+  const pzr = document.getElementById('popZoomRangeV86'); if (pzr) pzr.value = String(z);
+  const pzl = document.getElementById('popZoomLblV86'); if (pzl) pzl.textContent = z + '%';
+  syncFullWidthUiV99();
+  toast(`🔍 تم ضبط الزوم على ${z}% لبروفايل (${getZoomProfileLabelV99()})`);
+}
+
+
+const _v98OpenScalePopV99 = openDisplayScalePopoverV86;
+openDisplayScalePopoverV86 = function() {
+  _v98OpenScalePopV99();
+  const box = document.getElementById('dispScaleFloatV86');
+  if (!box || box.querySelector('#v99PopPresetsWrap')) return;
+  const zRange = box.querySelector('#popZoomRangeV86');
+  if (zRange) {
+    const wrap = document.createElement('div');
+    wrap.id = 'v99PopPresetsWrap';
+    wrap.style.cssText = 'display:flex;flex-direction:column;gap:6px;margin-top:6px';
+    wrap.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap">
+        <span class="badge badge-info" style="font-size:10px">${getZoomProfileLabelV99()}</span>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          ${[70, 75, 80, 90, 100].map(v => `<button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:10.5px" onclick="applyQuickZoomPresetV99(${v})">${v}%</button>`).join('')}
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;padding:5px 7px;border-radius:7px;background:var(--surface-2);cursor:pointer">
+        <span>↔️ ملء الشاشة 100% (بلا فراغ جانبي)</span>
+        <input type="checkbox" ${isFullWidthModeOnV99() ? 'checked' : ''} onchange="setFullWidthModeV99(this.checked, true)" style="width:16px;height:16px">
+      </label>`;
+    zRange.insertAdjacentElement('afterend', wrap);
+  }
+};
+
+
+let _lastZoomProfV99 = getDisplayZoomProfileV99();
+window.addEventListener('resize', () => {
+  const nextP = getDisplayZoomProfileV99();
+  if (nextP !== _lastZoomProfV99) {
+    _lastZoomProfV99 = nextP;
+    try { applyDisplayTypographyV86(loadDisplayTypoPrefsV86()); syncFullWidthUiV99(); } catch (e) {}
+  }
+});
+
+
+function extractOriginDateIsoClientV99(text) {
+  const s = String(text || '');
+  let m = s.match(/\b((?:19|20)\d{2})[\-\/](\d{1,2})[\-\/](\d{1,2})\b/);
+  if (m) {
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+      return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+  }
+  m = s.match(/\b(\d{1,2})[\-\/](\d{1,2})[\-\/]((?:19|20)\d{2})\b/);
+  if (m) {
+    let d = Number(m[1]), mo = Number(m[2]);
+    const y = Number(m[3]);
+    if (mo > 12 && d <= 12) { const tmp = d; d = mo; mo = tmp; }
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+      return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+  }
+  return '';
+}
+
+function calcMilestoneYearsClientV99(originIso, targetIso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(originIso || '')) || !/^\d{4}-\d{2}-\d{2}$/.test(String(targetIso || ''))) return null;
+  const [oy, om, od] = originIso.split('-').map(Number);
+  const [ty, tm, td] = targetIso.split('-').map(Number);
+  let yrs = ty - oy;
+  if (tm < om || (tm === om && td < od)) yrs -= 1;
+  return (yrs >= 0 && yrs <= 150) ? yrs : null;
+}
+
+function isAnniversaryKeywordV99(text) {
+  return /(?:anniversary|wedding|engagement|ذكرى|زواج|جواز|خطوبة|خطوبه|تأسيس)/i.test(String(text || ''));
+}
+
+function isBirthdayOrMilestoneKeywordV99(text) {
+  return /(?:birthday|bday|born|عيد\s*ميلاد|هيد\s*ميلاد|ميلاد|anniversary|wedding|ذكرى|دكرى|زواج|جواز|خطوبة|خطوبه)/i.test(String(text || ''));
+}
+
+function buildMilestoneAgeBadgeHtmlV99(text, targetIso, category) {
+  const fullTxt = String(text || '') + ' ' + String(category || '');
+  const origin = extractOriginDateIsoClientV99(fullTxt);
+  if (!origin) return '';
+  const tgt = /^\d{4}-\d{2}-\d{2}$/.test(String(targetIso || '').slice(0, 10))
+    ? String(targetIso).slice(0, 10)
+    : localDateIsoV76();
+  const yrs = calcMilestoneYearsClientV99(origin, tgt);
+  if (yrs === null || yrs <= 0) return '';
+  const isAnn = isAnniversaryKeywordV99(fullTxt);
+  const lbl = isAnn ? `🎉 الذكرى ${yrs}` : `🎂 يتم ${yrs} سنة`;
+  return `<span class="v99-age-badge ${isAnn ? 'anniv' : ''}" title="محسوب تلقائياً من تاريخ البداية (${origin}) حتى (${tgt})">${lbl}</span>`;
+}
+
+function syncAgeNumberInTextClientV99(text, originIso, targetIso) {
+  let s = String(text || '').trim();
+  if (!originIso) return s;
+  const yrs = calcMilestoneYearsClientV99(originIso, targetIso);
+  if (yrs === null) return s;
+  if (/\b\d{1,3}\s*(?:years?|yrs?|سنة|سنه|سنوات|عام|أعوام|اعوام)\b/i.test(s)) {
+    return s.replace(/(\b\d{1,3})(\s*(?:years?|yrs?|سنة|سنه|سنوات|عام|أعوام|اعوام)\b)/gi, (_, _o, u) => String(yrs) + u);
+  }
+  return s;
+}
+
+
+function updateRemOriginPreviewV99() {
+  const orig = document.getElementById('rmOriginDateV99')?.value || '';
+  const due = document.getElementById('rmDate')?.value || localDateIsoV76();
+  const bdg = document.getElementById('rmOriginAgeBdgV99');
+  if (!bdg) return;
+  const yrs = calcMilestoneYearsClientV99(orig, due);
+  if (yrs !== null && yrs > 0) {
+    const isAnn = isAnniversaryKeywordV99((document.getElementById('rmCat')?.value || '') + ' ' + (document.getElementById('rmDesc')?.value || ''));
+    bdg.textContent = isAnn ? `🎉 الذكرى ${yrs} في هذا الموعد` : `🎂 يتم ${yrs} سنة في هذا الموعد`;
+    bdg.style.display = 'inline-flex';
+  } else {
+    bdg.style.display = 'none';
+  }
+}
+
+const _v98OpenRemModalV99 = openReminderModal;
+openReminderModal = function(r) {
+  _v98OpenRemModalV99(r);
+  const descInp = document.getElementById('rmDesc');
+  const dueInp = document.getElementById('rmDate');
+  if (!descInp) return;
+  const existingOrigin = extractOriginDateIsoClientV99(r ? r.description : '');
+  const wrap = document.createElement('div');
+  wrap.className = 'field';
+  wrap.style.cssText = 'margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--surface-2);border:1px dashed var(--primary)';
+  wrap.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
+      <label style="margin:0;color:var(--primary)">🎂 تاريخ الميلاد / بداية المناسبة (لحساب السن وتحديثه سنوياً تلقائياً)</label>
+      <span id="rmOriginAgeBdgV99" class="v99-age-badge" style="display:none"></span>
+    </div>
+    <input type="date" id="rmOriginDateV99" value="${esc(existingOrigin)}" onchange="updateRemOriginPreviewV99()" style="margin-top:4px">`;
+  descInp.closest('.field')?.insertAdjacentElement('afterend', wrap);
+  if (dueInp) dueInp.addEventListener('change', updateRemOriginPreviewV99);
+  updateRemOriginPreviewV99();
+};
+
+const _v98SaveRemUiV99 = saveReminderUI;
+saveReminderUI = function(rn) {
+  const orig = document.getElementById('rmOriginDateV99')?.value || '';
+  const due = document.getElementById('rmDate')?.value || localDateIsoV76();
+  const descEl = document.getElementById('rmDesc');
+  if (orig && descEl) {
+    let d = String(descEl.value || '').trim();
+    const embedded = extractOriginDateIsoClientV99(d);
+    if (!embedded) {
+      const p = orig.split('-');
+      const dmy = `${p[2]}-${p[1]}-${p[0]}`;
+      const yrs = calcMilestoneYearsClientV99(orig, due);
+      d = d + ` (${dmy}` + (yrs !== null && yrs > 0 ? ` _ ${yrs} Years)` : ')');
+    } else {
+      d = syncAgeNumberInTextClientV99(d, orig, due);
+    }
+    descEl.value = d;
+  }
+  return _v98SaveRemUiV99(rn);
+};
+
+
+const _v98RenderRemRowsV99 = renderRemindersRows;
+renderRemindersRows = function(rows) {
+  _v98RenderRemRowsV99(rows);
+  const tb = document.getElementById('remBody');
+  if (!tb) return;
+  Array.from(tb.querySelectorAll('tr')).forEach(tr => {
+    if (tr.children.length < 3) return;
+    const dueTxt = (tr.children[0].textContent || '').trim();
+    const catTxt = (tr.children[1].textContent || '').trim();
+    const descTd = tr.children[2];
+    if (!descTd || descTd.querySelector('.v99-age-badge')) return;
+    const dueIso = extractOriginDateIsoClientV99(dueTxt);
+    const bdgHtml = buildMilestoneAgeBadgeHtmlV99(descTd.textContent, dueIso, catTxt);
+    if (bdgHtml) descTd.insertAdjacentHTML('beforeend', bdgHtml);
+  });
+};
+
+const _v98ShowStartupRemV99 = showStartupRemindersModal;
+showStartupRemindersModal = function(manualPreview) {
+  _v98ShowStartupRemV99(manualPreview);
+  const mb = document.getElementById('modalBox');
+  if (!mb) return;
+  mb.querySelectorAll('.alert-item').forEach(row => {
+    const titleEl = row.querySelector('strong');
+    const subEl = row.querySelector('.kpi-sub');
+    if (!titleEl || titleEl.querySelector('.v99-age-badge')) return;
+    const dueIso = subEl ? extractOriginDateIsoClientV99(subEl.textContent) : localDateIsoV76();
+    const bdgHtml = buildMilestoneAgeBadgeHtmlV99(titleEl.textContent, dueIso, '');
+    if (bdgHtml) titleEl.insertAdjacentHTML('beforeend', bdgHtml);
+  });
+};
+
+
+function updateDhOriginAgePreviewV99() {
+  const orig = document.getElementById('dhAgOriginDateV99')?.value || '';
+  const dt = document.getElementById('dhDateInp')?.value || localDateIsoV76();
+  const title = document.getElementById('dhAgTitleInp')?.value || '';
+  const notes = document.getElementById('dhAgNoteInp')?.value || '';
+  const wrap = document.getElementById('dhAgOriginWrapV99');
+  const prev = document.getElementById('dhAgOriginAgePreviewV99');
+  if (wrap) {
+    const isMile = isBirthdayOrMilestoneKeywordV99(title + ' ' + notes) || !!orig;
+    wrap.style.borderColor = isMile ? 'var(--primary)' : 'var(--border)';
+    wrap.style.background = isMile ? 'var(--primary-soft)' : 'var(--surface-2)';
+  }
+  const effOrig = orig || extractOriginDateIsoClientV99(title + ' ' + notes);
+  const yrs = calcMilestoneYearsClientV99(effOrig, dt);
+  if (prev) {
+    if (yrs !== null && yrs > 0) {
+      const isAnn = isAnniversaryKeywordV99(title + ' ' + notes);
+      prev.textContent = isAnn ? `🎉 الذكرى ${yrs}` : `🎂 يتم ${yrs} سنة`;
+      prev.style.display = 'inline-flex';
+    } else {
+      prev.style.display = 'none';
+    }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  ['dhAgTitleInp', 'dhAgNoteInp', 'dhDateInp'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateDhOriginAgePreviewV99);
+    if (el) el.addEventListener('change', updateDhOriginAgePreviewV99);
+  });
+});
+
+
+const _v98PromptSaveDhV99 = promptSaveDailyHubAgendaUI;
+promptSaveDailyHubAgendaUI = function() {
+  const orig = document.getElementById('dhAgOriginDateV99')?.value || '';
+  const dt = document.getElementById('dhDateInp')?.value || localDateIsoV76();
+  const tEl = document.getElementById('dhAgTitleInp');
+  const nEl = document.getElementById('dhAgNoteInp');
+  if (orig && tEl && nEl) {
+    const full = (tEl.value || '') + ' ' + (nEl.value || '');
+    const embedded = extractOriginDateIsoClientV99(full);
+    if (!embedded) {
+      const p = orig.split('-');
+      const dmy = `${p[2]}-${p[1]}-${p[0]}`;
+      const yrs = calcMilestoneYearsClientV99(orig, dt);
+      const isAnn = isAnniversaryKeywordV99(full);
+      const tag = `(${dmy}` + (yrs !== null && yrs > 0 ? (isAnn ? ` — الذكرى ${yrs}` : ` — ${yrs} سنة`) : '') + ')';
+      nEl.value = nEl.value.trim() ? (nEl.value.trim() + ' ' + tag) : tag;
+    } else {
+      tEl.value = syncAgeNumberInTextClientV99(tEl.value, orig, dt);
+      nEl.value = syncAgeNumberInTextClientV99(nEl.value, orig, dt);
+    }
+  }
+  const r = _v98PromptSaveDhV99();
+  const oInp = document.getElementById('dhAgOriginDateV99');
+  if (oInp) { oInp.value = ''; updateDhOriginAgePreviewV99(); }
+  return r;
+};
+
+const _v98StartEditDhV99 = startEditDailyHubAgendaV49;
+startEditDailyHubAgendaV49 = function(itemId) {
+  _v98StartEditDhV99(itemId);
+  const item = (STATE.dailyData?.agenda || []).find(x => x.id === itemId);
+  const oInp = document.getElementById('dhAgOriginDateV99');
+  if (oInp && item) {
+    oInp.value = extractOriginDateIsoClientV99((item.title || '') + ' ' + (item.notes || ''));
+    updateDhOriginAgePreviewV99();
+  }
+};
+
+const _v98CancelDhEditV99 = cancelDailyHubEdit;
+cancelDailyHubEdit = function() {
+  _v98CancelDhEditV99();
+  const oInp = document.getElementById('dhAgOriginDateV99');
+  if (oInp) oInp.value = '';
+  updateDhOriginAgePreviewV99();
+};
+
+
+const _v98RenderDhTabV99 = renderDailyHubTab;
+renderDailyHubTab = function() {
+  _v98RenderDhTabV99();
+  const tb = document.getElementById('dailyHubBody');
+  if (!tb) return;
+  Array.from(tb.querySelectorAll('tr')).forEach(tr => {
+    if (tr.children.length < 5) return;
+    const dtIso = extractOriginDateIsoClientV99(tr.children[1].textContent);
+    const titleTd = tr.children[3];
+    const notesTxt = tr.children[4].textContent || '';
+    if (!titleTd || titleTd.querySelector('.v99-age-badge')) return;
+    const bdgHtml = buildMilestoneAgeBadgeHtmlV99(titleTd.textContent + ' ' + notesTxt, dtIso, '');
+    if (bdgHtml) {
+      const strong = titleTd.querySelector('strong');
+      if (strong) strong.insertAdjacentHTML('afterend', bdgHtml);
+      else titleTd.insertAdjacentHTML('beforeend', bdgHtml);
+    }
+  });
+};
+
+const _v98RenderDhListV99 = renderDailyAgendaList;
+renderDailyAgendaList = function() {
+  _v98RenderDhListV99();
+  const box = document.getElementById('dailyAgendaList');
+  if (!box) return;
+  const d = document.getElementById('dailyAgendaDateInp')?.value || localDateIsoV76();
+  const items = (STATE.dailyData?.agenda || []).filter(x => x.date === d);
+  items.forEach(x => {
+    const bdgHtml = buildMilestoneAgeBadgeHtmlV99((x.title || '') + ' ' + (x.notes || ''), x.date, '');
+    if (!bdgHtml) return;
+    const el = box.querySelector(`.daily-ag-item[data-agid="${x.id}"]`) || box.querySelector(`[data-agid="${x.id}"]`);
+    if (el && !el.querySelector('.v99-age-badge')) {
+      const st = el.querySelector('strong');
+      if (st) st.insertAdjacentHTML('afterend', bdgHtml);
+    }
+  });
+};
+
+
+const _v98OpenRepeatAgV99 = openRepeatAgendaModalV49;
+openRepeatAgendaModalV49 = function(ids, label) {
+  _v98OpenRepeatAgV99(ids, label);
+  const mb = document.getElementById('modalBox');
+  if (!mb || mb.querySelector('#v99RepeatNextYrBtn')) return;
+  const chips = mb.querySelector('#repeatDatesChipsV49');
+  if (chips) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'v99RepeatNextYrBtn';
+    btn.className = 'btn btn-sm btn-primary';
+    btn.style.cssText = 'margin-bottom:8px';
+    btn.textContent = '🎂 +1 سنة (نفس اليوم العام القادم مع تحديث السن تلقائياً)';
+    btn.onclick = () => {
+      const baseDt = document.getElementById('dhDateInp')?.value || localDateIsoV76();
+      const parts = baseDt.split('-').map(Number);
+      if (parts.length === 3) {
+        const nextIso = `${parts[0] + 1}-${String(parts[1]).padStart(2, '0')}-${String(parts[2]).padStart(2, '0')}`;
+        if (!Array.isArray(STATE._repeatAgDatesV49)) STATE._repeatAgDatesV49 = [];
+        if (!STATE._repeatAgDatesV49.includes(nextIso)) STATE._repeatAgDatesV49.push(nextIso);
+        if (typeof renderRepeatDateChipsV49 === 'function') renderRepeatDateChipsV49();
+        toast(`🎂 تمت إضافة تاريخ العام القادم (${fmtDateUI(nextIso)}) — سيتحدّث السن تلقائياً عند الحفظ!`);
+      }
+    };
+    chips.insertAdjacentElement('beforebegin', btn);
+  }
+};
+
+
+const SMART_TIPS_QUEUE_LS_V99 = 'winget_smart_tips_queue_v99';
+
+buildSmartTipsPoolV97 = function() {
+  const tips = [];
+  const bkMap = {};
+  ((STATE.meta && STATE.meta.coa) || []).forEach(c => { bkMap[c.name] = c.bucket || 'Wants'; });
+  const allMos = Array.from(new Set((STATE.summary || []).map(r => String(r[0] || '')).filter(p => /^\d{4}-\d{2}$/.test(p)))).sort();
+  const last6 = new Set(allMos.slice(-6));
+  const curMo = STATE.activeMonth || allMos[allMos.length - 1] || localMonthIsoV76();
+  const wSum = {}, curExpByCat = {}, avg6ExpByCat = {};
+  (STATE.summary || []).forEach(r => {
+    const p = String(r[0] || ''), cat = String(r[3] || '').trim(), amt = Number(r[8]) || 0;
+    if (r[1] !== 'Expenses' || amt <= 0 || !cat) return;
+    if (p === curMo) curExpByCat[cat] = (curExpByCat[cat] || 0) + amt;
+    if (last6.has(p)) {
+      avg6ExpByCat[cat] = (avg6ExpByCat[cat] || 0) + amt;
+      if ((bkMap[cat] || 'Wants') === 'Wants') wSum[cat] = (wSum[cat] || 0) + amt;
+    }
+  });
+  const m6Cnt = Math.max(1, last6.size);
+  const topW = Object.entries(wSum).map(([c, s]) => ({ c, mo: s / m6Cnt })).sort((a, b) => b.mo - a.mo).slice(0, 3);
+  const topSpike = Object.keys(curExpByCat)
+    .map(c => ({ c, cur: curExpByCat[c], avg: (avg6ExpByCat[c] || 0) / m6Cnt }))
+    .filter(x => x.avg > 200 && x.cur > x.avg * 1.25)
+    .sort((a, b) => (b.cur - b.avg) - (a.cur - a.avg))[0];
+
+  
+  if (topW.length) {
+    const sav20 = topW.reduce((s, x) => s + x.mo * 0.2, 0);
+    tips.push({
+      id: 't_rev_sav',
+      html: `🎯 <strong>عاوز توفر ${fmt(sav20)} جنيه شهرياً</strong> (${fmt(sav20 * 6)} في 6 شهور)؟ جرّب تقليل أعلى 3 بنود متغيرة (<strong>${topW.map(x => esc(x.c)).join('، ')}</strong>) بنسبة 20% في <strong>تقرير #76 (مهندس التوفير العكسي)</strong>!`,
+      cta: '🎯 افتح تقرير #76 ←',
+      act: () => jumpToReportFromTipV97('reverse_savings_planner_v97')
+    });
+  }
+  if (topSpike) {
+    tips.push({
+      id: 't_spike',
+      html: `📈 <strong>انتبه:</strong> صرفك في <strong>${esc(topSpike.c)}</strong> هذا الشهر (${fmt(topSpike.cur)}) أعلى من متوسط آخر 6 شهور (${fmt(topSpike.avg)}) — اعرف السبب بالتفصيل في <strong>تقرير #72 (لماذا تغيّر صرفي؟)</strong>.`,
+      cta: '📖 افتح تقرير #72 ←',
+      act: () => jumpToReportFromTipV97('monthly_variance_story_v89')
+    });
+  }
+  tips.push(
+    { id: 't_car_save', html: '🚗 <strong>عاوز تعرف وفّرت كام بالظبط من بعد بيع العربية</strong> (مقارنة البنزين والصيانة والمواصلات قبل البيع بالمواصلات بعدها)؟ افتح <strong>تقرير #75</strong> واحسبها في ثانية!', cta: '⚖️ افتح تقرير #75 ←', act: () => jumpToReportFromTipV97('event_savings_impact_v97') },
+    { id: 't_var_story', html: '📖 <strong>عاوز ملخص سريع لآخر شهر؟</strong> <strong>تقرير #72 (Variance Story)</strong> بيكشفلك أكبر 5 أسباب رفعت مصاريفك وأكبر 3 بنود وفّرت فيها مقارنة بالشهر اللي فات.', cta: '📖 افتح تقرير #72 ←', act: () => jumpToReportFromTipV97('monthly_variance_story_v89') },
+    { id: 't_dti', html: '⛓️‍💥 <strong>هل تعرف نسبة عبء الديون من دخلك (DTI %)؟</strong> افتح <strong>تقرير #73</strong> لتعرف نسبتك الشهرية والتاريخ التقديري لتحررك الكامل من كل الديون والجمعيات.', cta: '📊 افتح تقرير #73 ←', act: () => jumpToReportFromTipV97('dti_debt_free_v89') },
+    { id: 't_creep', html: '📈 <strong>هل فواتيرك الثابتة (كهرباء، نت، غاز، موبايل) بتزيد كل سنة بدون ما تاخد بالك؟</strong> <strong>تقرير #74</strong> بيحسبلك معدل تضخم التزاماتك الثابتة والزيادة المطلوبة في المرتب للتعادل.', cta: '📈 افتح تقرير #74 ←', act: () => jumpToReportFromTipV97('fixed_bills_creep_v89') },
+    { id: 't_accrual', html: '🏦 <strong>بتجنّب مخصصات شهرية (Accrual)؟</strong> تابع رصيد كل مخصص فرعي وهل سحبك أسرع من التجنّيب في <strong>تقرير #71 (متابعة المخصصات التراكمية)</strong>.', cta: '🏦 افتح تقرير #71 ←', act: () => jumpToReportFromTipV97('accrual_sinking_v89') },
+    { id: 't_hidden', html: '🔍 <strong>فين بتروح الفلوس الصغيرة؟</strong> <strong>تقرير #50 (كاشف المصاريف الخفية)</strong> بيلقطلك المصاريف الصغيرة المتكررة اللي بتعمل رقم كبير في آخر السنة.', cta: '🔍 افتح تقرير #50 ←', act: () => jumpToReportFromTipV97('hidden_leaks') },
+    { id: 't_whatif', html: '🎛️ <strong>قبل ما تاخد قرار شراء كبير أو قسط جديد:</strong> جرّب <strong>تقرير #59 (محاكي السيناريوهات «ماذا لو؟»)</strong> عشان تشوف أثره على فائضك وسيولتك وثروتك لـ 5 سنين قدام.', cta: '🎛️ افتح تقرير #59 ←', act: () => jumpToReportFromTipV97('what_if_sim') },
+    { id: 't_cc_grace', html: '💳 <strong>استغل فترة السماح في كروت الائتمان صح!</strong> افتح <strong>تقرير #57 (دورة الكروت)</strong> لتعرف أنسب يوم للشراء وآخر موعد للسداد بدون فائدة.', cta: '💳 افتح تقرير #57 ←', act: () => jumpToReportFromTipV97('cc_cycle_tracker') },
+    { id: 't_aging', html: '⏳ <strong>مين عنده فلوس بقالها أكتر من 60 أو 90 يوم؟</strong> <strong>تقرير #60 (أعمار المعلّقات والديون)</strong> بيقسم السلف والديون لـ 30/60/90+ يوم بضغطة.', cta: '⏳ افتح تقرير #60 ←', act: () => jumpToReportFromTipV97('aging_debts') },
+    { id: 't_prices', html: '🛒 <strong>الأسعار زادت كام في السوبرماركت؟</strong> <strong>تقرير #64 (مقارنة الأسعار التاريخية للأصناف)</strong> بيورّيك تطور سعر كل صنف اشتريته ومين أرخص محل.', cta: '🛒 افتح تقرير #64 ←', act: () => jumpToReportFromTipV97('item_price_history') },
+    { id: 't_503020', html: '🎯 <strong>هل توزيع مرتبك قريب من قاعدة 50% أساسيات / 30% متغيرات / 20% ادخار؟</strong> شوف نسبتك الحقيقية عبر الشهور في <strong>تقرير #69</strong>.', cta: '🎯 افتح تقرير #69 ←', act: () => jumpToReportFromTipV97('rule_503020_v63') },
+    { id: 't_fire', html: '🔥 <strong>صندوق الطوارئ بتاعك يكفيك كام شهر؟</strong> شوف قدرتك على الصمود ومسار الحرية المالية في <strong>تقرير #43 (FIRE والطوارئ)</strong>.', cta: '🔥 افتح تقرير #43 ←', act: () => jumpToReportFromTipV97('fire_emergency') },
+    { id: 't_gold_fx', html: '🥇 <strong>هل ثروتك بتزيد فعلاً ولا التضخم بياكلها؟</strong> <strong>تقرير #63 (القيمة الحقيقية بالذهب والدولار)</strong> بيقيس ثروتك بالجرامات والدولار.', cta: '📈 افتح تقرير #63 ←', act: () => jumpToReportFromTipV97('real_value_fx_gold') },
+    { id: 't_scorecard', html: '🏆 <strong>عاوز بطاقة تقييم شاملة لصحتك المالية عبر كل السنوات في صفحة واحدة؟</strong> افتح <strong>تقرير #70 (بطاقة الأداء المالي الشاملة)</strong>.', cta: '🏆 افتح تقرير #70 ←', act: () => jumpToReportFromTipV97('cfo_scorecard_v63') },
+
+    
+    { id: 'f_calc', html: '🧮 <strong>هل تعلم؟</strong> تقدر تكتب أي عملية حسابية مثل <code>7*12+20</code> أو <code>(150+250)/2</code> مباشرة داخل أي خانة مبلغ في السيستم كله وتتحسب تلقائياً!', cta: '➕ جرّب في القيود ←', act: () => { dismissSmartTipBannerV97(); openTab('entry'); } },
+    { id: 'f_ac', html: '⚡ <strong>هل تعلم؟</strong> أول ما تكتب أول حرفين من بيان متكرر، <strong>الإكمال التلقائي (Excel)</strong> يكملك الجملة و<strong>يملأ لك الحساب والفرعي والبنك تلقائياً</strong> لو الحساب فاضي!', cta: '➕ افتح القيود ←', act: () => { dismissSmartTipBannerV97(); openTab('entry'); } },
+    { id: 'f_sms', html: '📝 <strong>هل تعلم؟</strong> تقدر تلصق حتى <strong>25 رسالة بنك أو إنستاباي مرة واحدة</strong> في زر «📝 قيد من نص / SMS»، وكل رسالة تتحول لقيد هولد مستقل ومترجم إنجليزي مع حفظ النص الأصلي للمقارنة!', cta: '📝 افتح قيد من SMS ←', act: () => { dismissSmartTipBannerV97(); openTab('entry'); setTimeout(openTextSmsToJvModalV89, 100); } },
+    { id: 'f_split', html: '✂️ <strong>هل تعلم؟</strong> لما تدفع فاتورة مشتركة أو بالنيابة عن حد، زر <strong>«✂️ تقسيم / بالنيابة»</strong> يسجّل نصيبك بكامل تحليله ونصيب الآخرين أوتوماتيك على <code>I.O.U</code> بالاسم والمبلغ فقط!', cta: '✂️ جرّب التقسيم ←', act: () => { dismissSmartTipBannerV97(); openTab('entry'); setTimeout(openSplitPayOnBehalfModalV93, 120); } },
+    { id: 'f_std', html: '🧹 <strong>هل تعلم؟</strong> تقدر توحّد شروحات القيود المتشابهة في أي حساب (مثل <code>Pay For Gam3eya 01/012</code>) مع معاينة وتصدير Excel ونسخة أمان Drive من زر <strong>«🧹 توحيد الشروحات»</strong>!', cta: '🧹 افتح الأداة ←', act: () => { dismissSmartTipBannerV97(); openDescStandardizerModalV93(); } },
+    { id: 'f_plan_jv', html: '⚡ <strong>هل تعلم؟</strong> في «خطة المرتب»، زر <strong>⚡</strong> بجانب كل بند يحوّله لقيد يومية مترجم إنجليزي ويعلّم «تم ✓» تلقائياً، وزر <strong>↕️ ترتيب الصفوف</strong> ينقل أي رد مخصص موجب داخل المصروفات!', cta: '📅 افتح خطة المرتب ←', act: () => { dismissSmartTipBannerV97(); openTab('plan'); } },
+    { id: 'f_plan_flt', html: '👁️ <strong>هل تعلم؟</strong> في «خطة المرتب» تقدر تخفي كل البنود الصفرية وكل اللي اتدفع بضغطة على <strong>«👁️ إخفاء الصفر»</strong> و<strong>«☑️ إخفاء اللي تم»</strong> بدون أي تأثير على الإجماليات!', cta: '📅 افتح خطة المرتب ←', act: () => { dismissSmartTipBannerV97(); openTab('plan'); } },
+    { id: 'f_colvis', html: '👁️ <strong>هل تعلم؟</strong> زر <strong>«👁️ الأعمدة»</strong> فوق أي جدول يخليك تخفي الأعمدة غير المهمة على الموبايل مع بقائها ظاهرة كاملة على اللابتوب!', cta: '⚖️ جرّب في المطابقة ←', act: () => { dismissSmartTipBannerV97(); openTab('alloc'); } },
+    { id: 'f_bank_diff', html: '🔍 <strong>هل تعلم؟</strong> في «البنوك والكروت»، الضغط على كارت <strong>«الفرق Diff»</strong> يفتح شاشة الفروق المباشرة بتسامح ±3 أيام مع ترحيل عمولات البنك دفعة واحدة وإظهار المتجاهل!', cta: '🏦 افتح البنوك ←', act: () => { dismissSmartTipBannerV97(); openTab('banks'); } },
+    { id: 'f_mclose', html: '✅ <strong>هل تعلم؟</strong> آخر كل شهر، <strong>معالج إقفال الشهر (5 لمبات حية)</strong> بيفحصلك الكاش والبنوك والهولد والمخصصات والخطة، وبضغطة ياخد نسخة Drive ويقفل الفترة ويقلب للشهر الجديد!', cta: '✅ افتح المعالج ←', act: () => { dismissSmartTipBannerV97(); openMonthlyClosingChecklistModalV60(); } },
+    { id: 'f_bday_age', html: '🎂 <strong>هل تعلم؟</strong> في «التذكيرات» و«يومي والأجندة»، أضف تاريخ الميلاد أو بداية المناسبة ليحسبلك السيستم السن تلقائياً (<code>🎂 يتم X سنة</code>) ويحدّثه أوتوماتيك كل سنة!', cta: '🔔 افتح التذكيرات ←', act: () => { dismissSmartTipBannerV97(); openTab('reminders'); } },
+    { id: 'f_zoom_fw', html: '🖥️ <strong>هل تعلم؟</strong> السيستم يحفظ نسبة <strong>الزوم (70%–100%)</strong> منفصلة للموبايل واللابتوب والشاشة الكبيرة تلقائياً، ومع وضع <strong>«↔️ ملء الشاشة»</strong> يختفي أي فراغ جانبي!', cta: '🔍 افتح الزوم ←', act: () => { dismissSmartTipBannerV97(); openDisplayScalePopoverV86(); } },
+    { id: 'f_manual_mode', html: '☕ <strong>هل تعلم؟</strong> لو عندك 10 قيود ورا بعض، حوّل الوضع بالأعلى إلى <strong>«☕ يدوي (Manual)»</strong> فكل قيد يتحفظ في ثانية واحدة، وفي الآخر اضغط <strong>🧮 احسب</strong> مرة واحدة!', cta: '➕ افتح القيود ←', act: () => { dismissSmartTipBannerV97(); openTab('entry'); } },
+    { id: 'f_transcript', html: '📜 <strong>هل تعلم؟</strong> أي فويس أو ريسيت أو رسالة SMS بيتحفظ تفريغها الحرفي الأصلي، وتقدر تقارن الصوت أو الصورة الأصلية بالتفريغ جنباً إلى جنب من داخل <strong>👁️ عرض #JV</strong>!', cta: '📎 افتح المرفقات ←', act: () => { dismissSmartTipBannerV97(); openTab('attach'); } },
+    { id: 'f_shortcuts', html: '⌨️ <strong>هل تعلم؟</strong> اختصارات السرعة على اللابتوب: <code>Ctrl+K</code> لفتح أي شاشة/تقرير • <code>Ctrl+Shift+F</code> للبحث في 55 ألف صف • <code>F3</code> لآخر مدخلاتك • <code>Alt+Shift+C</code> لتعديل حالة الحروف الإنجليزية!', cta: '🔍 جرّب Ctrl+K ←', act: () => { dismissSmartTipBannerV97(); if (typeof openQuickJumpModal === 'function') openQuickJumpModal(); } },
+    { id: 'f_offline', html: '📴 <strong>هل تعلم؟</strong> تقدر تسجّل قيودك وتصوّر ريسيتاتك وتسجّل فويساتك وتعلّم «تم» في خطة المرتب وتكتب نوتس <strong>أوفلاين 100%</strong> مشفّرة بـ AES-256 وتتزامن تلقائياً أول ما يرجع النت!', cta: '🗒️ افتح الملاحظات ←', act: () => { dismissSmartTipBannerV97(); openTab('notes'); } }
+  );
+
+  STATE._v97TipPool = tips;
+  return tips;
+};
+
+
+showNextSmartTipV97 = function(forceShow) {
+  if (!STATE.unlocked) return;
+  if (!forceShow && !isSmartTipsEnabledV97()) return;
+  const freq = getSmartTipsFreqV97();
+  const todayStr = localDateIsoV76();
+  if (!forceShow && freq === 'daily') {
+    try { if (localStorage.getItem(SMART_TIPS_LAST_DAY_V97) === todayStr) return; } catch (e) {}
+  }
+
+  const pool = STATE._v97TipPool.length ? STATE._v97TipPool : buildSmartTipsPoolV97();
+  if (!pool.length) return;
+
+  let seenIds = [];
+  try { seenIds = JSON.parse(localStorage.getItem(SMART_TIPS_QUEUE_LS_V99) || '[]'); } catch (e) {}
+  if (!Array.isArray(seenIds)) seenIds = [];
+  let unseen = pool.filter(t => !seenIds.includes(t.id));
+  if (!unseen.length) {
+    seenIds = [];
+    unseen = pool.slice();
+  }
+  
+  const pickIdx = Math.floor(Math.random() * unseen.length);
+  const tip = unseen[pickIdx];
+  seenIds.push(tip.id);
+  try {
+    localStorage.setItem(SMART_TIPS_QUEUE_LS_V99, JSON.stringify(seenIds));
+    localStorage.setItem(SMART_TIPS_LAST_DAY_V97, todayStr);
+  } catch (e) {}
+
+  STATE._v97CurTipAct = tip.act;
+  const ban = document.getElementById('smartTipsBannerV97');
+  if (!ban) return;
+  ban.innerHTML = `
+    <div class="v97-tips-txt">${tip.html}</div>
+    <div class="btn-group" style="flex-shrink:0">
+      <button type="button" class="btn btn-primary btn-sm" onclick="if(STATE._v97CurTipAct)STATE._v97CurTipAct()">${esc(tip.cta)}</button>
+      <button type="button" class="btn btn-sm" onclick="showNextSmartTipV97(true)" title="عرض تلميح آخر (${seenIds.length}/${pool.length})">💡 تلميح آخر (${seenIds.length}/${pool.length})</button>
+      <button type="button" class="btn btn-sm" style="padding:2px 8px" onclick="dismissSmartTipBannerV97()" title="إخفاء مؤقتاً (يمكن إيقافها دائماً من الضبط)">✕</button>
+    </div>`;
+  ban.style.display = 'flex';
+};
+
+
+const _v98ApplyBootV99 = applyBootPayload;
+applyBootPayload = function(res) {
+  _v98ApplyBootV99(res);
+  try {
+    syncFullWidthUiV99();
+    applyDisplayTypographyV86(loadDisplayTypoPrefsV86());
+  } catch (e) {}
+};
+(function initV99Display() {
+  try {
+    syncFullWidthUiV99();
+    applyDisplayTypographyV86(loadDisplayTypoPrefsV86());
+  } catch (e) {}
+})();
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window._v75BypassUnload = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

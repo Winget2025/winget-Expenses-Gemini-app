@@ -3021,6 +3021,41 @@
     }
     .v97-pill-chk.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
+  
+     
+    #sec-plan .plan-layout > .plan-table-col {
+      min-width: 0 !important; width: 100% !important; max-width: 100% !important;
+      display: flex; flex-direction: column;
+    }
+    #sec-plan .plan-layout > .plan-table-col > .table-wrap { width: 100% !important; max-width: 100% !important; }
+     
+    .v98-cc-item { position: relative; transition: transform .12s, box-shadow .12s; }
+    .v98-cc-item.v98-cc-dragging { opacity: .48; transform: scale(.98); }
+    .v98-cc-item.v98-cc-over { outline: 2px dashed var(--primary); outline-offset: 2px; }
+    .v98-cc-drag-grip {
+      cursor: grab; color: var(--muted); font-size: 12px; padding: 0 3px;
+      user-select: none; margin-inline-end: 3px; opacity: .75;
+    }
+    .v98-cc-drag-grip:hover { color: var(--primary); opacity: 1; }
+    .v98-cc-bottom-bar {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 8px; padding: 4px 10px; border-radius: 8px;
+      background: var(--surface); border: 1.5px dashed var(--border);
+      color: var(--muted); font-size: 11px; font-weight: 800;
+      cursor: ns-resize; touch-action: none; user-select: none;
+    }
+    .v98-cc-bottom-bar:hover, .v98-cc-bottom-bar.dragging {
+      border-color: var(--primary); color: var(--primary); background: var(--primary-soft);
+    }
+     
+    .card.v98-plain-folded { height: auto !important; min-height: 0 !important; resize: none !important; overflow: hidden !important; align-self: start !important; }
+    .card.v98-plain-folded > :not(.v98-plain-hdr) { display: none !important; }
+    .v98-plain-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .card.v98-plain-folded > .v98-plain-hdr { margin-bottom: 0 !important; }
+    .filter-fold-btn-v98 { font-weight: 800 !important; padding: 3px 8px !important; font-size: 11.5px !important; }
+
   </style>
 </head>
 <body>
@@ -3081,7 +3116,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v97</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v98</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -3468,7 +3503,7 @@
           <div class="card-hdr">
             <h3>📋 <span data-i18n="db_hdr">قاعدة البيانات اليومية</span></h3>
             <div class="btn-group no-print">
-              <button type="button" class="card-fold-btn no-print" onclick="toggleFilterBox('dbFilterBox',this)" title="طي / إظهار الفلاتر">▾</button>
+              <button type="button" class="btn btn-sm filter-fold-btn-v98 no-print" onclick="toggleFilterBox('dbFilterBox',this)" title="طي / إظهار شريط الفلاتر">▾ فلاتر</button>
               <button type="button" class="btn btn-sm" id="dbFindUnmergedBtn" onclick="openUnmergedJVsModal()" title="فحص وعرض أي حركات متوازنة على نفس التاريخ بأرقام JV مختلفة وتحتاج للدمج">🔎 قيود تحتاج دمج</button>
               <button type="button" class="btn btn-sm" style="background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:800" onclick="openDescStandardizerModalV93()" title="استكشاف وتوحيد شروحات القيود المتشابهة في نفس الحساب مع الترقيم التسلسلي والمعاينة والتصدير لـ Excel قبل التنفيذ">🧹 توحيد الشروحات</button>
               <button class="btn btn-sm" id="dbMergeSelBtn" style="opacity:.65" onclick="mergeSelectedDbRows()" title="حدّد سطرين أو أكثر بأرقام JV مختلفة لدمجهم في قيد واحد">🔗 <span data-i18n="btn_merge_sel">دمج المحدد في قيد</span> <span id="dbMergeSelCnt">(0)</span></button>
@@ -3528,7 +3563,7 @@
           <div class="card-hdr">
             <h3>⚖️ <span data-i18n="alloc_hdr">مطابقة وتسوية الأرصدة (Allocation)</span></h3>
             <div class="btn-group no-print">
-              <button type="button" class="card-fold-btn no-print" onclick="toggleFilterBox('allocFilterBox',this)" title="طي / إظهار الفلاتر">▾</button>
+              <button type="button" class="btn btn-sm filter-fold-btn-v98 no-print" onclick="toggleFilterBox('allocFilterBox',this)" title="طي / إظهار شريط الفلاتر">▾ فلاتر</button>
               <button class="btn btn-primary btn-sm" onclick="executeAllocationUI(false)">✅ <span data-i18n="btn_alloc_exec">مطابقة المحدد</span></button>
               <button class="btn btn-danger btn-sm" onclick="unallocateSelectedUI()">🔓 فك المطابقة</button>
               <button class="btn btn-warn btn-sm" onclick="executeAllocationUI(true)">⚡ <span data-i18n="btn_alloc_settle">مطابقة + تسوية فرق Short&amp;Over</span></button>
@@ -3696,6 +3731,8 @@
             </div>
           </div>
           <div class="kpi-grid" id="bankKpis"></div>
+          <div id="bankLiveDiffAlertV98" class="alert-item alert-danger no-print" style="display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;border:1.5px solid #dc2626"></div>
+          <div id="bankInlineDiffPanelV98" class="card" style="display:none;background:var(--surface-2);border:1.5px solid var(--warning);margin-bottom:10px;padding:10px 12px"></div>
           <div id="ccReconCard" class="card" style="display:none;background:var(--surface-2);border:1.5px solid var(--border);margin-bottom:10px;padding:10px 12px"></div>
           <div class="table-wrap">
             <table id="bankTable"><thead><tr><th style="width:32px" data-nosort="1"><input type="checkbox" id="bkChkAll" onchange="document.querySelectorAll('.bk-row-chk').forEach(c=&gt;c.checked=this.checked);updateBankSelCount()"></th><th id="bkPuThV84" style="width:46px" title="حالة كشف البنك: P = Paid / U = Unsettled">P/U</th><th>#</th><th data-i18n="col_date">التاريخ</th><th data-i18n="col_desc">البيان</th><th id="bkColDHdr"></th><th id="bkColEHdr"></th><th data-i18n="col_net">الصافي</th><th data-i18n="col_balance">الرصيد</th><th data-i18n="col_indb">بالقاعدة</th><th data-i18n="col_jv">رقم القيد</th><th data-nosort="1" data-i18n="col_actions">إجراءات</th></tr></thead><tbody id="bankBody"></tbody><tfoot id="bankFoot"></tfoot></table>
@@ -3738,7 +3775,7 @@
             <h3>📅 <span data-i18n="plan_hdr">خطة توزيع المرتب الشهرية</span></h3>
             <div class="btn-group no-print">
               <select id="planMonthSel" style="width:190px" onchange="renderPlanMonth()"></select><button type="button" class="btn btn-sm" id="planMonthSortBtnV81" style="margin-inline-start:6px;padding:3px 7px" onclick="toggleDropdownSortOrderV81('planMonthSel', this)" title="عكس ترتيب قائمة الشهور (تصاعدي ⇄ تنازلي)">⇅</button>
-              <button type="button" class="card-fold-btn no-print" onclick="toggleFilterBox('planAddFormBox',this)" title="طي / إظهار شريط الإضافة">▾</button>
+              <button type="button" class="btn btn-sm filter-fold-btn-v98 no-print" onclick="toggleFilterBox('planAddFormBox',this)" title="طي / إظهار شريط إضافة بند">▾ إضافة</button>
               <button type="button" class="btn btn-sm" style="background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:800" onclick="openAddPlanDividerModal()" title="إضافة عنوان فاصل قبل أو بعد أي بند تختاره من القائمة (أو بالضغط على السطر أولاً)">➖ إضافة فاصل</button>
               <button type="button" class="btn btn-primary btn-sm" id="planSmartForecastBtnV60" onclick="openSmartPlanForecastModalV60()" title="توقّع ذكي لخطة المرتب مبني على سلوكك الفعلي وتاريخ صرفك ومواسمك وموازنتك وتذكيراتك — كل الأرقام قابلة للتعديل قبل الحفظ" style="background:linear-gradient(135deg,#6366f1,#2563eb);border-color:#4f46e5;color:#fff;font-weight:800">🔮 توقع ذكي</button>
               <button type="button" class="btn btn-sm" onclick="openImportBudgetToPlanModal()">📥 قراءة من الموازنة</button>
@@ -3770,7 +3807,7 @@
             <span id="planFilterStatusLblV90" style="font-size:11px;font-weight:800;color:var(--muted)"></span>
           </div>
           <div class="plan-layout">
-            <div class="table-wrap"><table id="planTable"><thead><tr><th style="width:50px" data-i18n="col_done">تم</th><th data-i18n="col_section">القسم</th><th data-i18n="col_item">البند</th><th>الدفع (كاش/تحويل)</th><th data-i18n="col_planned">المبلغ</th><th style="width:110px" data-i18n="col_actions">إجراءات</th></tr></thead><tbody id="planBody"></tbody><tfoot id="planFoot"></tfoot></table></div>
+            <div class="plan-table-col" style="min-width:0;width:100%"><div class="table-wrap"><table id="planTable"><thead><tr><th style="width:50px" data-i18n="col_done">تم</th><th data-i18n="col_section">القسم</th><th data-i18n="col_item">البند</th><th>الدفع (كاش/تحويل)</th><th data-i18n="col_planned">المبلغ</th><th style="width:110px" data-i18n="col_actions">إجراءات</th></tr></thead><tbody id="planBody"></tbody><tfoot id="planFoot"></tfoot></table></div></div>
             <div class="plan-side-box" id="planCashTransferBox"></div>
           </div>
         </div>
@@ -4140,7 +4177,7 @@
           <div id="chartHighlightBar" class="alert-item alert-info no-print" style="display:none;margin-bottom:8px;justify-content:space-between;align-items:center"></div>
           <div class="two-col" id="chartsTwoColWrap">
             <div id="mainChartBox" style="height:380px;min-height:360px;position:relative;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;resize:both;overflow:hidden"><canvas id="mainAnalyticsChart"></canvas></div>
-            <div class="table-wrap" style="max-height:360px"><table id="chartDataTable"><thead><tr><th data-i18n="col_item">البند</th><th data-i18n="col_total">الإجمالي</th><th data-i18n="col_tx_cnt">العدد</th><th data-i18n="col_pct">%</th></tr></thead><tbody id="chartDataBody"></tbody><tfoot id="chartDataFoot"></tfoot></table></div>
+            <div style="min-width:0;width:100%"><div class="table-wrap" style="max-height:360px"><table id="chartDataTable"><thead><tr><th data-i18n="col_item">البند</th><th data-i18n="col_total">الإجمالي</th><th data-i18n="col_tx_cnt">العدد</th><th data-i18n="col_pct">%</th></tr></thead><tbody id="chartDataBody"></tbody><tfoot id="chartDataFoot"></tfoot></table></div></div>
           </div>
         </div>
       </section>
@@ -4336,7 +4373,7 @@
 
           <div id="msub-query" class="m-sub">
             <div style="margin-bottom:6px;display:flex;gap:6px;flex-wrap:wrap" class="no-print">
-              <button type="button" class="card-fold-btn no-print" onclick="toggleFilterBox('maintFilterBox',this)" title="طي / إظهار فلاتر قاعدة البيانات">▾</button>
+              <button type="button" class="btn btn-sm filter-fold-btn-v98 no-print" onclick="toggleFilterBox('maintFilterBox',this)" title="طي / إظهار فلاتر قاعدة البيانات">▾ فلاتر</button>
               <button class="btn btn-sm btn-primary" onclick="runAutoSubUI(false)">🧠 معاينة ملء الحسابات الفرعية تلقائياً</button>
               <button class="btn btn-sm btn-warn" onclick="runAutoSubUI(true)">⚡ تطبيق ملء الحسابات الفرعية على Database</button>
               <button class="btn btn-sm" onclick="runAutoJvGroupUI(false)">🔗 معاينة تجميع القيود (قواعدك الـ 10)</button>
@@ -4862,7 +4899,7 @@
 
               <div class="card" id="otaSettingsRowV50" data-card-id="setCardOtaUpdateV81" style="display:none;margin:0;background:var(--surface-2);border:1.5px solid var(--primary)">
                 <h4 style="margin:0 0 8px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</h4>
-                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v97</div>
+                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v98</div>
                 <div class="btn-group">
                   <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
                   <button type="button" class="btn btn-warn btn-sm" id="otaRollbackBtnV50" style="display:none" onclick="rollbackOtaUpdateV50()">↩️ الرجوع للنسخة السابقة</button>
@@ -5104,7 +5141,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم والتواريخ والأرقام ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v97)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v98)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field v72-btn-field" data-v72-btn-field="1" data-fkey="set_save_col_style" style="justify-content:flex-end"><button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -6113,7 +6150,7 @@ async function triggerPwaInstall() {
             return doneOk(res);
           } catch (e) {}
         }
-        doneOk({ version: '97', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk({ version: '98', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async (pw, deviceId, username) => {
         const cleanUser = String(username || '').trim().toLowerCase();
@@ -6313,7 +6350,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v97', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v98', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -6370,7 +6407,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v97', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v98', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -11021,6 +11058,7 @@ function applyColStyleVars() {
 }
 function applySmartCellStyling() {
   document.querySelectorAll('table:not(#entryLinesTable):not(#mxTable) tbody td').forEach(td => {
+    if (td.dataset.keepColor === '1') return;
     if (td.querySelector('button, input, select')) return;
     const txt = (td.textContent || '').trim();
     if (!txt || txt === '—' || txt === '-') return;
@@ -17933,13 +17971,14 @@ function drillPlanCard(cardIdx) {
   const m = document.getElementById('planMonthSel')?.value || '';
   const raw = (STATE.planData && STATE.planData.rows || []).filter(r => r.month === m && !isLegacyPlanSubtotalRow(r.item));
   let title = '', list = [];
-  if (cardIdx === 0) { title = `بنود الإيرادات في (${m})`; list = raw.filter(r => r.section === 'Income' || r.amount > 0); }
-  else if (cardIdx === 1) { title = `بنود المصروفات في (${m})`; list = raw.filter(r => !(r.section === 'Income' || r.amount > 0)); }
-  else if (cardIdx === 2) { title = `المطلوب سحبه كاش في (${m})`; list = raw.filter(r => !(r.section === 'Income' || r.amount > 0) && r.payMethod === 'كاش'); }
-  else if (cardIdx === 3) { title = `المطلوب للتحويل/إنستاباي في (${m})`; list = raw.filter(r => !(r.section === 'Income' || r.amount > 0) && r.payMethod !== 'كاش'); }
-  else { title = `البنود المنفّذة (✓) في (${m})`; list = raw.filter(r => !(r.section === 'Income' || r.amount > 0) && r.paid); }
+  const _isIncD98 = r => (r.section === 'Income') || (!r.section && Number(r.amount) > 0);
+  if (cardIdx === 0) { title = `بنود الإيرادات في (${m})`; list = raw.filter(_isIncD98); }
+  else if (cardIdx === 1) { title = `بنود المصروفات في (${m})`; list = raw.filter(r => !_isIncD98(r)); }
+  else if (cardIdx === 2) { title = `المطلوب سحبه كاش في (${m})`; list = raw.filter(r => !_isIncD98(r) && r.payMethod === 'كاش'); }
+  else if (cardIdx === 3) { title = `المطلوب للتحويل/إنستاباي في (${m})`; list = raw.filter(r => !_isIncD98(r) && r.payMethod !== 'كاش'); }
+  else { title = `البنود المنفّذة (✓) في (${m})`; list = raw.filter(r => !_isIncD98(r) && r.paid); }
 
-  const tot = list.reduce((s, r) => s + Math.abs(Number(r.amount) || 0), 0);
+  const tot = list.reduce((s, r) => s + (cardIdx === 0 ? (Number(r.amount) || 0) : -(Number(r.amount) || 0)), 0);
   showDrilldownModal(
     title,
     `📌 عدد البنود المجمّعة: <strong>${list.length}</strong> بند • الإجمالي = <strong>${fmt(tot)}</strong>`,
@@ -18391,8 +18430,8 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '97');
-    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '97';
+    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '98');
+    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '98';
     const verTxt = (window.__WINGET_STANDALONE__ && srvVer && cliVer && srvVer !== cliVer)
       ? (STATE.lang === 'en' ? `UI v${cliVer} / API v${srvVer}` : `واجهة v${cliVer} / سيرفر v${srvVer}`)
       : (`${baseTxt} v${cliVer}`);
@@ -21295,7 +21334,7 @@ function openPushPlanToBudgetModal() {
   if (!planM) return toast('اختر شهر خطة المرتب أولاً', true);
   const guessP = guessPeriodFromPlanLabel(planM);
   const expItems = (STATE.planData?.rows || []).filter(r =>
-    r.month === planM && !isPlanCustomDivider(r) && !isLegacyPlanSubtotalRow(r.item) && !(r.section === 'Income' || r.amount > 0) && Math.abs(r.amount) > 0
+    r.month === planM && !isPlanCustomDivider(r) && !isLegacyPlanSubtotalRow(r.item) && !(r.section === 'Income' || (!r.section && Number(r.amount) > 0)) && Number(r.amount) < 0
   );
   if (!expItems.length) return toast('لا توجد بنود مصروفات ذات قيم في هذه الخطة لتحويلها للموازنة', true);
 
@@ -31779,7 +31818,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 97;
+const WINGET_LOCAL_APP_VER_V50 = 98;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -34197,8 +34236,8 @@ function renderPlanVsActualReportV60() {
   let pInc = 0, aInc = 0, pExp = 0, aExp = 0;
   const rowsOut = [];
   planRows.forEach(r => {
-    const isInc = (r.section === 'Income' || r.amount > 0);
-    const pl = Math.abs(Number(r.amount) || 0);
+    const isInc = (r.section === 'Income' || (!r.section && Number(r.amount) > 0));
+    const pl = isInc ? (Number(r.amount) || 0) : -(Number(r.amount) || 0);
     const ac = Math.round(findActualForItem(r.item, isInc) * 100) / 100;
     if (isInc) { pInc += pl; aInc += ac; } else { pExp += pl; aExp += ac; }
     const diff = isInc ? (ac - pl) : (pl - ac); 
@@ -35462,7 +35501,7 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = (document.documentElement.dir === 'ltr' || document.documentElement.dir === 'rtl') ? document.documentElement.dir : (STATE.lang === 'en' ? 'ltr' : 'rtl');
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V97 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V98 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
   downloadBlobOrTextUniversalV75(`${filename}_${localDateIsoV76()}.xls`, 'application/vnd.ms-excel', '\ufeff' + html);
   toast('📥 تم تصدير التقرير الكامل إلى Excel بالألوان');
 };
@@ -36595,7 +36634,7 @@ async function revokeAllSessionsUI() {
       }
     });
     if (window.console && typeof console.log === 'function') {
-      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V97)', 'color:#dc2626;font-size:16px;font-weight:900');
+      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V98)', 'color:#dc2626;font-size:16px;font-weight:900');
       console.log('%cلا تلصق أي كود هنا من أي شخص مجهول. السيرفر محمي ببوابة Zero-Trust ولا يقبل أي طلب بدون توقيع جلسة مشفّر.', 'color:#1e3a8a;font-size:12px;font-weight:700');
     }
   } catch (e) {}
@@ -47806,7 +47845,7 @@ openAddPlanDividerModal = function() {
 
   const itemOpts = rows.map(r => {
     const isDiv = isPlanCustomDivider(r);
-    const isInc = !isDiv && (r.section === 'Income' || r.amount > 0);
+    const isInc = !isDiv && (r.section === 'Income' || (!r.section && Number(r.amount) > 0));
     const secLbl = isDiv ? 'فاصل' : (isInc ? 'إيراد' : 'مصروف');
     const secAttr = isDiv ? (String(r.section).includes('Income') ? 'Income' : 'Expense') : (isInc ? 'Income' : 'Expense');
     const selAttr = (preSelRn && Number(r.rowNum) === preSelRn) ? 'selected' : '';
@@ -47903,7 +47942,7 @@ function openPlanRowToJvModalV93(r) {
   const amtAbs = Math.abs(Number(r.amount) || 0);
   if (amtAbs <= 0) return toast('⚠️ هذا البند قيمته صفر — أدخل مبلغاً أولاً ثم حوّله لقيد', true);
 
-  const isInc = (r.section === 'Income' || Number(r.amount) > 0);
+  const isInc = (r.section === 'Income' || (!r.section && Number(r.amount) > 0));
   const savedMap = getPlanToJvMapV93();
   const prevCfg = savedMap[String(r.item || '').trim()] || null;
   const budMapRes = (typeof resolvePlanItemToCoa === 'function') ? resolvePlanItemToCoa(r.item) : { mapped: '' };
@@ -47984,7 +48023,7 @@ async function executePlanRowToJvV93(destMode) {
   savePlanToJvMapEntryV93(r.item, { category, subCategory, bankAccount });
   closeModal();
 
-  const isInc = (r.section === 'Income' || Number(r.amount) > 0);
+  const isInc = (r.section === 'Income' || (!r.section && Number(r.amount) > 0));
   const section = isInc ? 'Income' : 'Expense';
   let prepared = null;
 
@@ -48870,9 +48909,9 @@ function buildPlanTargetsByCoaForMonthV94(monthStr) {
   let unpaidSum = 0, unpaidCnt = 0;
   pd.rows.forEach(r => {
     if (r.month !== planMonthLabel || isPlanCustomDivider(r) || isLegacyPlanSubtotalRow(r.item)) return;
-    if (r.section === 'Income' || Number(r.amount) > 0) return;
-    const a = Math.abs(Number(r.amount) || 0);
-    if (a <= 0) return;
+    if (r.section === 'Income' || (!r.section && Number(r.amount) > 0)) return;
+    const a = -(Number(r.amount) || 0);
+    if (Math.abs(a) < 0.0001) return;
     if (!r.paid) { unpaidSum += a; unpaidCnt++; }
     const res = resolvePlanItemToCoa(r.item);
     const key = (res && res.mapped) ? res.mapped : r.item;
@@ -49466,7 +49505,7 @@ function insertCalcOpV96(el, op) {
   updateCalcBarPreviewV96(el);
 }
 
-function commitInlineCalcV96(el, keepFocus) {
+function commitInlineCalcV96(el, keepFocus, skipChangeEvent) {
   if (!el || el.dataset.calcNum !== '1') return false;
   const raw = String(el.value || '').trim();
   if (!raw) return false;
@@ -49474,23 +49513,32 @@ function commitInlineCalcV96(el, keepFocus) {
   if (hasMathOperatorsV96(norm)) {
     const res = safeEvalMathExprV96(norm);
     if (Number.isFinite(res)) {
-      
       const keepPlus = (el.id === 'planNewAmt' && raw.startsWith('+') && res > 0);
       el.value = (keepPlus ? '+' : '') + String(res);
       el.dispatchEvent(new Event('input', { bubbles: true }));
-      el.dispatchEvent(new Event('change', { bubbles: true }));
+      if (!skipChangeEvent) el.dispatchEvent(new Event('change', { bubbles: true }));
       updateCalcBarPreviewV96(el);
       if (keepFocus) { try { el.focus(); } catch (e) {} }
       return true;
     }
   } else if (norm !== raw) {
-    
     el.value = norm.replace(/,/g, '');
     el.dispatchEvent(new Event('input', { bubbles: true }));
-    el.dispatchEvent(new Event('change', { bubbles: true }));
+    if (!skipChangeEvent) el.dispatchEvent(new Event('change', { bubbles: true }));
   }
   return false;
 }
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el && el.dataset && el.dataset.calcNum === '1') commitInlineCalcV96(el, false, true);
+}, true);
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S' || e.key === 'س')) {
+    if (_activeCalcElV96) commitInlineCalcV96(_activeCalcElV96, false, false);
+  }
+}, true);
 
 document.addEventListener('focusin', e => {
   const el = e.target;
@@ -49546,6 +49594,7 @@ document.addEventListener('pointerdown', e => {
 
 function isDateOrPeriodInputV96(el) {
   if (!el || el.tagName !== 'INPUT') return false;
+  if (/^(checkbox|radio|button|submit|range|file|color|hidden)$/i.test(el.type || '')) return false;
   
   if (el.id && /^(copyTargetMonth|planNewItem|epItem|pdTitleInp)$/i.test(el.id)) return false;
   if (el.type === 'date' || el.type === 'month') return true;
@@ -49612,6 +49661,7 @@ function attachMobileTouchTableHandlesV96(root) {
       }
     } catch (e) {}
 
+    if (typeof ensureSafeTableParentV98 === 'function') ensureSafeTableParentV98(tw);
     const bar = document.createElement('div');
     bar.className = 'v96-tbl-touch-resize no-print';
     bar.innerHTML = `<span>⬍ اسحب بإصبعك لتكبير/تصغير ارتفاع الجدول</span><button type="button" class="v96-ttr-btn" data-act="toggle">⤢ فرد / عادي</button>`;
@@ -50195,6 +50245,7 @@ function attachColVisButtonsEverywhereV97(root) {
     if (ths.length < 2) return;
     resolveTableUidV97(tbl, idx);
 
+    if (typeof ensureSafeTableParentV98 === 'function') ensureSafeTableParentV98(tw);
     if (!tw.previousElementSibling || !tw.previousElementSibling.classList.contains('v97-colvis-bar')) {
       const bar = document.createElement('div');
       bar.className = 'v97-colvis-bar no-print';
@@ -50383,8 +50434,9 @@ function toggleEventImpactCatV97(catName) {
 
 function renderEventSavingsImpactReportV97() {
   const head = document.getElementById('repHead'), body = document.getElementById('repBody'), foot = document.getElementById('repFoot');
-  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
   const st = initEventImpactStateV97();
+  if (banner) banner.textContent = `⚖️ تقرير #75: أثر القرارات والتوفير (قبل ⇄ بعد ${fmtPeriodUI(st.eventMonth)}) — ${st.preset === 'car' ? '🚗 مقارنة بيع العربية والمواصلات' : st.cats.length + ' حساب محدد'}`;
   const allExp = ((STATE.meta && STATE.meta.coa) || []).filter(c => c.type === 'Expenses').map(c => c.name);
   const selSet = new Set(st.cats);
 
@@ -50467,11 +50519,11 @@ function renderEventSavingsImpactReportV97() {
     <td><a class="jv-jump-link" onclick="openReportTxDrilldownV61('تفاصيل ${jsEsc(x.cat)}',{category:'${jsEsc(x.cat)}'})"><strong>${esc(x.cat)}</strong></a></td>
     <td class="num">${fmt(x.bAvg)}</td>
     <td class="num">${fmt(x.aAvg)}</td>
-    <td class="num" style="font-weight:900;color:${x.saveMo>=0?'var(--success)':'#dc2626'}">${x.saveMo>=0?'+':''}${fmt(x.saveMo)}</td>
-    <td class="num" style="font-weight:800;color:${x.saveCum>=0?'var(--success)':'#dc2626'}">${x.saveCum>=0?'+':''}${fmt(x.saveCum)}</td>
-    <td class="num">${x.pct>0?'+':''}${x.pct}%</td>
+    <td class="num" data-keep-color="1" style="font-weight:900;color:${x.saveMo>=0?'var(--success)':'#dc2626'}">${x.saveMo>=0?'+':''}${fmt(x.saveMo)}</td>
+    <td class="num" data-keep-color="1" style="font-weight:800;color:${x.saveCum>=0?'var(--success)':'#dc2626'}">${x.saveCum>=0?'+':''}${fmt(x.saveCum)}</td>
+    <td class="num" data-keep-color="1" style="font-weight:800;color:${x.pct<=0?'var(--success)':'#dc2626'}">${x.pct>0?'+':''}${x.pct}%</td>
   </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--muted)">اختر حساباً واحداً على الأقل وشهراً يحتوي على بيانات قبل وبعد الحدث</td></tr>';
-  foot.innerHTML = `<tr><td><strong>الإجمالي (${rows.length} حساب)</strong></td><td class="num"><strong>${fmt(totBeforeAvg)}</strong></td><td class="num"><strong>${fmt(totAfterAvg)}</strong></td><td class="num" style="color:${netSaveMo>=0?'var(--success)':'#dc2626'}"><strong>${netSaveMo>=0?'+':''}${fmt(netSaveMo)}</strong></td><td class="num" style="color:${netSaveCum>=0?'var(--success)':'#dc2626'}"><strong>${netSaveCum>=0?'+':''}${fmt(netSaveCum)}</strong></td><td class="num"><strong>${netSaveMo>=0?'-':'+'}${Math.abs(netPct)}%</strong></td></tr>`;
+  foot.innerHTML = `<tr><td><strong>الإجمالي (${rows.length} حساب)</strong></td><td class="num"><strong>${fmt(totBeforeAvg)}</strong></td><td class="num"><strong>${fmt(totAfterAvg)}</strong></td><td class="num" data-keep-color="1" style="color:${netSaveMo>=0?'var(--success)':'#dc2626'}"><strong>${netSaveMo>=0?'+':''}${fmt(netSaveMo)}</strong></td><td class="num" data-keep-color="1" style="color:${netSaveCum>=0?'var(--success)':'#dc2626'}"><strong>${netSaveCum>=0?'+':''}${fmt(netSaveCum)}</strong></td><td class="num" data-keep-color="1" style="color:${netSaveMo>=0?'var(--success)':'#dc2626'}"><strong>${netSaveMo>=0?'-':'+'}${Math.abs(netPct)}%</strong></td></tr>`;
   applySmartCellStyling();
 }
 
@@ -50605,8 +50657,9 @@ function updateRevSavSummaryOnlyV97() {
 
 function renderReverseSavingsPlannerV97() {
   const head = document.getElementById('repHead'), body = document.getElementById('repBody');
-  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls');
+  const rich = document.getElementById('repRichPanel'), extra = document.getElementById('repExtraControls'), banner = document.getElementById('repPeriodBanner');
   const st = initRevSavStateV97();
+  if (banner) banner.textContent = `🎯 تقرير #76: مهندس التوفير العكسي — هدف توفير ${fmt(st.targetAmt)} خلال ${st.months} شهور (أساس آخر ${st.baseWin} شهور)`;
   const rows = computeRevSavRowsV97(st);
   STATE._revSavRowsCacheV97 = rows;
 
@@ -50924,6 +50977,666 @@ lockAppNow = function() {
   return _v96LockAppV97();
 };
 (function initV97Ui() { try { syncColToggleBtnUiV97(); syncSmartTipsUiV97(); } catch (e) {} })();
+
+
+
+
+
+
+
+
+
+function syncGitHubDeployCardVisibilityV98() {
+  if (!window.__WINGET_STANDALONE__) return; 
+  const ghCard = document.getElementById('card-github-deploy-settings');
+  if (ghCard) {
+    ghCard.style.display = 'none';
+    if (!document.getElementById('ghStandaloneNoteV98')) {
+      const note = document.createElement('div');
+      note.id = 'ghStandaloneNoteV98';
+      note.className = 'alert-item alert-info no-print';
+      note.style.cssText = 'margin:10px 0;font-size:12px';
+      note.innerHTML = 'ℹ️ <strong>النشر التلقائي إلى GitHub:</strong> متاح من نسخة <strong>Google Apps Script</strong> فقط (أنت تستخدم الآن نسخة GitHub/التطبيق — للتحديث اضغط <strong>⚡ التحديث الهوائي OTA</strong> بالأعلى).';
+      ghCard.insertAdjacentElement('afterend', note);
+    }
+  }
+  
+  document.querySelectorAll('button').forEach(b => {
+    if ((b.textContent || '').includes('النشر التلقائي إلى GitHub') && b.closest('#sec-backup')) {
+      b.style.display = 'none';
+    }
+  });
+}
+
+
+function getCcOrderLsKeyV98() {
+  const prof = (typeof getColVisProfileV97 === 'function') ? getColVisProfileV97() : 'desktop';
+  return 'winget_cc_items_order_v98_' + prof;
+}
+function getCcHeightLsKeyV98() {
+  const prof = (typeof getColVisProfileV97 === 'function') ? getColVisProfileV97() : 'desktop';
+  return 'winget_cc_card_height_v98_' + prof;
+}
+
+function resetCcReconLayoutV98() {
+  try {
+    localStorage.removeItem(getCcOrderLsKeyV98());
+    localStorage.removeItem(getCcHeightLsKeyV98());
+  } catch (e) {}
+  const box = document.getElementById('ccReconCard');
+  if (box) { box.style.minHeight = ''; box.style.height = ''; }
+  if (STATE.bankData) renderCreditCardReconCard(STATE.bankData);
+  toast('↺ تم استعادة ترتيب ومقاس ملخص كارت الائتمان الافتراضي');
+}
+
+const _v97RenderCcReconV98 = renderCreditCardReconCard;
+renderCreditCardReconCard = function(res) {
+  _v97RenderCcReconV98(res);
+  const box = document.getElementById('ccReconCard');
+  if (!box || box.style.display === 'none') return;
+  const grid = box.querySelector('.cc-recon-grid');
+  if (!grid) {
+    box.style.minHeight = '';
+    box.style.height = '';
+    return; 
+  }
+  if (typeof upgradeNumericInputsToCalcV96 === 'function') upgradeNumericInputsToCalcV96(box);
+
+  
+  const keys = ['limit', 'loan_inst', 'manual_inst', 'due', 'available', 'last_pay'];
+  const items = Array.from(grid.children);
+  items.forEach((it, idx) => {
+    const k = keys[idx] || ('cc_' + idx);
+    it.dataset.ccKey = k;
+    it.classList.add('v98-cc-item');
+    it.setAttribute('draggable', 'true');
+    const lbl = it.querySelector('label');
+    if (lbl && !lbl.querySelector('.v98-cc-drag-grip')) {
+      const g = document.createElement('span');
+      g.className = 'v98-cc-drag-grip no-print';
+      g.textContent = '⠿';
+      g.title = 'اسحب لإعادة ترتيب بطاقات ملخص الكارت';
+      lbl.prepend(g);
+    }
+  });
+
+  try {
+    const savedOrd = JSON.parse(localStorage.getItem(getCcOrderLsKeyV98()) || 'null');
+    if (Array.isArray(savedOrd) && savedOrd.length) {
+      const byKey = {};
+      Array.from(grid.children).forEach(el => { byKey[el.dataset.ccKey] = el; });
+      savedOrd.forEach(k => { if (byKey[k]) grid.appendChild(byKey[k]); });
+    }
+  } catch (e) {}
+
+  
+  let dragCard = null;
+  Array.from(grid.children).forEach(card => {
+    card.addEventListener('dragstart', e => {
+      if (e.target && e.target.closest('input, select, button')) { e.preventDefault(); return; }
+      dragCard = card;
+      card.classList.add('v98-cc-dragging');
+      try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', card.dataset.ccKey || ''); } catch (er) {}
+    });
+    card.addEventListener('dragend', () => {
+      if (dragCard) dragCard.classList.remove('v98-cc-dragging');
+      grid.querySelectorAll('.v98-cc-over').forEach(x => x.classList.remove('v98-cc-over'));
+      dragCard = null;
+    });
+    card.addEventListener('dragover', e => {
+      if (!dragCard || dragCard === card) return;
+      e.preventDefault();
+      grid.querySelectorAll('.v98-cc-over').forEach(x => x.classList.remove('v98-cc-over'));
+      card.classList.add('v98-cc-over');
+    });
+    card.addEventListener('drop', e => {
+      if (!dragCard || dragCard === card) return;
+      e.preventDefault();
+      card.classList.remove('v98-cc-over');
+      const all = Array.from(grid.children);
+      const fromI = all.indexOf(dragCard), toI = all.indexOf(card);
+      if (fromI < toI) card.insertAdjacentElement('afterend', dragCard);
+      else card.insertAdjacentElement('beforebegin', dragCard);
+      const newOrd = Array.from(grid.children).map(el => el.dataset.ccKey).filter(Boolean);
+      try { localStorage.setItem(getCcOrderLsKeyV98(), JSON.stringify(newOrd)); } catch (er) {}
+      toast('✅ تم حفظ ترتيب بطاقات ملخص الكارت!');
+    });
+  });
+
+  
+  try {
+    const sh = Number(localStorage.getItem(getCcHeightLsKeyV98()) || 0);
+    if (sh >= 110 && sh <= 520) box.style.minHeight = sh + 'px';
+  } catch (e) {}
+
+  if (!box.querySelector('.v98-cc-bottom-bar')) {
+    const bar = document.createElement('div');
+    bar.className = 'v98-cc-bottom-bar no-print';
+    bar.title = 'اسحب لأعلى أو لأسفل لتكبير أو تصغير ملخص الكارت (دبل كليك للاستعادة)';
+    bar.innerHTML = `<span>⠿ اسحب البطاقات للترتيب • ⬍ اسحب هنا لتوسيع/تضييق ملخص الكارت</span><button type="button" class="btn btn-sm" style="padding:1px 7px;font-size:10.5px" onclick="event.stopPropagation();resetCcReconLayoutV98()">↺ استعادة</button>`;
+    box.appendChild(bar);
+
+    let dragging = false, startY = 0, startH = 0;
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      e.preventDefault();
+      dragging = true;
+      startY = e.clientY;
+      startH = box.getBoundingClientRect().height || 140;
+      bar.classList.add('dragging');
+      try { bar.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    bar.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const nh = Math.max(115, Math.min(480, Math.round(startH + (e.clientY - startY))));
+      box.style.minHeight = nh + 'px';
+    });
+    const endH = e => {
+      if (!dragging) return;
+      dragging = false;
+      bar.classList.remove('dragging');
+      try { bar.releasePointerCapture(e.pointerId); } catch (er) {}
+      const curH = Math.round(box.getBoundingClientRect().height || 0);
+      if (curH >= 115) { try { localStorage.setItem(getCcHeightLsKeyV98(), String(curH)); } catch (er) {} }
+    };
+    bar.addEventListener('pointerup', endH);
+    bar.addEventListener('pointercancel', endH);
+    bar.addEventListener('dblclick', () => resetCcReconLayoutV98());
+  }
+};
+
+
+function openInlineBankDiffPanelV98(customTol) {
+  const sn = document.getElementById('bankSheetSel')?.value || (STATE.bankData && STATE.bankData.sheetName);
+  if (!sn) return toast('اختر بنكاً أو كارتاً أولاً', true);
+  if (customTol !== undefined && customTol !== null) STATE._v94BankDiagTol = Number(customTol);
+  const tol = Number(STATE._v94BankDiagTol != null ? STATE._v94BankDiagTol : 3);
+  const panel = document.getElementById('bankInlineDiffPanelV98');
+  if (!panel) return openBankDiagnosticModalV81(tol);
+
+  panel.style.display = 'block';
+  panel.innerHTML = `<div style="padding:14px;text-align:center;font-weight:800;color:var(--primary)">🔍 جاري تحليل الفروق بين كشف البنك وقاعدة البيانات (±${tol} أيام)...</div>`;
+  runGAS('diagnoseBankVsDatabaseV81', [sn, tol], d => {
+    STATE._v94LastDiag = d;
+    renderInlineBankDiffPanelContentV98(d);
+  }, false);
+}
+
+function renderInlineBankDiffPanelContentV98(d) {
+  const panel = document.getElementById('bankInlineDiffPanelV98');
+  if (!panel || !d) return;
+  const sn = d.sheetName;
+  const tol = Number(d.tolDays != null ? d.tolDays : 3);
+  const bOnlyList = d.bankOnlyRows || [];
+  const dExtraList = d.dbExtraRows || [];
+  const feeList = d.bankFeeRows || [];
+  const igList = d.ignoredRows || [];
+
+  const bOnlyHtml = bOnlyList.map(x => {
+    const rid = regRow({ sheetName: sn, dbCategory: d.dbCategory, isCC: d.isCC, rowNum: x.rowNum, sl: x.sl, date: x.date, description: x.desc, signed: x.amount, diffKey: x.diffKey });
+    return `<tr>
+      <td>${x.sl}</td><td>${fmtDateUI(x.date)}</td>
+      <td>${esc(x.desc)}${x.isFee ? ' <span class="badge badge-warn" style="font-size:9.5px">عمولة</span>' : ''}</td>
+      <td class="num" style="font-weight:800">${fmt(x.amount)}</td>
+      <td class="btn-group">
+        <button type="button" class="btn btn-primary btn-sm" onclick="postDiagBankRowToEntryV94(getRegRow(${rid}))">⚡ سجله قيد</button>
+        <button type="button" class="btn btn-sm" onclick="ignoreInlineBankDiffV98(getRegRow(${rid}),'bank')">🙈 تجاهل</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--success);padding:10px">✅ كل حركات كشف البنك مسجّلة في قاعدة البيانات!</td></tr>';
+
+  const dExtraHtml = dExtraList.map(x => {
+    const rid = regRow({ sheetName: sn, dbCategory: d.dbCategory, isCC: d.isCC, ser: x.ser, jv: x.jv, date: x.date, description: x.desc, signed: x.amount, diffKey: x.diffKey });
+    return `<tr>
+      <td><a class="jv-jump-link" onclick="jumpToJvWithReturn('${jsEsc(String(x.jv||''))}','فروق البنك')">#${esc(String(x.jv||''))}</a></td>
+      <td>${fmtDateUI(x.date)}</td>
+      <td>${esc(x.desc)}</td>
+      <td class="num" style="font-weight:800">${fmt(x.amount)}</td>
+      <td class="btn-group">
+        <button type="button" class="btn btn-success btn-sm" onclick="addDbRowToBankSheetInlineV98(getRegRow(${rid}))">➕ أضفه للبنك</button>
+        <button type="button" class="btn btn-sm" onclick="ignoreInlineBankDiffV98(getRegRow(${rid}),'db')">🙈 تجاهل</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--success);padding:10px">✅ لا توجد قيود بالقاعدة غير موجودة في كشف البنك!</td></tr>';
+
+  const igHtml = igList.map(ig => `<tr>
+    <td>${fmtDateUI(ig.date)}</td><td>${esc(ig.description || '—')}</td><td class="num">${fmt(ig.signed)}</td>
+    <td><button type="button" class="btn btn-sm btn-primary" onclick="restoreInlineBankDiffV98('${jsEsc(sn)}','${jsEsc(ig.key)}')">↩️ إلغاء التجاهل</button></td>
+  </tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد فروق متجاهَلة</td></tr>';
+
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">
+      <strong style="font-size:13px;color:var(--danger)">🔍 شاشة تحليل الفروق بين كشف البنك وقاعدة البيانات (${esc(d.dbCategory)}) — الفرق: ${fmt(d.totalDiff)}</strong>
+      <div class="btn-group" style="flex-wrap:wrap">
+        <select data-no-search="1" style="width:142px;font-size:11.5px;padding:3px 6px" onchange="openInlineBankDiffPanelV98(this.value)">
+          <option value="3" ${tol===3?'selected':''}>🎯 تسامح ±3 أيام</option>
+          <option value="0" ${tol===0?'selected':''}>📌 نفس اليوم (0)</option>
+          <option value="5" ${tol===5?'selected':''}>📅 تسامح ±5 أيام</option>
+        </select>
+        ${feeList.length ? `<button type="button" class="btn btn-warn btn-sm" onclick="batchPostBankFeesToEntryV94()">⚡ ترحيل العمولات (${feeList.length})</button>` : ''}
+        <button type="button" class="btn btn-sm" onclick="STATE._v94ShowIgnoredDiffs=!STATE._v94ShowIgnoredDiffs;renderInlineBankDiffPanelContentV98(STATE._v94LastDiag)">${STATE._v94ShowIgnoredDiffs ? '🙈 إخفاء المتجاهل' : `👁️ إظهار المتجاهل (${igList.length})`}</button>
+        <button type="button" class="btn btn-sm" onclick="openBankDiagnosticModalV81(${tol})">🪟 نافذة كاملة</button>
+        <button type="button" class="btn btn-sm" onclick="document.getElementById('bankInlineDiffPanelV98').style.display='none'">✕ إغلاق</button>
+      </div>
+    </div>
+    <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">
+      مطابق دقيق: <strong>${d.exactMatchedCount || 0}</strong> • مطابق بتسامح ±${tol} أيام: <strong style="color:var(--success)">${d.fuzzyMatchedCount || 0}</strong> •
+      بنك فقط: <strong style="color:var(--danger)">${bOnlyList.length}</strong> • قاعدة فقط: <strong style="color:var(--primary)">${dExtraList.length}</strong> • متجاهَل: <strong>${igList.length}</strong>
+      ${Math.abs(d.scDrift) >= 0.01 ? ` • <strong style="color:var(--danger)">⚠️ انحراف الكاش: ${fmt(d.scDrift)} (اضغط 🧮 احسب)</strong>` : ''}
+    </div>
+    <div class="two-col" style="gap:10px">
+      <div>
+        <h4 style="margin:0 0 5px;font-size:12px;color:var(--danger)">1️⃣ حركات في كشف البنك غير مسجّلة في القيود (${bOnlyList.length}):</h4>
+        <div class="table-wrap" style="max-height:240px;background:var(--surface)"><table id="bankOnlyDiffTblV98"><thead><tr><th>#</th><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>إجراءات</th></tr></thead><tbody>${bOnlyHtml}</tbody></table></div>
+      </div>
+      <div>
+        <h4 style="margin:0 0 5px;font-size:12px;color:var(--primary)">2️⃣ قيود في قاعدة البيانات غير موجودة في كشف البنك (${dExtraList.length}):</h4>
+        <div class="table-wrap" style="max-height:240px;background:var(--surface)"><table id="dbOnlyDiffTblV98"><thead><tr><th>القيد</th><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>إجراءات</th></tr></thead><tbody>${dExtraHtml}</tbody></table></div>
+      </div>
+    </div>
+    ${STATE._v94ShowIgnoredDiffs ? `
+      <div style="margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--surface);border:1px dashed var(--border)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <strong style="font-size:12px">👁️ الفروق المتجاهَلة (${igList.length})</strong>
+          ${igList.length ? `<button type="button" class="btn btn-sm" onclick="restoreInlineBankDiffV98('${jsEsc(sn)}','__ALL__')">↩️ استعادة الكل</button>` : ''}
+        </div>
+        <div class="table-wrap" style="max-height:170px"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>إجراء</th></tr></thead><tbody>${igHtml}</tbody></table></div>
+      </div>` : ''}`;
+  applySmartCellStyling();
+}
+
+function addDbRowToBankSheetInlineV98(r) {
+  if (!r) return;
+  const amt = Number(r.signed) || 0, absAmt = Math.abs(amt);
+  const colD = r.isCC ? (amt < 0 ? absAmt : 0) : (amt > 0 ? absAmt : 0);
+  const colE = r.isCC ? (amt > 0 ? absAmt : 0) : (amt < 0 ? absAmt : 0);
+  runGAS('addBankRowDirect', [{ sheetName: r.sheetName, date: r.date, description: r.description, colD, colE }], () => {
+    toast('✅ تمت إضافة الحركة إلى كشف البنك بنجاح!');
+    STATE._v98KeepInlineDiffOpenForSheet = r.sheetName;
+    loadBankTab(r.sheetName);
+    setTimeout(() => openInlineBankDiffPanelV98(STATE._v94BankDiagTol), 180);
+  }, '➕ جاري إضافة الحركة لكشف البنك...');
+}
+
+function ignoreInlineBankDiffV98(r, side) {
+  if (!r) return;
+  runGAS('ignoreBankDiff', [{
+    key: r.diffKey, sheet: r.sheetName,
+    sl: side === 'bank' ? r.sl : ('JV#' + (r.jv || '')),
+    date: r.date,
+    description: (side === 'db' ? '[قاعدة فقط] ' : '[بنك فقط] ') + (r.description || ''),
+    signed: r.signed
+  }], () => {
+    toast('🙈 تم تجاهل هذا الفرق');
+    openInlineBankDiffPanelV98(STATE._v94BankDiagTol);
+  }, false);
+}
+
+function restoreInlineBankDiffV98(sheetName, key) {
+  runGAS('restoreBankDiff', [sheetName, key], () => {
+    toast('↩️ تم إلغاء التجاهل!');
+    openInlineBankDiffPanelV98(STATE._v94BankDiagTol);
+  }, false);
+}
+
+
+const _v97RenderBankV98 = renderBankData;
+renderBankData = function(res) {
+  _v97RenderBankV98(res);
+  const bar = document.getElementById('bankLiveDiffAlertV98');
+  const panel = document.getElementById('bankInlineDiffPanelV98');
+  if (panel) {
+    if (res && STATE._v98KeepInlineDiffOpenForSheet && STATE._v98KeepInlineDiffOpenForSheet === res.sheetName) {
+      STATE._v98KeepInlineDiffOpenForSheet = '';
+    } else {
+      panel.style.display = 'none';
+    }
+  }
+  if (!res || !bar) return;
+  const gap = Math.round(((Number(res.sheetBal) || 0) - (Number(res.dbBal) || 0)) * 100) / 100;
+  if (Math.abs(gap) >= 0.05) {
+    bar.style.display = 'flex';
+    bar.innerHTML = `
+      <div style="font-size:12.5px">
+        ⚠️ <strong>يوجد فرق قدره <span style="color:#b91c1c;font-size:14px">${fmt(gap)}</span></strong> بين رصيد كشف البنك (<strong>${fmt(res.sheetBal)}</strong>) ورصيد قاعدة البيانات (<strong>${fmt(res.dbBal)}</strong>)
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-danger btn-sm" onclick="openInlineBankDiffPanelV98()">🔍 عرض شاشة الفروق هنا (±3 أيام)</button>
+        <button type="button" class="btn btn-sm" onclick="openBankDiagnosticModalV81()">🪟 فتح في نافذة</button>
+      </div>`;
+  } else {
+    bar.style.display = 'none';
+  }
+  
+  const diffKpi = document.querySelector('#bankKpis .kpi-card:nth-child(3)');
+  if (diffKpi) {
+    diffKpi.style.cursor = 'pointer';
+    diffKpi.title = 'اضغط لعرض شاشة تحليل الفروق بين كشف البنك وقاعدة البيانات (±3 أيام)';
+    diffKpi.onclick = () => openInlineBankDiffPanelV98();
+  }
+};
+
+
+function getFoldStoreKeyV98() {
+  const prof = (typeof getColVisProfileV97 === 'function') ? getColVisProfileV97() : 'desktop';
+  return 'winget_folded_cards_v98_' + prof;
+}
+function loadFoldStoreV98() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(getFoldStoreKeyV98()) || '{}');
+    return (raw && typeof raw === 'object') ? raw : {};
+  } catch (e) { return {}; }
+}
+function setFoldSavedStateV98(uid, isFolded) {
+  if (!uid) return;
+  const st = loadFoldStoreV98();
+  if (isFolded) st[uid] = 1; else delete st[uid];
+  try { localStorage.setItem(getFoldStoreKeyV98(), JSON.stringify(st)); } catch (e) {}
+}
+
+function expandAllFoldedCardsV98() {
+  try { localStorage.removeItem(getFoldStoreKeyV98()); } catch (e) {}
+  document.querySelectorAll('.card-collapsed').forEach(c => {
+    if (c.id === 'card-danger-wipe-settings') return; 
+    c.classList.remove('card-collapsed');
+    const b = c.querySelector('.card-fold-btn'); if (b) b.textContent = '▾';
+  });
+  document.querySelectorAll('.v98-plain-folded').forEach(c => {
+    c.classList.remove('v98-plain-folded');
+    const b = c.querySelector('.card-fold-btn'); if (b) b.textContent = '▾';
+  });
+  document.querySelectorAll('.kpi-folded').forEach(g => {
+    g.classList.remove('kpi-folded');
+    const b = g.previousElementSibling?.querySelector('.kpi-fold-btn'); if (b) b.textContent = '▾';
+  });
+  toast('📂 تم فرد جميع البطاقات والأقسام المطوية!');
+}
+
+
+const _v97ToggleFilterV98 = toggleFilterBox;
+toggleFilterBox = function(boxId, btn) {
+  if (btn && btn.classList.contains('filter-fold-btn-v98')) {
+    const el = document.getElementById(boxId);
+    if (!el) return;
+    const col = el.classList.toggle('collapsed');
+    const word = (btn.textContent || '').replace(/^[▾▸]\s*/, '').trim() || 'فلاتر';
+    btn.textContent = (col ? '▸ ' : '▾ ') + word;
+    setFoldSavedStateV98('flt_' + boxId, col);
+    return;
+  }
+  return _v97ToggleFilterV98(boxId, btn);
+};
+
+
+attachCardFoldButtons = function() {
+  const saved = loadFoldStoreV98();
+
+  
+  document.querySelectorAll('.card > .card-hdr').forEach((hdr, idx) => {
+    if (hdr.closest('.modal-box') || hdr.closest('.dialog-box')) return;
+    const card = hdr.closest('.card');
+    if (!card) return;
+    const h3 = hdr.querySelector('h3, h4');
+    if (!h3) return;
+    const uid = card.id || card.dataset.cardId || ('ch_' + (card.closest('.tab-sec')?.id || 'g') + '_' + idx);
+    let btn = h3.querySelector('.card-fold-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'card-fold-btn no-print';
+      btn.title = STATE.lang === 'en' ? 'Collapse / Expand' : 'طي / فرد';
+      btn.onclick = e => {
+        e.stopPropagation();
+        const col = card.classList.toggle('card-collapsed');
+        btn.textContent = col ? '▸' : '▾';
+        setFoldSavedStateV98(uid, col);
+      };
+      h3.prepend(btn);
+    }
+    if (saved[uid] && card.id !== 'card-danger-wipe-settings') card.classList.add('card-collapsed');
+    btn.textContent = card.classList.contains('card-collapsed') ? '▸' : '▾';
+  });
+
+  
+  document.querySelectorAll('.tab-sec .card, #planCashTransferBox').forEach((card, idx) => {
+    if (card.closest('.modal-box') || card.closest('.dialog-box')) return;
+    if (card.querySelector(':scope > .card-hdr') || card.id === 'ccReconCard' || card.id === 'dashSafeSpendStripV94') return;
+    const directH = card.querySelector(':scope > h3, :scope > h4, :scope > div:first-child > h3, :scope > div:first-child > h4');
+    if (!directH) return;
+    const hdrWrap = (directH.parentElement === card) ? directH : directH.parentElement;
+    hdrWrap.classList.add('v98-plain-hdr');
+    const uid = card.id || card.dataset.cardId || ('cp_' + (card.closest('.tab-sec')?.id || 'g') + '_' + idx);
+    let btn = directH.querySelector('.card-fold-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'card-fold-btn no-print';
+      btn.style.marginInlineEnd = '6px';
+      btn.title = 'طي / فرد هذه البطاقة';
+      btn.onclick = e => {
+        e.stopPropagation();
+        const col = card.classList.toggle('v98-plain-folded');
+        btn.textContent = col ? '▸' : '▾';
+        setFoldSavedStateV98(uid, col);
+      };
+      directH.prepend(btn);
+    }
+    if (saved[uid]) card.classList.add('v98-plain-folded');
+    btn.textContent = card.classList.contains('v98-plain-folded') ? '▸' : '▾';
+  });
+};
+
+
+function toggleDashSafeSpendFoldV98() {
+  const strip = document.getElementById('dashSafeSpendStripV94');
+  if (!strip) return;
+  const col = strip.classList.toggle('v98-plain-folded');
+  setFoldSavedStateV98('dashSafeSpendStripV94', col);
+  const b = strip.querySelector('.v98-ss-fold-btn');
+  if (b) b.textContent = col ? '▸ فرد' : '▾ طي';
+}
+
+const _v97RenderDashSafeV98 = renderDashSafeSpendAndPctBarsV94;
+renderDashSafeSpendAndPctBarsV94 = function(monthStr) {
+  _v97RenderDashSafeV98(monthStr);
+  const strip = document.getElementById('dashSafeSpendStripV94');
+  if (!strip || !strip.innerHTML.trim()) return;
+  if (!strip.querySelector('.v98-plain-hdr')) {
+    const valNode = strip.querySelector('.v94-safe-grid > div:first-child > div:nth-child(2)');
+    const compactVal = valNode ? valNode.textContent.trim() : '';
+    const isFolded = !!loadFoldStoreV98()['dashSafeSpendStripV94'];
+    const hdr = document.createElement('div');
+    hdr.className = 'v98-plain-hdr no-print';
+    hdr.style.cssText = 'margin-bottom:7px;padding-bottom:5px;border-bottom:1px dashed var(--border)';
+    hdr.innerHTML = `
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+        <button type="button" class="btn btn-sm v98-ss-fold-btn" style="padding:2px 8px;font-size:11px" onclick="toggleDashSafeSpendFoldV98()">${isFolded ? '▸ فرد' : '▾ طي'}</button>
+        <strong style="font-size:12.5px;color:var(--primary)">💰 المتاح تصرفه النهاردة بأمان والتنبيهات الاستباقية</strong>
+        ${compactVal ? `<span class="badge badge-ok" style="font-size:11px">${esc(compactVal)}</span>` : ''}
+      </div>`;
+    strip.prepend(hdr);
+    strip.classList.toggle('v98-plain-folded', isFolded);
+  }
+};
+
+
+const _v97OpenTabV98 = openTab;
+openTab = function(tab) {
+  const r = _v97OpenTabV98(tab);
+  setTimeout(() => { attachCardFoldButtons(); syncGitHubDeployCardVisibilityV98(); }, 60);
+  return r;
+};
+
+const _v97RenderPlanV98 = renderPlanMonth;
+renderPlanMonth = function() {
+  const r = _v97RenderPlanV98();
+  setTimeout(attachCardFoldButtons, 30);
+  return r;
+};
+
+const _v97ApplyBootV98 = applyBootPayload;
+applyBootPayload = function(res) {
+  _v97ApplyBootV98(res);
+  setTimeout(() => {
+    syncGitHubDeployCardVisibilityV98();
+    attachCardFoldButtons();
+  }, 150);
+};
+(function initV98Startup() { try { syncGitHubDeployCardVisibilityV98(); } catch (e) {} })();
+
+
+
+
+
+
+
+
+
+
+function ensureSafeTableParentV98(tw) {
+  if (!tw || !tw.parentElement) return;
+  const par = tw.parentElement;
+  if (par.classList.contains('v98-tbl-grid-guard') || par.classList.contains('plan-table-col')) return;
+  let cs = null;
+  try { cs = window.getComputedStyle(par); } catch (e) {}
+  if (!cs) return;
+  const disp = String(cs.display || '');
+  const isGrid = disp === 'grid' || disp === 'inline-grid';
+  const isRowFlex = (disp === 'flex' || disp === 'inline-flex') && !String(cs.flexDirection || '').startsWith('column');
+  if (isGrid || isRowFlex) {
+    const guard = document.createElement('div');
+    guard.className = 'v98-tbl-grid-guard';
+    guard.style.cssText = 'min-width:0;width:100%;display:flex;flex-direction:column;';
+    par.insertBefore(guard, tw);
+    guard.appendChild(tw);
+  }
+}
+
+
+attachKpiFoldButtons = function() {
+  const saved = loadFoldStoreV98();
+  document.querySelectorAll('.kpi-grid').forEach((grid, idx) => {
+    if (grid.closest('.modal-box') || grid.closest('.dialog-box')) return;
+    const uid = 'kpi_' + (grid.id || ((grid.closest('.tab-sec')?.id || 'g') + '_' + idx));
+    let bar = grid.previousElementSibling;
+    let btn = (bar && bar.classList.contains('kpi-fold-bar')) ? bar.querySelector('.kpi-fold-btn') : null;
+    if (!btn) {
+      bar = document.createElement('div');
+      bar.className = 'kpi-fold-bar no-print';
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'kpi-fold-btn';
+      btn.title = STATE.lang === 'en' ? 'Collapse / Expand Summary' : 'طي / إظهار الإجماليات';
+      bar.appendChild(btn);
+      grid.insertAdjacentElement('beforebegin', bar);
+    }
+    btn.onclick = () => {
+      const f = grid.classList.toggle('kpi-folded');
+      btn.textContent = f ? '▸' : '▾';
+      setFoldSavedStateV98(uid, f);
+    };
+    if (saved[uid]) grid.classList.add('kpi-folded');
+    btn.textContent = grid.classList.contains('kpi-folded') ? '▸' : '▾';
+  });
+};
+
+
+function restoreSavedFilterBoxesV98() {
+  const saved = loadFoldStoreV98();
+  document.querySelectorAll('.filter-fold-btn-v98').forEach(btn => {
+    const oc = String(btn.getAttribute('onclick') || '');
+    const m = oc.match(/toggleFilterBox\(\s*'([^']+)'/);
+    if (!m) return;
+    const boxId = m[1];
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    const shouldFold = !!saved['flt_' + boxId];
+    box.classList.toggle('collapsed', shouldFold);
+    const word = (btn.textContent || '').replace(/^[▾▸]\s*/, '').trim() || 'فلاتر';
+    btn.textContent = (shouldFold ? '▸ ' : '▾ ') + word;
+  });
+}
+
+function attachRepRichFoldBtnV98() {
+  const rp = document.getElementById('repRichPanel');
+  if (!rp) return;
+  const hasContent = rp.style.display !== 'none' && rp.innerHTML.trim().length > 10;
+  let bar = document.getElementById('repRichFoldBarV98');
+  if (!hasContent) {
+    if (bar) bar.style.display = 'none';
+    return;
+  }
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'repRichFoldBarV98';
+    bar.className = 'no-print';
+    bar.style.cssText = 'display:flex;justify-content:flex-start;margin:0 0 4px';
+    bar.innerHTML = `<button type="button" id="repRichFoldBtnV98" class="btn btn-sm" style="padding:2px 8px;font-size:11px" onclick="toggleRepRichFoldV98()">▾ طي ملخص وفلاتر التقرير</button>`;
+    rp.insertAdjacentElement('beforebegin', bar);
+  }
+  bar.style.display = 'flex';
+  const folded = !!loadFoldStoreV98()['repRichPanel'];
+  rp.style.display = folded ? 'none' : 'block';
+  const b = document.getElementById('repRichFoldBtnV98');
+  if (b) b.textContent = folded ? '▸ إظهار ملخص وفلاتر التقرير' : '▾ طي ملخص وفلاتر التقرير';
+}
+
+function toggleRepRichFoldV98() {
+  const rp = document.getElementById('repRichPanel');
+  if (!rp) return;
+  const nowFolded = rp.style.display !== 'none';
+  rp.style.display = nowFolded ? 'none' : 'block';
+  setFoldSavedStateV98('repRichPanel', nowFolded);
+  const b = document.getElementById('repRichFoldBtnV98');
+  if (b) b.textContent = nowFolded ? '▸ إظهار ملخص وفلاتر التقرير' : '▾ طي ملخص وفلاتر التقرير';
+}
+
+
+const _v98BaseExpandAll = expandAllFoldedCardsV98;
+expandAllFoldedCardsV98 = function() {
+  _v98BaseExpandAll();
+  document.querySelectorAll('.filter-box.collapsed').forEach(b => b.classList.remove('collapsed'));
+  document.querySelectorAll('.filter-fold-btn-v98').forEach(btn => {
+    const word = (btn.textContent || '').replace(/^[▾▸]\s*/, '').trim() || 'فلاتر';
+    btn.textContent = '▾ ' + word;
+  });
+  const rp = document.getElementById('repRichPanel');
+  if (rp && rp.innerHTML.trim()) rp.style.display = 'block';
+  const rb = document.getElementById('repRichFoldBtnV98');
+  if (rb) rb.textContent = '▾ طي ملخص وفلاتر التقرير';
+};
+
+
+const _v98BaseUpdPlanSum = updatePlanSummaryDisplaysOnlyV78;
+updatePlanSummaryDisplaysOnlyV78 = function() {
+  const r = _v98BaseUpdPlanSum.apply(this, arguments);
+  attachCardFoldButtons();
+  return r;
+};
+
+
+const _v98BaseRenderRep = renderActiveReport;
+renderActiveReport = function() {
+  const r = _v98BaseRenderRep.apply(this, arguments);
+  setTimeout(() => {
+    const secRep = document.getElementById('sec-reports');
+    if (secRep) attachColVisButtonsEverywhereV97(secRep);
+    attachRepRichFoldBtnV98();
+    attachKpiFoldButtons();
+  }, 30);
+  return r;
+};
+
+
+const _v98BaseBootPolish = applyBootPayload;
+applyBootPayload = function(res) {
+  _v98BaseBootPolish(res);
+  setTimeout(() => {
+    restoreSavedFilterBoxesV98();
+    attachKpiFoldButtons();
+  }, 220);
+};
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window._v75BypassUnload = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

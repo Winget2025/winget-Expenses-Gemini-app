@@ -3136,6 +3136,35 @@
       .v96-plan-drag-hdl { min-width: 26px; min-height: 28px; font-size: 16px; }
     }
 
+  
+     
+    #planBody tr.v104-plan-paid-strike td:nth-child(3),
+    #planBody tr.v104-plan-paid-strike td:nth-child(3) strong,
+    #planBody tr.v104-plan-paid-strike td:nth-child(5) {
+      text-decoration: line-through !important;
+      opacity: .56;
+    }
+    #planBody tr.v104-plan-paid-strike {
+      background: rgba(16, 185, 129, .05);
+    }
+    #planStrikePaidLblV104.active-strike {
+      background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 800;
+    }
+     
+    .top-prog-track { height: 4px !important; z-index: 9900 !important; }
+    .top-prog-fill {
+      background: linear-gradient(90deg, #1d4ed8, #0ea5e9, #10b981) !important;
+      box-shadow: 0 0 8px rgba(16, 185, 129, .55);
+    }
+    #calcNowBtn.v104-calc-running {
+      opacity: .82; pointer-events: none;
+      animation: v104PulseBtn 1.2s ease-in-out infinite;
+    }
+    @keyframes v104PulseBtn {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.18); }
+    }
+
   </style>
 </head>
 <body>
@@ -3172,7 +3201,10 @@
       <strong id="loaderPct" style="color:var(--primary);font-variant-numeric:tabular-nums">0%</strong>
     </div>
     <div class="loader-prog-track"><div class="loader-prog-fill" id="loaderBarFill"></div></div>
-    <button type="button" id="loaderCancelBtn" class="btn btn-sm" style="display:none;margin-top:4px;font-size:11px;padding:3px 10px" onclick="cancelActiveLoaderRequestV56()">✕ إلغاء الانتظار</button>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;justify-content:center">
+      <button type="button" id="loaderMinBgBtnV104" class="btn btn-sm btn-primary" style="font-size:11px;padding:3px 10px" onclick="minimizeLoaderToBackgroundV104()" title="إخفاء هذه النافذة ومواصلة التحديث بهدوء في الخلفية عبر الشريط الرفيع بالأعلى">⬇️ تشغيل في الخلفية</button>
+      <button type="button" id="loaderCancelBtn" class="btn btn-sm" style="display:none;font-size:11px;padding:3px 10px" onclick="cancelActiveLoaderRequestV56()">✕ إلغاء الانتظار</button>
+    </div>
   </div>
 </div>
 
@@ -3196,7 +3228,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v102</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v104</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -3881,6 +3913,10 @@
             <div class="btn-group" style="gap:6px;flex-wrap:wrap">
               <button type="button" class="btn btn-sm" id="planHideZeroBtnV90" onclick="togglePlanFilterV90('hideZero')" title="إخفاء البنود الصفرية (0 أو فارغ) من العرض فقط دون حذفها ودون التأثير على الإجماليات">👁️ إخفاء الصفر (0)</button>
               <button type="button" class="btn btn-sm" id="planHidePaidBtnV90" onclick="togglePlanFilterV90('hidePaid')" title="إخفاء البنود التي تم تنفيذها ✓ ليتبقى أمامك المتبقي فقط (دون التأثير على الإجماليات)">☑️ إخفاء اللي تم (0)</button>
+              <label class="btn btn-sm" id="planStrikePaidLblV104" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;user-select:none" title="شطب اسم ومبلغ البنود التي تم تنفيذها ✓ بوضوح دون إخفائها">
+                <input type="checkbox" id="planStrikePaidChkV104" checked onchange="setPlanStrikePaidV104(this.checked)" style="width:14px;height:14px;margin:0">
+                <span style="text-decoration:line-through;opacity:.85">شطب اللي تم</span>
+              </label>
               <button type="button" class="btn btn-sm" id="planShowAllBtnV90" style="display:none" onclick="resetPlanFiltersV90()" title="إظهار كل بنود الشهر">↺ إظهار الكل</button>
               <button type="button" class="btn btn-sm" id="planCheckAllBtnV96" onclick="batchTogglePlanPaidV96(true)" title="تعليم كل البنود الظاهرة في هذا الشهر كـ تم ✓">✅ تعليم الكل</button>
               <button type="button" class="btn btn-sm" id="planUncheckAllBtnV96" onclick="batchTogglePlanPaidV96(false)" title="إلغاء علامة تم ✓ عن كل البنود الظاهرة في هذا الشهر">☐ إلغاء الكل</button>
@@ -4986,7 +5022,7 @@
 
               <div class="card" id="otaSettingsRowV50" data-card-id="setCardOtaUpdateV81" style="display:none;margin:0;background:var(--surface-2);border:1.5px solid var(--primary)">
                 <h4 style="margin:0 0 8px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</h4>
-                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v102</div>
+                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v104</div>
                 <div class="btn-group">
                   <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
                   <button type="button" class="btn btn-warn btn-sm" id="otaRollbackBtnV50" style="display:none" onclick="rollbackOtaUpdateV50()">↩️ الرجوع للنسخة السابقة</button>
@@ -5245,7 +5281,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم والتواريخ والأرقام ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v102)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v104)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field v72-btn-field" data-v72-btn-field="1" data-fkey="set_save_col_style" style="justify-content:flex-end"><button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -6254,7 +6290,7 @@ async function triggerPwaInstall() {
             return doneOk(res);
           } catch (e) {}
         }
-        doneOk({ version: '102', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk({ version: '104', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async (pw, deviceId, username) => {
         const cleanUser = String(username || '').trim().toLowerCase();
@@ -6454,7 +6490,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v102', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v104', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -6511,7 +6547,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v102', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v104', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -10872,7 +10908,14 @@ function enhanceSelectToSearchable(sel) {
   function renderMenu(filterTxt) {
     const q = SCB_NORM(filterTxt);
     const all = Array.from(sel.options);
-    filteredOpts = q ? all.filter(o => SCB_NORM(o.text).indexOf(q) > -1 || SCB_NORM(o.value).indexOf(q) > -1) : all;
+    if (!q) {
+      filteredOpts = all;
+    } else if (typeof smartSearchMatchV103 === 'function') {
+      const _expScb = expandSmartSearchTermsV103(filterTxt);
+      filteredOpts = all.filter(o => smartSearchMatchPreExpandedV103((o.text || '') + ' ' + (o.value || ''), _expScb).matched);
+    } else {
+      filteredOpts = all.filter(o => SCB_NORM(o.text).indexOf(q) > -1 || SCB_NORM(o.value).indexOf(q) > -1);
+    }
     hiIdx = filteredOpts.length ? 0 : -1;
 
     if (!filteredOpts.length) {
@@ -13810,7 +13853,8 @@ function renderModulesManager() {
 
   const tabsGrid = document.getElementById('modTabsGrid');
   if (tabsGrid) {
-    tabsGrid.innerHTML = OPTIONAL_MODULES_META.filter(m => !q || (m.name + ' ' + m.key + ' ' + m.sheets.join(' ')).toLowerCase().includes(q)).map(m => {
+    const _mmExp = (q && typeof expandSmartSearchTermsV103 === 'function') ? expandSmartSearchTermsV103(document.getElementById('modMgrSearch')?.value || '') : null;
+    tabsGrid.innerHTML = OPTIONAL_MODULES_META.filter(m => !q || (_mmExp ? smartSearchMatchPreExpandedV103(m.name + ' ' + m.key + ' ' + m.sheets.join(' '), _mmExp).matched : (m.name + ' ' + m.key + ' ' + m.sheets.join(' ')).toLowerCase().includes(q))).map(m => {
       const isOff = disTabs.has(m.key);
       const hasSh = m.sheets.length > 0;
       return `<div class="mod-item ${isOff ? 'mod-off' : ''}">
@@ -13832,7 +13876,8 @@ function renderModulesManager() {
   const repsGrid = document.getElementById('modRepsGrid');
   if (repsGrid) {
     const allReps = getAllReportsCatalog();
-    repsGrid.innerHTML = allReps.filter(r => !q || (r.label + ' ' + r.key).toLowerCase().includes(q)).map(r => {
+    const _mmRepExp = (q && typeof expandSmartSearchTermsV103 === 'function') ? expandSmartSearchTermsV103(document.getElementById('modMgrSearch')?.value || '') : null;
+    repsGrid.innerHTML = allReps.filter(r => !q || (_mmRepExp ? smartSearchMatchPreExpandedV103(r.label + ' ' + r.key, _mmRepExp).matched : (r.label + ' ' + r.key).toLowerCase().includes(q))).map(r => {
       const isOff = disReps.has(r.key);
       return `<div class="mod-item ${isOff ? 'mod-off' : ''}">
         <div class="mod-info">
@@ -18542,8 +18587,8 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '102');
-    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '102';
+    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '104');
+    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '104';
     const verTxt = (window.__WINGET_STANDALONE__ && srvVer && cliVer && srvVer !== cliVer)
       ? (STATE.lang === 'en' ? `UI v${cliVer} / API v${srvVer}` : `واجهة v${cliVer} / سيرفر v${srvVer}`)
       : (`${baseTxt} v${cliVer}`);
@@ -19431,7 +19476,7 @@ function isProtectedEssentialBtn(btn) {
   const protIds = new Set(['topLockBtn', 'tblToolsBtn', 'freeLayoutBtn', 'entrySaveBtn', 'sidebarArrowBtn', 'pwaConfigBtn', 'pwaInstallLockBtn']);
   if (protIds.has(btn.id)) return true;
   if (btn.closest('.modal-box, .dialog-box, .lock-card, .layout-edit-banner, .tbl-tools-pop, .align-pop, .uni-hl-pop, .theme-pop, .sidebar-nav')) return true;
-  if (btn.classList.contains('card-fold-btn') || btn.classList.contains('card-dim-btn') || btn.classList.contains('mobile-menu-btn')) return true;
+  if (btn.classList.contains('card-fold-btn') || btn.classList.contains('filter-fold-btn-v98') || btn.classList.contains('card-dim-btn') || btn.classList.contains('mobile-menu-btn')) return true;
   return false;
 }
 
@@ -31963,7 +32008,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 102;
+const WINGET_LOCAL_APP_VER_V50 = 104;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -33548,8 +33593,10 @@ function executeGlobalDbSearchV58() {
     const bar = document.getElementById('gdbStatsBarV58');
     if (bar) {
       bar.style.display = 'flex';
+      const _resTerms = (res && Array.isArray(res.resolvedSearchTerms)) ? res.resolvedSearchTerms.filter(t => t && t !== SCB_NORM(q)).slice(0, 4) : [];
+      const _resHint = _resTerms.length ? ` <span class="v86-kbd-hint-pill" style="font-size:10.5px">🌐/⌨️ شمل أيضاً: ${esc(_resTerms.join(' • '))}</span>` : '';
       bar.innerHTML = `
-        <div style="font-size:12.5px">✅ تم العثور على <strong>${totalMatched.toLocaleString()}</strong> حركة • الإجمالي: <strong style="color:var(--primary)">${fmt(totalSum)}</strong>${rows.length < totalMatched ? ` <span style="font-size:11px;color:var(--muted)">(معروض أحدث ${rows.length})</span>` : ''}</div>
+        <div style="font-size:12.5px">✅ تم العثور على <strong>${totalMatched.toLocaleString()}</strong> حركة • الإجمالي: <strong style="color:var(--primary)">${fmt(totalSum)}</strong>${rows.length < totalMatched ? ` <span style="font-size:11px;color:var(--muted)">(معروض أحدث ${rows.length})</span>` : ''}${_resHint}</div>
         <div class="btn-group">
           <button type="button" class="btn btn-sm" onclick="openGlobalSearchInDbTabV58('${jsEsc(q)}')">📂 فتح في قاعدة البيانات</button>
         </div>`;
@@ -35642,7 +35689,7 @@ exportTableStyled = function(tableId, filename) {
   }
   const dir = (document.documentElement.dir === 'ltr' || document.documentElement.dir === 'rtl') ? document.documentElement.dir : (STATE.lang === 'en' ? 'ltr' : 'rtl');
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V102 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V104 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
   downloadBlobOrTextUniversalV75(`${filename}_${localDateIsoV76()}.xls`, 'application/vnd.ms-excel', '\ufeff' + html);
   toast('📥 تم تصدير التقرير الكامل إلى Excel بالألوان');
 };
@@ -36775,7 +36822,7 @@ async function revokeAllSessionsUI() {
       }
     });
     if (window.console && typeof console.log === 'function') {
-      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V102)', 'color:#dc2626;font-size:16px;font-weight:900');
+      console.log('%c⚠️ توقف — منطقة محمية (Winget Expenses V104)', 'color:#dc2626;font-size:16px;font-weight:900');
       console.log('%cلا تلصق أي كود هنا من أي شخص مجهول. السيرفر محمي ببوابة Zero-Trust ولا يقبل أي طلب بدون توقيع جلسة مشفّر.', 'color:#1e3a8a;font-size:12px;font-weight:700');
     }
   } catch (e) {}
@@ -51529,8 +51576,9 @@ toggleFilterBox = function(boxId, btn) {
     const el = document.getElementById(boxId);
     if (!el) return;
     const col = el.classList.toggle('collapsed');
-    const word = (btn.textContent || '').replace(/^[▾▸]\s*/, '').trim() || 'فلاتر';
-    btn.textContent = (col ? '▸ ' : '▾ ') + word;
+    const rawWord = btn.dataset.fltLbl || (btn.textContent || '').replace(/^[▾▸]\s*/, '').replace(/[✕×✖X]+$/g, '').trim() || 'فلاتر';
+    btn.dataset.fltLbl = rawWord;
+    btn.textContent = (col ? '▸ ' : '▾ ') + rawWord;
     setFoldSavedStateV98('flt_' + boxId, col);
     return;
   }
@@ -51722,8 +51770,9 @@ function restoreSavedFilterBoxesV98() {
     if (!box) return;
     const shouldFold = !!saved['flt_' + boxId];
     box.classList.toggle('collapsed', shouldFold);
-    const word = (btn.textContent || '').replace(/^[▾▸]\s*/, '').trim() || 'فلاتر';
-    btn.textContent = (shouldFold ? '▸ ' : '▾ ') + word;
+    const rawWord = btn.dataset.fltLbl || (btn.textContent || '').replace(/^[▾▸]\s*/, '').replace(/[✕×✖X]+$/g, '').trim() || 'فلاتر';
+    btn.dataset.fltLbl = rawWord;
+    btn.textContent = (shouldFold ? '▸ ' : '▾ ') + rawWord;
   });
 }
 
@@ -51767,8 +51816,9 @@ expandAllFoldedCardsV98 = function() {
   _v98BaseExpandAll();
   document.querySelectorAll('.filter-box.collapsed').forEach(b => b.classList.remove('collapsed'));
   document.querySelectorAll('.filter-fold-btn-v98').forEach(btn => {
-    const word = (btn.textContent || '').replace(/^[▾▸]\s*/, '').trim() || 'فلاتر';
-    btn.textContent = '▾ ' + word;
+    const rawWord = btn.dataset.fltLbl || (btn.textContent || '').replace(/^[▾▸]\s*/, '').replace(/[✕×✖X]+$/g, '').trim() || 'فلاتر';
+    btn.dataset.fltLbl = rawWord;
+    btn.textContent = '▾ ' + rawWord;
   });
   const rp = document.getElementById('repRichPanel');
   if (rp && rp.innerHTML.trim()) rp.style.display = 'block';
@@ -52958,6 +53008,502 @@ updatePlanSummaryDisplaysOnlyV78 = function() {
     if (wrap) wrap.scrollTop = st;
   }
   return r;
+};
+
+
+
+
+
+
+const SMART_BI_SYNONYMS_V103 = [
+  ['proper', 'auto proper', 'title case', 'capital', 'upper', 'uppercase', 'lower', 'lowercase', 'small', 'text case', 'case', 'aa', 'حاله الحروف', 'حالة الحروف', 'حروف كبيره', 'حروف صغيره', 'كابيتال', 'سمول', 'بروبر', 'تنسيق الحروف'],
+  ['zoom', 'scale', 'font', 'typography', 'حجم الشاشه', 'زوم', 'تكبير', 'تصغير', 'حجم الخط', 'نوع الخط', 'خطوط'],
+  ['full width', 'fullwidth', 'wide', 'ملء الشاشه', 'ملء عرض الشاشه', 'عرض كامل', 'فراغ جانبي', 'مسافات جانبيه'],
+  ['autocomplete', 'auto complete', 'autofill', 'auto fill', 'excel', 'اكمال تلقائي', 'تعبئه تلقائيه', 'اقتراحات الكتابه'],
+  ['columns', 'column', 'hide columns', 'colvis', 'الاعمده', 'اعمد', 'اخفاء الاعمده', 'زرار الاعمده'],
+  ['tips', 'hints', 'smart tips', 'تلميحات', 'نصائح', 'هل تعلم'],
+  ['duplicate', 'dup', 'تكرار', 'قيد مكرر', 'فحص تكرار'],
+  ['birthday', 'age', 'anniversary', 'عيد ميلاد', 'ميلاد', 'السن', 'عمر', 'ذكرى', 'ذكرى سنويه'],
+  ['standardize', 'standardizer', 'توحيد الشروحات', 'توحيد البيان', 'توحيد القيود'],
+  ['split', 'on behalf', 'iou', 'i.o.u', 'تقسيم', 'بالنيابه', 'دفع بالنيابه', 'سلفه', 'سلف'],
+  ['sms', 'text', 'instapay', 'رساله', 'رسائل', 'نص', 'انستاباي', 'قيد من نص'],
+  ['subtotal', 'sum', 'مجموع فرعي', 'جمع', 'مجموع'],
+  ['divider', 'separator', 'فاصل', 'فواصل'],
+  ['promised', 'promise', 'وعد', 'كلمه الوعد', 'ديون بالوعد', 'ديون وعديه'],
+  ['autolock', 'auto lock', 'timeout', 'idle', 'lock', 'خروج تلقائي', 'قفل تلقائي', 'خمول', 'غلق تلقائي', 'قفل'],
+  ['password', 'pin', 'biometric', 'fingerprint', 'sha', 'باسورد', 'باسوورد', 'كلمه المرور', 'كلمه السر', 'بصمه'],
+  ['theme', 'dark', 'light', 'color', 'colors', 'highlight', 'الوان', 'ثيم', 'مظهر', 'ليلي', 'نهاري', 'دارك', 'تلوين'],
+  ['ota', 'update', 'version', 'github', 'تحديث', 'هوائي', 'نسخه', 'اصدار', 'جيت هاب', 'نشر'],
+  ['backup', 'restore', 'drive', 'json', 'نسخ احتياطي', 'نسخه', 'باك اب', 'استعاده', 'استرجاع', 'درايف'],
+  ['budget', 'موازنه', 'ميزانيه'],
+  ['plan', 'salary', 'salary plan', 'خطه المرتب', 'مرتب', 'راتب', 'مرتبات'],
+  ['bank', 'banks', 'credit', 'credit card', 'visa', 'mastercard', 'card', 'بنك', 'بنوك', 'كارت', 'كروت', 'فيزا', 'ائتمان'],
+  ['loan', 'loans', 'debt', 'debts', 'installment', 'installments', 'قرض', 'قروض', 'دين', 'ديون', 'قسط', 'اقساط'],
+  ['car', 'vehicle', 'fuel', 'oil', 'repair', 'maintaince', 'maintenance', 'سياره', 'عربيه', 'بنزين', 'زيت', 'صيانه'],
+  ['gold', 'silver', 'fx', 'dollar', 'usd', 'ذهب', 'دهب', 'دولار', 'عمله'],
+  ['coa', 'accounts', 'category', 'subcategory', 'tree', 'شجره', 'دليل الحسابات', 'حسابات', 'فرعيه'],
+  ['reminder', 'reminders', 'notification', 'alarm', 'تذكير', 'تذكيرات', 'تنبيه', 'اشعار', 'اشعارات'],
+  ['period lock', 'close', 'closing', 'month end', 'اقفال', 'فتره', 'قفل الفتره', 'اغلاق الشهر'],
+  ['layout', 'drag', 'resize', 'reset', 'autofit', 'تخطيط', 'سحب', 'ترتيب', 'مقاس', 'مقاسات'],
+  ['decimal', 'digits', 'rounding', 'عشري', 'عشريه', 'علامه عشريه', 'علامات عشريه', 'قروش', 'كسور'],
+  ['food', 'groceries', 'lunch', 'dinner', 'restaurant', 'طعام', 'اكل', 'سوبرماركت', 'بقاله', 'مطعم'],
+  ['transportation', 'transport', 'uber', 'careem', 'taxi', 'مواصلات', 'اوبر', 'كريم', 'تاكسي'],
+  ['medicine', 'pharmacy', 'doctor', 'دواء', 'علاج', 'صيدليه', 'دكتور'],
+  ['clothes', 'shoes', 'ملابس', 'هدوم', 'احذيه'],
+  ['internet', 'wifi', 'adsl', 'انترنت', 'نت'],
+  ['mobile', 'phone', 'vodafone', 'orange', 'موبايل', 'رصيد', 'باقه'],
+  ['electric', 'electricity', 'كهرباء', 'كهربا'],
+  ['water', 'مياه', 'ميه'],
+  ['gas', 'غاز'],
+  ['rent', 'flat', 'ايجار', 'شقه'],
+  ['insurance', 'تامين', 'تامينات'],
+  ['gifts', 'gift', 'give away', 'charity', 'tithe', 'هدايا', 'هديه', 'عطاء', 'عشور', 'تبرع', 'نقطه'],
+  ['gam3ya', 'gam3eya', 'جمعيه', 'جمعيات'],
+  ['accrual', 'sinking', 'مخصص', 'مخصصات', 'عهده'],
+  ['cash', 'cash count', 'safe', 'كاش', 'خزنه', 'جرد'],
+  ['notes', 'sticky', 'checklist', 'ملاحظات', 'نوتس', 'دفاتر الملاحظات'],
+  ['agenda', 'daily', 'calendar', 'clock', 'اجنده', 'يومي', 'تقويم', 'ساعه'],
+  ['reports', 'report', 'تقرير', 'تقارير'],
+  ['dashboard', 'home', 'الرئيسيه', 'الداشبورد', 'ملخص'],
+  ['entry', 'journal', 'jv', 'قيد', 'قيود', 'تسجيل قيد'],
+  ['database', 'db', 'قاعده البيانات'],
+  ['allocation', 'alloc', 'reconcile', 'مطابقه', 'تسويه'],
+  ['subledger', 'subledgers', 'الدفتر المساعد', 'دفتر مساعد'],
+  ['slicers', 'filter', 'فلاتر', 'تقطيع'],
+  ['charts', 'chart', 'graph', 'رسوم بيانيه', 'تشارت'],
+  ['ai', 'advisor', 'groq', 'gemini', 'openrouter', 'ذكاء اصطناعي', 'المستشار الذكي'],
+  ['voice', 'receipt', 'audio', 'transcript', 'صوت', 'فويس', 'ريسيت', 'ايصال', 'تفريغ'],
+  ['calculator', 'calc', 'اله حاسبه', 'حاسبه'],
+  ['users', 'rbac', 'permissions', 'مستخدمين', 'مستخدمون', 'صلاحيات'],
+  ['offline', 'sync', 'اوفلاين', 'مزامنه'],
+  ['bulk', 'inventory', 'stock', 'مخزون', 'جمله', 'كرتونه'],
+  ['assets', 'tech', 'اصول', 'اجهزه', 'تقنيه'],
+  ['settings', 'config', 'preferences', 'ضبط', 'اعدادات'],
+  ['favorites', 'fav', 'star', 'مفضله', 'المفضله'],
+  ['direction', 'rtl', 'ltr', 'align', 'اتجاه', 'محاذاه']
+];
+
+const _SMART_SYN_NORM_V103 = SMART_BI_SYNONYMS_V103.map(grp => grp.map(SCB_NORM));
+
+function expandSmartSearchTermsV103(rawQuery) {
+  const raw = String(rawQuery || '').trim();
+  const orig = SCB_NORM(raw);
+  if (!orig) return { orig: '', kbdAlt: '', terms: [], synTerms: [] };
+
+  let kbdAlt = '';
+  if (typeof KbdAutoFix !== 'undefined' && KbdAutoFix.mapEnToAr && KbdAutoFix.mapArToEn) {
+    if (/[A-Za-z]/.test(raw) && !/[\u0600-\u06FF]/.test(raw)) {
+      kbdAlt = SCB_NORM(KbdAutoFix.mapEnToAr(raw));
+    } else if (/[\u0600-\u06FF]/.test(raw) && !/[A-Za-z]/.test(raw)) {
+      kbdAlt = SCB_NORM(KbdAutoFix.mapArToEn(raw));
+    }
+  }
+  if (kbdAlt === orig) kbdAlt = '';
+
+  const seedSet = new Set([orig]);
+  if (kbdAlt && kbdAlt.length >= 2) seedSet.add(kbdAlt);
+  const seeds = Array.from(seedSet);
+
+  const synSet = new Set();
+  for (let gi = 0; gi < _SMART_SYN_NORM_V103.length; gi++) {
+    const grp = _SMART_SYN_NORM_V103[gi];
+    const hit = seeds.some(sd =>
+      grp.some(term =>
+        sd === term ||
+        (sd.length >= 3 && term.includes(sd)) ||
+        (term.length >= 3 && sd.includes(term))
+      )
+    );
+    if (hit) {
+      grp.forEach(t => { if (t && !seedSet.has(t)) synSet.add(t); });
+    }
+  }
+
+  return {
+    orig,
+    kbdAlt,
+    terms: seeds.concat(Array.from(synSet)),
+    synTerms: Array.from(synSet)
+  };
+}
+
+function smartSearchMatchPreExpandedV103(haystackRaw, exp) {
+  if (!exp || !exp.orig) return { matched: true, via: 'empty', hint: '' };
+  const hay = SCB_NORM(haystackRaw);
+  if (hay.includes(exp.orig)) return { matched: true, via: 'direct', hint: '' };
+
+  const toks = exp.orig.split(' ').filter(Boolean);
+  if (toks.length > 1 && toks.every(t => hay.includes(t))) return { matched: true, via: 'direct', hint: '' };
+
+  if (exp.kbdAlt && hay.includes(exp.kbdAlt)) {
+    return { matched: true, via: 'kbd', hint: exp.kbdAlt };
+  }
+  for (let i = 0; i < exp.synTerms.length; i++) {
+    const st = exp.synTerms[i];
+    if (st && hay.includes(st)) {
+      return { matched: true, via: exp.kbdAlt ? 'kbd_syn' : 'syn', hint: exp.kbdAlt ? `${exp.kbdAlt} ⇄ ${st}` : st };
+    }
+  }
+  return { matched: false, via: '', hint: '' };
+}
+
+function smartSearchMatchV103(haystackRaw, queryRaw) {
+  return smartSearchMatchPreExpandedV103(haystackRaw, expandSmartSearchTermsV103(queryRaw));
+}
+
+matchArSmartV61 = function(haystackRaw, queryRaw) {
+  return smartSearchMatchV103(haystackRaw, queryRaw).matched;
+};
+
+onSettingsLiveSearchV58 = function(rawQ) {
+  const exp = expandSmartSearchTermsV103(rawQ);
+  const bar = document.getElementById('settingsSearchResultsBar');
+  if (!bar) return;
+
+  document.querySelectorAll('#sec-settings .set-sub .card').forEach(c => { c.style.outline = ''; });
+  if (!exp.orig) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+
+  const hits = [];
+  let hintBadgeTxt = '';
+  document.querySelectorAll('#sec-settings .set-sub').forEach(sub => {
+    const subKey = (sub.id || '').replace(/^set-/, '');
+    const subName = (typeof SET_SUB_LABELS_V58 !== 'undefined' && SET_SUB_LABELS_V58[subKey]) || (subKey === 'users' ? '👥 المستخدمون والصلاحيات' : subKey);
+    const cards = Array.from(sub.querySelectorAll('.card'));
+    const targets = cards.length ? cards : [sub];
+    targets.forEach((card, idx) => {
+      const txt = (card.textContent || '') + ' ' + (card.id || '') + ' ' + subName;
+      const res = smartSearchMatchPreExpandedV103(txt, exp);
+      if (res.matched) {
+        if (!hintBadgeTxt && res.hint) hintBadgeTxt = res.hint;
+        const hEl = card.querySelector(':scope > .card-hdr h3, :scope > .card-hdr h4, :scope > h3, :scope > h4, :scope > div:first-child > h3, :scope > div:first-child > h4');
+        const title = hEl ? getCleanBtnLabelV46(hEl).replace(/^[⠿▾▸]\s*/, '') : subName;
+        hits.push({ subKey, subName, cardIdx: idx, isSubRoot: !cards.length, title });
+      }
+    });
+  });
+
+  bar.style.display = 'block';
+  const altBadge = hintBadgeTxt ? `<span class="v86-kbd-hint-pill">🌐/⌨️ تم فهمها تلقائياً: «${esc(hintBadgeTxt)}»</span>` : '';
+  if (!hits.length) {
+    bar.innerHTML = `<span style="font-size:12px;color:var(--muted)">🔍 لا توجد نتائج مطابقة لـ «${esc(rawQ)}»${exp.kbdAlt ? ` أو «${esc(exp.kbdAlt)}»` : ''}</span>`;
+    return;
+  }
+  bar.innerHTML = `<div style="font-size:11.5px;font-weight:800;color:var(--primary);margin-bottom:5px">🔎 نتائج البحث الذكي في الضبط (${hits.length}) ${altBadge}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${hits.slice(0, 20).map(ht => `<button type="button" class="set-srch-chip" onclick="jumpToSettingSearchHitV58('${jsEsc(ht.subKey)}',${ht.cardIdx},${ht.isSubRoot ? 'true' : 'false'})"><span style="opacity:.7">${esc(ht.subName)} ←</span> ${esc(ht.title)}</button>`).join('')}</div>`;
+};
+
+const _v102OpenQjV103 = openQuickJumpModal;
+openQuickJumpModal = function() {
+  _v102OpenQjV103();
+  const directShortcuts = [
+    { kind: 'el_setting', subKey: 'general', focusId: 'sTextCaseModeV88', label: 'Aa حالة الحروف الإنجليزية (Auto Proper / AUTO CAPITAL / auto small)', searchTxt: 'proper auto proper capital upper lower small text case aa حالة الحروف الإنجليزية حروف كبيرة كابيتال سمول تنسيق الحروف' },
+    { kind: 'el_setting', subKey: 'general', focusId: 'sExcelAutoCompV92', label: '⚡ الإكمال التلقائي الذكي مثل Excel (AutoComplete)', searchTxt: 'autocomplete auto complete autofill excel اكمال تلقائي تعبئة تلقائية' },
+    { kind: 'el_setting', subKey: 'general', focusId: 'sFullWidthModeV99', label: '↔️ ملء عرض الشاشة 100% + الزوم (70%–100% / شاشة كبيرة)', searchTxt: 'full width fullwidth zoom scale ملء الشاشة زوم شاشة كبيرة حجم الشاشة' },
+    { kind: 'el_setting', subKey: 'general', focusId: 'sShowColToggleBtnV97', label: '👁️ زرار إخفاء وإظهار الأعمدة فوق الجداول (Columns)', searchTxt: 'columns column hide show الاعمدة اعمدة اخفاء الاعمدة زرار الاعمدة' },
+    { kind: 'el_setting', subKey: 'general', focusId: 'sSmartTipsEnabledV97', label: '💡 التلميحات والنصائح الذكية (Smart Tips)', searchTxt: 'tips hints smart tips تلميحات نصائح هل تعلم' },
+    { kind: 'el_setting', subKey: 'general', focusId: 'sDupCheckBeforeSaveV101', label: '🚨 فحص تكرار القيد تلقائياً قبل الحفظ (Duplicate Check)', searchTxt: 'duplicate dup check save تكرار قيد مكرر فحص تكرار الحفظ' },
+    { kind: 'el_setting', subKey: 'general', focusId: 'sPromisedDebtAlertDaysV95', label: '🤝 مدة تنبيه الديون بالوعد المتأخرة (Promised Debt Days)', searchTxt: 'promised debt days alert وعد ديون بالوعد كلمة الوعد مدة الديون' },
+    { kind: 'el_setting', subKey: 'general', focusId: 'sQuickTplTopCountV93', label: '🔥 عدد القيود الافتراضية المهمة بالشريط (Quick Templates)', searchTxt: 'quick templates top count نماذج قيود افتراضية مهمة' }
+  ];
+  STATE._qjItems = directShortcuts.concat(STATE._qjItems || []);
+  const inp = document.getElementById('qjInp');
+  if (inp) inp.placeholder = 'ابحث عربي أو إنجليزي (حتى لو الكيبورد مقلوب! مثلاً: proper، حقخحثق، باسورد، زوم، أعمدة، ذهب...)';
+  filterQuickJump();
+};
+
+filterQuickJump = function() {
+  const raw = document.getElementById('qjInp')?.value || '';
+  const exp = expandSmartSearchTermsV103(raw);
+  let hintBadgeTxt = '';
+  const matches = (STATE._qjItems || []).filter(x => {
+    if (!exp.orig) return true;
+    const hay = (x.searchTxt || '') + ' ' + (x.label || '') + ' ' + (x.key || '');
+    const res = smartSearchMatchPreExpandedV103(hay, exp);
+    if (res.matched && !hintBadgeTxt && res.hint) hintBadgeTxt = res.hint;
+    return res.matched;
+  }).slice(0, 35);
+
+  const hint = hintBadgeTxt ? `<div style="margin-bottom:5px"><span class="v86-kbd-hint-pill">🌐/⌨️ نتائج ذكية لـ: «${esc(hintBadgeTxt)}»</span></div>` : '';
+  document.getElementById('qjList').innerHTML = hint + (matches.map((x, i) => `
+    <button type="button" class="btn" style="justify-content:space-between;width:100%" onclick="runQuickJump(${i})">
+      <span style="text-align:start">${esc(x.label)}</span>
+      <span class="badge ${(x.kind==='setting'||x.kind==='el_setting')?'badge-warn':(x.kind==='rep'?'badge-ok':'badge-info')}">${x.kind==='tab'?'شاشة':(x.kind==='rep'?'تقرير':'ضبط')}</span>
+    </button>`).join('') || '<div style="text-align:center;color:var(--muted);padding:12px">لا توجد نتيجة مطابقة</div>');
+  STATE._qjFiltered = matches;
+};
+
+const _v102RunQjV103 = runQuickJump;
+runQuickJump = function(i) {
+  const item = STATE._qjFiltered && STATE._qjFiltered[i];
+  if (item && item.kind === 'el_setting') {
+    closeModal();
+    openTab('settings');
+    setTimeout(() => {
+      const subBtn = document.querySelector(`#sec-settings .subtab-btn[onclick*="'${item.subKey}'"]`);
+      if (typeof openSetSub === 'function') openSetSub(item.subKey, subBtn || null);
+      setTimeout(() => {
+        const el = document.getElementById(item.focusId);
+        const card = el && el.closest('.card');
+        if (card) {
+          card.classList.remove('card-collapsed', 'v98-plain-folded');
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.style.outline = '2.5px solid var(--primary)';
+          setTimeout(() => { card.style.outline = ''; }, 3200);
+        }
+        if (el) {
+          try { el.focus(); } catch (e) {}
+          el.style.outline = '2.5px solid #16a34a';
+          setTimeout(() => { el.style.outline = ''; }, 3200);
+        }
+      }, 90);
+    }, 80);
+    return;
+  }
+  return _v102RunQjV103(i);
+};
+
+filterSidebarNav = function(q) {
+  const exp = expandSmartSearchTermsV103(q);
+  const disTabs = new Set(getDisabledFeaturesClient().tabs);
+  document.querySelectorAll('.sidebar-nav .nav-grp').forEach(grp => {
+    let anyVis = false;
+    grp.querySelectorAll('.nav-btn[data-tab]').forEach(btn => {
+      const tab = btn.dataset.tab;
+      if (disTabs.has(tab)) { btn.style.display = 'none'; return; }
+      const txt = (btn.querySelector('.lbl')?.textContent || '') + ' ' + tab + ' ' + (btn.title || '');
+      const show = !exp.orig || smartSearchMatchPreExpandedV103(txt, exp).matched;
+      btn.style.display = show ? 'flex' : 'none';
+      if (show) anyVis = true;
+    });
+    grp.style.display = anyVis ? 'block' : 'none';
+    if (exp.orig && anyVis) grp.classList.remove('closed');
+  });
+};
+
+
+
+
+
+
+
+
+
+const PLAN_STRIKE_LS_V104 = 'winget_plan_strike_paid_v104';
+
+function isPlanStrikePaidOnV104() {
+  try {
+    const v = localStorage.getItem(PLAN_STRIKE_LS_V104);
+    if (v === 'No') return false;
+    if (v === 'Yes') return true;
+  } catch (e) {}
+  return true; 
+}
+
+function setPlanStrikePaidV104(enabled) {
+  const on = !!enabled;
+  try { localStorage.setItem(PLAN_STRIKE_LS_V104, on ? 'Yes' : 'No'); } catch (e) {}
+  applyPlanPaidStrikeVisualsV104();
+  toast(on ? '✅ تم تفعيل شطب البنود المنفّذة ✓ في خطة المرتب' : '↩️ تم إلغاء الشطب عن البنود المنفّذة');
+}
+
+function applyPlanPaidStrikeVisualsV104() {
+  const on = isPlanStrikePaidOnV104();
+  const chk = document.getElementById('planStrikePaidChkV104');
+  if (chk) chk.checked = on;
+  const lbl = document.getElementById('planStrikePaidLblV104');
+  if (lbl) lbl.classList.toggle('active-strike', on);
+
+  const m = document.getElementById('planMonthSel')?.value || '';
+  const allRows = (STATE.planData && STATE.planData.rows || []).filter(r => r.month === m && !isPlanCustomDivider(r) && !isLegacyPlanSubtotalRow(r.item));
+  const byRn = {};
+  allRows.forEach(r => { byRn[String(r.rowNum)] = r; });
+
+  document.querySelectorAll('#planBody tr[data-plan-rn]').forEach(tr => {
+    const r = byRn[tr.dataset.planRn];
+    const isPaid = r ? !!r.paid : !!tr.querySelector('input[type="checkbox"]')?.checked;
+    tr.classList.toggle('v104-plan-paid-strike', on && isPaid);
+  });
+}
+
+
+const _v103ApplyPlanFltV104 = applyPlanRowFiltersV90;
+applyPlanRowFiltersV90 = function() {
+  const r = _v103ApplyPlanFltV104.apply(this, arguments);
+  applyPlanPaidStrikeVisualsV104();
+  return r;
+};
+
+
+PROG._bgTimerV104 = null;
+PROG._bgPctV104 = 0;
+PROG._bgLabelV104 = '';
+PROG._bgMinimizedV104 = false;
+
+PROG.startBackground = function(label, startPct) {
+  clearInterval(this._bgTimerV104);
+  this._bgPctV104 = startPct || 10;
+  this._bgLabelV104 = label || 'جاري المزامنة في الخلفية...';
+  this.setTopSync(this._bgPctV104, this._bgLabelV104);
+  this._bgTimerV104 = setInterval(() => {
+    if (this._bgPctV104 >= 96) return;
+    const step = this._bgPctV104 < 45 ? 8 : (this._bgPctV104 < 75 ? 4 : (this._bgPctV104 < 90 ? 1.8 : 0.4));
+    this._bgPctV104 = Math.min(96, this._bgPctV104 + step);
+    this.setTopSync(this._bgPctV104, this._bgLabelV104);
+  }, 320);
+};
+
+PROG.finishBackground = function(doneLabel) {
+  clearInterval(this._bgTimerV104);
+  this._bgTimerV104 = null;
+  this._bgMinimizedV104 = false;
+  this._bgPctV104 = 100;
+  this.setTopSync(100, doneLabel || 'تم التحديث في الخلفية');
+};
+
+function minimizeLoaderToBackgroundV104() {
+  const txt = (document.getElementById('loaderTxt')?.textContent || 'جاري التنفيذ في الخلفية...').trim();
+  const curP = Math.max(12, Math.min(94, Math.round(PROG.pct || 25)));
+  clearInterval(PROG.timer);
+  const ldr = document.getElementById('loader');
+  if (ldr) ldr.classList.remove('show');
+  PROG._bgMinimizedV104 = true;
+  PROG.startBackground(txt, curP);
+  toast('⬇️ يعمل الآن بهدوء في الخلفية — يمكنك متابعة شغلك عادي');
+}
+
+
+const _v103FinishBlockingV104 = PROG.finishBlocking.bind(PROG);
+PROG.finishBlocking = function() {
+  if (PROG._bgMinimizedV104) {
+    PROG.finishBackground('تم التحديث');
+    clearInterval(PROG.timer);
+    PROG.startedAt = 0;
+    PROG.pct = 0;
+    const ldr = document.getElementById('loader');
+    if (ldr) ldr.classList.remove('show');
+    return;
+  }
+  return _v103FinishBlockingV104();
+};
+
+
+STATE._v104CalcRunning = false;
+
+runCalculateNowUI = function() {
+  if (STATE._v104CalcRunning) {
+    return toast('⏳ عملية إعادة الحساب تعمل بالفعل بهدوء في الخلفية...');
+  }
+  STATE._v104CalcRunning = true;
+  const btn = document.getElementById('calcNowBtn');
+  if (btn) {
+    btn.classList.add('v104-calc-running');
+    btn.dataset.origHtmlV104 = btn.innerHTML;
+    btn.innerHTML = '⏳ <span>يحسب...</span>';
+  }
+  PROG.startBackground('🧮 جاري إعادة الحساب وتحديث ملخص السرعة في الخلفية...', 12);
+
+  const restoreBtn = () => {
+    STATE._v104CalcRunning = false;
+    if (btn) {
+      btn.classList.remove('v104-calc-running');
+      if (btn.dataset.origHtmlV104) btn.innerHTML = btn.dataset.origHtmlV104;
+    }
+    if (typeof updateCalcModeUI === 'function') updateCalcModeUI();
+  };
+
+  runGAS('calculateAllNow', [], res => {
+    restoreBtn();
+    STATE.pendingCalcs = 0;
+    if (typeof updateCalcModeUI === 'function') updateCalcModeUI();
+    if (res && res.boot) {
+      applyBootPayload(res.boot);
+      if (!STATE.lockEnabled) { try { localStorage.setItem('winget_v40_boot_cache', JSON.stringify(res.boot)); } catch (e) {} }
+    }
+    if (typeof isReportSectionTabV40 === 'function' && isReportSectionTabV40(STATE.currentTab)) renderActiveReport();
+    else if (STATE.currentTab === 'reports') renderActiveReport();
+    const secs = res && res.calcMs ? (Math.round(res.calcMs / 100) / 10) : 0;
+    PROG.finishBackground(`تم إعادة الحساب (${secs}ث)`);
+    toast(`✅ تم إعادة الحساب والتجميع في الخلفية بنجاح (${res?.summaryRows || 0} سطر ملخص • ${secs}ث)`);
+  }, false, err => {
+    restoreBtn();
+    PROG.finishBackground('تعذر إعادة الحساب');
+    toast('❌ ' + (err && err.message ? err.message : err), true);
+  });
+};
+
+
+commitPlanReorderV96 = function(specs, msg) {
+  const m = document.getElementById('planMonthSel')?.value || '';
+  if (!m || !specs.length) return;
+  PROG.startBackground('↕️ جاري حفظ الترتيب الجديد في الخلفية...', 18);
+  runGAS('reorderPlanMonthRowsV96', [m, specs], res => {
+    if (res && res.data) {
+      STATE.planData = res.data;
+      renderPlanMonth();
+    }
+    PROG.finishBackground('تم حفظ الترتيب');
+    toast(msg || '✅ تم حفظ ترتيب صفوف خطة المرتب بنجاح!');
+  }, false, err => {
+    PROG.finishBackground('فشل حفظ الترتيب');
+    toast('❌ ' + (err && err.message ? err.message : err), true);
+    renderPlanMonth();
+  });
+};
+
+
+const _v103SaveInlineV104 = saveInlinePlanRowV102;
+saveInlinePlanRowV102 = function(el) {
+  const tr = el && el.closest('tr.v102-inline-new-row');
+  if (!tr || tr.dataset.saving === '1') return;
+  const month = document.getElementById('planMonthSel')?.value || '';
+  if (!month) return toast('اختر شهر خطة المرتب أولاً', true);
+  const item = (tr.querySelector('.v102-ni-item')?.value || '').trim();
+  if (!item) { tr.querySelector('.v102-ni-item')?.focus(); return toast('اكتب اسم البند أولاً', true); }
+  const amtInp = tr.querySelector('.v102-ni-amt');
+  if (amtInp && typeof commitInlineCalcV96 === 'function') commitInlineCalcV96(amtInp, false, true);
+  const rawAmtStr = String(amtInp?.value || '').trim();
+  const amtVal = (typeof evalInlineMathIfExprV96 === 'function') ? evalInlineMathIfExprV96(rawAmtStr) : (Number(rawAmtStr) || 0);
+  const sec = tr.dataset.sec === 'Income' ? 'Income' : 'Expense';
+  const pm = tr.dataset.pm === 'كاش' ? 'كاش' : 'تحويل';
+  const paid = !!tr.querySelector('.v102-ni-paid')?.checked;
+  const afterRowNum = Number(tr.dataset.afterRn) || 0;
+
+  let finalAmt = amtVal;
+  if (sec === 'Expense') finalAmt = rawAmtStr.startsWith('+') ? Math.abs(amtVal) : (amtVal > 0 ? -amtVal : amtVal);
+  else finalAmt = rawAmtStr.startsWith('-') ? -Math.abs(amtVal) : Math.abs(amtVal);
+
+  tr.dataset.saving = '1';
+  tr.style.opacity = '.6';
+  PROG.startBackground(`➕ جاري حفظ «${item}» في الخلفية...`, 20);
+  runGAS('insertPlanItemAtV102', [{ month, item, amount: finalAmt, paid, section: sec, payMethod: pm, afterRowNum }], res => {
+    if (res && res.data) {
+      STATE.planData = res.data;
+      renderPlanMonth();
+    }
+    PROG.finishBackground('تم حفظ السطر');
+    toast(`✅ تمت إضافة «${item}» في مكانه بنجاح!`);
+  }, false, err => {
+    tr.dataset.saving = '0';
+    tr.style.opacity = '1';
+    PROG.finishBackground('فشل الحفظ');
+    toast('❌ ' + (err && err.message ? err.message : err), true);
+  });
+};
+
+
+const _v103ApplyBootV104 = applyBootPayload;
+applyBootPayload = function(res) {
+  _v103ApplyBootV104(res);
+  setTimeout(() => {
+    document.querySelectorAll('.filter-fold-btn-v98').forEach(btn => {
+      btn.querySelectorAll('.fl-btn-del-badge').forEach(b => b.remove());
+      const clean = (btn.dataset.fltLbl || (btn.textContent || '').replace(/^[▾▸]\s*/, '').replace(/[✕×✖X]+$/g, '').trim() || 'فلاتر');
+      btn.dataset.fltLbl = clean;
+      const isCol = (btn.textContent || '').trim().startsWith('▸');
+      btn.textContent = (isCol ? '▸ ' : '▾ ') + clean;
+    });
+    applyPlanPaidStrikeVisualsV104();
+  }, 120);
 };
 
 

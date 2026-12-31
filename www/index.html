@@ -3479,7 +3479,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v111</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v112</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -5302,7 +5302,7 @@
 
               <div class="card" id="otaSettingsRowV50" data-card-id="setCardOtaUpdateV81" style="display:none;margin:0;background:var(--surface-2);border:1.5px solid var(--primary)">
                 <h4 style="margin:0 0 8px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</h4>
-                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v111</div>
+                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v112</div>
                 <div class="btn-group">
                   <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
                   <button type="button" class="btn btn-warn btn-sm" id="otaRollbackBtnV50" style="display:none" onclick="rollbackOtaUpdateV50()">↩️ الرجوع للنسخة السابقة</button>
@@ -5589,7 +5589,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم والتواريخ والأرقام ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v111)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v112)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field v72-btn-field" data-v72-btn-field="1" data-fkey="set_save_col_style" style="justify-content:flex-end"><button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -6627,7 +6627,7 @@ async function triggerPwaInstall() {
             return doneOk(res);
           } catch (e) {}
         }
-        doneOk({ version: '111', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk({ version: '112', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async (pw, deviceId, username) => {
         const cleanUser = String(username || '').trim().toLowerCase();
@@ -6856,7 +6856,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v111', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v112', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -6913,7 +6913,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v111', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v112', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -7199,6 +7199,12 @@ window.addEventListener('DOMContentLoaded', () => {
 function submitLogin() {
   const pw = document.getElementById('loginPwInput').value;
   runGAS('verifyPassword', [pw, getClientDeviceIdV63(), (document.getElementById('loginUserInputV81')?.value || '').trim()], res => {
+    if (res.ok && res.mustChangePw) {
+      PROG.finishBlocking();
+      _AUTH_VAULT.set(res.token || '');
+      openForceChangeDefaultPwModalV112(pw);
+      return;
+    }
     if (res.ok) {
       STATE.unlocked = true;
       STATE._lastActivityTs = Date.now();
@@ -18962,8 +18968,8 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '111');
-    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '111';
+    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '112');
+    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '112';
     const verTxt = (window.__WINGET_STANDALONE__ && srvVer && cliVer && srvVer !== cliVer)
       ? (STATE.lang === 'en' ? `UI v${cliVer} / API v${srvVer}` : `واجهة v${cliVer} / سيرفر v${srvVer}`)
       : (`${baseTxt} v${cliVer}`);
@@ -29772,8 +29778,10 @@ async function publishToGitHubNowUI() {
     '🚀 نعم، انشر الآن'
   );
   if (!ok) return;
+  const ghPw = await uiPrompt('أدخل كلمة المرور الحالية لتأكيد النشر إلى GitHub:', '', '🔐 تأكيد النشر الآمن', true);
+  if (ghPw === null || !ghPw) return;
 
-  runGAS('publishUpdateToGitHub', [''], res => {
+  runGAS('publishUpdateToGitHub', ['', ghPw], res => {
     if (STATE.meta && res && res.githubStatus) STATE.meta.githubStatus = res.githubStatus;
     renderGitHubDeployStatusUI();
     const box = document.getElementById('ghDeployResultBox');
@@ -32393,7 +32401,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 111;
+const WINGET_LOCAL_APP_VER_V50 = 112;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -36066,15 +36074,17 @@ exportTableStyled = function(tableId, filename) {
     clone.querySelectorAll('.scb-menu, .scb-arrow, .scb-input, button, .col-resizer, .sort-ico, .fl-btn-del-badge, .uni-fav-star, .rep-fav-star, .nav-star, .row-dnd-hint, th.no-print, td.no-print').forEach(el => el.remove());
     clone.querySelectorAll('input').forEach(i => { const sp = document.createElement('span'); sp.textContent = i.type==='checkbox'?(i.checked?'✓':'—'):i.value; i.replaceWith(sp); });
     clone.querySelectorAll('select').forEach(s => { const sp = document.createElement('span'); sp.textContent = s.options[s.selectedIndex]?s.options[s.selectedIndex].text:s.value; s.replaceWith(sp); });
+    if (typeof sanitizeExportCloneV112 === 'function') sanitizeExportCloneV112(clone);
     tblHtml = clone.outerHTML;
   } else if (rich) {
     const rClone = rich.cloneNode(true);
     rClone.querySelectorAll('button').forEach(b => b.remove());
+    if (typeof sanitizeExportCloneV112 === 'function') sanitizeExportCloneV112(rClone);
     tblHtml = rClone.innerHTML;
   }
   const dir = (document.documentElement.dir === 'ltr' || document.documentElement.dir === 'rtl') ? document.documentElement.dir : (STATE.lang === 'en' ? 'ltr' : 'rtl');
   const hdrTitle = banner ? banner.textContent.trim() : filename;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V106 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="${dir}"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial,sans-serif;direction:${dir}} table{border-collapse:collapse;width:100%} th{background:#1e3a8a;color:#fff;font-weight:bold;border:1px solid #cbd5e1;padding:7px} td{border:1px solid #cbd5e1;padding:5px 7px} .num{mso-number-format:"${getDecimalPlacesV63()>0 ? ('#,##0.' + '0'.repeat(getDecimalPlacesV63())) : '#,##0'}";text-align:left}</style></head><body><h3 style="color:#1e3a8a">Winget Expenses V112 — ${esc(hdrTitle)} (${fmtDateUI(localDateIsoV76())})</h3>${sanitizeExcelCellHtmlV63(kpiHtml)}${sanitizeExcelCellHtmlV63(tblHtml)}</body></html>`;
   downloadBlobOrTextUniversalV75(`${filename}_${localDateIsoV76()}.xls`, 'application/vnd.ms-excel', '\ufeff' + html);
   toast('📥 تم تصدير التقرير الكامل إلى Excel بالألوان');
 };
@@ -48526,6 +48536,7 @@ function openPlanRowToJvModalV93(r) {
   if (amtAbs <= 0) return toast('⚠️ هذا البند قيمته صفر — أدخل مبلغاً أولاً ثم حوّله لقيد', true);
 
   const isInc = (r.section === 'Income' || (!r.section && Number(r.amount) > 0));
+  const isRefundInExpV112 = (!isInc && Number(r.amount) > 0);
   const savedMap = getPlanToJvMapV93();
   const prevCfg = savedMap[String(r.item || '').trim()] || null;
   const budMapRes = (typeof resolvePlanItemToCoa === 'function') ? resolvePlanItemToCoa(r.item) : { mapped: '' };
@@ -48543,7 +48554,7 @@ function openPlanRowToJvModalV93(r) {
       <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
     </div>
     <div class="alert-item alert-info" style="font-size:12px;margin-bottom:8px">
-      📌 البند: <strong>${esc(r.item)}</strong> • المبلغ: <strong>${fmt(amtAbs)}</strong> (${isInc ? 'إيراد' : 'مصروف/التزام'}) • الدفع: <strong>${esc(r.payMethod || 'تحويل')}</strong>
+      📌 البند: <strong>${esc(r.item)}</strong> • المبلغ: <strong>${fmt(amtAbs)}</strong> (${isInc ? 'إيراد' : (isRefundInExpV112 ? '↩️ رد/خصم مصروف (+)' : 'مصروف/التزام')})${r.paid ? ' <span class="badge badge-warn">⚠️ معلّم تم ✓ مسبقاً</span>' : ''} • الدفع: <strong>${esc(r.payMethod || 'تحويل')}</strong>
     </div>
     <div class="grid-2" style="margin-bottom:8px">
       <div class="field"><label>الحساب الرئيسي (COA)</label>
@@ -48606,21 +48617,26 @@ async function executePlanRowToJvV93(destMode) {
   savePlanToJvMapEntryV93(r.item, { category, subCategory, bankAccount });
   closeModal();
 
+  if (r.paid) {
+    const okRep = await uiConfirm('⚠️ هذا البند معلّم «تم ✓» بالفعل في خطة المرتب — هل أنت متأكد أنك تريد ترحيله كقيد يومية بدون تكرار؟', 'تأكيد منع التكرار', 'نعم، أكمل الترحيل');
+    if (!okRep) return;
+  }
   const isInc = (r.section === 'Income' || (!r.section && Number(r.amount) > 0));
+  const isRefundInExpense = (!isInc && Number(r.amount) > 0);
   const section = isInc ? 'Income' : 'Expense';
   let prepared = null;
 
   if (navigator.onLine && _AUTH_VAULT.get() && _AUTH_VAULT.get() !== 'OFFLINE_LOCAL_SESSION') {
     try {
       showLoader('⚡ جاري ترجمة البند وتجهيز القيد...');
-      prepared = await invokeGasPromiseV72('preparePlanRowJvV93', [{ item: r.item, section, amount, payMethod, date, category, subCategory, bankAccount, outputLang }]);
+      prepared = await invokeGasPromiseV72('preparePlanRowJvV93', [{ item: r.item, section, isRefundInExpense, amount, payMethod, date, category, subCategory, bankAccount, outputLang }]);
       hideLoader();
     } catch (e) {
       hideLoader();
     }
   }
   if (!prepared || !Array.isArray(prepared.lines)) {
-    const signed = isInc ? -amount : amount;
+    const signed = (isInc || isRefundInExpense) ? -amount : amount;
     const isCash = payMethod === 'كاش' || !bankAccount;
     const lines = [{ date, period: date.slice(0,7), category, subCategory, description: r.item, amount: signed, cash: isCash ? 'Yes' : 'No', marker: 'Not Allocated', tag: 'SalaryPlan' }];
     let bal = false;
@@ -55824,6 +55840,12 @@ async function flushSafeOfflineOpsV110(silent) {
           remaining.push.apply(remaining, ops.slice(i));
           break;
         }
+        try {
+          const failedLog = (await br.get('wg_v110_offline_failed')) || [];
+          failedLog.push(Object.assign({}, op, { failedAt: new Date().toISOString(), error: em }));
+          await br.set('wg_v110_offline_failed', failedLog.slice(-50));
+          toast('⚠️ تعذر مزامنة عملية أوفلاين (' + op.fnName + '): ' + em.slice(0, 70), true);
+        } catch (eFl) {}
       }
     }
     await br.set('wg_v110_offline_ops', remaining);
@@ -56049,7 +56071,7 @@ function openDriveJsonSyncModalV108() {
             <div style="font-weight:900;font-size:12.5px">${f.done ? '✅ [تم التنفيذ] ' : '🆕 '}${esc(f.title)}</div>
             <div style="font-size:11px;color:var(--muted)"><code>${esc(f.name)}</code> • ${f.sizeKB} KB • ${esc(f.updatedAt)}</div>
           </div>
-          <button type="button" class="btn ${f.done ? '' : 'btn-primary'} btn-sm" onclick="executeDriveJsonSyncV108('${esc(f.id)}','${esc(f.name)}')">${f.done ? '🔄 إعادة فحص آمن' : '▶ تنفيذ المزامنة الآن'}</button>
+          <button type="button" class="btn ${f.done ? '' : 'btn-primary'} btn-sm" data-fid="${esc(f.id)}" data-fname="${esc(f.name)}" onclick="executeDriveJsonSyncV108(this.dataset.fid,this.dataset.fname)">${f.done ? '🔄 إعادة فحص آمن' : '▶ تنفيذ المزامنة الآن'}</button>
         </div>`).join('');
   }, false);
 }
@@ -56115,6 +56137,77 @@ openQuickJumpModal = function() {
   ].concat(STATE._qjItems || []);
   filterQuickJump();
 };
+
+
+
+
+
+function sanitizeExportCloneV112(rootEl) {
+  if (!rootEl || !rootEl.querySelectorAll) return;
+  rootEl.querySelectorAll('script, iframe, object, embed').forEach(el => el.remove());
+  rootEl.querySelectorAll('*').forEach(el => {
+    Array.from(el.attributes || []).forEach(at => {
+      if (/^on/i.test(at.name) || (/^(href|src)$/i.test(at.name) && /^\s*javascript:/i.test(at.value || ''))) {
+        el.removeAttribute(at.name);
+      }
+    });
+  });
+  rootEl.querySelectorAll('td, th').forEach(cell => {
+    const txt = String(cell.textContent || '');
+    const trm = txt.trim();
+    if (!trm) return;
+    const c0 = trm.charAt(0);
+    const isFormulaRisk = (c0 === '=' || c0 === '@' || c0 === '|') || ((c0 === '+' || c0 === '-') && !/^[+-]?[\d,]+(?:\.\d+)?%?$/.test(trm));
+    if (isFormulaRisk && cell.children.length === 0) {
+      cell.textContent = "'" + txt;
+    }
+  });
+}
+
+function openForceChangeDefaultPwModalV112(currentDefaultPw) {
+  STATE._v112DefPwTemp = String(currentDefaultPw || '1234');
+  openModal(`
+    <div class="card-hdr">
+      <h3>🔐 مطلوب تغيير كلمة المرور الافتراضية (1234)</h3>
+    </div>
+    <div class="alert-item alert-err" style="display:block;line-height:1.7;margin-bottom:10px">
+      ⚠️ <strong>إجراء أمني إلزامي:</strong> هذا الحساب ما زال يعمل بكلمة المرور الافتراضية (<code>1234</code>).
+      لا يمكن عرض البيانات أو استخدام النظام قبل تعيين كلمة مرور شخصية قوية (8 أحرف على الأقل).
+    </div>
+    <div class="field" style="margin-bottom:8px">
+      <label>كلمة المرور الجديدة (8 أحرف على الأقل)</label>
+      <input type="password" id="v112ForceNewPw1" autocomplete="new-password" placeholder="أدخل كلمة مرور قوية...">
+    </div>
+    <div class="field" style="margin-bottom:12px">
+      <label>تأكيد كلمة المرور الجديدة</label>
+      <input type="password" id="v112ForceNewPw2" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور...">
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-primary" onclick="submitForceChangeDefaultPwV112()">🔑 حفظ كلمة المرور الجديدة وفتح النظام</button>
+      <button type="button" class="btn" onclick="closeModal();_AUTH_VAULT.set('');document.getElementById('lockOverlay').classList.add('show');">إلغاء</button>
+    </div>
+  `);
+  setTimeout(() => { const inp = document.getElementById('v112ForceNewPw1'); if (inp) inp.focus(); }, 60);
+}
+
+function submitForceChangeDefaultPwV112() {
+  const p1 = document.getElementById('v112ForceNewPw1')?.value || '';
+  const p2 = document.getElementById('v112ForceNewPw2')?.value || '';
+  if (p1.length < 8) return toast('⚠️ كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل', true);
+  if (p1 !== p2) return toast('⚠️ كلمتا المرور غير متطابقتين', true);
+  const curPw = STATE._v112DefPwTemp || '1234';
+  runGAS('changePassword', [curPw, p1], () => {
+    STATE._v112DefPwTemp = '';
+    closeModal();
+    _AUTH_VAULT.set('');
+    try { localStorage.removeItem('winget_pwa_pwver_v54'); localStorage.removeItem('winget_pwa_pwhash_v19'); } catch (e) {}
+    toast('✅ تم تعيين كلمة المرور الجديدة بنجاح — أدخلها الآن للدخول الآمن');
+    const lo = document.getElementById('lockOverlay');
+    if (lo) lo.classList.add('show');
+    const inp = document.getElementById('loginPwInput');
+    if (inp) { inp.value = ''; inp.focus(); }
+  }, '🔐 جاري تشفير وحفظ كلمة المرور الجديدة...');
+}
 
 
 if ('serviceWorker' in navigator && !/Electron/i.test(navigator.userAgent || '')) { var _wgSwRef = false; navigator.serviceWorker.addEventListener('controllerchange', function() { if (!_wgSwRef) { _wgSwRef = true; window._v75BypassUnload = true; window.location.reload(); } }); navigator.serviceWorker.getRegistrations().then(function(rs) { rs.forEach(function(r) { r.update().catch(function() {}); }); }); }

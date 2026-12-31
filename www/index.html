@@ -3048,12 +3048,12 @@
       border-color: var(--primary); color: var(--primary); background: var(--primary-soft);
     }
      
-    .card.v98-plain-folded { height: auto !important; min-height: 0 !important; resize: none !important; overflow: hidden !important; align-self: start !important; }
-    .card.v98-plain-folded > :not(.v98-plain-hdr) { display: none !important; }
+    .card.v98-plain-folded, #planCashTransferBox.v98-plain-folded { height: auto !important; min-height: 0 !important; resize: none !important; overflow: hidden !important; align-self: start !important; padding-bottom: 8px !important; }
+    .card.v98-plain-folded > :not(.v98-plain-hdr), #planCashTransferBox.v98-plain-folded > :not(.v98-plain-hdr) { display: none !important; }
     .v98-plain-hdr {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-    .card.v98-plain-folded > .v98-plain-hdr { margin-bottom: 0 !important; }
+    .card.v98-plain-folded > .v98-plain-hdr, #planCashTransferBox.v98-plain-folded > .v98-plain-hdr { margin-bottom: 0 !important; }
     .filter-fold-btn-v98 { font-weight: 800 !important; padding: 3px 8px !important; font-size: 11.5px !important; }
 
   
@@ -3205,7 +3205,7 @@
       background: var(--surface); color: var(--text); cursor: pointer;
     }
     .v97-colvis-btn.v105-inline-colvis:hover { border-color: var(--primary); color: var(--primary); }
-    body.v97-hide-colvis .v97-colvis-btn.v105-inline-colvis { display: none !important; }
+    body.v97-hide-colvis .v97-colvis-btn.v105-inline-colvis, body.v97-hide-colvis-btn .v97-colvis-btn.v105-inline-colvis { display: none !important; }
     .v85-ws-handle { cursor: pointer !important; z-index: 18 !important; }
     .v105-ws-studio-pop {
       position: fixed; z-index: 9850;
@@ -3274,7 +3274,7 @@
     tr.v107-cum-subtot-row { background: linear-gradient(90deg, rgba(16,185,129,.13), rgba(29,78,216,.08)) !important; border-top: 2px solid var(--success) !important; border-bottom: 2px solid var(--success) !important; }
 
      
-    .v110-global-seg { display: inline-flex; align-items: center; padding: 2px; border-radius: 9px; background: var(--surface-2); border: 1.5px solid var(--primary); gap: 2px; }
+    .v110-global-seg { display: inline-flex; align-items: center; padding: 2px; border-radius: 9px; background: var(--surface-2); border: 1.5px solid var(--primary); gap: 2px; flex-shrink: 0; }
     .v110-global-seg button { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
     .v110-global-seg button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(29,78,216,.28); }
 
@@ -3299,55 +3299,93 @@
     body.v110-global-simple [data-v110-adv-btn="1"] { display: none !important; }
 
      
-    #sec-plan .plan-layout.v110-flex-plan {
-      display: flex !important; align-items: flex-start; gap: 12px; width: 100%; flex-wrap: nowrap;
+    #planTable.col-resized-fixed { table-layout: fixed !important; min-width: 0 !important; }
+    #planTable.col-resized-fixed th, #planTable.col-resized-fixed td { min-width: 0 !important; max-width: none !important; }
+    #planTable.col-resized-fixed th:first-child, #planTable.col-resized-fixed td:first-child,
+    #planTable.col-resized-fixed th:last-child, #planTable.col-resized-fixed td:last-child { min-width: 0 !important; }
+    #sec-plan .table-wrap.v111-plan-expanded { max-height: none !important; height: auto !important; }
+
+     
+    @media (min-width: 961px) {
+      #sec-plan .plan-layout.v110-flex-plan {
+        display: flex !important; align-items: flex-start; gap: 12px; width: 100%; flex-wrap: nowrap;
+      }
+      #sec-plan .plan-layout.v110-flex-plan > .plan-table-col {
+        min-width: 0 !important; flex: 1 1 auto !important; width: auto !important; max-width: calc(100% - 280px) !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-tight > .plan-table-col {
+        flex: 0 1 auto !important; width: fit-content !important; max-width: calc(100% - 280px) !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-tight > .plan-table-col > .table-wrap {
+        width: fit-content !important; max-width: 100% !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-tight #planTable:not(.col-resized-fixed) {
+        min-width: 0 !important; width: auto !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan > #planCashTransferBox {
+        flex: 0 0 268px !important; width: 268px !important; max-width: 100% !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-side-start { flex-direction: row-reverse !important; }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-top { flex-direction: column-reverse !important; }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-bottom { flex-direction: column !important; }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-top > .plan-table-col,
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-bottom > .plan-table-col {
+        flex: 0 0 auto !important; width: 100% !important; max-width: 100% !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-top > #planCashTransferBox,
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-bottom > #planCashTransferBox {
+        flex: 0 0 auto !important; width: 100% !important;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 9px 12px !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-top > #planCashTransferBox .plan-side-row,
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-bottom > #planCashTransferBox .plan-side-row {
+        border-bottom: none !important; padding: 4px 10px !important; gap: 8px;
+        background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; margin: 0 !important;
+      }
     }
-    #sec-plan .plan-layout.v110-flex-plan > .plan-table-col {
-      min-width: 0 !important; flex: 1 1 auto !important; width: auto !important; max-width: calc(100% - 280px) !important;
+
+     
+    @media (max-width: 960px) {
+      #sec-plan .plan-layout.v110-flex-plan,
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-tight,
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-side-start,
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-bottom {
+        display: flex !important; flex-direction: column !important; align-items: stretch !important;
+        gap: 10px !important; width: 100% !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-top {
+        display: flex !important; flex-direction: column-reverse !important; align-items: stretch !important;
+        gap: 10px !important; width: 100% !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan > .plan-table-col,
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-tight > .plan-table-col {
+        flex: 0 0 auto !important; height: auto !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan > .plan-table-col > .table-wrap,
+      #sec-plan .plan-layout.v110-flex-plan.v110-plan-tight > .plan-table-col > .table-wrap {
+        width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch;
+      }
+      #sec-plan .plan-layout.v110-flex-plan > #planCashTransferBox {
+        position: static !important; flex: 0 0 auto !important; height: auto !important;
+        width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;
+        display: block !important; padding: 10px 11px !important;
+      }
+      #sec-plan .plan-layout.v110-flex-plan > #planCashTransferBox .plan-side-row {
+        display: flex !important; justify-content: space-between !important; padding: 6px 4px !important;
+      }
+      .v111-desk-only { display: none !important; }
+      #planTable th, #planTable td { white-space: nowrap; }
     }
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-tight > .plan-table-col {
-      flex: 0 1 auto !important; width: fit-content !important; max-width: calc(100% - 280px) !important;
-    }
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-tight > .plan-table-col > .table-wrap {
-      width: fit-content !important; max-width: 100% !important;
-    }
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-tight #planTable:not(.col-resized-fixed) {
-      min-width: 0 !important; width: auto !important;
-    }
-    #sec-plan .plan-layout.v110-flex-plan > #planCashTransferBox {
-      flex: 0 0 268px !important; width: 268px !important; max-width: 100% !important;
-    }
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-side-start { flex-direction: row-reverse !important; }
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-top { flex-direction: column-reverse !important; }
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-bottom { flex-direction: column !important; }
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-top > .plan-table-col,
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-bottom > .plan-table-col {
-      flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important;
-    }
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-top > #planCashTransferBox,
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-bottom > #planCashTransferBox {
-      flex: 0 0 auto !important; width: 100% !important;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 9px 12px !important;
-    }
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-top > #planCashTransferBox .plan-side-row,
-    #sec-plan .plan-layout.v110-flex-plan.v110-plan-pos-bottom > #planCashTransferBox .plan-side-row {
-      border-bottom: none !important; padding: 4px 10px !important; gap: 8px;
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; margin: 0 !important;
-    }
+
     .v110-plan-dock-bar {
-      display: flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;
       margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border); width: 100%;
     }
     .v110-plan-dock-bar button {
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; cursor: pointer;
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; cursor: pointer;
     }
     .v110-plan-dock-bar button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    @media (max-width: 960px) {
-      #sec-plan .plan-layout.v110-flex-plan { flex-direction: column !important; }
-      #sec-plan .plan-layout.v110-flex-plan > .plan-table-col,
-      #sec-plan .plan-layout.v110-flex-plan > #planCashTransferBox { width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important; }
-    }
 
      
     #alignPop.align-pop {
@@ -3363,14 +3401,8 @@
       border-bottom: 1px solid var(--border); border-radius: 12px 12px 0 0;
     }
     #alignPop .ap-body-v110 { padding: 9px 11px 10px; display: flex; flex-direction: column; gap: 7px; }
-    #alignPop .ap-sec-v110 {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 8px;
-    }
-    #alignPop .ap-sec-lbl {
-      font-size: 10px; font-weight: 900; color: var(--muted);
-      margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; letter-spacing: .2px;
-    }
+    #alignPop .ap-sec-v110 { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 7px 8px; }
+    #alignPop .ap-sec-lbl { font-size: 10px; font-weight: 900; color: var(--muted); margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; letter-spacing: .2px; }
     #alignPop .align-scope-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 !important; }
     #alignPop .as-pill { text-align: center; padding: 4px 5px !important; border-radius: 7px !important; font-size: 10.8px !important; background: var(--surface); }
     #alignPop .as-pill.active { background: var(--primary) !important; color: #fff !important; box-shadow: 0 2px 6px rgba(29,78,216,.28); }
@@ -3447,7 +3479,7 @@
       <div class="brand-logo wg-serif-logo">W</div>
       <div class="brand-txt">
         <h2>Winget Expenses</h2>
-        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v110</span>
+        <span id="brandVersionSub" data-i18n="brand_sub">الإصدار v111</span>
       </div>
       <button class="sidebar-toggle-arrow" id="sidebarArrowBtn" onclick="toggleSidebar()" data-i18n-title="toggle_sb">▶</button>
       <div class="sb-resizer no-print" id="sidebarResizer" title="اسحب بالماوس لتوسيع أو تضييق القائمة الجانبية (دبل كليك لاستعادة العرض الافتراضي)"></div>
@@ -4136,11 +4168,11 @@
               <button type="button" class="btn btn-sm" style="background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:800" onclick="openAddPlanDividerModal()" title="إضافة عنوان فاصل قبل أو بعد أي بند تختاره من القائمة (أو بالضغط على السطر أولاً)">➖ إضافة فاصل</button>
               <button type="button" class="btn btn-sm" style="background:var(--success-soft);color:var(--success);border-color:var(--success);font-weight:800" onclick="openAddPlanSubtotalModalV102()" title="إضافة صف مجموع فرعي تلقائي يجمع البنود التي فوقه حتى أقرب فاصل (دون تكرار في الإجمالي العام)">∑ مجموع فرعي</button>
               <button type="button" class="btn btn-primary btn-sm" id="planSmartForecastBtnV60" onclick="openSmartPlanForecastModalV60()" title="توقّع ذكي لخطة المرتب مبني على سلوكك الفعلي وتاريخ صرفك ومواسمك وموازنتك وتذكيراتك — كل الأرقام قابلة للتعديل قبل الحفظ" style="background:linear-gradient(135deg,#6366f1,#2563eb);border-color:#4f46e5;color:#fff;font-weight:800">🔮 توقع ذكي</button>
-              <button type="button" class="btn btn-sm" onclick="openImportBudgetToPlanModal()">📥 قراءة من الموازنة</button>
-              <button type="button" class="btn btn-warn btn-sm" onclick="openPushPlanToBudgetModal()">📤 تحويل للموازنة</button>
+              <button type="button" class="btn btn-sm" data-v110-adv-btn="1" onclick="openImportBudgetToPlanModal()">📥 قراءة من الموازنة</button>
+              <button type="button" class="btn btn-warn btn-sm" data-v110-adv-btn="1" onclick="openPushPlanToBudgetModal()">📤 تحويل للموازنة</button>
               <button class="btn btn-primary btn-sm" onclick="openCopyPlanModal()">📋 <span data-i18n="btn_copy_plan">نسخ لشهر آخر</span></button>
-              <button type="button" class="btn btn-sm" id="planMonthArchiveDelBtnV78" onclick="openPlanMonthManageModalV78()" title="أرشفة خطة هذا الشهر أو حذفها نهائياً أو استعادة شهر مؤرشف">📦 أرشفة / حذف الشهر</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="openBulkDeleteModalV86('plan_month')" title="تحديد عدة بنود وحذفها أو مسح بنود هذا الشهر بتأكيد كلمة المرور">🗑️ حذف جماعي</button>
+              <button type="button" class="btn btn-sm" id="planMonthArchiveDelBtnV78" data-v110-adv-btn="1" onclick="openPlanMonthManageModalV78()" title="أرشفة خطة هذا الشهر أو حذفها نهائياً أو استعادة شهر مؤرشف">📦 أرشفة / حذف الشهر</button>
+              <button type="button" class="btn btn-danger btn-sm" data-v110-adv-btn="1" onclick="openBulkDeleteModalV86('plan_month')" title="تحديد عدة بنود وحذفها أو مسح بنود هذا الشهر بتأكيد كلمة المرور">🗑️ حذف جماعي</button>
               <button type="button" class="btn btn-sm" style="background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:800" onclick="openUniversalExcelImportModalV82('plan')">📤 استيراد Excel</button>
               <button class="btn btn-success btn-sm" onclick="exportTableStyled('planTable','Salary_Plan')">📥 Excel</button>
             </div>
@@ -4165,6 +4197,8 @@
               <button type="button" class="btn btn-sm" id="planCheckAllBtnV96" onclick="batchTogglePlanPaidV96(true)" title="تعليم كل البنود الظاهرة في هذا الشهر كـ تم ✓">✅ تعليم الكل</button>
               <button type="button" class="btn btn-sm" id="planUncheckAllBtnV96" onclick="batchTogglePlanPaidV96(false)" title="إلغاء علامة تم ✓ عن كل البنود الظاهرة في هذا الشهر">☐ إلغاء الكل</button>
               <button type="button" class="btn btn-sm" id="planReorderModeBtnV96" onclick="togglePlanReorderModeV96()" title="تفعيل أزرار وسحب ترتيب الصفوف والعبور بين الإيراد والمصروف مع الحفاظ على الإشارة والمبلغ">↕️ ترتيب الصفوف</button>
+              <button type="button" class="btn btn-sm v107-undo-btn" id="planUndoBtnV107" disabled onclick="undoPlanActionV107()" title="التراجع عن آخر خطوة ترتيب أو نقل صف في خطة المرتب (يعمل باللمس على الموبايل وبـ Ctrl&#43;Z على اللابتوب)">↩️ تراجع</button>
+              <button type="button" class="btn btn-sm" id="planExpandTblBtnV111" onclick="togglePlanTableExpandV111()" title="فرد جدول خطة المرتب بالكامل أو إعادته للارتفاع العادي">⤢ فرد الجدول</button>
             </div>
             <span id="planFilterStatusLblV90" style="font-size:11px;font-weight:800;color:var(--muted)"></span>
           </div>
@@ -5268,7 +5302,7 @@
 
               <div class="card" id="otaSettingsRowV50" data-card-id="setCardOtaUpdateV81" style="display:none;margin:0;background:var(--surface-2);border:1.5px solid var(--primary)">
                 <h4 style="margin:0 0 8px;color:var(--primary)">⚡ التحديث الهوائي السريع (OTA Live Update — بدون إعادة تثبيت)</h4>
-                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v110</div>
+                <div id="otaSettingsStatusLbl" style="font-size:12px;color:var(--muted);margin-bottom:10px">الإصدار الحالي: v111</div>
                 <div class="btn-group">
                   <button type="button" class="btn btn-primary btn-sm" onclick="checkOtaUpdateV50(true)">🔍 فحص التحديثات الآن</button>
                   <button type="button" class="btn btn-warn btn-sm" id="otaRollbackBtnV50" style="display:none" onclick="rollbackOtaUpdateV50()">↩️ الرجوع للنسخة السابقة</button>
@@ -5555,7 +5589,7 @@
                 <div class="field"><label>إظهار الأرقام على كل التشارتات</label><select id="csChartLbl"><option value="Yes">نعم (ON)</option><option value="No">لا (OFF)</option></select></div>
                 <div class="field"><label>تغيير القوائم والتواريخ والأرقام ببكرة الماوس (الكمبيوتر)</label><select id="csWheelSel"><option value="Yes">مفعّل (ON)</option><option value="No">متوقف (OFF)</option></select></div>
                 <div class="field"><label>إظهار علامة تكبير/تصغير الأعمدة (⇔)</label><select id="csResizeGrip"><option value="Yes">إظهار العلامة (ON)</option><option value="No">إخفاء العلامة (OFF)</option></select></div>
-                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v110)</option><option value="No">إخفاء الرقم</option></select></div>
+                <div class="field"><label>إظهار رقم الإصدار في الشعار الجانبي</label><select id="csShowVer"><option value="Yes">إظهار (v111)</option><option value="No">إخفاء الرقم</option></select></div>
                 <div class="field v72-btn-field" data-v72-btn-field="1" data-fkey="set_save_col_style" style="justify-content:flex-end"><button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="saveColStylePrefsUI()">💾 حفظ التخصيص</button></div>
               </div>
             </div>
@@ -5958,7 +5992,6 @@
     <button type="button" class="btn btn-sm" style="padding:2px 7px;border-radius:7px" onclick="closeAlignPop()">✕</button>
   </div>
   <div class="ap-body-v110">
-    
     <div class="ap-sec-v110" id="alignScopeSecV110">
       <div class="ap-sec-lbl"><span>🎯 نطاق التنسيق (ماذا ننسّق؟)</span><span id="apTargetBadgeV110" style="color:var(--primary)">جدول</span></div>
       <div class="align-scope-row" id="alignScopeRow">
@@ -5971,7 +6004,6 @@
       </div>
     </div>
 
-    
     <div class="ap-sec-v110">
       <div class="ap-sec-lbl"><span>🎨 المحاذاة والخط والألوان</span><button type="button" class="btn btn-sm btn-danger" style="padding:1px 7px;font-size:10px" onclick="applyCustomAlignChoice('reset')" title="إعادة التنسيق للافتراضي">↺ تصفير</button></div>
       <div class="ap-ribbon-row align-act-row" style="margin-bottom:6px">
@@ -6001,7 +6033,6 @@
       </div>
     </div>
 
-    
     <div class="ap-sec-v110" id="alignColVisRowV106" style="display:none">
       <div class="ap-sec-lbl"><span>📊 الأعمدة والعرض</span><span id="apHiddenColsPillV110" style="color:var(--success);font-weight:900"></span></div>
       <div class="ap-col-grid" id="alignColWidthRow" style="margin-bottom:5px">
@@ -6015,7 +6046,6 @@
       <button type="button" class="btn btn-sm btn-success" id="alRestoreAllHiddenBtnV110" style="display:none;width:100%;justify-content:center;margin-top:5px" onclick="restoreAllHiddenColsFromMenuV110()">✨ إظهار كل الأعمدة المخفية فوراً</button>
     </div>
 
-    
     <div class="ap-sec-v110">
       <div class="ap-sec-lbl"><span>✏️ التسمية والتخصيص السريع</span></div>
       <div id="alignRenameRow" style="display:none;margin-bottom:5px">
@@ -6028,7 +6058,6 @@
       </div>
     </div>
 
-    
     <div class="ap-sec-v110" id="alignGapStudioV72" style="display:none">
       <div class="ap-sec-lbl ap-gap-toggle" onclick="const b=document.getElementById('apGapBodyV110');if(b)b.style.display=b.style.display==='none'?'block':'none';">
         <span>↹ المسافات البيضاء (اضغط للطي/الفرد)</span>
@@ -6059,7 +6088,6 @@
       </div>
     </div>
 
-    
     <div class="ap-footer-v110">
       <button type="button" class="btn btn-sm btn-warn" style="width:100%;justify-content:center" onclick="closeAlignPop();openSelectiveScreenResetModalV68()">↺ استعادة مقاسات وترتيب هذه الشاشة...</button>
       <button type="button" class="btn btn-sm" style="width:100%;justify-content:center;color:var(--muted);font-size:10.5px" onclick="togglePauseContextMenuV67(true)">🔒 إيقاف قائمة كليك يمين مؤقتاً (Shift+كليك يمين للمتصفح)</button>
@@ -6515,7 +6543,7 @@ async function triggerPwaInstall() {
     const conn = getConn();
     if (!conn.url || !conn.key) throw new Error('لم يتم ربط التطبيق بشيت Google بعد — اضغط (إعداد ربط Google Sheets)');
     const isBg = !!(opts && opts.background);
-    const timeoutMs = (opts && typeof opts.timeoutMs === 'number') ? opts.timeoutMs : (isBg ? 18000 : 95000);
+    const timeoutMs = (opts && typeof opts.timeoutMs === 'number') ? opts.timeoutMs : (isBg ? 15000 : 35000);
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     if (ctrl && !isBg) _ACTIVE_USER_CTRLS_V56.add(ctrl);
     let timedOut = false;
@@ -6532,7 +6560,7 @@ async function triggerPwaInstall() {
       if (tmr) clearTimeout(tmr);
       if (ctrl) _ACTIVE_USER_CTRLS_V56.delete(ctrl);
       if (netErr && netErr.name === 'AbortError') {
-        throw new Error(isBg ? 'توقف فحص الخلفية مؤقتاً' : (timedOut ? '⏱️ انتهت مهلة انتظار السيرفر (95 ثانية) — تحقق من الإنترنت وأعد المحاولة' : 'تم إلغاء الطلب يدوياً — يمكنك المحاولة مجدداً في أي وقت'));
+        throw new Error(isBg ? 'توقف فحص الخلفية مؤقتاً' : (timedOut ? `⏱️ انتهت مهلة انتظار السيرفر (${Math.round(timeoutMs / 1000)} ثانية) — تحقق من الإنترنت وأعد المحاولة` : 'تم إلغاء الطلب يدوياً — يمكنك المحاولة مجدداً في أي وقت'));
       }
       throw netErr;
     }
@@ -6599,7 +6627,7 @@ async function triggerPwaInstall() {
             return doneOk(res);
           } catch (e) {}
         }
-        doneOk({ version: '110', lockEnabled: true, autoLockMinutes: 30 });
+        doneOk({ version: '111', lockEnabled: true, autoLockMinutes: 30 });
       },
       verifyPassword: async (pw, deviceId, username) => {
         const cleanUser = String(username || '').trim().toLowerCase();
@@ -6640,7 +6668,7 @@ async function triggerPwaInstall() {
           if (navigator.onLine && getConn().url && getConn().key) {
             _LIVE_SERVER_TOK = '';
             _LAST_REMOTE_AUTH_ERR = '';
-            _BG_AUTH_PROMISE = remotePost({ action: 'auth', password: pw, deviceId: getClientDeviceIdV63() }).then(upg => {
+            _BG_AUTH_PROMISE = remotePost({ action: 'auth', password: pw, deviceId: getClientDeviceIdV63() }, { background: true, timeoutMs: 15000 }).then(upg => {
               if (upg && upg.ok && upg.token) {
                 _LIVE_SERVER_TOK = upg.token;
                 if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(upg.token);
@@ -6654,8 +6682,8 @@ async function triggerPwaInstall() {
               return null;
             }).catch(err => {
               const em = String((err && err.message) || err || '');
-              _LAST_REMOTE_AUTH_ERR = em;
-              if (/مفتاح الربط|Sync Key|401|403/i.test(em)) {
+              _LAST_REMOTE_AUTH_ERR = /مفتاح الربط|Sync Key|401|403/i.test(em) ? em : '';
+              if (_LAST_REMOTE_AUTH_ERR) {
                 if (typeof toast === 'function') toast('🔑 ' + em + ' — حدّث المفتاح من الضبط ← ربط هذا الجهاز', true);
               }
               return null;
@@ -6708,7 +6736,7 @@ async function triggerPwaInstall() {
         if (navigator.onLine && activeTok === 'OFFLINE_LOCAL_SESSION' && _MEM_PW && getConn().url && getConn().key) {
           try {
             if (!_BG_AUTH_PROMISE) {
-              _BG_AUTH_PROMISE = remotePost({ action: 'auth', password: _MEM_PW }).then(upg => {
+              _BG_AUTH_PROMISE = remotePost({ action: 'auth', password: _MEM_PW }, { background: true, timeoutMs: 15000 }).then(upg => {
                 if (upg && upg.ok && upg.token) {
                   _LIVE_SERVER_TOK = upg.token;
                   if (typeof _AUTH_VAULT !== 'undefined' && _AUTH_VAULT.set) _AUTH_VAULT.set(upg.token);
@@ -6766,8 +6794,10 @@ async function triggerPwaInstall() {
 
         if (navigator.onLine && activeTok && activeTok !== 'OFFLINE_LOCAL_SESSION' && getConn().url && getConn().key) {
           try {
-            const isBgFn = (fnName === 'getSyncRevision' || fnName === 'pingSession');
-            const res = await remotePost({ action: 'invoke', token: activeTok, fnName, args: args || [] }, isBgFn ? { background: true, timeoutMs: 18000 } : null);
+            const isBgFn = (fnName === 'getSyncRevision' || fnName === 'pingSession' || fnName === 'ensureAnalyticsIndexReady');
+            const isHeavyFn = /^(calculateAllNow|rebuildSummaryCache|runDriveSyncPayloadV108|createFullDriveBackup|restoreFromDriveBackup|restoreSelectiveFromDrive|publishToGitHub|autoFillSubCategories|previewStandardizeDescriptionsV93|applyStandardizeDescriptionsV93|executeAccountTransferV81|bulkDeleteByIdsV86|autoGroupHistoricalJVs)$/.test(fnName);
+            const reqOpts = isBgFn ? { background: true, timeoutMs: 15000 } : { timeoutMs: isHeavyFn ? 150000 : 35000 };
+            const res = await remotePost({ action: 'invoke', token: activeTok, fnName, args: args || [] }, reqOpts);
             if (cacheKey) idbSet(cacheKey, res);
             return doneOk(res);
           } catch (e) {
@@ -6801,7 +6831,7 @@ async function triggerPwaInstall() {
         }
         if (fnName === 'pingSession') return doneOk({ ok: true, offline: true });
         if (fnName === 'queryDatabase') return doneOk({ rows: [], totalMatched: 0, totalSum: 0, page: 1 });
-        if (_LAST_REMOTE_AUTH_ERR && /مفتاح الربط|Sync Key|401|403|مهلة|استجابة غير متوقعة/i.test(_LAST_REMOTE_AUTH_ERR)) {
+        if (_LAST_REMOTE_AUTH_ERR && /مفتاح الربط|Sync Key|401|403/i.test(_LAST_REMOTE_AUTH_ERR)) {
           return doneErr(new Error(_LAST_REMOTE_AUTH_ERR));
         }
         doneErr(new Error('🔒 هذه العملية المحاسبية/الأمنية (تعديل قيد مرحّل / مطابقة / نسخة Drive / أمان) تتطلب اتصالاً بالإنترنت لحماية توازن الحسابات — أما كل شغلك اليومي والتقارير فتعمل أوفلاين بالكامل.'));
@@ -6826,7 +6856,7 @@ async function triggerPwaInstall() {
 
 const I18N = {
   ar: {
-    brand_sub: 'الإصدار v110', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
+    brand_sub: 'الإصدار v111', toggle_sb: 'طي / فرد القائمة', toggle_theme: 'ليلي / نهاري',
     lock_sub: 'أدخل كلمة المرور للدخول الآمن', btn_unlock: 'دخول', btn_lock: 'قفل',
     grp_fav: '⭐ المفضلة', nav_favorites: 'المفضلة', title_favorites: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_title: 'مفضلتي الخاصة — الوصول السريع لشاشاتي', fav_screen_sub: 'اضغط على أي مربع للانتقال فوراً، اسحب المربعات لتغيير ترتيبها، أو أضف/أزل الشاشات بالضغط على (✕) أو رمز النجمة (☆) بجانب أي شاشة في القائمة الجانبية.', grp_daily: 'العمليات اليومية', grp_banks: 'البنوك والالتزامات', grp_analytics: 'التقارير والتحليلات', grp_admin: 'الصيانة والضبط',
     nav_dash: 'الرئيسية', nav_entry: 'تسجيل قيد', nav_db: 'قاعدة البيانات', nav_alloc: 'مطابقة الأرصدة', nav_cash: 'جرد الكاش', nav_subledger: 'الدفتر المساعد', nav_notes: 'دفاتر الملاحظات', title_notes: 'دفاتر الملاحظات اللاصقة (Sticky Notes)', nav_lifetools: 'أدوات مالية وحياتية', title_lifetools: 'مركز الأدوات المالية والحياتية الذكية', title_subledger: 'الدفتر الجانبي المساعد (Subledger)',
@@ -6883,7 +6913,7 @@ const I18N = {
     ai_key_hdr: 'مفتاح Gemini API', ai_key_note: 'يُحفظ بأمان على سيرفر Google Apps Script ولا يُمسح عند التحديث.', btn_save_key: 'حفظ المفتاح', btn_test_ai: 'اختبار', btn_calc: 'احسب', btn_add_car: 'سيارة جديدة', btn_extract_km: 'نقل العداد لعمود KM', car_only_desc: 'ببيان فقط', btn_excel_colors: 'Excel بالألوان', hl_top_lbl: 'أعلى مصروف:', hl_bot_lbl: 'أقل مصروف:', hl_scope_lbl: 'النطاق:', btn_apply_hl: 'تلوين', btn_clear_hl: 'حذف الألوان', sub_cars: 'إدارة السيارات', dash_trend_hdr: 'اتجاه الدخل مقابل المصروفات (آخر 12 شهراً)', dash_trend_sub: 'الخط الأخضر = إجمالي الدخل الشهري | الخط الأحمر = إجمالي المصروفات الشهرية — الفجوة بينهما تمثل صافي الادخار الشهري.', btn_color_off: 'تلوين: OFF', btn_color_on: 'تلوين: ON', entry_f3_hint: '💡 F3 = آخر 7 مدخلات • Tab = تنقل تلقائي', btn_reset_cols: 'ترتيب الأعمدة', lbl_rows_per_page: 'صفوف/صفحة:', nav_insights: 'الذكاء والمؤشرات (21)', nav_miniexcel: 'مصمم Mini-Excel', nav_attach: 'المرفقات والأرشيف', nav_backuphub: 'النسخ والمزامنة', title_insights: 'الذكاء المالي والمؤشرات (18 تقريراً فورياً)', title_miniexcel: 'مصمم الورقة المالية التنفيذية (Mini-Excel A4)', title_attach: 'المرفقات والأرشيف الذكي', title_backuphub: 'مركز النسخ والاستعادة والمزامنة', btn_show_chart: 'إظهار التشارت', title_deltasyn: 'مزامنة ملف الإكسيل الخارجي الذكية'
   },
   en: {
-    brand_sub: 'Version v110', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
+    brand_sub: 'Version v111', toggle_sb: 'Expand / Collapse Sidebar', toggle_theme: 'Dark / Light',
     lock_sub: 'Enter password for secure access', btn_unlock: 'Unlock', btn_lock: 'Lock',
     grp_fav: '⭐ Favorites', nav_favorites: 'Favorites', title_favorites: 'My Favorites — Quick Screen Access', fav_screen_title: 'My Favorites — Quick Screen Access', fav_screen_sub: 'Click any tile to open immediately, drag tiles to reorder, or add/remove screens using (✕) or the star (☆) icon in the sidebar.', grp_daily: 'Daily Operations', grp_banks: 'Banks & Commitments', grp_analytics: 'Reports & Analytics', grp_admin: 'Maintenance & Settings',
     nav_dash: 'Dashboard', nav_entry: 'Journal Entry', nav_db: 'Database', nav_alloc: 'Allocation', nav_cash: 'Cash Count', nav_subledger: 'Subledger', nav_notes: 'Sticky Notes', title_notes: 'Sticky Notes Notebooks', nav_lifetools: 'Life & Finance Tools', title_lifetools: 'Smart Life & Financial Tools', title_subledger: 'Side Subledger (Independent)',
@@ -18797,8 +18827,6 @@ function applyCustomAlignChoice(al) {
 
 function applyAllCustomAlignments() {
   const map = STATE.customAlignMap || {};
-  const keys = Object.keys(map);
-  if (!keys.length) return;
 
   
   document.querySelectorAll('table').forEach(tbl => {
@@ -18810,17 +18838,22 @@ function applyAllCustomAlignments() {
     ths.forEach((th, idx) => {
       const ck = th.dataset.colkey || th.dataset.ucol || String(idx);
       const thAl = map[`th:${tKey}:${ck}`] || map[`col:${tKey}:${ck}`] || tblAl;
-      if (thAl) th.style.setProperty('text-align', thAl, 'important');
+      if (thAl) { th.style.setProperty('text-align', thAl, 'important'); th.dataset.calApplied = '1'; }
       else if (th.dataset.calApplied) { th.style.removeProperty('text-align'); delete th.dataset.calApplied; }
-      if (thAl) th.dataset.calApplied = '1';
     });
 
     const tbody = tbl.querySelector('tbody');
     if (tbody) {
       Array.from(tbody.children).forEach((tr, rIdx) => {
+        const rowAl = map[`row:${tKey}:${rIdx}`];
         Array.from(tr.children).forEach((td, cIdx) => {
+          if (td.colSpan > 1) {
+            if (rowAl) { td.style.setProperty('text-align', rowAl, 'important'); td.dataset.calApplied = '1'; }
+            else if (td.dataset.calApplied) { td.style.removeProperty('text-align'); delete td.dataset.calApplied; }
+            return;
+          }
           const ck = (ths[cIdx] && (ths[cIdx].dataset.colkey || ths[cIdx].dataset.ucol)) || String(cIdx);
-          const cellAl = map[`cell:${tKey}:${ck}:${rIdx}`] || map[`col:${tKey}:${ck}`] || tblAl;
+          const cellAl = map[`cell:${tKey}:${ck}:${rIdx}`] || rowAl || map[`col:${tKey}:${ck}`] || tblAl;
           if (cellAl) { td.style.setProperty('text-align', cellAl, 'important'); td.dataset.calApplied = '1'; }
           else if (td.dataset.calApplied) { td.style.removeProperty('text-align'); delete td.dataset.calApplied; }
         });
@@ -18929,8 +18962,8 @@ function applyVersionBadgeVisibility() {
   const el = document.getElementById('brandVersionSub');
   if (el) {
     const baseTxt = STATE.lang === 'en' ? 'Version' : 'الإصدار';
-    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '110');
-    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '110';
+    const srvVer = String((STATE.meta && STATE.meta.version) || (STATE.boot && STATE.boot.version) || '111');
+    const cliVer = typeof WINGET_LOCAL_APP_VER_V50 !== 'undefined' ? String(WINGET_LOCAL_APP_VER_V50) : '111';
     const verTxt = (window.__WINGET_STANDALONE__ && srvVer && cliVer && srvVer !== cliVer)
       ? (STATE.lang === 'en' ? `UI v${cliVer} / API v${srvVer}` : `واجهة v${cliVer} / سيرفر v${srvVer}`)
       : (`${baseTxt} v${cliVer}`);
@@ -30958,8 +30991,9 @@ renderIouLoanReportV37 = function() {
     });
 
     let ledgerTotalRaw = 0, unallocTotalRaw = 0, allocTotalRaw = 0;
+    const mainAccLowV111 = String(mainAcc || '').trim().toLowerCase();
     (STATE.summary || []).forEach(r => {
-      if (r[3] !== mainAcc) return;
+      if (String(r[3] || '').trim().toLowerCase() !== mainAccLowV111) return;
       const amt = Number(r[8]) || 0;
       const mkr = String(r[6] || 'Not Allocated').trim();
       const rawSub = String(r[4] || '(عام)').trim().replace(/\s+/g, ' ');
@@ -32359,7 +32393,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 
-const WINGET_LOCAL_APP_VER_V50 = 110;
+const WINGET_LOCAL_APP_VER_V50 = 111;
 const OTA_DISMISSED_KEY_V50 = 'winget_ota_dismissed_ver_v50';
 
 function getOtaRepoCoordsV50() {
@@ -50271,34 +50305,6 @@ function attachMobileTouchTableHandlesV96(root) {
 }
 
 
-document.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'touch') return;
-  const hdl = e.target && e.target.closest && e.target.closest('th .col-resizer');
-  if (!hdl) return;
-  const th = hdl.closest('th');
-  if (!th) return;
-  e.preventDefault();
-  e.stopPropagation();
-  const isRtl = document.documentElement.dir !== 'ltr';
-  const startX = e.clientX;
-  const startW = th.getBoundingClientRect().width || 80;
-  hdl.classList.add('resizing');
-  const onMove = ev => {
-    const dx = ev.clientX - startX;
-    const nw = Math.max(38, Math.min(420, Math.round(startW + (isRtl ? -dx : dx))));
-    th.style.width = nw + 'px';
-    th.style.minWidth = nw + 'px';
-  };
-  const onUp = () => {
-    hdl.classList.remove('resizing');
-    window.removeEventListener('pointermove', onMove);
-    window.removeEventListener('pointerup', onUp);
-    window.removeEventListener('pointercancel', onUp);
-  };
-  window.addEventListener('pointermove', onMove);
-  window.addEventListener('pointerup', onUp);
-  window.addEventListener('pointercancel', onUp);
-}, true);
 
 
 STATE._planReorderModeV96 = false;
@@ -50686,15 +50692,35 @@ function applyTableColVisV97(tbl) {
   });
 
   
-  const tw = tbl.closest('.table-wrap');
-  const bar = tw && tw.previousElementSibling;
-  if (bar && bar.classList.contains('v97-colvis-bar')) {
-    const btn = bar.querySelector('.v97-colvis-btn');
-    if (btn) {
-      btn.classList.toggle('has-hidden', hiddenSet.size > 0);
-      btn.textContent = hiddenSet.size > 0 ? `👁️ الأعمدة (مخفي ${hiddenSet.size})` : '👁️ الأعمدة';
+  const cgCols = tbl.querySelectorAll('colgroup col');
+  if (cgCols.length === ths.length) {
+    let totalVisW = 0;
+    const tKeyV111 = (typeof getTableOrderKey === 'function' ? getTableOrderKey(tbl) : '') || tbl.id || '';
+    ths.forEach((th, i) => {
+      if (hiddenSet.has(i)) {
+        cgCols[i].style.display = 'none';
+        cgCols[i].style.width = '0px';
+      } else {
+        cgCols[i].style.display = '';
+        const ck = th.dataset.colkey || th.dataset.ucol || String(i);
+        const savedW = (tKeyV111 && typeof SAVED_COL_W_V18 !== 'undefined') ? Number(SAVED_COL_W_V18[tKeyV111 + '__' + ck] || 0) : 0;
+        let w = parseInt(cgCols[i].style.width || th.style.width, 10) || savedW || Math.round(th.getBoundingClientRect().width) || 95;
+        if (w < 44) w = Math.max(56, savedW || 95);
+        cgCols[i].style.width = w + 'px';
+        th.style.width = w + 'px';
+        totalVisW += w;
+      }
+    });
+    if (tbl.classList.contains('col-resized-fixed') && totalVisW > 60) {
+      tbl.style.setProperty('width', totalVisW + 'px', 'important');
     }
   }
+
+  
+  document.querySelectorAll(`.v97-colvis-btn[data-colvis-uid="${uid}"]`).forEach(btn => {
+    btn.classList.toggle('has-hidden', hiddenSet.size > 0);
+    btn.textContent = hiddenSet.size > 0 ? `👁️ الأعمدة (مخفي ${hiddenSet.size})` : '👁️ الأعمدة';
+  });
 }
 
 function ensureColVisPopoverV97() {
@@ -50829,7 +50855,7 @@ function attachColVisButtonsEverywhereV97(root) {
 
 document.addEventListener('click', e => {
   const pop = document.getElementById('v97ColVisPop');
-  if (Date.now() - (window._v110ColVisOpenedAt || 0) < 160) return;
+  if (Date.now() - (window._v110ColVisOpenedAt || 0) < 180) return;
   if (pop && pop.classList.contains('open') && !e.target.closest('#v97ColVisPop') && !e.target.closest('.v97-colvis-btn') && !e.target.closest('#alShowHiddenColsBtnV106') && !e.target.closest('#alignPop')) {
     closeColVisPopoverV97();
   }
@@ -53890,6 +53916,12 @@ attachColVisButtonsEverywhereV97 = function(root) {
       tw.previousElementSibling.remove();
     }
 
+    
+    if (ths.length <= 3 && tbl.closest('.iou-loan-box')) {
+      applyTableColVisV97(tbl);
+      return;
+    }
+
     let targetBar = null;
     if (tbl.id === 'planTable') {
       targetBar = document.querySelector('#planQuickFiltersBarV90 .btn-group');
@@ -53911,7 +53943,7 @@ attachColVisButtonsEverywhereV97 = function(root) {
 
     const cardHost = tw.closest('.card');
     const cardTblCount = cardHost ? cardHost.querySelectorAll('.table-wrap table').length : 99;
-    const canInline = !!(targetBar && (tbl.id === 'planTable' || cardTblCount === 1));
+    const canInline = !!(targetBar && (tbl.id === 'planTable' || tbl.id === 'repMainTable' || cardTblCount === 1));
 
     if (canInline) {
       let btn = targetBar.querySelector(`.v97-colvis-btn[data-colvis-uid="${uid}"]`);
@@ -55665,7 +55697,6 @@ applyBootPayload = function(res) {
 
 
 
-
 const V110_SIMPLE_TABS = new Set(['favorites', 'dash', 'entry', 'db', 'banks', 'plan', 'dailyhub', 'notes', 'reminders', 'reports', 'settings']);
 
 function getGlobalUiModeV110() {
@@ -55793,7 +55824,6 @@ async function flushSafeOfflineOpsV110(silent) {
           remaining.push.apply(remaining, ops.slice(i));
           break;
         }
-        
       }
     }
     await br.set('wg_v110_offline_ops', remaining);
@@ -55809,11 +55839,13 @@ window.addEventListener('online', () => { if (STATE.unlocked) setTimeout(() => f
 
 
 function getPlanDockModeV110() {
+  const isMob = window.innerWidth <= 960;
   try {
     const v = localStorage.getItem('winget_plan_dock_mode_v110_' + getDeviceProfileV61());
-    if (['snap-end', 'snap-start', 'top', 'bottom', 'stretch'].includes(v)) return v;
+    if (isMob && (v === 'top' || v === 'bottom')) return v;
+    if (!isMob && ['snap-end', 'snap-start', 'top', 'bottom', 'stretch'].includes(v)) return v;
   } catch (e) {}
-  return 'snap-end';
+  return isMob ? 'bottom' : 'snap-end';
 }
 
 function setPlanDockModeV110(mode, showMsg) {
@@ -55826,6 +55858,22 @@ function setPlanDockModeV110(mode, showMsg) {
   }
 }
 
+function togglePlanTableExpandV111() {
+  const tw = document.querySelector('#sec-plan .plan-table-col > .table-wrap');
+  const btn = document.getElementById('planExpandTblBtnV111');
+  if (!tw) return;
+  const on = tw.classList.toggle('v111-plan-expanded');
+  if (on) {
+    tw.classList.remove('v96-custom-h');
+    tw.style.height = '';
+  }
+  try { localStorage.setItem('winget_plan_exp_v111_' + getDeviceProfileV61(), on ? '1' : '0'); } catch (e) {}
+  if (btn) {
+    btn.classList.toggle('btn-primary', on);
+    btn.textContent = on ? '⤡ ارتفاع عادي' : '⤢ فرد الجدول';
+  }
+}
+
 function applyPlanDockLayoutV110() {
   const pLay = document.querySelector('#sec-plan .plan-layout');
   const pBox = document.getElementById('planCashTransferBox');
@@ -55834,7 +55882,6 @@ function applyPlanDockLayoutV110() {
   pLay.classList.add('v110-flex-plan');
   pLay.classList.remove('v86-side-first', 'v110-plan-tight', 'v110-plan-side-start', 'v110-plan-pos-top', 'v110-plan-pos-bottom');
   pLay.style.gridTemplateColumns = '';
-  
   const tCol = pLay.querySelector('.plan-table-col');
   if (tCol && pLay.firstElementChild !== tCol) pLay.prepend(tCol);
   if (mode === 'snap-end') pLay.classList.add('v110-plan-tight');
@@ -55842,7 +55889,6 @@ function applyPlanDockLayoutV110() {
   else if (mode === 'top') pLay.classList.add('v110-plan-pos-top');
   else if (mode === 'bottom') pLay.classList.add('v110-plan-pos-bottom');
 
-  
   const oldSw = document.getElementById('planSideSwapBtnV86');
   if (oldSw) oldSw.remove();
   let dockBar = document.getElementById('planDockBarV110');
@@ -55853,15 +55899,28 @@ function applyPlanDockLayoutV110() {
     pBox.appendChild(dockBar);
   }
   const btns = [
-    ['snap-end', '🧲 يسار'],
-    ['snap-start', '🧲 يمين'],
-    ['stretch', '↔️ فرد'],
-    ['top', '⬆️ فوق'],
-    ['bottom', '⬇️ تحت']
+    ['snap-end', '🧲 يسار', 'v111-desk-only'],
+    ['snap-start', '🧲 يمين', 'v111-desk-only'],
+    ['stretch', '↔️ فرد', 'v111-desk-only'],
+    ['top', '⬆️ فوق الجدول', ''],
+    ['bottom', '⬇️ تحت الجدول', '']
   ];
-  dockBar.innerHTML = btns.map(([k, lbl]) =>
-    `<button type="button" class="${mode === k ? 'active' : ''}" onclick="setPlanDockModeV110('${k}',true)">${lbl}</button>`
+  dockBar.innerHTML = btns.map(([k, lbl, cls]) =>
+    `<button type="button" class="${cls} ${mode === k ? 'active' : ''}" onclick="setPlanDockModeV110('${k}',true)">${lbl}</button>`
   ).join('');
+
+  
+  try {
+    const expSaved = localStorage.getItem('winget_plan_exp_v111_' + getDeviceProfileV61()) === '1';
+    const tw = document.querySelector('#sec-plan .plan-table-col > .table-wrap');
+    const btn = document.getElementById('planExpandTblBtnV111');
+    if (tw) tw.classList.toggle('v111-plan-expanded', expSaved);
+    if (btn) { btn.classList.toggle('btn-primary', expSaved); btn.textContent = expSaved ? '⤡ ارتفاع عادي' : '⤢ فرد الجدول'; }
+  } catch (e) {}
+
+  
+  if (typeof attachCardFoldButtons === 'function') attachCardFoldButtons();
+  if (typeof syncUndoBtnsV107 === 'function') syncUndoBtnsV107();
 }
 
 const _v107RenderPlanV110 = renderPlanMonth;
@@ -55879,6 +55938,15 @@ if (typeof updatePlanSummaryDisplaysOnlyV78 === 'function') {
     return r;
   };
 }
+
+
+let _v111PlanResizeTmr = null;
+window.addEventListener('resize', () => {
+  clearTimeout(_v111PlanResizeTmr);
+  _v111PlanResizeTmr = setTimeout(() => {
+    if (STATE.activeTab === 'plan') applyPlanDockLayoutV110();
+  }, 180);
+});
 
 
 const _v106SyncAlignColVisV110 = syncAlignPopColVisRowV106;
@@ -55910,7 +55978,6 @@ syncAlignPopColVisRowV106 = function() {
     if (colSec) colSec.style.display = 'none';
     if (restBtn) restBtn.style.display = 'none';
   }
-  
   setTimeout(() => {
     const pop = document.getElementById('alignPop');
     if (!pop || !pop.classList.contains('open')) return;
@@ -56027,7 +56094,6 @@ applyBootPayload = function(res) {
     if (r2Chk) r2Chk.checked = (STATE.meta && STATE.meta.settings && STATE.meta.settings.RoundAmountsTo2OnSave === 'Yes');
     if (navigator.onLine) {
       setTimeout(() => flushSafeOfflineOpsV110(true), 2400);
-      
       if (window.__WG_V110_IDB_BRIDGE__) {
         setTimeout(() => {
           runGAS('getDailyCompanionData', [], () => {}, false, () => {});
